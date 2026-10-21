@@ -21,11 +21,20 @@ def setup_seed(seed):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--config', type=str, help='Path to config file.')
+    parser.add_argument('--seed', type=int, choices=(43, 44, 45))
+    parser.add_argument('--max-frames', type=int)
+    parser.add_argument('--output', type=str)
     args = parser.parse_args()
 
     torch.multiprocessing.set_start_method('spawn')
 
     cfg = config.load_config(args.config)
+    if args.seed is not None:
+        cfg['setup_seed'] = args.seed
+    if args.max_frames is not None:
+        cfg['max_frames'] = args.max_frames
+    if args.output is not None:
+        cfg['data']['output'] = args.output
     setup_seed(cfg['setup_seed'])
     if cfg['fast_mode']:
         # Force the final refine iterations to be 3000 if in fast mode

@@ -15,6 +15,24 @@ from scipy.spatial.transform import Rotation
 from tqdm import tqdm
 from src.utils.datasets import RGB_NoPose
 
+
+def _align_evo_trajectory(traj_est, traj_ref, correct_scale=True):
+    """Compatibility wrapper for evo <1.11 ``.align`` and newer API."""
+
+    align = getattr(traj_est, "align", None)
+    if align is not None:
+        return align(traj_ref, correct_scale=correct_scale)
+    from evo.core.trajectory import align_trajectory
+
+    _, r_a, t_a, s = align_trajectory(
+        traj_est,
+        traj_ref,
+        correct_scale=correct_scale,
+        return_parameters=True,
+    )
+    return r_a, t_a, s
+
+
 def align_kf_traj(npz_path,stream,return_full_est_traj=False,printer=None):
     offline_video = dict(np.load(npz_path))
     traj_ref = []
@@ -41,7 +59,7 @@ def align_kf_traj(npz_path,stream,return_full_est_traj=False,printer=None):
     from evo.core import sync
 
     traj_ref, traj_est = sync.associate_trajectories(traj_ref, traj_est)
-    r_a, t_a, s = traj_est.align(traj_ref, correct_scale=True)
+    r_a, t_a, s = _align_evo_trajectory(traj_est, traj_ref, correct_scale=True)
 
     if return_full_est_traj:
         from evo.core import lie_algebra as lie
@@ -74,7 +92,7 @@ def align_full_traj(traj_est_full,stream,printer):
     from evo.core import sync
 
     traj_ref, traj_est = sync.associate_trajectories(traj_ref, traj_est)
-    r_a, t_a, s = traj_est.align(traj_ref, correct_scale=True)
+    r_a, t_a, s = _align_evo_trajectory(traj_est, traj_ref, correct_scale=True)
     return r_a, t_a, s, traj_est, traj_ref    
 
 

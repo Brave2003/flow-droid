@@ -1,4 +1,8 @@
 import os
+import time
+import uuid
+from pathlib import Path
+
 import numpy as np
 from tqdm import tqdm
 import matplotlib.pyplot as plt
@@ -134,6 +138,25 @@ class Mapper(object):
         self.q_main2vis = q_main2vis
         self.q_vis2main = q_vis2main
         self.pause = False
+
+        self.scene_logger = None
+        self._visualization_failed = False
+        viz_cfg = dict(self.config.get("visualization", {}) or {})
+        if bool(viz_cfg.get("enable", False)):
+            from src.flow_droid.visualization.scene_logger import (
+                SceneLogger,
+                VisualizationConfig,
+            )
+
+            viz_config = VisualizationConfig.from_dict(viz_cfg)
+            output = viz_cfg.get("output") or os.path.join(
+                self.save_dir, "visualization"
+            )
+            self.scene_logger = SceneLogger(
+                Path(output),
+                run_id=self.config.get("run_id") or uuid.uuid4().hex,
+                config=viz_config,
+            )
 
     def run(self):
         """
@@ -309,6 +332,235 @@ class Mapper(object):
 
         if self.config['gui']:
             self._send_to_gui(video_idx)
+
+        if self.scene_logger is not None:
+            self._log_scene(video_idx)
+
+    def _sensor_time(self, frame_idx: int) -> tuple[float, str]:
+        color_paths = getattr(self.frame_reader, "color_paths", None)
+        if color_paths:
+            stem = Path(color_paths[frame_idx]).stem
+            try:
+                value = float(stem)
+            except ValueError:
+                return float(frame_idx), "frame_index"
+            return (
+                (value, "seconds")
+                if value > 1e6
+                else (value, "frame_index")
+            )
+        return float(frame_idx), "frame_index"
+
+    @staticmethod
+    def _to_uint8_hwc(image) -> np.ndarray:
+        if torch.is_tensor(image):
+            array = image.detach().cpu().numpy()
+        else:
+            array = np.asarray(image)
+        if array.ndim == 4:
+            array = array[0]
+        if array.ndim == 3 and array.shape[0] == 3:
+            array = np.transpose(array, (1, 2, 0))
+        if array.dtype != np.uint8:
+            scale = 255.0 if float(np.nanmax(array)) <= 1.0 else 1.0
+            array = np.clip(array * scale, 0.0, 255.0).round().astype(np.uint8)
+        return np.ascontiguousarray(array)
+
+    @staticmethod
+    def _to_depth_2d(depth) -> np.ndarray:
+        if torch.is_tensor(depth):
+            array = depth.detach().cpu().numpy()
+        else:
+            array = np.asarray(depth)
+        if array.ndim == 3:
+            array = array[0]
+        return np.ascontiguousarray(array.astype(np.float32))
+
+    def _gaussian_snapshot(self):
+        from src.flow_droid.visualization.contracts import GaussianSnapshot
+
+        config = self.scene_logger.config
+        with torch.no_grad():
+            means = self.gaussians.get_xyz.detach()
+            count = int(means.shape[0])
+            if count == 0:
+                return GaussianSnapshot(
+                    means=np.zeros((0, 3), dtype=np.float32),
+                    scales=np.zeros((0, 3), dtype=np.float32),
+                    rotations_xyzw=np.zeros((0, 4), dtype=np.float32),
+                    colors=np.zeros((0, 3), dtype=np.float32),
+                    opacities=np.zeros((0,), dtype=np.float32),
+                )
+            scales = self.gaussians.get_scaling.detach()
+            rotations = self.gaussians.get_rotation.detach()
+            opacity = self.gaussians.get_opacity.detach().reshape(-1)
+            features = self.gaussians._features_dc.detach()
+            if features.ndim == 3 and features.shape[-1] == 3:
+                dc = features[:, 0, :]
+            elif features.ndim == 3 and features.shape[1] == 3:
+                dc = features[:, :, 0]
+            else:
+                dc = features.reshape(count, -1)[:, :3]
+            colors = (
+                0.5 + 0.28209479177387814 * dc
+            ).clamp(0.0, 1.0)
+
+            keep = opacity >= float(config.min_opacity)
+            indices = torch.nonzero(keep, as_tuple=False).flatten()
+            if indices.numel() == 0:
+                indices = torch.arange(
+                    min(count, int(config.max_gaussians)),
+                    device=means.device,
+                )
+            if indices.numel() > int(config.max_gaussians):
+                step = int(
+                    np.ceil(indices.numel() / float(config.max_gaussians))
+                )
+                indices = indices[::step][: int(config.max_gaussians)]
+
+            return GaussianSnapshot(
+                means=means[indices].cpu().numpy(),
+                scales=scales[indices].clamp(1e-4, 0.5).cpu().numpy(),
+                rotations_xyzw=rotations[indices][:, [1, 2, 3, 0]]
+                .cpu()
+                .numpy(),
+                colors=colors[indices].cpu().numpy(),
+                opacities=opacity[indices].clamp(0.0, 1.0).cpu().numpy(),
+            )
+
+    def _log_scene(
+        self,
+        video_idx: int,
+        *,
+        prefix: str = "",
+        phase: str = "progressive",
+    ) -> None:
+        if self.scene_logger is None:
+            return
+        from src.flow_droid.visualization.contracts import (
+            KeyframeSnapshot,
+        )
+
+        started = time.perf_counter()
+        try:
+            viewpoint = self.cameras[video_idx]
+            frame_idx = int(self.video.timestamp[video_idx])
+            _, gt_color, gt_depth, gt_pose = self.frame_reader[frame_idx]
+            input_rgb = self._to_uint8_hwc(gt_color)
+            input_depth = self._to_depth_2d(gt_depth)
+            valid = np.isfinite(input_depth) & (input_depth > 0.0)
+            valid_ratio = float(valid.mean()) if valid.size else 0.0
+            snapshot_ms = (time.perf_counter() - started) * 1000.0
+
+            render_started = time.perf_counter()
+            with torch.no_grad():
+                render_pkg = render(
+                    viewpoint,
+                    self.gaussians,
+                    self.pipeline_params,
+                    self.background,
+                )
+            if render_pkg is None:
+                return
+            # The native loss optimizes exposure-compensated RGB. Log the same
+            # compensated image so the viewer compares like with like.
+            compensated_rgb = (
+                torch.exp(viewpoint.exposure_a) * render_pkg["render"]
+                + viewpoint.exposure_b
+            ).clamp(0.0, 1.0)
+            rendered_rgb = self._to_uint8_hwc(compensated_rgb)
+            raw_depth = render_pkg["depth"]
+            opacity = render_pkg["opacity"]
+            if raw_depth.ndim == 3:
+                raw_depth = raw_depth[0]
+            if opacity.ndim == 3:
+                opacity = opacity[0]
+            expected_depth = torch.where(
+                opacity > 1e-4,
+                raw_depth / opacity.clamp_min(1e-6),
+                torch.zeros_like(raw_depth),
+            )
+            rendered_depth = self._to_depth_2d(expected_depth)
+            rendered_opacity = self._to_depth_2d(opacity)
+            if rendered_rgb.shape[:2] != input_rgb.shape[:2]:
+                rendered_rgb = cv2.resize(
+                    rendered_rgb,
+                    (input_rgb.shape[1], input_rgb.shape[0]),
+                    interpolation=cv2.INTER_AREA,
+                )
+            if rendered_depth.shape != input_depth.shape:
+                rendered_depth = cv2.resize(
+                    rendered_depth,
+                    (input_depth.shape[1], input_depth.shape[0]),
+                    interpolation=cv2.INTER_NEAREST,
+                )
+                rendered_opacity = cv2.resize(
+                    rendered_opacity,
+                    (input_depth.shape[1], input_depth.shape[0]),
+                    interpolation=cv2.INTER_NEAREST,
+                )
+            render_ms = (time.perf_counter() - render_started) * 1000.0
+
+            estimated_c2w = (
+                self.video.get_pose(video_idx, self.device)
+                .detach()
+                .cpu()
+                .numpy()
+            )
+            gt_c2w = None
+            if gt_pose is not None:
+                gt_c2w = (
+                    gt_pose.detach().cpu().numpy()
+                    if torch.is_tensor(gt_pose)
+                    else np.asarray(gt_pose)
+                )
+                if gt_c2w.shape != (4, 4):
+                    gt_c2w = None
+            uncertainty = None
+            if getattr(self.video, "uncertainties", None) is not None:
+                uncertainty = (
+                    self.video.uncertainties[video_idx]
+                    .detach()
+                    .cpu()
+                    .numpy()
+                    .astype(np.float32)
+                )
+                while uncertainty.ndim > 2:
+                    uncertainty = uncertainty[0]
+            sensor_time, time_base = self._sensor_time(frame_idx)
+            snapshot = KeyframeSnapshot(
+                frame_id=frame_idx,
+                keyframe_id=int(video_idx),
+                sensor_time=sensor_time,
+                time_base=time_base,
+                input_rgb=input_rgb,
+                input_depth=input_depth,
+                rendered_rgb=rendered_rgb,
+                rendered_depth=rendered_depth,
+                rendered_opacity=rendered_opacity,
+                uncertainty=uncertainty,
+                estimated_c2w=estimated_c2w,
+                gt_c2w=gt_c2w,
+                gaussians=self._gaussian_snapshot(),
+                valid_depth_ratio=valid_ratio,
+                timings_ms={
+                    "snapshot": snapshot_ms,
+                    "render": render_ms,
+                },
+            )
+            self.scene_logger.log_keyframe(
+                snapshot, prefix=prefix, phase=phase
+            )
+        except Exception as exc:
+            self.printer.print(
+                f"Visualization disabled after error: {exc}",
+                FontColor.ERROR,
+            )
+            try:
+                self.scene_logger.close("failed", error=str(exc))
+            except Exception:
+                pass
+            self.scene_logger = None
 
     """
     Utility functions
@@ -885,6 +1137,10 @@ class Mapper(object):
         # Only keep the recent <self.window_size> number of keyframes in the window
         self.current_window = self.current_window[-self.window_size :]
 
+        if self.scene_logger is not None:
+            for video_idx in self.video_idxs:
+                self._log_scene(video_idx)
+
         if self.config['gui']:
             self._send_to_gui(cur_video_idx)
 
@@ -1240,7 +1496,17 @@ class Mapper(object):
         self.gaussians.prune_points(tiny_mask)
         self.printer.print(f"Pruned {tiny_mask.sum().item()} tiny floater Gaussians", FontColor.MAPPER)
 
+        if self.scene_logger is not None:
+            for video_idx in self.video_idxs:
+                self._log_scene(video_idx, prefix="final", phase="final")
+            self.scene_logger.log_final_trajectories()
+
         self.printer.print("Final refinement done", FontColor.MAPPER)
+
+    def close_visualization(self, status: str = "complete") -> None:
+        if self.scene_logger is not None:
+            self.scene_logger.close(status)
+            self.scene_logger = None
 
     """
     Viusalization functions

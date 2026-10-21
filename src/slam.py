@@ -191,16 +191,38 @@ class SLAM:
                 self.printer.print(e, FontColor.ERROR)
 
         if self.cfg["mapping"]["enable"]:
-            if self.cfg["tracking"]["backend"]["final_ba"]:
-                self.mapper.final_refine(
-                    iters=self.cfg["mapping"]["final_refine_iters"]
-                )  # this performs a set of optimizations with RGBD loss to correct
-
-            # Evaluate the metrics
-            self.mapper.save_all_kf_figs(
-                self.save_dir,
-                iteration="after_refine",
+            viz_cfg = self.cfg.get("visualization", {}) or {}
+            refinement_requested = bool(
+                viz_cfg.get("final_refine", False)
             )
+            try:
+                if (
+                    self.cfg["tracking"]["backend"]["final_ba"]
+                    or refinement_requested
+                ):
+                    refine_iters = (
+                        int(viz_cfg.get("final_refine_iters"))
+                        if refinement_requested
+                        and viz_cfg.get("final_refine_iters") is not None
+                        else self.cfg["mapping"]["final_refine_iters"]
+                    )
+                    self.mapper.final_refine(
+                        iters=refine_iters
+                    )  # RGB-D refinement; also used by the visualization profile
+
+                # Evaluate the metrics
+                self.mapper.save_all_kf_figs(
+                    self.save_dir,
+                    iteration="after_refine",
+                )
+            except BaseException:
+                try:
+                    self.mapper.close_visualization("failed")
+                except Exception:
+                    pass
+                raise
+            else:
+                self.mapper.close_visualization("complete")
 
             # Regenerate feature extractor for non-keyframes
             self.traj_filler.setup_feature_extractor()

@@ -1,0 +1,44 @@
+# Read-only visualization of the native DROID-W static mapper.
+#
+# Localization/uncertainty/affine and the original Gaussian mapper are kept.
+# This profile only enables the native mapper and the scene logger; the
+# custom src/flow_droid/mapping stack from the old branch is not used.
+inherit_from: ./configs/Dynamic/Bonn/bonn_balloon.yaml
+
+setup_seed: 43
+fast_mode: True
+max_frames: 60
+gui: False
+droidvis: False
+
+data:
+  output: ./Outputs/flow_droid_viz
+
+mapping:
+  enable: True
+  # The old branch's dynamic mapper is intentionally absent on this branch.
+  dynamic:
+    enable: False
+
+tracking:
+  frontend:
+    enable_loop: False
+    enable_online_ba: False
+  backend:
+    final_ba: False
+
+visualization:
+  enable: True
+  rerun: True
+  mode: file              # file | serve
+  max_gaussians: 30000
+  min_opacity: 0.02
+  depth_range_m: [0.0, 5.0]
+  log_uncertainty: True
+  # Run the native RGB-D refinement for the final map preview even though
+  # localization comparisons have final_ba disabled.
+  final_refine: True
+  final_refine_iters: 500
+  # Only used when mode=serve; the viewer needs BOTH ports forwarded.
+  http_port: 9090
+  ws_port: 9877
