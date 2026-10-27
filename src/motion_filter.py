@@ -31,7 +31,12 @@ class MotionFilter:
         
         self.uncertainty_aware = cfg['tracking']["uncertainty_params"]['activate']
         self.save_dir = cfg['data']['output'] + '/' + cfg['scene']
-        self.metric_depth_estimator = get_metric_depth_estimator(cfg)
+        depth_prior = cfg['tracking'].get('depth_prior', 'learned')
+        if depth_prior not in ('learned', 'sensor'):
+            raise ValueError('tracking.depth_prior must be learned or sensor')
+        if depth_prior == 'sensor' and cfg['mapping']['enable'] and cfg['mapping'].get('backend') != 'flow4d':
+            raise ValueError('sensor prior currently supports tracker-only or shared Flow4D mapping')
+        self.metric_depth_estimator = get_metric_depth_estimator(cfg) if depth_prior == 'learned' else None
         if cfg['mapping']["uncertainty_params"]['activate']:
             # If mapping needs dino features, we still need feature extractor
             self.feat_extractor = get_feature_extractor(cfg)
@@ -49,7 +54,7 @@ class MotionFilter:
 
     @torch.amp.autocast('cuda',enabled=True)
     @torch.no_grad()
-    def track(self, tstamp, image, intrinsics=None):
+    def track(self, tstamp, image, intrinsics=None, sensor_depth=None):
         """ main update operation - run on every frame in video """
 
         Id = lietorch.SE3.Identity(1,).data.squeeze()
@@ -69,7 +74,7 @@ class MotionFilter:
         if self.video.counter.value == 0:
             net, inp = self.__context_encoder(inputs[:,[0]])
             self.net, self.inp, self.fmap = net, inp, gmap
-            mono_depth = predict_metric_depth(self.metric_depth_estimator,tstamp,image,self.cfg,self.device,save_depth=(self.cfg['mono_prior']['save_depth'] or self.cfg['mapping']["enable"]))
+            mono_depth = self.depth_prior(tstamp,image,sensor_depth)
             if self.uncertainty_aware:
                 dino_features = predict_img_features(self.feat_extractor,tstamp,image,self.cfg,self.device,save_feat=self.cfg['mono_prior']['save_feature'])
             else:
@@ -98,7 +103,7 @@ class MotionFilter:
                 self.count = 0
                 net, inp = self.__context_encoder(inputs[:,[0]])
                 self.net, self.inp, self.fmap = net, inp, gmap
-                mono_depth = predict_metric_depth(self.metric_depth_estimator,tstamp,image,self.cfg,self.device,save_depth=(self.cfg['mono_prior']['save_depth'] or self.cfg['mapping']["enable"]))
+                mono_depth = self.depth_prior(tstamp,image,sensor_depth)
                 if self.uncertainty_aware:
                     dino_features = predict_img_features(self.feat_extractor,tstamp,image,self.cfg,self.device,save_feat=self.cfg['mono_prior']['save_feature'])
                 else:
@@ -113,6 +118,20 @@ class MotionFilter:
                 self.count += 1
 
         return force_to_add_keyframe
+
+    def depth_prior(self, tstamp, image, sensor_depth):
+        if self.cfg['tracking'].get('depth_prior', 'learned') == 'sensor':
+            from src.flow_droid.tracking.depth_prior import sensor_depth_prior
+            depth = sensor_depth_prior(sensor_depth,image.shape[-2:],self.device)
+            if self.cfg.get('mono_prior',{}).get('save_depth',False) or self.cfg.get('mapping',{}).get('enable',False):
+                from pathlib import Path
+                from src.utils.mono_priors.metric_depth_estimators import _save_depth_map
+                folder = Path(self.cfg['data']['output'])/self.cfg['scene']/'mono_priors/depths'
+                folder.mkdir(parents=True,exist_ok=True)
+                _save_depth_map(depth,self.cfg,tstamp)
+            return depth
+        return predict_metric_depth(self.metric_depth_estimator,tstamp,image,self.cfg,self.device,
+                                    save_depth=(self.cfg['mono_prior']['save_depth'] or self.cfg['mapping']['enable']))
 
     @torch.no_grad()
     def get_img_feature(self, tstamp, image, suffix=''):

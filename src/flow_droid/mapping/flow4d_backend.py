@@ -80,6 +80,8 @@ class Flow4DBackend(ReferenceMapping):
         paths = list((root/'src/flow_droid/mapping/reference').glob('*.py'))
         paths += [root/'src/flow_droid/mapping/reference/bonn.yaml']
         paths += list((root/'src/flow_droid/evaluation').glob('*.py'))
+        paths += [root/'src/tracker.py',root/'src/motion_filter.py',root/'src/utils/datasets.py',
+                  root/'src/flow_droid/tracking/depth_prior.py']
         paths += [Path(__file__),root/'src/flow_droid/mapping/flow4d_mapper.py',root/'src/slam.py',
                   root/'src/flow_droid/mapping/u2d_runtime.py',root/'src/flow_droid/mapping/u2d_flow.py',
                   root/'src/flow_droid/mapping/u2d_geometry.py']

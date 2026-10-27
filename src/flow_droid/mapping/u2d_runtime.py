@@ -4,6 +4,15 @@ from pathlib import Path
 
 def validate_config(config):
     mapping = config.get('mapping', {})
+    tracking = config.get('tracking', {})
+    depth_prior = tracking.get('depth_prior', 'learned')
+    if depth_prior not in ('learned','sensor'):
+        raise ValueError('tracking.depth_prior must be learned or sensor')
+    if depth_prior == 'sensor':
+        if not tracking.get('backend', {}).get('metric_depth_reg', False):
+            raise ValueError('sensor prior requires metric_depth_reg in existing BA')
+        if mapping.get('enable') and mapping.get('backend') != 'flow4d':
+            raise ValueError('sensor prior supports tracker-only or shared Flow4D mapping')
     if mapping.get('backend') == 'flow4d':
         tracking = config.get('tracking', {})
         u = tracking.get('uncertainty_params', {})
@@ -72,7 +81,8 @@ def wait_for_children(children):
 
 def validate_output(config, output):
     if (config.get('mapping', {}).get('u2d', {}).get('enable', False)
-            or config.get('mapping', {}).get('backend') == 'flow4d'):
+            or config.get('mapping', {}).get('backend') == 'flow4d'
+            or config.get('tracking', {}).get('depth_prior') == 'sensor'):
         path = Path(output)
         if path.exists() and any(path.iterdir()):
             raise FileExistsError(f'refusing to overwrite previous mapping run: {path}; choose a new --output')

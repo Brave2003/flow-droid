@@ -121,6 +121,34 @@ Default GT is exported `gt_poses.txt`, whose rows follow the dataset reader.
 Fixed-pose replay reports its rendering trajectory's error; it inherits the
 input poses and cannot demonstrate better tracking.
 
+## Experimental RGB-D tracking prior
+
+The default frontend uses predicted metric depth, even for RGB-D input.
+`tracking.depth_prior: sensor` instead supplies measured depth to the existing
+BA prior buffers and skips loading the monocular depth network. Original DINO,
+affine, uncertainty, graph and BA equations stay intact. Invalid depth remains
+zero/unconstrained. Registered depth receives the same full-resolution
+geometric undistortion as RGB, with nearest depth sampling, then resize/crop.
+Both tracking and mapping consume this rectified depth in sensor mode.
+
+```bash
+# Tracker-only experiment:
+python run.py --config configs/flow_droid/flow4d_sensor_tracking.yaml \
+  --seed 43 --max-frames 140 --output Outputs/new_sensor_tracking
+# Complete shared Flow4D backend, original map/refine budgets:
+python run.py --config configs/flow_droid/flow4d_sensor_backend.yaml \
+  --seed 43 --max-frames 140 --output Outputs/new_sensor_map
+```
+
+This remains opt-in: ATE improves, but current translation RPE regresses.
+It requires `metric_depth_reg: true`; native DROID Gaussian mapping is not a
+supported sensor-mode profile. Cached `mono_priors/depths` retains the inherited
+directory name, but contains measured depth in this mode when saving is requested.
+`video.npz` likewise retains its historical `mono_disps` field name; interpret
+it using `tracking.depth_prior` from the saved config. Missing sensor pixels
+are not filled with predictions. See the depth-prior experiment report for
+matched results and unsuccessful alternatives.
+
 ## Scope of evidence
 
 Current results are in

@@ -1,0 +1,7 @@
+# One mechanism: replace predicted depth prior with sensor RGB-D depth.
+# Preserve original DROID uncertainty, affine, gamma_depth and local BA.
+inherit_from: ./configs/flow_droid/flow4d_tracking_control.yaml
+tracking:
+  depth_prior: sensor
+data:
+  output: ./Outputs/flow4d_sensor_tracking

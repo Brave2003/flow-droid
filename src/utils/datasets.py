@@ -106,6 +106,7 @@ class BaseDataset(Dataset):
 
         self.distortion = np.array(
             cfg['cam']['distortion']) if 'distortion' in cfg['cam'] else None
+        self.rectify_depth_for_sensor = cfg.get('tracking', {}).get('depth_prior', 'learned') == 'sensor'
 
         self.input_folder = cfg['data']['input_folder']
         if "ROOT_FOLDER_PLACEHOLDER" in self.input_folder:
@@ -128,6 +129,10 @@ class BaseDataset(Dataset):
         else:
             raise TypeError(depth_path)
         depth_data = depth_data.astype(np.float32) / depth_scale
+        if self.rectify_depth_for_sensor:
+            from src.flow_droid.tracking.depth_prior import rectify_registered_depth
+            depth_data = rectify_registered_depth(depth_data,
+                (self.fx_orig,self.fy_orig,self.cx_orig,self.cy_orig),self.distortion)
 
         return depth_data
 

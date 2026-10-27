@@ -33,6 +33,33 @@ reconstruction and localization together, without changing DROID-W tracking.
 - [ ] Run a matched original Flow4D reconstruction/tracking baseline; its
   aggregate rendering results alone lack evaluated frame IDs.
 
+## Task 1b: RGB-D tracking prior diagnostic
+
+User requested an actual improvement after the paired evaluation null result.
+The baseline frontend ignores sensor depth and uses predicted metric depth.
+Diagnostic Sim(3) scale 1.3377 reduces residual from .04052 to .01709m (not
+the accepted SE(3) metric). Test `tracking.depth_prior: sensor` independently,
+keeping uncertainty/affine, gamma_depth and local BA unchanged. Invalid sensor
+depth stays zero/unconstrained; skip the monocular depth network. Default
+remains `learned`; tracker-only and shared Flow4D are supported. GT is never
+used by the prior. First run the same 140-frame seed43 tracker-only experiment;
+if tracking improves, evaluate reconstruction separately before adopting it.
+
+Status: sensor-depth input and matched RGB/depth rectification implemented.
+Three-seed 140-frame and seed43 439-frame tracking trials improve ATE, but
+translation RPE regresses. Keep this opt-in; no default adoption. Increased
+depth-prior weight, shorter keyframe interval and scale-only predicted-depth
+calibration did not pass both metrics. The unsuccessful scale-only prototype
+was archived with its run and removed from live code.
+
+Next diagnostic priority: separate causal per-frame pose estimation from sparse
+mapping keyframes, rather than force every tracked frame into the map. Current
+trajectory filling is offline and cannot substitute for causal acceptance.
+Then test sensor-depth confidence (depth discontinuities, occlusion, multi-view
+agreement) within original uncertainty-aware local BA; do not introduce map
+feedback or replace DROID's uncertainty model. Accept only when both ATE/RPE
+meet the matched baseline and reconstruction is not degraded.
+
 ## Task 2: Exposure consistency (item 1)
 
 - [ ] Verify persistent exposure optimizer state and historical-frame gradient
@@ -79,3 +106,9 @@ reconstruction and localization together, without changing DROID-W tracking.
   findings reproduced and fixed. See paired-evaluation-2026-10-27.md for results.
 - Tasks 2–5 remain pending experiments; this evaluation change does not claim
   an exposure, uncertainty or Gaussian allocation gain.
+- Task 1b: implemented opt-in measured-depth input, matching depth rectification,
+  cache/source contracts and early config validation. Three-seed short tracking,
+  full439 seed43 and two18-node replay pairs retain evidence. ATE and map quality
+  improve but RPE fails acceptance; default is unchanged. Scale-only prototype
+  archived/removed. Final83 tests, activation and final-code GPU smoke pass.
+  See `docs/experiments/depth-prior-2026-10-27.md`.

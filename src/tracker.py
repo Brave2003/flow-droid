@@ -58,13 +58,13 @@ class Tracker:
         intrinsic = stream.get_intrinsic()
         # for (timestamp, image, _, _) in tqdm(stream):
         for i in range(len(stream)):        # iterate through the stream
-            timestamp, image, _, _ = stream[i]
+            timestamp, image, sensor_depth, _ = stream[i]
             with torch.no_grad():
                 starting_count = self.video.counter.value
 
                 ### check there is enough motion
                 with timer.section("Tracking"):
-                    force_to_add_keyframe = self.motion_filter.track(timestamp, image, intrinsic)   # only pre-compute dino features, ...
+                    force_to_add_keyframe = self.motion_filter.track(timestamp, image, intrinsic, sensor_depth=sensor_depth)
                     # local bundle adjustment
                     self.frontend(force_to_add_keyframe, self.event_writer)
 
@@ -143,4 +143,4 @@ class Tracker:
                         "timestamp":None, "just_initialized": False, 
                         "end":True})
 
-                
+

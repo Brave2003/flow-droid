@@ -1,0 +1,7 @@
+# Experimental RGB-D frontend prior plus the unchanged shared Flow4D backend.
+# Not the default: the current candidate improves ATE but regresses RPE.
+inherit_from: ./configs/flow_droid/flow4d_backend.yaml
+tracking:
+  depth_prior: sensor
+data:
+  output: ./Outputs/flow4d_sensor_backend

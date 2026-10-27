@@ -19,3 +19,19 @@ is disabled and source exposure remains optimized. All static and dynamic map
 parameters are optimized together. Original GMM is the reference for later
 Fourier/memory ablations. Do not merge the older frozen native-static prototype
 into this backend or call its results a reproduction of the shared-map method.
+
+## RGB-D prior experiment — 2026-10-27
+
+Opt-in `tracking.depth_prior: sensor` forwards reader-associated metric depth
+through Tracker → MotionFilter → existing DepthVideo prior buffers. Invalid
+depth is zero (unconstrained); no GT, YOLO or map-to-tracker feedback is used.
+The original DINO/affine/uncertainty model, factor graph and CUDA BA are intact.
+Default remains the original learned prior. The monocular network is not
+constructed in sensor mode. Native mapping is excluded from this experiment
+because it expects saved monocular priors; use tracker-only or Flow4D backend.
+Changing prior type is an algorithm experiment, not a compatibility patch.
+In sensor mode only, registered depth receives RGB's full-resolution geometric
+undistortion with nearest sampling and zero borders before existing resize/crop.
+This corrects the old reader's RGB-only rectification for this RGB-D experiment;
+the same rectified depth is consumed by its frontend and Flow4D backend.
+First exploratory unrectified sensor runs are superseded for acceptance.
