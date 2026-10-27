@@ -201,6 +201,47 @@ sensor improves ATE/RPE against raw sensor, but still regresses RPE against
 the learned-depth causal control. It is not accepted as the new default.
 See `docs/experiments/causal-depth-2026-10-27.md` for the matched evidence.
 
+## Optional mapping quality studies
+
+Defaults retain reference behavior. Profiles `flow4d_quality_{control,exposure,
+consistent,anisotropic,expected_depth}.yaml` isolate seeded birth sampling,
+persistent online exposure, consistent exposure refinement, weaker isotropy and
+expected-depth loss. Run one mechanism at a time with the same video/U/poses:
+
+```bash
+python scripts/replay_flow4d.py \
+  --config configs/flow_droid/flow4d_quality_control.yaml \
+  --video Outputs/source/bonn_balloon/video.npz \
+  --output Outputs/new_quality/bonn_balloon --device cuda:1 \
+  --seed 43 --refine-iterations 1500
+python scripts/evaluate_reconstruction.py \
+  --checkpoint Outputs/new_quality/bonn_balloon/flow4d/flow4d_map.pt \
+  --source-run Outputs/source/bonn_balloon \
+  --output Outputs/new_quality/bonn_balloon/heldout_after --device cuda:1
+```
+
+The source run must retain `cfg.yaml` and `traj/est_poses_full.txt`. Held-out
+evaluation uses all input frames absent from the map's temporal nodes, linear
+offset/log-exposure interpolation and endpoint hold. No fitting or GT camera
+poses are used for rendering. This is offline final-map evaluation, not causal
+prediction or independent surface accuracy.
+
+`scripts/refine_flow4d.py` forks a stage-tagged `before_refine.pt` with restored
+map/exposure Adam state; `--consistent-exposure`, `--isotropic-weight 1` and
+`--geometry-depth expected` select independent trials. It cannot resume online
+mapping. Compare fork-start tensors and `refinement.jsonl` view order before
+attributing differences. A refined map cannot be relabelled to another exposure
+image model without retraining. Legacy archives lacking an explicit refinement
+stage are rejected.
+
+`observed` metrics use the image model actually trained in that stage. Original
+raw masked PSNR and accumulated depth remain separate. Expected depth divides
+by coverage; also inspect low-opacity support to avoid accepting transparent
+maps. Expected-depth training needs an extra white-RGB render for correct native
+opacity gradients. Candidate static/dynamic metrics use DROID U, not GT labels.
+Training gains so far do not establish held-out RGB gains; keep these profiles
+experimental. Evidence: `experiments/map-quality-2026-10-27.md`.
+
 ## Scope of evidence
 
 Current results are in

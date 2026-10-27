@@ -12,7 +12,7 @@ from tqdm import tqdm
 from scipy import ndimage as ndi
 from pytorch3d.ops import knn_points
 from .renderer import render, render_flow
-from .mapping_loss import get_loss_mapping
+from .mapping_loss import get_loss_mapping, geometry_depth
 from .loss_utils import l1_loss, ssim, gradient_loss_flow
 
 
@@ -27,6 +27,7 @@ class ReferenceMapping:
             self.iteration_count += 1
             render_pkg = render(
                 viewpoint, self.gaussians, self.pipeline_params, self.background,
+                differentiable_opacity=self.config['Training'].get('geometry_depth')=='expected',
             )
             (
                 image,
@@ -113,6 +114,8 @@ class ReferenceMapping:
 
 
         for i in range(iters):
+            if getattr(self,'persistent_exposure',False):
+                self.keyframe_optimizers.zero_grad(set_to_none=True)
             if (self.dynamic_model == 'mlp' and (i>iters//2)) or (self.dynamic_model == 'offset' and iters>1):
                 self.iteration_count += 1
             loss_network = 0
@@ -191,6 +194,7 @@ class ReferenceMapping:
                     self.gaussians,
                     self.pipeline_params,
                     self.background,
+                    differentiable_opacity=self.config['Training'].get('geometry_depth')=='expected',
                     dynamic=False,
                     dx=dxyz,
                     ds=d_scale,
@@ -460,6 +464,7 @@ class ReferenceMapping:
 
                 render_pkg = render(
                     viewpoint, self.gaussians, self.pipeline_params, self.background, dynamic=False, dx=dxyz, ds=d_scale, dr=d_rot, do=d_opac, dc=d_color,
+                    differentiable_opacity=self.config['Training'].get('geometry_depth')=='expected',
                 )
                 (
                     image,
@@ -549,7 +554,7 @@ class ReferenceMapping:
 
             scaling = self.gaussians.get_scaling
             isotropic_loss = torch.abs(scaling - scaling.mean(dim=1).view(-1, 1))
-            loss_mapping += 10 * isotropic_loss.mean()
+            loss_mapping += getattr(self,'isotropic_weight',10.) * isotropic_loss.mean()
 
             self.last_loss = float(loss_mapping.detach())
             loss_mapping.backward(retain_graph=True)
@@ -680,6 +685,8 @@ class ReferenceMapping:
 
         iteration_total = self.refine_iterations
         for iteration in tqdm(range(1, iteration_total + 1)):
+            if getattr(self,'refine_exposure',False):
+                self.keyframe_optimizers.zero_grad(set_to_none=True)
             loss = 0
             viewpoint_idx_stack = list(self.viewpoints.keys())
             viewpoint_list = []
@@ -712,6 +719,7 @@ class ReferenceMapping:
 
                 render_pkg = render(
                         viewpoint_cam, self.gaussians, self.pipeline_params, self.background, dynamic=False, dx=dxyz, ds=d_scale, dr=d_rot, do=d_opac, dc=d_color,
+                        differentiable_opacity=self.config['Training'].get('geometry_depth')=='expected',
                 )
 
                 image, depth, visibility_filter, radii = (
@@ -722,10 +730,11 @@ class ReferenceMapping:
                 )
 
 
-                if self.dynamic_model == 'mlp':
+                if self.dynamic_model == 'mlp' or getattr(self,'refine_exposure',False):
                     image = (torch.exp(viewpoint_cam.exposure_a)) * image + viewpoint_cam.exposure_b
 
                 gt_image = viewpoint_cam.original_image.cuda()
+                depth = geometry_depth(self.config,depth,render_pkg['opacity'])
                 gt_depth = torch.from_numpy(viewpoint_cam.depth).to(
                     dtype=torch.float32, device=image.device
                 )[None]
@@ -818,7 +827,7 @@ class ReferenceMapping:
             scaling = self.gaussians.get_scaling
             # print('scaling.shape:', scaling.shape)
             isotropic_loss = torch.abs(scaling - scaling.mean(dim=1).view(-1, 1))
-            loss += 10 * isotropic_loss.mean()
+            loss += getattr(self,'isotropic_weight',10.) * isotropic_loss.mean()
 
             # print('viewpoint_list:', viewpoint_list)
 
@@ -838,9 +847,14 @@ class ReferenceMapping:
                 self.gaussians.optimizer.step()
                 self.gaussians.optimizer.zero_grad(set_to_none=True)
                 self.gaussians.update_learning_rate(iteration)
+                if getattr(self,'refine_exposure',False):
+                    self.keyframe_optimizers.step()
+                    self.keyframe_optimizers.zero_grad(set_to_none=True)
                 if dynamic_network and self.gaussians.deform_init:
                     self.gaussians.deform.optimizer.step()
                     self.gaussians.deform.optimizer.zero_grad(set_to_none=True)
+            if hasattr(self,'record_refinement'):
+                self.record_refinement(iteration,loss,viewpoint_list)
         Log("Map refinement done")
 
     def fill_depth_holes_with_motion_nn_np(self, depth: np.ndarray,
@@ -969,7 +983,7 @@ class ReferenceMapping:
                 dc=d_color,
             )
 
-            rendered_depth = render_pkg["depth"].squeeze()  # [H,W]
+            rendered_depth = geometry_depth(self.config,render_pkg['depth'],render_pkg['opacity']).squeeze()
             depth_map = torch.from_numpy(viewpoint.depth).to(device=device, dtype=dtype)
             # print('render_depth.shape:', rendered_depth.shape, 'depth_map.shape:', depth_map.shape)
             depth_diff = rendered_depth - depth_map

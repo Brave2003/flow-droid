@@ -1,0 +1,7 @@
+# Controlled mapping study: original losses/budgets, reproducible birth sampler.
+inherit_from: ./configs/flow_droid/flow4d_sensor_backend.yaml
+mapping:
+  flow4d:
+    sampling_seed: 43
+data:
+  output: ./Outputs/flow4d_quality_control

@@ -1,0 +1,6 @@
+inherit_from: ./configs/flow_droid/flow4d_quality_control.yaml
+mapping:
+  flow4d:
+    isotropic_weight: 1.0
+data:
+  output: ./Outputs/flow4d_quality_anisotropic

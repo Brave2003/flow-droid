@@ -1,5 +1,23 @@
 # Source / compatibility audit
 
+## 2026-10-27: opt-in mapping quality experiments
+
+These are method experiments, not source-compatibility patches. Defaults retain
+the Flow4D loss, exposure optimizer and weight10 isotropy. Optional local birth
+sampling, persistent exposure, consistent exposure refinement, weight1 isotropy
+and conditional expected-depth supervision are documented in the reference
+`SOURCE.md`. The last option needs a differentiable white-RGB coverage pass
+because the pinned native extension ignores opacity-output gradients; no native
+package or frontend was changed. Optical-flow supervision remains original.
+
+Evaluation distinguishes the actual trained image model from stale exposure
+values after raw-RGB refinement. Held-out input frames use interpolated map
+offsets/exposure and fixed offline-filled camera poses, without fitting. A saved
+map loader restores named optimizer groups/moments for controlled refinement
+forks; it rejects unknown image-formation stages and relabelling refined maps.
+This is not SLAM resume. See `map-quality-2026-10-27.md` for retained evidence,
+invalid-gradient trial exclusions and current non-acceptance of new defaults.
+
 ## 2026-10-27: original shared Flow4D backend
 
 Reference: `Flow4DGS-SLAM @ ecb4e94c4a3dc3b06430bfb73c528393b3403178`.

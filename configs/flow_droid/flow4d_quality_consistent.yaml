@@ -1,0 +1,6 @@
+inherit_from: ./configs/flow_droid/flow4d_quality_exposure.yaml
+mapping:
+  flow4d:
+    refine_exposure: True
+data:
+  output: ./Outputs/flow4d_quality_consistent

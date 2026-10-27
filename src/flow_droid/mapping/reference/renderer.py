@@ -76,6 +76,7 @@ def render(
     novel=0,
     render_mask=False,
     uid=None,
+    differentiable_opacity=False,
 ):
     """
     Render the scene.
@@ -215,6 +216,7 @@ def render(
         shs = pc.get_features + dshs
 
 
+    raster_opacity = opacity
     if mask is not None:
         rendered_image, radii, depth, opacity, n_touched = rasterizer(
             means3D=means3D[mask],
@@ -242,6 +244,20 @@ def render(
             theta=viewpoint_camera.cam_rot_delta,
             rho=viewpoint_camera.cam_trans_delta,
         )
+
+    if differentiable_opacity and torch.is_grad_enabled():
+        # The native opacity output has no backward. White RGB over black
+        # exposes the exact alpha gradient through the supported color path.
+        index = mask if mask is not None else slice(None)
+        alpha_rasterizer = GaussianRasterizer(raster_settings=raster_settings._replace(bg=torch.zeros_like(bg_color)))
+        alpha_color,_,_,_,_ = alpha_rasterizer(
+            means3D=means3D[index],means2D=screenspace_points[index],shs=None,
+            colors_precomp=torch.ones_like(means3D[index]),opacities=raster_opacity[index],
+            scales=scales[index] if scales is not None else None,
+            rotations=rotations[index] if rotations is not None else None,
+            cov3D_precomp=cov3D_precomp[index] if cov3D_precomp is not None else None,
+            theta=viewpoint_camera.cam_rot_delta,rho=viewpoint_camera.cam_trans_delta)
+        opacity = opacity.detach()+(alpha_color[:1]-alpha_color[:1].detach())
 
     d = {
         "render": rendered_image,

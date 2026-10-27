@@ -21,6 +21,7 @@ from .reference.mapping import ReferenceMapping
 from .reference.renderer import render, render_flow
 from .u2d_flow import FlowEstimator
 from .u2d_geometry import project, unproject, tcw, sample
+from .photometric import ExposureOptimizer, observed_image, masked_psnr
 
 
 def static_motion_mask(uncertainty, shape, threshold=.7):
@@ -52,6 +53,17 @@ class FlowCamera(SimpleNamespace):
 class Flow4DBackend(ReferenceMapping):
     def __init__(self, options, device, output, *, nframes, flow_estimator=None):
         self.options = dict(options)
+        self.persistent_exposure = bool(options.get('persistent_exposure',False))
+        self.refine_exposure = bool(options.get('refine_exposure',False))
+        self.refinement_completed = False
+        self.isotropic_weight = float(options.get('isotropic_weight',10.))
+        if options.get('geometry_depth','accumulated') not in ('accumulated','expected'):
+            raise ValueError('geometry_depth must be accumulated or expected')
+        if not np.isfinite(self.isotropic_weight) or self.isotropic_weight<0:
+            raise ValueError('isotropic_weight must be finite and nonnegative')
+        if self.refine_exposure and not self.persistent_exposure:
+            raise ValueError('consistent refinement requires persistent exposure state')
+        self.exposure_state = ExposureOptimizer() if self.persistent_exposure else None
         self.device = torch.device(device)
         if self.device.type != 'cuda':
             raise ValueError('original Flow4D renderer requires CUDA')
@@ -64,7 +76,7 @@ class Flow4DBackend(ReferenceMapping):
         train.update(monocular=False, pose_window=0)
         train['init_itr_num'] = int(options.get('init_iterations', 1050))
         train['mapping_itr_num'] = int(options.get('iterations', 50))
-        for name in ('gaussian_update_every','gaussian_update_offset','init_gaussian_update','mask_loss','flow_loss'):
+        for name in ('gaussian_update_every','gaussian_update_offset','init_gaussian_update','mask_loss','flow_loss','geometry_depth'):
             if name in options:
                 train[name] = options[name]
         if train['init_itr_num'] < 1 or train['mapping_itr_num'] < 1:
@@ -79,6 +91,8 @@ class Flow4DBackend(ReferenceMapping):
         root = Path(__file__).resolve().parents[3]
         paths = list((root/'src/flow_droid/mapping/reference').glob('*.py'))
         paths += [root/'src/flow_droid/mapping/reference/bonn.yaml']
+        paths += [Path(__file__).parent/'photometric.py']
+        paths += [Path(__file__).parent/'checkpoint.py']
         paths += list((root/'src/flow_droid/evaluation').glob('*.py'))
         paths += [root/'src/tracker.py',root/'src/motion_filter.py',root/'src/utils/datasets.py',
                   root/'src/trajectory_filler.py',root/'src/factor_graph.py',
@@ -118,6 +132,9 @@ class Flow4DBackend(ReferenceMapping):
             self.gaussians._delta_xyz = torch.nn.ParameterList()
             self.gaussians.init_lr(6.)
             self.gaussians.training_setup(self.opt_params)
+            if options.get('sampling_seed') is not None:
+                seed = int(options['sampling_seed'])
+                self.gaussians.sampling_rng = np.random.default_rng(seed)
 
     def _camera(self, frame, viewpoint, rgb, depth, uncertainty):
         names = ('R','T','fx','fy','cx','cy','FoVx','FoVy','image_width','image_height',
@@ -216,6 +233,8 @@ class Flow4DBackend(ReferenceMapping):
         return recent+[candidates[i] for i in order[:self.window_size-len(recent)]]
 
     def step(self, frame, viewpoint, rgb, measured_depth, uncertainty):
+        if getattr(self,'_checkpoint_loaded',False):
+            raise RuntimeError('loaded maps support evaluation/refinement only, not online SLAM resume')
         started = time.perf_counter()
         with torch.cuda.device(self.device):
             depth = measured_depth.detach().to(self.device).float()
@@ -228,11 +247,16 @@ class Flow4DBackend(ReferenceMapping):
             if not len(self.gaussians.get_xyz):
                 raise RuntimeError(f'frame {frame}: no valid measured depth for Flow4D initialization')
             self.current_window = self._window(camera)
-            exposures = [p for key in self.current_window if key!=min(self.viewpoints)
-                         for p in (self.viewpoints[key].exposure_a,self.viewpoints[key].exposure_b)]
-            # Adam requires at least one group; the first exposure is frozen by omission.
-            self.keyframe_optimizers = torch.optim.Adam([{'params':exposures,'lr':.01}])
-            self.keyframe_scheduler = torch.optim.lr_scheduler.ConstantLR(self.keyframe_optimizers,factor=1.)
+            if self.persistent_exposure:
+                self.exposure_state.add(frame,camera)
+                self.keyframe_optimizers = self.exposure_state.optimizer
+                if self.keyframe_scheduler is None:
+                    self.keyframe_scheduler = torch.optim.lr_scheduler.ConstantLR(self.keyframe_optimizers,factor=1.)
+            else:
+                exposures = [p for key in self.current_window if key!=min(self.viewpoints)
+                             for p in (self.viewpoints[key].exposure_a,self.viewpoints[key].exposure_b)]
+                self.keyframe_optimizers = torch.optim.Adam([{'params':exposures,'lr':.01}])
+                self.keyframe_scheduler = torch.optim.lr_scheduler.ConstantLR(self.keyframe_optimizers,factor=1.)
             if first:
                 self.dystart = frame
                 self.initialize_map(frame,camera)
@@ -248,6 +272,26 @@ class Flow4DBackend(ReferenceMapping):
             with (self.output/'mapping.jsonl').open('a') as handle:
                 handle.write(json.dumps(result,allow_nan=False)+'\n')
             return result
+
+    def color_refinement(self, dynamic_network=False):
+        if getattr(self,'_checkpoint_loaded',False) and not self._checkpoint_trainable:
+            raise RuntimeError('evaluation-only checkpoint cannot be optimized')
+        if self.refine_iterations<=0:
+            return
+        self._refinement_tick = time.perf_counter()
+        with torch.cuda.device(self.device):
+            super().color_refinement(dynamic_network=dynamic_network)
+        self.refinement_completed = True
+
+    def record_refinement(self, iteration, objective, frames):
+        loss = float(objective.detach())
+        now = time.perf_counter()
+        record = {'iteration':iteration,'frame_ids':frames,'objective':loss,
+                  'gaussians':len(self.gaussians.get_xyz),
+                  'seconds':now-self._refinement_tick}
+        self._refinement_tick = now
+        with (self.output/'refinement.jsonl').open('a') as handle:
+            handle.write(json.dumps(record,allow_nan=False)+'\n')
 
     @torch.no_grad()
     def revise_pose(self, frame, new_tcw):
@@ -307,6 +351,8 @@ class Flow4DBackend(ReferenceMapping):
                       dx=offset,ds=0,dr=0,mask=mask)
 
     def save(self, name='flow4d_map.pt'):
+        if getattr(self,'_checkpoint_loaded',False) and not self._checkpoint_trainable:
+            raise RuntimeError('evaluation-only maps cannot save training checkpoints')
         names = ('_xyz','_features_dc','_features_rest','_scaling','_rotation','_opacity',
                  'dygs','unique_kfIDs','n_obs','_gmm_logits','_gmm_means','_gmm_scales',
                  '_gmm_amp','_tstart','_rot_logits','_rot_quat')
@@ -317,6 +363,12 @@ class Flow4DBackend(ReferenceMapping):
                    'state':{name:getattr(self.gaussians,name).detach().cpu() for name in names},
                    'offsets':[p.detach().cpu() for p in self.gaussians._delta_xyz],
                    'kf_list':self.gaussians.kf_list,'global_iteration':self.iteration_count,
+                   'refinement_completed':self.refinement_completed,
+                   'parent_checkpoint':getattr(self,'parent_checkpoint',None),
+                   'exposure_optimizer':self.keyframe_optimizers.state_dict() if self.keyframe_optimizers is not None else None,
+                   'exposure_frames':list(self.exposure_state.frames) if self.exposure_state is not None else None,
+                   'sampling_rng_state':getattr(self.gaussians,'sampling_rng',None).bit_generator.state
+                                         if hasattr(self.gaussians,'sampling_rng') else None,
                    'cameras':{key:{name:value.detach().cpu() if torch.is_tensor(value) else value
                                    for name,value in vars(view).items() if name!='backend'}
                               for key,view in self.viewpoints.items()},
@@ -345,6 +397,8 @@ class Flow4DBackend(ReferenceMapping):
                 expected = package['depth'][0]/package['opacity'][0].clamp_min(1e-6)
                 mse = (image[mask]-rgb[mask]).square().mean()
                 corrected = (camera.exposure_a.exp()*package['render']+camera.exposure_b).clamp(0,1)
+                observed = observed_image(package['render'],camera,refined=self.refinement_completed,
+                                          refine_exposure=self.refine_exposure).clamp(0,1)
                 record = dict(frame_id=frame,psnr=float(-10*mse.clamp_min(1e-12).log10()) if bool(mask.any()) else None,
                               ssim=float(ssim(image,rgb)),
                               psnr_exposure_corrected=float(-10*(corrected-rgb).square().mean().clamp_min(1e-12).log10()),
@@ -352,6 +406,21 @@ class Flow4DBackend(ReferenceMapping):
                               depth_l1_expected=float((expected[valid]-depth[valid]).abs().mean()) if bool(valid.any()) else None,
                               valid_depth_pixels=int(valid.sum()),
                               dynamic_candidate_fraction=float((~camera.motion_mask).float().mean()))
+                error = (observed-rgb).square().sum(0)
+                invalid = ~valid
+                record.update(psnr_raw_full=masked_psnr(image,rgb),
+                              psnr_observed_full=masked_psnr(observed,rgb),
+                              psnr_observed_masked=masked_psnr(observed,rgb,mask),
+                              ssim_observed=float(ssim(observed,rgb)),
+                              psnr_static_candidate_observed=masked_psnr(observed,rgb,mask&camera.motion_mask[None]),
+                              psnr_dynamic_candidate_observed=masked_psnr(observed,rgb,mask&~camera.motion_mask[None]),
+                              psnr_invalid_depth_observed=masked_psnr(observed,rgb,invalid[None]),
+                              invalid_depth_error_fraction=float(error[invalid].sum()/error.sum().clamp_min(1e-12)),
+                              low_opacity_valid_fraction=float((package['opacity'][0][valid]<.9).float().mean()) if bool(valid.any()) else None)
+                for label,candidate in (('static',camera.motion_mask),('dynamic',~camera.motion_mask)):
+                    support = valid&candidate
+                    record[f'depth_l1_expected_{label}_candidate'] = (
+                        float((expected[support]-depth[support]).abs().mean()) if bool(support.any()) else None)
                 records.append(record)
                 if self.options.get('save_images',True):
                     for mode in ('static','dynamic','joint'):
@@ -362,6 +431,8 @@ class Flow4DBackend(ReferenceMapping):
                                             accumulated=result['depth'].cpu().numpy(),
                                             opacity=result['opacity'].cpu().numpy())
                     Image.fromarray(((~camera.motion_mask).cpu().numpy()*255).astype(np.uint8)).save(folder/f'{frame:06d}_motion.png')
+                    Image.fromarray((observed.permute(1,2,0).cpu().numpy()*255).astype(np.uint8)).save(folder/f'{frame:06d}_observed.png')
+                    Image.fromarray(((observed-rgb).abs().mean(0).cpu().numpy()*255).clip(0,255).astype(np.uint8)).save(folder/f'{frame:06d}_rgb_error.png')
         mean = {}
         for key in records[0]:
             if key=='frame_id':
@@ -369,7 +440,12 @@ class Flow4DBackend(ReferenceMapping):
             supported = [row[key] for row in records if row[key] is not None]
             mean[key] = sum(supported)/len(supported) if supported else None
         summary = {'protocol':'Flow4D masked RGB/raw-depth, retained training keyframes; expected depth separate',
-                   'tag':tag,'frames':records,'mean':mean}
+                   'tag':tag,'frames':records,'mean':mean,
+                   'observed_image_model':'raw refined RGB' if self.refinement_completed and not self.refine_exposure
+                                          else 'exp(exposure_a)*canonical_RGB+exposure_b',
+                   'candidate_mask_protocol':'DROID uncertainty candidates, not semantic ground truth',
+                   'static_gaussians':int((~self.gaussians.dygs).sum()),
+                   'dynamic_gaussians':int(self.gaussians.dygs.sum())}
         frames = [record['frame_id'] for record in records]
         poses = np.stack([torch.linalg.inv(self.viewpoints[frame].w2c).cpu().numpy() for frame in frames])
         np.savez_compressed(folder/'rendering_poses.npz',frame_ids=np.asarray(frames),c2w=poses)

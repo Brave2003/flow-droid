@@ -455,7 +455,13 @@ class GaussianModel:
 
         # Downsample
         if new_mask is None:
-            pcd_tmp = pcd_tmp.random_down_sample(1.0 / max(1.0, float(downsample_factor)))
+            ratio = 1.0 / max(1.0, float(downsample_factor))
+            rng = getattr(self,'sampling_rng',None)
+            if rng is None:
+                pcd_tmp = pcd_tmp.random_down_sample(ratio)
+            else:
+                indices = rng.choice(len(pcd_tmp.points),int(len(pcd_tmp.points)*ratio),replace=False)
+                pcd_tmp = pcd_tmp.select_by_index(indices.tolist())
 
             # N x 3 arrays
             new_xyz = np.asarray(pcd_tmp.points)
@@ -510,7 +516,9 @@ class GaussianModel:
             keep_prob = np.where(in_motion_full, keep_prob_mot, keep_prob_non)
 
             # Sample
-            rng = np.random.default_rng()                 # or np.random for legacy
+            rng = getattr(self,'sampling_rng',None)
+            if rng is None:
+                rng = np.random.default_rng()
             keep_mask = rng.random(N) < keep_prob
 
             # If everything got dropped (rare), keep at least something

@@ -43,6 +43,27 @@ Compatibility fixes and integration boundaries:
   source files after a long run. Full process recovery is not implemented;
   the saved tensor/optimizer archive is a reconstruction checkpoint.
 
+Opt-in quality experiments (not compatibility fixes; defaults retain source):
+
+- `sampling_seed`: a per-model NumPy generator controls uniform and stratified
+  point selection. Unseeded sampling retains the source path. CUDA accumulation
+  and topology are still nondeterministic.
+- `persistent_exposure`: retain online Adam moments across window changes,
+  anchor the first camera and clear gradients of historical cameras each step.
+  `refine_exposure` also uses the online image-formation model during refinement.
+- `isotropic_weight` replaces the hardcoded map/refine weight10; default10.
+- `geometry_depth: expected` normalizes accumulated depth by coverage for RGB-D
+  loss and insertion depth checks, but leaves optical-flow rendering unchanged.
+  The pinned native rasterizer ignores opacity-output gradients. This mode
+  therefore adds a white-RGB-over-black pass through the supported RGB backward
+  and preserves the native forward opacity value. It costs an extra training
+  render. The native package is unchanged; real CUDA gradient tests cover it.
+- Per-step refinement journals and stage-aware raw/observed diagnostics do not
+  add supervision. Saved maps include exposure optimizer state and an explicit
+  refinement stage; loading supports evaluation or fixed-map refinement only.
+
+Evidence and limitations: `docs/experiments/map-quality-2026-10-27.md`.
+
 Original file SHA-256:
 
 - `gaussian_splatting/utils/general_utils.py`: `9384805e142147bb6f20b03334e06698d673c19dc8284b08b4bcdf27ec2a0542`

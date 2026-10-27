@@ -1,0 +1,6 @@
+inherit_from: ./configs/flow_droid/flow4d_quality_control.yaml
+mapping:
+  flow4d:
+    geometry_depth: expected
+data:
+  output: ./Outputs/flow4d_quality_expected_depth

@@ -1,0 +1,71 @@
+"""Load a saved Flow4D map for evaluation or fixed-map refinement, not SLAM resume."""
+import copy
+from types import SimpleNamespace
+
+import torch
+
+from .photometric import ExposureOptimizer
+
+
+def _no_flow(*args, **kwargs):
+    raise RuntimeError('flow inference is unavailable in an evaluation-only map')
+
+
+def load_map(checkpoint, output, device, *, trainable=False, overrides=None, flow_estimator=None):
+    saved = torch.load(checkpoint,map_location='cpu')
+    if saved.get('schema')!='flow4d-reference.v1':
+        raise ValueError('unsupported saved-map schema')
+    if 'refinement_completed' not in saved:
+        raise ValueError('checkpoint lacks explicit photometric stage; use a stage-tagged archive')
+    options = {**saved['options'],**(overrides or {})}
+    if saved['refinement_completed'] and bool(options.get('refine_exposure',False)) != bool(saved['options'].get('refine_exposure',False)):
+        raise ValueError('cannot change the image model of an already-refined checkpoint')
+    from .flow4d_backend import Flow4DBackend, FlowCamera
+    from ..evaluation.run_report import source_record
+    backend = Flow4DBackend(options,device,output,nframes=saved['nframes'],
+                           flow_estimator=flow_estimator if trainable else _no_flow)
+    backend.config = copy.deepcopy(saved['config'])
+    backend.config['Results']['save_dir'] = str(backend.output)
+    if 'geometry_depth' in options:
+        backend.config['Training']['geometry_depth'] = options['geometry_depth']
+    backend.pipeline_params = SimpleNamespace(**backend.config['pipeline_params'])
+    backend.opt_params = SimpleNamespace(**backend.config['opt_params'])
+    gs = backend.gaussians
+    gs.config = backend.config
+    with torch.cuda.device(backend.device):
+        for name,value in saved['state'].items():
+            value = value.to(backend.device)
+            setattr(gs,name,torch.nn.Parameter(value,requires_grad=trainable and name!='_tstart')
+                    if value.is_floating_point() else value)
+        gs._delta_xyz = torch.nn.ParameterList([
+            torch.nn.Parameter(value.to(backend.device),requires_grad=trainable) for value in saved['offsets']])
+        gs.kf_list = list(saved['kf_list'])
+        gs.max_radii2D = torch.zeros(len(gs.get_xyz),device=backend.device)
+        if saved.get('sampling_rng_state') is not None:
+            gs.sampling_rng.bit_generator.state = saved['sampling_rng_state']
+        for frame,fields in saved['cameras'].items():
+            values = {name:(value.to(backend.device) if torch.is_tensor(value) and name!='original_image' else value)
+                      for name,value in fields.items()}
+            for name in ('exposure_a','exposure_b'):
+                values[name] = torch.nn.Parameter(values[name],requires_grad=trainable)
+            backend.viewpoints[int(frame)] = FlowCamera(**values,backend=backend)
+        if trainable:
+            gs.training_setup(backend.opt_params)
+            groups = {group['name']:group for group in gs.optimizer.param_groups}
+            gs.optimizer.param_groups = [groups[group['name']] for group in saved['optimizer']['param_groups']]
+            gs.optimizer.load_state_dict(saved['optimizer'])
+            if backend.persistent_exposure:
+                if saved.get('exposure_frames') is None:
+                    raise ValueError('persistent refinement needs a checkpoint with complete exposure state')
+                backend.exposure_state = ExposureOptimizer()
+                for frame in saved['exposure_frames']:
+                    backend.exposure_state.add(frame,backend.viewpoints[frame])
+                backend.keyframe_optimizers = backend.exposure_state.optimizer
+                backend.keyframe_optimizers.load_state_dict(saved['exposure_optimizer'])
+    backend.iteration_count = saved['global_iteration']
+    backend.refinement_completed = saved.get('refinement_completed',False)
+    backend._checkpoint_loaded,backend._checkpoint_trainable = True,trainable
+    backend.parent_checkpoint = source_record(checkpoint)
+    backend.training_source_provenance = {'source_commit':saved.get('source_commit'),
+                                          'source_hashes':saved.get('source_hashes')}
+    return backend

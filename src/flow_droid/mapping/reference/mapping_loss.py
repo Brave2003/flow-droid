@@ -2,7 +2,14 @@
 import torch
 import numpy as np
 
+
+def geometry_depth(config, depth, opacity):
+    if config['Training'].get('geometry_depth','accumulated')=='expected':
+        return depth/opacity.clamp_min(1e-6)
+    return depth
+
 def get_loss_mapping(config, image, depth, viewpoint, opacity, initialization=False, alpha=None, rm_dynamic=False, mask=None, dynamic=False, split=False):
+    depth = geometry_depth(config,depth,opacity)
     if initialization:
         image_ab = image
     else:

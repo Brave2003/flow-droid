@@ -105,6 +105,12 @@ only when both ATE/RPE meet the matched baseline and reconstruction is stable.
   findings reproduced and fixed. See paired-evaluation-2026-10-27.md for results.
 - Tasks 2–5 remain pending experiments; this evaluation change does not claim
   an exposure, uncertainty or Gaussian allocation gain.
+- Mapping-quality follow-up: optional persistent/consistent exposure, weaker
+  isotropy and corrected expected-depth supervision implemented and tested at
+  fixed DROID poses; see `2026-10-27-map-quality.md` and the experiment report.
+  Initial training gains do not establish held-out RGB improvement. Defaults
+  stay unchanged; full-sequence/multiple-seed acceptance, dynamic uncertainty
+  calibration and Gaussian allocation trials remain pending.
 - Task 1b: implemented opt-in measured-depth input, matching depth rectification,
   cache/source contracts and early config validation. Three-seed short tracking,
   full439 seed43 and two18-node replay pairs retain evidence. ATE and map quality

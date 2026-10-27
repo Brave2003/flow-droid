@@ -94,6 +94,7 @@ def main():
             backend.save()
             backend.evaluate('after_refine',ground_truth=reader.poses)
     manifest={'mode':'offline final-DROID-pose replay; not causal online localization',
+              'output':str(output.resolve()),'config_argument':args.config,
               'video':str(Path(args.video).resolve()),
               'video_sha256':hashlib.sha256(Path(args.video).read_bytes()).hexdigest(),
               'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
