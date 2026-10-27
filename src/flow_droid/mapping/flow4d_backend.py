@@ -79,6 +79,7 @@ class Flow4DBackend(ReferenceMapping):
         root = Path(__file__).resolve().parents[3]
         paths = list((root/'src/flow_droid/mapping/reference').glob('*.py'))
         paths += [root/'src/flow_droid/mapping/reference/bonn.yaml']
+        paths += list((root/'src/flow_droid/evaluation').glob('*.py'))
         paths += [Path(__file__),root/'src/flow_droid/mapping/flow4d_mapper.py',root/'src/slam.py',
                   root/'src/flow_droid/mapping/u2d_runtime.py',root/'src/flow_droid/mapping/u2d_flow.py',
                   root/'src/flow_droid/mapping/u2d_geometry.py']
@@ -321,10 +322,11 @@ class Flow4DBackend(ReferenceMapping):
         temp.replace(self.output/name)
 
     @torch.no_grad()
-    def evaluate(self, tag):
+    def evaluate(self, tag, *, ground_truth=None):
         """Original Flow4D masked RGB/raw-depth metrics plus explicit diagnostics."""
         from PIL import Image
         from .reference.loss_utils import ssim
+        from ..evaluation.run_report import mapping_trajectory
         folder = self.output/tag
         folder.mkdir(exist_ok=True)
         records = []
@@ -364,5 +366,9 @@ class Flow4DBackend(ReferenceMapping):
             mean[key] = sum(supported)/len(supported) if supported else None
         summary = {'protocol':'Flow4D masked RGB/raw-depth, retained training keyframes; expected depth separate',
                    'tag':tag,'frames':records,'mean':mean}
+        frames = [record['frame_id'] for record in records]
+        poses = np.stack([torch.linalg.inv(self.viewpoints[frame].w2c).cpu().numpy() for frame in frames])
+        np.savez_compressed(folder/'rendering_poses.npz',frame_ids=np.asarray(frames),c2w=poses)
+        summary.update(mapping_trajectory(frames,poses,ground_truth))
         (folder/'metrics.json').write_text(json.dumps(summary,indent=2,allow_nan=False))
         return summary

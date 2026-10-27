@@ -252,6 +252,15 @@ class SLAM:
                 )
             full_traj_eval(traj_est, self.stream, self.printer, self.logger, f"{self.save_dir}/traj", "full_traj")
 
+        if self.cfg.get('mapping', {}).get('backend') == 'flow4d':
+            import json
+            from pathlib import Path
+            from src.flow_droid.evaluation.run_report import evaluate_droid_run, reconstruction_reports
+            report = {'system': 'flow-droid', 'tracking': evaluate_droid_run(self.save_dir),
+                      'reconstruction': reconstruction_reports(self.save_dir)}
+            (Path(self.save_dir) / 'paired_evaluation.json').write_text(
+                json.dumps(report, indent=2, allow_nan=False))
+
         self.printer.print("Metrics Evaluation Done!", FontColor.EVAL)
         timer._report_summary(self.save_dir)
         self.final_clean = True

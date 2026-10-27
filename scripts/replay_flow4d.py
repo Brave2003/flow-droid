@@ -88,11 +88,11 @@ def main():
     with torch.cuda.device(device):
         backend.save('before_refine.pt')
         backend.save()
-        backend.evaluate('before_refine')
+        backend.evaluate('before_refine',ground_truth=reader.poses)
         if args.refine_iterations:
             backend.color_refinement(dynamic_network='offset')
             backend.save()
-            backend.evaluate('after_refine')
+            backend.evaluate('after_refine',ground_truth=reader.poses)
     manifest={'mode':'offline final-DROID-pose replay; not causal online localization',
               'video':str(Path(args.video).resolve()),
               'video_sha256':hashlib.sha256(Path(args.video).read_bytes()).hexdigest(),
@@ -101,7 +101,9 @@ def main():
               'time_horizon_frames':backend.gaussians.nframes,
               'seconds':time.perf_counter()-started,
               'peak_torch_cuda_bytes':torch.cuda.max_memory_allocated(device),
-              'ground_truth_poses_used':False,'map_depth_source':'measured_rgbd'}
+              'ground_truth_poses_used':False,'ground_truth_usage':'evaluation only',
+              'tracking_claim':'input trajectory inherited; replay cannot demonstrate tracking improvement',
+              'map_depth_source':'measured_rgbd'}
     (output/'replay_manifest.json').write_text(json.dumps(manifest,indent=2))
     print(json.dumps(manifest,indent=2))
 

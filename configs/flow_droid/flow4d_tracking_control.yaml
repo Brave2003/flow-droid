@@ -1,0 +1,7 @@
+# Exact same DROID-W tracking settings as flow4d_backend.yaml, without mapping.
+inherit_from: ./configs/flow_droid/flow4d_backend.yaml
+data:
+  output: ./Outputs/flow4d_tracking_control
+mapping:
+  enable: False
+  backend: native

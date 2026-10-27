@@ -63,6 +63,10 @@ Original metrics use uncorrected rendered RGB on valid RGB-D pixels and raw
 accumulated depth. Expected depth (`depth/opacity`) and exposure-corrected
 full-image PSNR are separate diagnostics. Do not interchange these protocols.
 Frames with no valid depth have null supported metrics, not zero or NaN.
+New runs also save `rendering_poses.npz` and rigid-only ATE/RPE in each phase's
+`metrics.json`, using the actual rendering cameras and reader-associated GT
+only during evaluation. Missing GT or underconstrained trajectories produce
+null metrics with a reason. These retained-view poses are not online tracking.
 `final_gs.ply` is a canonical snapshot; offsets/GMM are needed for 4D rendering.
 The archive is not an implementation of full SLAM process resume.
 
@@ -82,6 +86,40 @@ Without that config, specify `--time-horizon-frames`. The manifest records the
 actual horizon and video/script hashes. This is offline replay, not causal
 online localization. Original stochastic birth sampling is retained; matching
 poses alone does not fix birth membership or establish single-variable gains.
+
+## Paired reconstruction / tracking evaluation
+
+New full Flow4D runs automatically save `<run>/<scene>/paired_evaluation.json`.
+This groups before/after reconstruction with final-keyframe and offline-filled
+full-trajectory ATE/RPE. It explicitly leaves causal-online ATE unavailable:
+the current run format does not retain that trajectory. Scale is fixed at one;
+the inherited `traj/metrics_*.txt` uses a different protocol and is not the
+comparison result. JSON includes per-frame ATE and actual RPE frame pairs.
+
+```bash
+# Re-evaluate existing runs; outputs must be new files.
+python scripts/evaluate_run.py --run-dir Outputs/run/bonn_balloon \
+  --system flow-droid --output Outputs/run/bonn_balloon/paired_se3.json
+# Matching original DROID-W tracker, mapper disabled:
+python run.py --config configs/flow_droid/flow4d_tracking_control.yaml \
+  --seed 43 --max-frames 140 --output Outputs/new_tracking_control
+python scripts/evaluate_run.py --run-dir Outputs/new_tracking_control/bonn_balloon \
+  --system droid-w
+# Read original Flow4D's own saved C2W matrices and rendering aggregates:
+python scripts/evaluate_run.py \
+  --flow4d-trajectory ../Flow4DGS-SLAM/results/run/plot/trj_final.json
+```
+
+Compare Flow4D on reconstruction **and** tracking; compare DROID-W on tracking.
+Use identical input ranges and camera/depth calibration. `--end-frame` is
+exclusive and filters tracking only; reconstruction summaries keep their
+original evaluated frames and are never relabeled as cropped results. Original
+Flow4D aggregates do not retain evaluated frame IDs, so their views, masks and
+optimization budgets require verification before claiming a matched comparison.
+Default GT is exported `gt_poses.txt`, whose rows follow the dataset reader.
+`--gt` accepts that registered TUM format, not raw unassociated groundtruth.
+Fixed-pose replay reports its rendering trajectory's error; it inherits the
+input poses and cannot demonstrate better tracking.
 
 ## Scope of evidence
 

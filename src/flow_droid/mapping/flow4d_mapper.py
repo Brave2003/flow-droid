@@ -64,11 +64,11 @@ class Flow4DMapper:
                         self._map(index)
                     self.backend.save('before_refine.pt')
                     self.backend.save()
-                    self.backend.evaluate('before_refine')
+                    self.backend.evaluate('before_refine',ground_truth=self.reader.poses)
                     if self.backend.refine_iterations > 0:
                         self.backend.color_refinement(dynamic_network='offset')
                         self.backend.save()
-                        self.backend.evaluate('after_refine')
+                        self.backend.evaluate('after_refine',ground_truth=self.reader.poses)
                     self.backend.save()
                     return
                 if message['just_initialized']:
