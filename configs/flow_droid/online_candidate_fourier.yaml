@@ -1,0 +1,8 @@
+inherit_from: ./configs/flow_droid/online_candidate.yaml
+mapping:
+  flow4d:
+    temporal_model: fourier
+    fourier_order: 3
+    fourier_opacity_bias: 0.4
+data:
+  output: ./Outputs/online_candidate_fourier

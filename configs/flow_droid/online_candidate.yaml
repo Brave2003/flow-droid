@@ -1,0 +1,10 @@
+# Only retained neutral/beneficial pilot mechanisms; not a real-time claim.
+inherit_from: ./configs/flow_droid/online_views.yaml
+mapping:
+  flow4d:
+    memory_efficient: True
+    image_cache_mb: 0
+    flow_cache_mb: 0
+    contribution_gate: True
+data:
+  output: ./Outputs/online_candidate

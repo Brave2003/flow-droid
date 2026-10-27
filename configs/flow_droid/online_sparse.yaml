@@ -1,0 +1,8 @@
+inherit_from: ./configs/flow_droid/online_control.yaml
+mapping:
+  flow4d:
+    sparse_flow: True
+    dense_flow_every: 4
+    sparse_flow_points: 2048
+data:
+  output: ./Outputs/online_sparse

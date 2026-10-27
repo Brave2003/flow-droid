@@ -19,7 +19,8 @@ def get_loss_mapping(config, image, depth, viewpoint, opacity, initialization=Fa
     return get_loss_mapping_rgbd(config, image_ab, depth, viewpoint, alpha=alpha, rm_dynamic=rm_dynamic, mask=mask, dynamic=dynamic, split=split)
 
 def get_loss_mapping_rgb(config, image, depth, viewpoint):
-    gt_image = viewpoint.original_image.cuda()
+    from ..photometric import camera_image
+    gt_image = camera_image(viewpoint,image.device)
     _, h, w = gt_image.shape
     mask_shape = (1, h, w)
     rgb_boundary_threshold = config["Training"]["rgb_boundary_threshold"]
@@ -34,7 +35,8 @@ def get_loss_mapping_rgbd(config, image, depth, viewpoint, alpha=None, rm_dynami
         alpha = config["Training"]["alpha"] if "alpha" in config["Training"] else 0.95
     rgb_boundary_threshold = config["Training"]["rgb_boundary_threshold"]
 
-    gt_image = viewpoint.original_image.cuda()
+    from ..photometric import camera_image
+    gt_image = camera_image(viewpoint,image.device)
 
     gt_depth = torch.from_numpy(viewpoint.depth).to(
         dtype=torch.float32, device=image.device

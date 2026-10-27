@@ -64,6 +64,48 @@ Opt-in quality experiments (not compatibility fixes; defaults retain source):
 
 Evidence and limitations: `docs/experiments/map-quality-2026-10-27.md`.
 
+Online efficiency experiments (all independently optional):
+
+- Fourier opacity modulation and SO(3) residuals replace GMM when selected;
+  position offsets remain original. Fixed frame/nframes time, explicit birth
+  gates and strict rows. Birth/clone/split/prune and named Adam/checkpoint paths
+  carry all Fourier fields. Default GMM is unchanged. K=2 has20 trainable time
+  scalars per dynamic Gaussian, K=3 has28; source GMM K=3 has25 (birth excluded).
+- Efficient-SLAM memory practices: offset mapping may release its graph after
+  one backward, flow rendering avoids unused viewspace-gradient retention and
+  detached-tensor clones; compatibility camera RGB moves to CPU. Unlike an older
+  detach patch, the canonical means3D gradient is preserved. Bounded image/flow
+  GPU caches trade memory for uploads and can be disabled independently. The
+  existing dynamic-only offset tables still grow with nodes×dynamic Gaussians.
+- Hybrid flow uses bidirectional sampled center projections with measured-depth,
+  candidate-mask, birth and FB validity; periodic dense source correction stays.
+  Rejected/nonfinite rows cannot produce gradients. Optical-flow networks and
+  frontend uncertainty remain original.
+- Pixel-footprint birth scale and coverage/depth/color-supported insertion
+  suppression reuse original insertion renders. Sampled point-to-plane geometry
+  and cached local edge-length regularization are separate trials, with normal
+  discontinuity and historical birth checks. They are not PGSR/DynOMo ports.
+- Rotating view/history limits and a soft mapping-time budget record effective
+  work, retain the dynamic stage and dense correction, and preserve source loss
+  scale by view-count compensation. CPU minimum work may overshoot the budget;
+  this is not a hard real-time scheduler. Full-window visibility pruning is
+  incompatible with partial-view scheduling and is explicitly rejected.
+- Contribution gating uses center-error observations in multiple visible views,
+  protecting unknown/occluded rows and invalidating on topology replacement.
+  It is a low-cost proxy, not the FastGS footprint score or a paper reproduction.
+
+Port reference: `efficient-4DGS-SLAM @70940c1` (read-only), files:
+
+- `gaussian_splatting/utils/fourier_time.py`: `0988cc53e9a3d1eee4a15f2b609ba91b183e7fa20a2564b3444d42cb0f656997`
+- `gaussian_splatting/scene/gaussian_model.py`: `e1cebd85ffb9bf645db6733fc258e4f3147e75cb48ea3327b57c3cd858d96590`
+- `gaussian_splatting/gaussian_renderer/__init__.py`: `1719a11cdcc0c9caa3eb591bbc4e5ea419f20b285e2fffe26e6224a422c7afaa`
+- `flow4d/mapping/optimization.py`: `f4893ef8536452b595dd07c1d8f255ff4283d98117520eae2a8f1d9fc387afe3`
+
+Stable axis-angle→quaternion sinc replaces the matrix conversion; silent row
+truncation is not ported. Original saturation-prone opacity bias8 and a separate
+calibrated bias.4 trial are both retained as explicit options. No model-family
+or Fourier-capacity relabelling is allowed when loading a trained checkpoint.
+
 Original file SHA-256:
 
 - `gaussian_splatting/utils/general_utils.py`: `9384805e142147bb6f20b03334e06698d673c19dc8284b08b4bcdf27ec2a0542`

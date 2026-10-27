@@ -1,5 +1,31 @@
 # Source / compatibility audit
 
+## 2026-10-27: bounded mapping and Fourier port
+
+Opt-in experiments now cover cache/resource accounting, efficient-SLAM memory
+practices, Fourier opacity/SO(3), hybrid flow, birth/geometry/rigidity, view/time
+budgets and contribution gating. Original GMM/DROID defaults remain controls.
+The read-only efficient source is70940c1; exact adapted files/hashes and deviations
+are in `reference/SOURCE.md`. No renderer installation or frontend edit.
+
+Unlike the old memory patch's detached canonical flow means, this port preserves
+the reference means3D gradient. CUDA same-map tests verify equal updates and
+lower transient allocation with graph release. GPU caches are bounded, separate
+tradeoffs; a cache-heavy profile can increase peak memory. No historical-offset
+offloading or bounded nodes×dynamic-rows storage is claimed.
+
+Fresh review identified birth-eligibility leaks in plane/rigidity objectives,
+NaN gradients on rejected sparse matches, and shortened hybrid calls without
+dense correction. Four CPU regressions reproduced the findings before fixes.
+Subsequent calibrated Fourier initialization and low-memory port have targeted
+CPU/CUDA tests. View-loss compensation initially inflated density statistics;
+a separate RED→GREEN regression now removes that scale from statistics while
+preserving optimizer gradients. Early prototype runs retain their original
+metrics/source hashes and are labelled separately, not silently rewritten.
+
+See `online-efficiency-2026-10-27.md` for the matrix, shared-GPU limitations and
+pending full-sequence/causal/independent-surface acceptance.
+
 ## 2026-10-27: opt-in mapping quality experiments
 
 These are method experiments, not source-compatibility patches. Defaults retain

@@ -1,0 +1,6 @@
+inherit_from: ./configs/flow_droid/online_control.yaml
+mapping:
+  flow4d:
+    birth_pixel_scale: True
+data:
+  output: ./Outputs/online_birth_scale

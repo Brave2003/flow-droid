@@ -1,0 +1,9 @@
+# Fixed-budget online mapping pilot; final refinement is a separate stage.
+inherit_from: ./configs/flow_droid/flow4d_quality_control.yaml
+mapping:
+  flow4d:
+    profile_work: True
+    save_images: False
+    refine_iterations: 0
+data:
+  output: ./Outputs/online_control

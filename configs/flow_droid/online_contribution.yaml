@@ -1,0 +1,6 @@
+inherit_from: ./configs/flow_droid/online_control.yaml
+mapping:
+  flow4d:
+    contribution_gate: True
+data:
+  output: ./Outputs/online_contribution

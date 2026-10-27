@@ -8,6 +8,7 @@ import hashlib
 import json
 import time
 import subprocess
+from contextlib import nullcontext
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -22,6 +23,8 @@ from .reference.renderer import render, render_flow
 from .u2d_flow import FlowEstimator
 from .u2d_geometry import project, unproject, tcw, sample
 from .photometric import ExposureOptimizer, observed_image, masked_psnr
+from .efficiency import TensorLRU, WorkStats, sparse_projection_loss, ContributionFilter
+from .map_geometry import SparseGeometry, redundant_pixels, pixel_scales
 
 
 def static_motion_mask(uncertainty, shape, threshold=.7):
@@ -32,22 +35,41 @@ def static_motion_mask(uncertainty, shape, threshold=.7):
 
 
 class FlowCamera(SimpleNamespace):
+    def device_image(self):
+        cache=self.backend.image_gpu_cache
+        cached=cache.get(self.uid) if cache is not None else None
+        if cached is not None:return cached[0]
+        image=self.original_image.to(self.backend.device)
+        if cache is not None:cache.put(self.uid,(image,))
+        return image
+
     def generate_flow(self, image, image_last, ds=1, return_full=False):
         # Reference Camera.generate_flow returns last->current, current->last.
-        if self.uid not in self.backend.flow_cache:
-            self.backend.flow_cache[self.uid] = (
+        previous=self.backend.find_closest_keyframe(self.uid)
+        key=(self.uid,previous)
+        gpu_key=(*key,ds)
+        cached=self.backend.flow_gpu_cache.get(gpu_key) if self.backend.flow_gpu_cache else None
+        if cached is not None:
+            return cached
+        if key not in self.backend.flow_cache:
+            if self.backend.work_stats:self.backend.work_stats.counts['flow_network_calls']+=2
+            self.backend.flow_cache[key] = (
                 self.backend.flow(image_last, image).cpu(),
                 self.backend.flow(image, image_last).cpu())
-        pair = self.backend.flow_cache[self.uid]
+        pair = self.backend.flow_cache[key]
         result = []
         for value in pair:
-            value = value.to(image.device)
+            if self.backend.work_stats:self.backend.work_stats.counts['flow_upload_bytes']+=value.numel()*value.element_size()
+            value = value.to(self.backend.device)
             h,w = value.shape[-2:]
             value = value*value.new_tensor([2./w,2./h])[:,None,None]
             if ds != 1:
                 value = F.interpolate(value[None], scale_factor=1/ds, mode='bilinear', align_corners=False)[0]
             result.append(value.permute(1,2,0))
-        return tuple(result)
+        result=tuple(result)
+        if self.backend.flow_gpu_cache is not None:
+            self.backend.flow_gpu_cache.put(gpu_key,result)
+        return result
 
 
 class Flow4DBackend(ReferenceMapping):
@@ -59,6 +81,12 @@ class Flow4DBackend(ReferenceMapping):
         self.isotropic_weight = float(options.get('isotropic_weight',10.))
         if options.get('geometry_depth','accumulated') not in ('accumulated','expected'):
             raise ValueError('geometry_depth must be accumulated or expected')
+        for name in ('dense_flow_every','sparse_flow_points'):
+            if int(options.get(name,4 if name=='dense_flow_every' else 2048))<1:
+                raise ValueError(f'{name} must be positive')
+        for name in ('flow_cache_mb','image_cache_mb','view_limit','history_views','refine_view_limit','mapping_seconds','plane_weight','rigidity_weight'):
+            if not np.isfinite(float(options.get(name,0))) or float(options.get(name,0))<0:
+                raise ValueError(f'{name} must be finite and nonnegative')
         if not np.isfinite(self.isotropic_weight) or self.isotropic_weight<0:
             raise ValueError('isotropic_weight must be finite and nonnegative')
         if self.refine_exposure and not self.persistent_exposure:
@@ -72,6 +100,11 @@ class Flow4DBackend(ReferenceMapping):
         if (self.output/'mapping.jsonl').exists():
             raise FileExistsError('refusing to overwrite a Flow4D archive')
         self.config = yaml.safe_load((Path(__file__).parent/'reference/bonn.yaml').read_text())
+        if options.get('temporal_model','gmm') not in ('gmm','fourier'):
+            raise ValueError('temporal_model must be gmm or fourier')
+        self.config['model_params'].update(temporal_model=options.get('temporal_model','gmm'),
+                                          fourier_order=int(options.get('fourier_order',2)),
+                                          fourier_opacity_bias=float(options.get('fourier_opacity_bias',8.)))
         train = self.config['Training']
         train.update(monocular=False, pose_window=0)
         train['init_itr_num'] = int(options.get('init_iterations', 1050))
@@ -88,11 +121,20 @@ class Flow4DBackend(ReferenceMapping):
                         self.device, scale=float(options.get('flow_scale',1.)),
                         iterations=int(options.get('flow_iterations',20)))
         self.flow_cache = {}
+        cache_bytes=int(options.get('flow_cache_mb',0))*1024**2
+        self.flow_gpu_cache=TensorLRU(cache_bytes) if cache_bytes>0 else None
+        image_bytes=int(options.get('image_cache_mb',32 if options.get('memory_efficient',False) else 0))*1024**2
+        self.image_gpu_cache=TensorLRU(image_bytes) if image_bytes>0 else None
+        self.work_stats=WorkStats(self.device) if options.get('profile_work',False) else None
+        self.sparse_geometry=SparseGeometry(self) if options.get('plane_weight',0) or options.get('rigidity_weight',0) else None
+        self.contribution=ContributionFilter() if options.get('contribution_gate',False) else None
         root = Path(__file__).resolve().parents[3]
         paths = list((root/'src/flow_droid/mapping/reference').glob('*.py'))
         paths += [root/'src/flow_droid/mapping/reference/bonn.yaml']
         paths += [Path(__file__).parent/'photometric.py']
         paths += [Path(__file__).parent/'checkpoint.py']
+        paths += [Path(__file__).parent/'efficiency.py',Path(__file__).parent/'temporal.py']
+        paths += [Path(__file__).parent/'map_geometry.py']
         paths += list((root/'src/flow_droid/evaluation').glob('*.py'))
         paths += [root/'src/tracker.py',root/'src/motion_filter.py',root/'src/utils/datasets.py',
                   root/'src/trajectory_filler.py',root/'src/factor_graph.py',
@@ -199,6 +241,13 @@ class Flow4DBackend(ReferenceMapping):
                 depth = self.fill_depth_holes_with_motion_nn_np(depth,new_mask.cpu().numpy(),
                                                                (~camera.motion_mask).cpu().numpy())
                 depth[(~camera.motion_mask).cpu().numpy() & (~new_mask).cpu().numpy()] = 0
+                if self.options.get('selective_birth',False) and getattr(self,'_insertion_package',None) is not None:
+                    package=self._insertion_package
+                    redundant=redundant_pixels(torch.from_numpy(depth).to(self.device),package['depth'][0],
+                                               package['opacity'][0],camera.original_image.to(self.device),package['render'])
+                    depth[redundant.cpu().numpy()]=0
+                    if self.work_stats:self.work_stats.counts['suppressed_birth_pixels']+=int(redundant.sum())
+                    self._insertion_package=None
         if not np.any(np.isfinite(depth)&(depth>.01)):
             return 0
         # Original global point sampling, nearest-neighbor scales, SH, alpha=.5.
@@ -209,6 +258,10 @@ class Flow4DBackend(ReferenceMapping):
         if not len(xyz):
             return 0
         uv,z = project(xyz,camera)
+        if self.options.get('birth_pixel_scale',False):
+            values=list(values)
+            downsample=self.config['Dataset']['pcd_downsample_init' if first else 'pcd_downsample']
+            values[2]=pixel_scales(z,(camera.fx+camera.fy)/2,downsample)
         uv = uv.round().long()
         inside = ((z>0)&(uv[:,0]>=0)&(uv[:,0]<camera.image_width)&(uv[:,1]>=0)&(uv[:,1]<camera.image_height))
         dynamic = torch.zeros(len(xyz),dtype=torch.bool,device=self.device)
@@ -241,9 +294,11 @@ class Flow4DBackend(ReferenceMapping):
             depth = torch.where(torch.isfinite(depth)&(depth>.01),depth,0.)
             camera = self._camera(frame,viewpoint,rgb,depth,uncertainty)
             first = not self.viewpoints
-            self._new_node(camera)
+            with self.work_stats.phase('motion_initialization') if self.work_stats else nullcontext():
+                self._new_node(camera)
             self.viewpoints[frame] = camera
-            born = self._insert(camera,first)
+            with self.work_stats.phase('insertion') if self.work_stats else nullcontext():
+                born = self._insert(camera,first)
             if not len(self.gaussians.get_xyz):
                 raise RuntimeError(f'frame {frame}: no valid measured depth for Flow4D initialization')
             self.current_window = self._window(camera)
@@ -257,21 +312,110 @@ class Flow4DBackend(ReferenceMapping):
                              for p in (self.viewpoints[key].exposure_a,self.viewpoints[key].exposure_b)]
                 self.keyframe_optimizers = torch.optim.Adam([{'params':exposures,'lr':.01}])
                 self.keyframe_scheduler = torch.optim.lr_scheduler.ConstantLR(self.keyframe_optimizers,factor=1.)
-            if first:
-                self.dystart = frame
-                self.initialize_map(frame,camera)
-                steps = self.init_itr_num
-            else:
-                self.map(self.current_window,iters=self.mapping_itr_num,dynamic_network='offset')
-                steps = self.mapping_itr_num
+            with self.work_stats.phase('optimization') if self.work_stats else nullcontext():
+                if first:
+                    self.dystart = frame
+                    self.initialize_map(frame,camera)
+                    steps = self.init_itr_num
+                else:
+                    self.map(self.current_window,iters=self.mapping_itr_num,dynamic_network='offset')
+                    steps = getattr(self,'completed_mapping_iterations',self.mapping_itr_num)
             result = dict(frame_id=int(frame),iterations=steps,born=born,
                           static_count=int((~self.gaussians.dygs).sum()),dynamic_count=int(self.gaussians.dygs.sum()),
                           window_frames=self.current_window,depth_source='measured_rgbd',
                           seconds=time.perf_counter()-started,
                           last_objective=getattr(self,'last_loss',None))
+            if self.work_stats:
+                result['work']=self.work_stats.finish()
+                result['memory']=self.memory_report()
+                result['seconds']=time.perf_counter()-started
             with (self.output/'mapping.jsonl').open('a') as handle:
                 handle.write(json.dumps(result,allow_nan=False)+'\n')
             return result
+
+    def memory_report(self):
+        gs=self.gaussians
+        size=lambda tensors:sum(t.numel()*t.element_size() for t in tensors if torch.is_tensor(t))
+        return dict(offset_bytes=size(gs._delta_xyz),
+                    gaussian_parameter_bytes=size(p for g in gs.optimizer.param_groups for p in g['params']),
+                    gaussian_adam_bytes=size(v for s in gs.optimizer.state.values() for v in s.values()),
+                    cpu_rgb_bytes=size(c.original_image for c in self.viewpoints.values()),
+                    gpu_motion_mask_bytes=size(c.motion_mask for c in self.viewpoints.values()),
+                    cpu_flow_bytes=size(t for pair in self.flow_cache.values() for t in pair),
+                    gpu_flow_cache_bytes=self.flow_gpu_cache.bytes if self.flow_gpu_cache else 0,
+                    gpu_image_cache_bytes=self.image_gpu_cache.bytes if self.image_gpu_cache else 0,
+                    geometry_cache_bytes=self.sparse_geometry.cache.bytes if self.sparse_geometry is not None else 0,
+                    temporal_parameter_bytes=size(p for g in gs.optimizer.param_groups
+                                                  if g['name'].startswith(('fourier_','gmm_','rot_')) or g['name']=='tstart' for p in g['params']),
+                    peak_torch_cuda_bytes=torch.cuda.max_memory_allocated(self.device))
+
+    def record_optimization(self, iteration, window, history):
+        if not self.work_stats:return
+        with (self.output/'optimization.jsonl').open('a') as handle:
+            handle.write(json.dumps(dict(node=max(self.viewpoints),iteration=iteration,window=window,history=history))+'\n')
+
+    @torch.no_grad()
+    def observe_contribution(self, camera, package, offset, iteration):
+        if self.contribution is None or iteration%10:return
+        gs=self.gaussians
+        points=gs.get_xyz.clone();points[gs.dygs]+=offset.detach()
+        uv,z=project(points,camera)
+        observed=sample(camera.original_image.to(self.device),uv)
+        prediction=sample(camera.exposure_a.exp()*package['render']+camera.exposure_b,uv)
+        measured=sample(torch.from_numpy(camera.depth).to(self.device),uv)[:,0]
+        valid=(package['visibility_filter']&(package['n_touched']>0)
+               &(gs.unique_kfIDs.to(self.device)<=camera.uid)&(z>0)&(measured>.01)&((z-measured).abs()<.05+.02*measured)
+               &(uv[:,0]>=0)&(uv[:,0]<camera.image_width-1)&(uv[:,1]>=0)&(uv[:,1]<camera.image_height-1))
+        errors=(observed-prediction).abs().mean(-1)
+        errors[~valid]=float('nan')
+        self.contribution.update((gs._xyz.data_ptr(),len(points)),camera.uid,errors)
+
+    @torch.no_grad()
+    def gate_densification(self):
+        if self.contribution is None or not self.contribution.views:return
+        gs=self.gaussians
+        if self.contribution.key!=(gs._xyz.data_ptr(),len(gs.get_xyz)):return
+        keep=self.contribution.keep()
+        gs.xyz_gradient_accum[~keep]=0
+        if self.work_stats:self.work_stats.counts['densification_filtered_points']+=int((~keep).sum())
+
+    def sparse_flow_active(self, iteration):
+        return bool(self.options.get('sparse_flow',False)) and iteration%int(self.options.get('dense_flow_every',4))!=0
+
+    def geometry_loss(self, camera, offset):
+        return self.sparse_geometry.loss(camera,offset) if self.sparse_geometry is not None else self.gaussians._xyz.sum()*0.
+
+    def sparse_flow_loss(self, camera):
+        gs=self.gaussians
+        previous=self.find_closest_keyframe(camera.uid)
+        zero=gs._xyz.sum()*0.
+        if previous is None or not bool(gs.dygs.any()):
+            return zero
+        other=self.viewpoints[previous]
+        current_index=gs.kf_list.index(camera.uid);previous_index=gs.kf_list.index(previous)
+        indices=torch.nonzero(gs.get_delta_mask(previous_index),as_tuple=False)[:,0]
+        cap=int(self.options.get('sparse_flow_points',2048))
+        indices=indices[::max(1,(len(indices)+cap-1)//cap)][:cap]
+        if not len(indices):
+            return zero
+        base=gs.get_xyz[gs.dygs].detach()[indices]
+        current=base+gs.get_delta_xyz(current_index)[indices]
+        past=base+gs.get_delta_xyz(previous_index)[indices]
+        forward,backward=camera.generate_flow(camera.original_image,other.original_image)
+        scale=forward.new_tensor([camera.image_width/2,camera.image_height/2])[:,None,None]
+        forward=forward.permute(2,0,1)*scale;backward=backward.permute(2,0,1)*scale
+        depths=[torch.from_numpy(c.depth).to(self.device) for c in (other,camera)]
+        terms=[];support=0
+        for x,y,a,b,da,db,f,r in ((past,current,other,camera,*depths,forward,backward),
+                                (current,past,camera,other,depths[1],depths[0],backward,forward)):
+            loss,count=sparse_projection_loss(x,y,a,b,da,db,f,r,~a.motion_mask)
+            # Preserve source dense loss's full-image mask-area scaling.
+            terms.append(loss*(~a.motion_mask).float().mean())
+            support+=count
+        if self.work_stats:
+            self.work_stats.counts['sparse_flow_pairs']+=1
+            self.work_stats.counts['sparse_flow_valid_centers']+=support
+        return sum(terms)
 
     def color_refinement(self, dynamic_network=False):
         if getattr(self,'_checkpoint_loaded',False) and not self._checkpoint_trainable:
@@ -280,7 +424,13 @@ class Flow4DBackend(ReferenceMapping):
             return
         self._refinement_tick = time.perf_counter()
         with torch.cuda.device(self.device):
-            super().color_refinement(dynamic_network=dynamic_network)
+            if self.work_stats:
+                self.work_stats.counts.clear()
+            with self.work_stats.phase('refinement') if self.work_stats else nullcontext():
+                super().color_refinement(dynamic_network=dynamic_network)
+            if self.work_stats:
+                (self.output/'refinement_work.json').write_text(json.dumps(
+                    dict(work=self.work_stats.finish(),memory=self.memory_report()),indent=2))
         self.refinement_completed = True
 
     def record_refinement(self, iteration, objective, frames):
@@ -324,18 +474,20 @@ class Flow4DBackend(ReferenceMapping):
         xyzw = Rotation.from_matrix(r.cpu().numpy()).as_quat()
         q = torch.tensor(xyzw[[3,0,1,2]],device=self.device,dtype=gs._rotation.dtype)
         gs._rotation[anchor] = quaternion_multiply(q.expand_as(gs._rotation[anchor]),gs._rotation[anchor])
-        gs._rot_quat[dynamic_anchor] = quaternion_multiply(q.expand_as(gs._rot_quat[dynamic_anchor]),gs._rot_quat[dynamic_anchor])
+        if gs.use_gmm_rot:
+            gs._rot_quat[dynamic_anchor] = quaternion_multiply(q.expand_as(gs._rot_quat[dynamic_anchor]),gs._rot_quat[dynamic_anchor])
         current = gs._delta_xyz[index]
         base = gs._xyz[gs.dygs]
         physical = base[supported]+current[supported]
         current[supported] = physical @ r.T+t-base[supported]
-        for parameter,mask in ((gs._xyz,anchor),(gs._rotation,anchor),
-                               (gs._rot_quat,dynamic_anchor),(current,supported)):
+        rotation_state=[(gs._rot_quat,dynamic_anchor)] if gs.use_gmm_rot else []
+        for parameter,mask in [(gs._xyz,anchor),(gs._rotation,anchor),(current,supported)]+rotation_state:
             for key in ('exp_avg','exp_avg_sq'):
                 value = gs.optimizer.state.get(parameter,{}).get(key)
                 if value is not None:
                     value[mask] = 0
         camera.R, camera.T = new_tcw[:3,:3].clone(),new_tcw[:3,3].clone()
+        camera.geometry_version=getattr(camera,'geometry_version',0)+1
         camera.world_view_transform = new_tcw.T.contiguous()
         camera.full_proj_transform = camera.world_view_transform @ camera.projection_matrix
         camera.camera_center = torch.linalg.inv(new_tcw)[:3,3]
@@ -360,7 +512,9 @@ class Flow4DBackend(ReferenceMapping):
                    'source_commit':self.source_commit,'source_hashes':self.source_hashes,
                    'raft_sha256':getattr(self.flow,'weight_sha256',None),
                    'config':self.config,'options':self.options,'nframes':self.gaussians.nframes,
-                   'state':{name:getattr(self.gaussians,name).detach().cpu() for name in names},
+                   'state':{name:getattr(self.gaussians,name).detach().cpu() for name in names if hasattr(self.gaussians,name)},
+                   'temporal_state':{f'fourier_{k}':v.detach().cpu() for k,v in self.gaussians.fourier.fields.items()}
+                                     if self.gaussians.fourier is not None else None,
                    'offsets':[p.detach().cpu() for p in self.gaussians._delta_xyz],
                    'kf_list':self.gaussians.kf_list,'global_iteration':self.iteration_count,
                    'refinement_completed':self.refinement_completed,

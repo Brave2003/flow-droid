@@ -2,6 +2,11 @@
 import torch
 
 
+def camera_image(camera, device):
+    getter=getattr(camera,'device_image',None)
+    return getter() if getter is not None else camera.original_image.to(device)
+
+
 def observed_image(image, camera, *, refined, refine_exposure):
     if refined and not refine_exposure:
         return image

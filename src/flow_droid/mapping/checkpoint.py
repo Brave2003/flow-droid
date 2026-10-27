@@ -18,6 +18,10 @@ def load_map(checkpoint, output, device, *, trainable=False, overrides=None, flo
     if 'refinement_completed' not in saved:
         raise ValueError('checkpoint lacks explicit photometric stage; use a stage-tagged archive')
     options = {**saved['options'],**(overrides or {})}
+    if options.get('temporal_model','gmm')!=saved['options'].get('temporal_model','gmm'):
+        raise ValueError('temporal model changes require a fresh map, not checkpoint relabelling')
+    if options.get('temporal_model')=='fourier' and int(options.get('fourier_order',2))!=int(saved['options'].get('fourier_order',2)):
+        raise ValueError('Fourier capacity changes require a fresh map')
     if saved['refinement_completed'] and bool(options.get('refine_exposure',False)) != bool(saved['options'].get('refine_exposure',False)):
         raise ValueError('cannot change the image model of an already-refined checkpoint')
     from .flow4d_backend import Flow4DBackend, FlowCamera
@@ -40,6 +44,11 @@ def load_map(checkpoint, output, device, *, trainable=False, overrides=None, flo
         gs._delta_xyz = torch.nn.ParameterList([
             torch.nn.Parameter(value.to(backend.device),requires_grad=trainable) for value in saved['offsets']])
         gs.kf_list = list(saved['kf_list'])
+        if gs.fourier is not None:
+            if saved.get('temporal_state') is None:
+                raise ValueError('Fourier checkpoint lacks temporal state')
+            gs.fourier.bind({k:torch.nn.Parameter(v.to(backend.device),requires_grad=trainable and k!='fourier_birth')
+                             for k,v in saved['temporal_state'].items()})
         gs.max_radii2D = torch.zeros(len(gs.get_xyz),device=backend.device)
         if saved.get('sampling_rng_state') is not None:
             gs.sampling_rng.bit_generator.state = saved['sampling_rng_state']

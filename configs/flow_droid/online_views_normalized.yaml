@@ -1,0 +1,4 @@
+# Repeat after correcting gradient-statistic scaling; see source audit.
+inherit_from: ./configs/flow_droid/online_views.yaml
+data:
+  output: ./Outputs/online_views_normalized

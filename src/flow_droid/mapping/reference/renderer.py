@@ -83,6 +83,9 @@ def render(
 
     Background tensor (bg_color) must be on GPU!
     """
+    stats=getattr(getattr(viewpoint_camera,'backend',None),'work_stats',None)
+    if stats is not None:
+        stats.counts['rgbd_renders']+=1
 
     #if viewpoint_camera.uid == 0:
     #    dx, ds, dr = None, None, None  # ??
@@ -129,13 +132,7 @@ def render(
     means3D = pc.get_xyz
     means2D = screenspace_points
 
-    if pc.use_gmm:
-        if uid is None:
-            opacity = pc.get_gmm_opacity(viewpoint_camera.uid)
-        else:
-            opacity = pc.get_gmm_opacity(uid)
-    else:
-        opacity = pc.get_opacity
+    opacity = pc.get_temporal_opacity(viewpoint_camera.uid if uid is None else uid)
 
     time = torch.tensor(viewpoint_camera.time).to(means3D.device).repeat(means3D.shape[0],1)
 
@@ -153,10 +150,7 @@ def render(
         else:
             scales = pc.get_scaling
 
-        if not (pc.use_gmm_rot and pc.use_gmm):
-            rotations = pc.get_rotation
-        else:
-            rotations = pc.get_gmm_rotation(uid if uid is not None else viewpoint_camera.uid)
+        rotations = pc.get_temporal_rotation(uid if uid is not None else viewpoint_camera.uid)
 
 
 
@@ -203,10 +197,7 @@ def render(
         del dscale
         drot=torch.zeros_like(rotations)
         drot[pc.dygs] = dr
-        if not (pc.use_gmm_rot and pc.use_gmm):
-            rotations = pc.get_rotation
-        else:
-            rotations = pc.get_gmm_rotation(uid if uid is not None else viewpoint_camera.uid)
+        rotations = pc.get_temporal_rotation(uid if uid is not None else viewpoint_camera.uid)
         rotations =  rotations + drot
         del drot
 
@@ -287,6 +278,11 @@ def render_flow(
     ds=1,
     **kwargs
 ):
+    stats=getattr(getattr(viewpoint_camera1,'backend',None),'work_stats',None)
+    memory_efficient=getattr(getattr(viewpoint_camera1,'backend',None),'options',{}).get('memory_efficient',False)
+    freeze=lambda value:value.detach() if memory_efficient else value.clone().detach()
+    if stats is not None:
+        stats.counts['flow_renders']+=1
     # Create zero tensor. We will use it to make pytorch return gradients of the 2D (screen-space) means
     screenspace_points = (
         torch.zeros_like(
@@ -297,17 +293,19 @@ def render_flow(
         )
         + 0
     )
-    try:
-        screenspace_points.retain_grad()
-    except:
-        pass
+    if not memory_efficient:
+        try:
+            screenspace_points.retain_grad()
+        except:
+            pass
 
     # Set up rasterization configuration
     tanfovx = math.tan(viewpoint_camera1.FoVx * 0.5)
     tanfovy = math.tan(viewpoint_camera1.FoVy * 0.5)
 
     # About Motion
-    carnonical_xyz = pc.get_xyz.clone()
+    # Keep the reference means3D gradient while avoiding an unnecessary clone.
+    carnonical_xyz = pc.get_xyz if memory_efficient else pc.get_xyz.clone()
     xyz_at_t1 = xyz_at_t2 = carnonical_xyz.detach()  # Detach coordinates of Gaussians here
 
     dxyz1=torch.zeros_like(xyz_at_t1)
@@ -361,10 +359,7 @@ def render_flow(
     means2D = screenspace_points
 
 
-    if pc.use_gmm:
-        opacity = pc.get_gmm_opacity(viewpoint_camera1.uid).clone().detach()
-    else:
-        opacity = pc.get_opacity.clone().detach()
+    opacity = freeze(pc.get_temporal_opacity(viewpoint_camera1.uid))
 
     if scale_const is not None:
         # If providing scale_const, directly use scale_const
@@ -385,20 +380,20 @@ def render_flow(
         else:
             dscale = torch.zeros_like(pc.get_scaling)
             dscale[pc.dygs] = d_scaling1
-            scales = pc.get_scaling.clone().detach() + dscale
+            scales = freeze(pc.get_scaling) + dscale
             del dscale
             #scales = pc.get_scaling + d_scaling1
             if d_rot_as_res:
                 drot=torch.zeros_like(pc.get_rotation)
                 drot[pc.dygs] = d_rotation1
-                rotations = pc.get_rotation.clone().detach() + drot
+                rotations = freeze(pc.get_rotation) + drot
                 del drot
                 #rotations = pc.get_rotation + d_rotation1
             else:
                 rotations = pc.get_rotation if type(d_rotation1) is float else quaternion_multiply(d_rotation1, pc.get_rotation)
 
-    if pc.use_gmm and pc.use_gmm_rot:
-        rotations = pc.get_gmm_rotation(viewpoint_camera1.uid).clone().detach()
+    if (pc.use_gmm and pc.use_gmm_rot) or pc.fourier is not None:
+        rotations = freeze(pc.get_temporal_rotation(viewpoint_camera1.uid))
 
 
 

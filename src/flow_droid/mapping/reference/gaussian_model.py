@@ -87,6 +87,12 @@ class GaussianModel:
         self.config = config
         self.use_gmm = config['model_params'].get('use_gmm', False)
         self.use_gmm_rot = config['model_params'].get('use_gmm_rot', False)
+        self.fourier = None
+        if config['model_params'].get('temporal_model')=='fourier':
+            from ..temporal import FourierTemporal
+            self.use_gmm=self.use_gmm_rot=False
+            self.fourier=FourierTemporal(int(config['model_params'].get('fourier_order',2)),nframes,'cuda',
+                                         opacity_bias=float(config['model_params'].get('fourier_opacity_bias',8.)))
         self.use_tsh = config['model_params'].get('use_tsh', False)
         self.ply_input = None
 
@@ -210,6 +216,16 @@ class GaussianModel:
     def _softplus_inv(self, y: torch.Tensor, eps: float = 1e-8):
         y = y.clamp(min=eps)
         return y + torch.log(-torch.expm1(-y))
+
+    def get_temporal_opacity(self, t):
+        if self.fourier is not None:
+            return self.fourier.opacity(self.get_opacity,self.dygs,t)
+        return self.get_gmm_opacity(t) if self.use_gmm else self.get_opacity
+
+    def get_temporal_rotation(self, t):
+        if self.fourier is not None:
+            return self.fourier.rotation(self.get_rotation,self.dygs,t)
+        return self.get_gmm_rotation(t) if self.use_gmm and self.use_gmm_rot else self.get_rotation
 
     def get_gmm_opacity(self, t):
         """
@@ -850,6 +866,8 @@ class GaussianModel:
             new_gmm_amp=new_gmm_amp,
             new_rot_logits=new_rot_logits,
             new_rot_quat=new_rot_quat,
+            temporal_values=self.fourier.new_values(int(new_dygs.sum()),float(kf_id)/self.nframes)
+                            if self.fourier is not None else None,
             reset=False,
         )
 
@@ -967,6 +985,8 @@ class GaussianModel:
                 l.append({'params': [self._rot_logits], 'lr': 0.02, "name": "rot_logits"})
                 l.append({'params': [self._rot_quat], 'lr': 1e-3, "name": "rot_quat"})
 
+        if self.fourier is not None:
+            l.extend(self.fourier.groups())
         self.optimizer = torch.optim.Adam(l, lr=0.0, eps=1e-15)
 
         self.xyz_scheduler_args = get_expon_lr_func(
@@ -1262,7 +1282,7 @@ class GaussianModel:
             if len(group["params"]) > 1:
                 continue
             stored_state = self.optimizer.state.get(group["params"][0], None)
-            if 'delta' in group["name"] or (group["name"] in ['tcenter', 'tscale', 'tstart', 'tscale_left', 'tscale_right',
+            if 'delta' in group["name"] or group['name'].startswith('fourier_') or (group["name"] in ['tcenter', 'tscale', 'tstart', 'tscale_left', 'tscale_right',
                             'gmm_logits', 'gmm_means', 'gmm_scales', 'gmm_amp', 'rot_logits', 'rot_quat']):
                 selected_mask = dygs_mask
                 if selected_mask is None:
@@ -1306,6 +1326,9 @@ class GaussianModel:
         self._opacity = optimizable_tensors["opacity"]
         self._scaling = optimizable_tensors["scaling"]
         self._rotation = optimizable_tensors["rotation"]
+
+        if self.fourier is not None:
+            self.fourier.bind(optimizable_tensors)
 
         if self.init_deform == 'offset' and dygs_mask is not None:
             self._delta_xyz = nn.ParameterList([optimizable_tensors[f"delta_xyz_{idx}"] for idx in range(len(self.kf_list))])
@@ -1444,6 +1467,7 @@ class GaussianModel:
         new_gmm_amp=None,
         new_rot_logits=None,
         new_rot_quat=None,
+        temporal_values=None,
         reset=True,
     ):
         d = {
@@ -1495,7 +1519,11 @@ class GaussianModel:
         if new_rot_quat is not None:
             d["rot_quat"] = new_rot_quat
 
+        if temporal_values is not None:
+            d.update(temporal_values)
         optimizable_tensors = self.cat_tensors_to_optimizer(d)
+        if self.fourier is not None:
+            self.fourier.bind(optimizable_tensors)
         self._xyz = optimizable_tensors["xyz"]
         self._features_dc = optimizable_tensors["f_dc"]
         self._features_rest = optimizable_tensors["f_rest"]
@@ -1693,6 +1721,7 @@ class GaussianModel:
             new_gmm_amp=new_gmm_amp,
             new_rot_logits=new_rot_logits,
             new_rot_quat=new_rot_quat,
+            temporal_values=self.fourier.selected(dygs_mask,N) if self.fourier is not None else None,
         )
 
         prune_filter = torch.cat(
@@ -1797,6 +1826,7 @@ class GaussianModel:
             new_gmm_amp=new_gmm_amp if self.use_gmm else None,
             new_rot_logits=new_rot_logits if self.use_gmm_rot else None,
             new_rot_quat=new_rot_quat if self.use_gmm_rot else None,
+            temporal_values=self.fourier.selected(dygs_mask) if self.fourier is not None else None,
         )
 
 
@@ -1823,10 +1853,10 @@ class GaussianModel:
 
         self.prune_points(prune_mask, prune_dygs_mask)
 
-    def add_densification_stats(self, viewspace_point_tensor, update_filter):
+    def add_densification_stats(self, viewspace_point_tensor, update_filter, gradient_scale=1.):
         self.xyz_gradient_accum[update_filter] += torch.norm(
             viewspace_point_tensor.grad[update_filter, :2], dim=-1, keepdim=True
-        )
+        )*gradient_scale
         self.denom[update_filter] += 1
 
 

@@ -1,0 +1,7 @@
+# Spend part of the saved render budget on fitting; compare actual wall time.
+inherit_from: ./configs/flow_droid/online_candidate.yaml
+mapping:
+  flow4d:
+    iterations: 90
+data:
+  output: ./Outputs/online_candidate_budget

@@ -1,0 +1,7 @@
+inherit_from: ./configs/flow_droid/online_control.yaml
+mapping:
+  flow4d:
+    temporal_model: fourier
+    fourier_order: 2
+data:
+  output: ./Outputs/online_fourier2

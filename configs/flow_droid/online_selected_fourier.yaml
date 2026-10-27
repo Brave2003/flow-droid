@@ -1,0 +1,8 @@
+inherit_from: ./configs/flow_droid/online_selected.yaml
+mapping:
+  flow4d:
+    temporal_model: fourier
+    fourier_order: 3
+    fourier_opacity_bias: 0.4
+data:
+  output: ./Outputs/online_selected_fourier

@@ -1,0 +1,6 @@
+inherit_from: ./configs/flow_droid/online_fourier2.yaml
+mapping:
+  flow4d:
+    fourier_opacity_bias: 0.4
+data:
+  output: ./Outputs/online_fourier2_calibrated

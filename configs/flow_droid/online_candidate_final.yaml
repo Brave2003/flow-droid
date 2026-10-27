@@ -1,0 +1,3 @@
+inherit_from: ./configs/flow_droid/online_candidate.yaml
+data:
+  output: ./Outputs/online_candidate_final

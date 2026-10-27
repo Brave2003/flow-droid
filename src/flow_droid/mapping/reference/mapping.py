@@ -14,6 +14,7 @@ from pytorch3d.ops import knn_points
 from .renderer import render, render_flow
 from .mapping_loss import get_loss_mapping, geometry_depth
 from .loss_utils import l1_loss, ssim, gradient_loss_flow
+from ..efficiency import rotating_views, budget_exhausted
 
 
 def Log(message, tag=None):
@@ -91,6 +92,12 @@ class ReferenceMapping:
     def map(self, current_window, prune=False, iters=1, dynamic_network=False, dynamic_render=False, rm_initdy=False):
         if len(current_window) == 0:
             return
+        options=getattr(self,'options',{})
+        view_limit=int(options.get('view_limit',0))
+        if prune and view_limit:
+            raise ValueError('visibility pruning requires full-window observations')
+        mapping_started=time.perf_counter()
+        dense_dynamic_completed=False
         #
         key_opt = list(current_window)  # selected once by the integration adapter
 
@@ -114,6 +121,7 @@ class ReferenceMapping:
 
 
         for i in range(iters):
+            sparse_flow=self.sparse_flow_active(i) if hasattr(self,'sparse_flow_active') else False
             if getattr(self,'persistent_exposure',False):
                 self.keyframe_optimizers.zero_grad(set_to_none=True)
             if (self.dynamic_model == 'mlp' and (i>iters//2)) or (self.dynamic_model == 'offset' and iters>1):
@@ -142,7 +150,8 @@ class ReferenceMapping:
                 dynamic = False
                 flow_weights = self.config["Training"]["flow_loss_fine"] if "flow_loss_fine" in self.config["Training"] else self.config["Training"]["flow_loss"]
 
-            for cam_idx in range(len(current_window)):
+            selected_views=rotating_views(list(range(len(current_window))),i,view_limit)
+            for cam_idx in selected_views:
                 viewpoint = self.viewpoint_stack[cam_idx]
                 keyframes_opt.append(viewpoint)
                 if self.dynamic_model == 'mlp':
@@ -222,6 +231,11 @@ class ReferenceMapping:
                 )
 
                 use_mask_loss = False
+
+                if hasattr(self,'sparse_geometry') and self.sparse_geometry is not None:
+                    loss_mapping+=self.geometry_loss(viewpoint,dxyz)
+                if hasattr(self,'observe_contribution'):
+                    self.observe_contribution(viewpoint,render_pkg,dxyz,i)
 
                 if (not static_stage) and 'mask_loss' in self.config['Training'] and self.config["Training"]["mask_loss"] > 0:
                     use_mask_loss = True
@@ -320,11 +334,13 @@ class ReferenceMapping:
                 else:
                     mask = None
 
-                if (flow_weights > 0) and ((dynamic_network == 'mlp' and self.gaussians.deform_init) or (dynamic_network == 'offset' and (not static_stage))):
+                if sparse_flow and flow_weights>0 and dynamic_network=='offset' and not static_stage:
+                    loss_mapping+=flow_weights*self.sparse_flow_loss(viewpoint)
+                if (not sparse_flow) and (flow_weights > 0) and ((dynamic_network == 'mlp' and self.gaussians.deform_init) or (dynamic_network == 'offset' and (not static_stage))):
                     flow_start_time = time.time()
                     closest_keyframe = self.find_closest_keyframe(viewpoint.uid)
                     if closest_keyframe is not None:
-                        flow, flow_back = viewpoint.generate_flow(viewpoint.original_image.cuda(), self.viewpoints[closest_keyframe].original_image.cuda(), ds=self.flow_ds)
+                        flow, flow_back = viewpoint.generate_flow(viewpoint.original_image, self.viewpoints[closest_keyframe].original_image, ds=self.flow_ds)
                         if self.dynamic_model == 'mlp':
                             time_input = self.gaussians.deform.deform.expand_time(self.viewpoints[closest_keyframe].fid)
                             N = time_input.shape[0]
@@ -414,7 +430,7 @@ class ReferenceMapping:
                 n_touched_acm.append(n_touched)
 
 
-            random_views = torch.randperm(len(random_viewpoint_stack))[:2]
+            random_views = torch.randperm(len(random_viewpoint_stack))[:int(options.get('history_views',2))]
             random_uids = [random_viewpoint_stack[rv].uid for rv in random_views]
 
             for cam_idx in random_views:
@@ -489,12 +505,16 @@ class ReferenceMapping:
                         mask = viewpoint.reproject_mask(self.dataset, self.viewpoints[0])
                 else:
                     mask = None
-                if (flow_weights > 0) and ((not static_stage) and ((dynamic_network and self.gaussians.deform_init) or self.dynamic_model == 'offset')):
+                if hasattr(self,'sparse_geometry') and self.sparse_geometry is not None:
+                    loss_mapping+=self.geometry_loss(viewpoint,dxyz)
+                if sparse_flow and flow_weights>0 and not static_stage and self.dynamic_model=='offset':
+                    loss_mapping+=flow_weights*self.sparse_flow_loss(viewpoint)
+                if (not sparse_flow) and (flow_weights > 0) and ((not static_stage) and ((dynamic_network and self.gaussians.deform_init) or self.dynamic_model == 'offset')):
                     if dynamic or True:
                         closest_keyframe = self.find_closest_keyframe(viewpoint.uid)
                         if closest_keyframe is not None:
 
-                            flow, flow_back = viewpoint.generate_flow(viewpoint.original_image.cuda(), self.viewpoints[closest_keyframe].original_image.cuda(), ds=self.flow_ds)
+                            flow, flow_back = viewpoint.generate_flow(viewpoint.original_image, self.viewpoints[closest_keyframe].original_image, ds=self.flow_ds)
 
                             if self.dynamic_model == 'mlp':
                                 time_input = self.gaussians.deform.deform.expand_time(self.viewpoints[closest_keyframe].fid)
@@ -552,19 +572,25 @@ class ReferenceMapping:
                 visibility_filter_acm.append(visibility_filter)
                 radii_acm.append(radii)
 
+            view_budget_scale=1.
+            if view_limit or int(options.get('history_views',2))!=2:
+                reference_views=len(current_window)+min(2,len(random_viewpoint_stack))
+                view_budget_scale=reference_views/max(1,len(selected_views)+len(random_views))
+                loss_mapping*=view_budget_scale
             scaling = self.gaussians.get_scaling
             isotropic_loss = torch.abs(scaling - scaling.mean(dim=1).view(-1, 1))
             loss_mapping += getattr(self,'isotropic_weight',10.) * isotropic_loss.mean()
 
             self.last_loss = float(loss_mapping.detach())
-            loss_mapping.backward(retain_graph=True)
+            retain_graph=not options.get('memory_efficient',False) or self.dynamic_model=='mlp'
+            loss_mapping.backward(retain_graph=retain_graph)
 
             gaussian_split = False
             ## Deinsifying / Pruning Gaussians
             with torch.no_grad():
                 self.occ_aware_visibility = {}
-                for idx in range((len(current_window))):
-                    kf_idx = current_window[idx]
+                for idx,selected_index in enumerate(selected_views):
+                    kf_idx = current_window[selected_index]
                     n_touched = n_touched_acm[idx]
                     self.occ_aware_visibility[kf_idx] = (n_touched > 0).long()
 
@@ -611,7 +637,8 @@ class ReferenceMapping:
                         radii_acm[idx][visibility_filter_acm[idx]],
                     )
                     self.gaussians.add_densification_stats(
-                        viewspace_point_tensor_acm[idx], visibility_filter_acm[idx]
+                        viewspace_point_tensor_acm[idx], visibility_filter_acm[idx],
+                        gradient_scale=1/view_budget_scale,
                     )
 
                 update_gaussian = (
@@ -625,6 +652,8 @@ class ReferenceMapping:
 
                 # TODO
                 if update_gaussian:
+                    if hasattr(self,'gate_densification'):
+                        self.gate_densification()
                     print(f'update gaussians in iteration {self.iteration_count}')
                     self.gaussians.densify_and_prune(
                         self.opt_params.densify_grad_threshold,
@@ -675,6 +704,15 @@ class ReferenceMapping:
 
 
 
+            self.completed_mapping_iterations=i+1
+            dense_dynamic_completed|=not static_stage and not sparse_flow
+            if hasattr(self,'record_optimization'):
+                self.record_optimization(i+1,[current_window[v] for v in selected_views],random_uids)
+            if budget_exhausted(time.perf_counter()-mapping_started,i+1,iters,
+                                float(options.get('mapping_seconds',0)),int(options.get('minimum_mapping_iterations',20)),
+                                require_dense=bool(options.get('sparse_flow',False)),dense_completed=dense_dynamic_completed):
+                break
+
         return gaussian_split
 
     def color_refinement(self, dynamic_network=False):
@@ -690,6 +728,9 @@ class ReferenceMapping:
             loss = 0
             viewpoint_idx_stack = list(self.viewpoints.keys())
             viewpoint_list = []
+            view_limit=int(getattr(self,'options',{}).get('refine_view_limit',0))
+            if view_limit:
+                viewpoint_idx_stack=rotating_views(viewpoint_idx_stack[::-1],iteration-1,view_limit)
             for _ in range(min(10, len(viewpoint_idx_stack))):
                 scaling = 0
                 viewpoint_cam_idx = viewpoint_idx_stack.pop(
@@ -733,7 +774,8 @@ class ReferenceMapping:
                 if self.dynamic_model == 'mlp' or getattr(self,'refine_exposure',False):
                     image = (torch.exp(viewpoint_cam.exposure_a)) * image + viewpoint_cam.exposure_b
 
-                gt_image = viewpoint_cam.original_image.cuda()
+                from ..photometric import camera_image
+                gt_image = camera_image(viewpoint_cam,image.device)
                 depth = geometry_depth(self.config,depth,render_pkg['opacity'])
                 gt_depth = torch.from_numpy(viewpoint_cam.depth).to(
                     dtype=torch.float32, device=image.device
@@ -756,6 +798,8 @@ class ReferenceMapping:
 
                 l1_depth = torch.abs(depth * depth_pixel_mask - gt_depth * depth_pixel_mask)
                 loss += 0.1*l1_depth.mean()
+                if hasattr(self,'sparse_geometry') and self.sparse_geometry is not None:
+                    loss+=self.geometry_loss(viewpoint_cam,dxyz)
 
                 if 'mask_loss' in self.config['Training'] and self.config["Training"]["mask_loss"] > 0:
                     use_mask_loss = True
@@ -783,10 +827,13 @@ class ReferenceMapping:
                     loss += 0.1 * self.config["Training"]["mask_loss"] * mask_loss
 
 
-                if self.dynamic_model == 'offset' and flow_weights > 0:
+                sparse_flow=self.sparse_flow_active(iteration) if hasattr(self,'sparse_flow_active') else False
+                if sparse_flow and self.dynamic_model=='offset' and flow_weights>0:
+                    loss+=.5*flow_weights*self.sparse_flow_loss(viewpoint_cam)
+                if not sparse_flow and self.dynamic_model == 'offset' and flow_weights > 0:
                     closest_keyframe = self.find_closest_keyframe(viewpoint_cam.uid)
                     if closest_keyframe is not None:
-                        flow, flow_back = viewpoint_cam.generate_flow(viewpoint_cam.original_image.cuda(), self.viewpoints[closest_keyframe].original_image.cuda(), ds=self.flow_ds)
+                        flow, flow_back = viewpoint_cam.generate_flow(viewpoint_cam.original_image, self.viewpoints[closest_keyframe].original_image, ds=self.flow_ds)
 
                         d_xyz2 = self.gaussians.get_delta_xyz(self.gaussians.kf_list.index(self.viewpoints[closest_keyframe].uid))
                         d_rot2 = 0
@@ -824,6 +871,8 @@ class ReferenceMapping:
 
 
 
+            if view_limit:
+                loss*=min(10,len(self.viewpoints))/len(viewpoint_list)
             scaling = self.gaussians.get_scaling
             # print('scaling.shape:', scaling.shape)
             isotropic_loss = torch.abs(scaling - scaling.mean(dim=1).view(-1, 1))
@@ -983,6 +1032,8 @@ class ReferenceMapping:
                 dc=d_color,
             )
 
+            if getattr(self,'options',{}).get('selective_birth',False):
+                self._insertion_package={k:render_pkg[k].detach() for k in ('render','depth','opacity')}
             rendered_depth = geometry_depth(self.config,render_pkg['depth'],render_pkg['opacity']).squeeze()
             depth_map = torch.from_numpy(viewpoint.depth).to(device=device, dtype=dtype)
             # print('render_depth.shape:', rendered_depth.shape, 'depth_map.shape:', depth_map.shape)

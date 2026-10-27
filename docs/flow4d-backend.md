@@ -23,7 +23,7 @@ not the recommended reconstruction profile.
 
 The original code and exact compatibility patches are documented in
 [`reference/SOURCE.md`](../src/flow_droid/mapping/reference/SOURCE.md).
-Original frame-normalized GMM is the reference; Fourier is a pending controlled
+Original frame-normalized GMM is the reference; Fourier is an opt-in controlled
 comparison. There is no seconds/300 temporal basis in this profile.
 
 ## Run and inspect
@@ -241,6 +241,46 @@ maps. Expected-depth training needs an extra white-RGB render for correct native
 opacity gradients. Candidate static/dynamic metrics use DROID U, not GT labels.
 Training gains so far do not establish held-out RGB gains; keep these profiles
 experimental. Evidence: `experiments/map-quality-2026-10-27.md`.
+
+## Online quality and resource experiments
+
+`configs/flow_droid/online_*.yaml` are independent backend experiments, not
+accepted tracker configurations. Replay the same video with these profiles
+using the commands above and `--refine-iterations 0`; evaluate unseen inputs
+with `evaluate_reconstruction.py`. Keep initialization1050 and map50 as the
+control. Final refinement is optional and must be reported separately.
+
+- `memory_low`: release the offset mapping graph after backward, remove unused
+  flow viewspace gradient retention/redundant clones, retain compatibility RGB
+  on CPU, disable GPU caches. Model/offset gradients are preserved.
+- `memory`: bounded RGB/flow GPU caching (32MiB each) plus memory practices.
+  Caching trades memory for transfers; it is not necessarily lower peak VRAM.
+- `fourier2`/`fourier3`: replace GMM opacity/rotation with a Fourier gate and
+  SO(3) residual; offsets and explicit birth eligibility remain. `_calibrated`
+  uses bias.4 instead of the historical saturating bias8. Fixed frame/nframes
+  time, no changing origin/horizon. K=3 is larger than reference GMM per point.
+- `sparse`: at most2048 centers, FB/depth visibility checks, source dense flow
+  correction every4 eligible iterations. High-U remains a motion candidate.
+- `birth_scale`, `selective_birth`, `plane`, `rigidity`, `contribution`: separate
+  birth/geometry/neighbor/growth trials; no extra network or renderer package.
+  The contribution score is a center proxy, not FastGS's footprint method.
+- `views`:3 rotating window views +1 history view; refinement limit3 if used.
+  Loss scale is compensated and the same compensation removed from density
+  gradient statistics. Full-window visibility pruning is incompatible.
+- `time_budget`: soft2s/node target with minimum20 steps and guaranteed dynamic
+  work; minimum work may overshoot. Hybrid combinations must also execute a
+  dense dynamic correction before stopping. Initialization is not truncated.
+
+With `profile_work`, `mapping.jsonl` records per-node phase CUDA-event elapsed
+times, render/network/upload counts and component memory. `optimization.jsonl`
+records each selected window/history set. Refinement has its own journal and
+`refinement_work.json`. These fixed-pose pilots do not measure end-to-end FPS,
+tracking backpressure or online map age. Dynamic offset/Adam storage still
+grows with temporal nodes×dynamic points; no long-sequence memory bound is claimed.
+
+Trial evidence: `experiments/online-efficiency-2026-10-27.md`; plan:
+`superpowers/plans/2026-10-27-online-quality-efficiency.md`. Initial view-budget
+and cache-only prototypes are retained separately from corrected trials.
 
 ## Scope of evidence
 

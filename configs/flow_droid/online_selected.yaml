@@ -1,0 +1,9 @@
+# Selected pilot mechanisms; contribution proxy was rejected by validation.
+inherit_from: ./configs/flow_droid/online_views.yaml
+mapping:
+  flow4d:
+    memory_efficient: True
+    image_cache_mb: 0
+    flow_cache_mb: 0
+data:
+  output: ./Outputs/online_selected

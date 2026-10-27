@@ -1,0 +1,7 @@
+inherit_from: ./configs/flow_droid/online_control.yaml
+mapping:
+  flow4d:
+    mapping_seconds: 2.0
+    minimum_mapping_iterations: 20
+data:
+  output: ./Outputs/online_time_budget

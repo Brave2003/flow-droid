@@ -1,0 +1,4 @@
+# Re-run with birth and actual touched-visibility eligibility in the score.
+inherit_from: ./configs/flow_droid/online_contribution.yaml
+data:
+  output: ./Outputs/online_contribution_final

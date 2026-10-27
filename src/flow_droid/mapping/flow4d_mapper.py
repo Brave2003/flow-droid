@@ -47,6 +47,12 @@ class Flow4DMapper:
                         device=self.device)
         camera.update_RT(pose[:3,:3],pose[:3,3])
         self.backend.step(frame,camera,rgb.squeeze(0),depth,uncertainty)
+        if self.backend.options.get('memory_efficient',False):
+            # Backend already owns a CPU RGB archive. Keep compatibility cameras
+            # for trajectory consumers without retaining a second GPU image.
+            camera.original_image=camera.original_image.detach().cpu()
+            if torch.is_tensor(camera.grad_mask):
+                camera.grad_mask=camera.grad_mask.detach().cpu()
         self.cameras[video_idx] = camera
         self.frame_idxs.append(frame)
         self.video_idxs.append(video_idx)

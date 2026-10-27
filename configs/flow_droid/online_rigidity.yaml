@@ -1,0 +1,6 @@
+inherit_from: ./configs/flow_droid/online_control.yaml
+mapping:
+  flow4d:
+    rigidity_weight: 0.05
+data:
+  output: ./Outputs/online_rigidity

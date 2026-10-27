@@ -1,0 +1,7 @@
+inherit_from: ./configs/flow_droid/online_control.yaml
+mapping:
+  flow4d:
+    memory_efficient: True
+    flow_cache_mb: 32
+data:
+  output: ./Outputs/online_memory

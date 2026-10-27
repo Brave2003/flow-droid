@@ -1,0 +1,8 @@
+inherit_from: ./configs/flow_droid/online_control.yaml
+mapping:
+  flow4d:
+    view_limit: 3
+    history_views: 1
+    refine_view_limit: 3
+data:
+  output: ./Outputs/online_views
