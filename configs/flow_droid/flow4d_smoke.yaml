@@ -1,0 +1,11 @@
+# Lifecycle smoke; budgets are intentionally insufficient for quality claims.
+inherit_from: ./configs/flow_droid/flow4d_backend.yaml
+mapping:
+  flow4d:
+    init_iterations: 2
+    iterations: 2
+    refine_iterations: 0
+    flow_iterations: 2
+    flow_scale: 0.5
+    pcd_downsample_init: 256
+    pcd_downsample: 256

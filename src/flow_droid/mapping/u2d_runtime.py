@@ -4,6 +4,27 @@ from pathlib import Path
 
 def validate_config(config):
     mapping = config.get('mapping', {})
+    if mapping.get('backend') == 'flow4d':
+        tracking = config.get('tracking', {})
+        u = tracking.get('uncertainty_params', {})
+        if not mapping.get('enable') or mapping.get('u2d', {}).get('enable', False):
+            raise ValueError('Flow4D shared backend cannot run the mixed u2d mapper')
+        if not u.get('activate') or not u.get('enable_affine_transform'):
+            raise ValueError('Flow4D requires original DROID-W uncertainty/affine')
+        if u.get('source', 'original') != 'original':
+            raise ValueError('frontend uncertainty must remain original')
+        if (tracking.get('frontend', {}).get('enable_loop') or tracking.get('frontend', {}).get('enable_online_ba')
+                or tracking.get('backend', {}).get('final_ba')):
+            raise ValueError('reference comparisons require loop/global BA disabled')
+        if (config.get('gui') or config.get('visualization', {}).get('enable')
+                or config.get('visualization', {}).get('final_refine')):
+            raise ValueError('use mapping.flow4d.refine_iterations and saved reconstruction artifacts')
+        options = mapping.get('flow4d', {})
+        if min(int(options.get('init_iterations',1050)),int(options.get('iterations',50))) < 1:
+            raise ValueError('positive Flow4D budgets required')
+        if not Path(options.get('raft_weights','pretrained/raft-things.pth')).is_file():
+            raise FileNotFoundError('provide Flow4D RAFT weights before starting processes')
+        return
     dynamic = mapping.get('u2d', {})
     if not dynamic.get('enable', False):
         return
@@ -50,7 +71,8 @@ def wait_for_children(children):
 
 
 def validate_output(config, output):
-    if config.get('mapping', {}).get('u2d', {}).get('enable', False):
+    if (config.get('mapping', {}).get('u2d', {}).get('enable', False)
+            or config.get('mapping', {}).get('backend') == 'flow4d'):
         path = Path(output)
         if path.exists() and any(path.iterdir()):
-            raise FileExistsError(f'refusing to overwrite previous u2d run: {path}; choose a new --output')
+            raise FileExistsError(f'refusing to overwrite previous mapping run: {path}; choose a new --output')

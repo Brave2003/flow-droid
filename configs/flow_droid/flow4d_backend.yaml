@@ -1,0 +1,33 @@
+# DROID-W owns localization/U; the original Flow4DGS owns the whole RGB-D map.
+inherit_from: ./configs/Dynamic/Bonn/bonn_balloon.yaml
+setup_seed: 43
+fast_mode: True
+gui: False
+droidvis: False
+data:
+  output: ./Outputs/flow4d_shared
+tracking:
+  frontend:
+    enable_loop: False
+    enable_online_ba: False
+  backend:
+    final_ba: False
+mapping:
+  enable: True
+  backend: flow4d
+  u2d:
+    enable: False
+  flow4d:
+    device: cuda:3
+    raft_weights: ./pretrained/raft-things.pth
+    flow_iterations: 20
+    flow_scale: 1.0
+    init_iterations: 1050
+    iterations: 50
+    # Before/after metrics are always separate; run the reference refinement explicitly.
+    refine_iterations: 1500
+    save_images: True
+    u_threshold: 0.7
+visualization:
+  enable: False
+  final_refine: False

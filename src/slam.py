@@ -110,7 +110,11 @@ class SLAM:
             self.terminate()
 
     def mapping(self, pipe, q_main2vis, q_vis2main):
-        self.mapper = Mapper(self, pipe, q_main2vis, q_vis2main)
+        if self.cfg['mapping'].get('backend') == 'flow4d':
+            from src.flow_droid.mapping.flow4d_mapper import Flow4DMapper
+            self.mapper = Flow4DMapper(self,pipe)
+        else:
+            self.mapper = Mapper(self, pipe, q_main2vis, q_vis2main)
         self.printer.print("Mapping Triggered!", FontColor.MAPPER)
 
         self.all_trigered += 1
@@ -354,7 +358,8 @@ class SLAM:
             self.visualizer.start()
 
 
-        if self.cfg.get('mapping', {}).get('u2d', {}).get('enable', False):
+        if (self.cfg.get('mapping', {}).get('u2d', {}).get('enable', False)
+                or self.cfg.get('mapping', {}).get('backend') == 'flow4d'):
             from src.flow_droid.mapping.u2d_runtime import wait_for_children
             try:
                 wait_for_children(processes)
