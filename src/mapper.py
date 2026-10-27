@@ -139,6 +139,14 @@ class Mapper(object):
         self.q_vis2main = q_vis2main
         self.pause = False
 
+        self.u2d = None
+        u2d_cfg = self.config['mapping'].get('u2d', {})
+        if u2d_cfg.get('enable', False):
+            if self.config['mapping']['full_resolution'] or self.model_params.sh_degree != 0:
+                raise ValueError('u2d requires native-resolution RGB-D and SH degree 0')
+            from src.flow_droid.mapping.u2d_backend import U2DBackend
+            self.u2d = U2DBackend(u2d_cfg, self.device, Path(self.save_dir) / 'u2d')
+
         self.scene_logger = None
         self._visualization_failed = False
         viz_cfg = dict(self.config.get("visualization", {}) or {})
@@ -203,6 +211,8 @@ class Mapper(object):
                 for buffered_info in self.frame_buffer:
                     self._map_frame(buffered_info)
                 self.frame_buffer = []
+                if self.u2d is not None:
+                    self.u2d.save()
                 self.printer.print("Done with Mapping", FontColor.MAPPER)
                 break
 
@@ -236,10 +246,14 @@ class Mapper(object):
 
         viewpoint, invalid = self._get_viewpoint(video_idx, frame_idx)
 
+        # Independent correspondence propagation precedes static insertion.
+        self._prepare_dynamic(video_idx, viewpoint)
+
         if invalid:
             # Only happens when not using metric depth for tracking regularization
             self.printer.print("WARNING: Too few valid pixels from droid depth", FontColor.MAPPER)
             self.is_kf[video_idx] = False
+            self._update_dynamic(video_idx, viewpoint)
             return
 
         # Update the map if depth/pose of any keyframe has been updated
@@ -283,6 +297,7 @@ class Mapper(object):
             depth_filter = viewpoint.depth.detach().clone()
             uncer_pred = uncer_pred.to(self.device)
         depth_filter[uncer_pred > 0.7] = 0.0
+        depth_filter = self._dynamic_static_depth(viewpoint, depth_filter)
         self.gaussians.extend_from_pcd_seq(
             viewpoint, kf_id=video_idx, init=False, depthmap=depth_filter
         )
@@ -330,6 +345,8 @@ class Mapper(object):
                 self.map_opt_online(self.current_window, iters=1)
         torch.cuda.empty_cache()
 
+        self._update_dynamic(video_idx)
+
         if self.config['gui']:
             self._send_to_gui(video_idx)
 
@@ -350,6 +367,69 @@ class Mapper(object):
                 else (value, "frame_index")
             )
         return float(frame_idx), "frame_index"
+
+    def _prepare_dynamic_frame(self, viewpoint, frame_idx):
+        if self.u2d is None:
+            return
+        # Read independent measured depth, never viewpoint.depth (DROID estimate).
+        _, _, measured, _ = self.frame_reader[frame_idx]
+        if measured is None:
+            raise ValueError('u2d dynamic reconstruction requires measured RGB-D')
+        measured = torch.as_tensor(measured, device=self.device).float().detach().clone()
+        if tuple(measured.shape) != tuple(viewpoint.depth.shape):
+            raise ValueError('measured and mapping depth resolutions differ')
+        viewpoint._u2d_raw_depth = measured
+        viewpoint._u2d_frame_id = int(frame_idx)
+
+    def _dynamic_static_depth(self, viewpoint, depth_filter):
+        if self.u2d is None:
+            return depth_filter
+        owned = self.u2d.owned_pixels(viewpoint, viewpoint._u2d_raw_depth,
+                                       viewpoint._u2d_frame_id)
+        result = depth_filter.copy() if isinstance(depth_filter, np.ndarray) else depth_filter.clone()
+        result[owned.cpu().numpy() if isinstance(result, np.ndarray) else owned] = 0
+        return result
+
+    def _update_dynamic(self, video_idx, viewpoint=None):
+        if self.u2d is None:
+            return
+        view = self.cameras[video_idx] if viewpoint is None else viewpoint
+        frame = view._u2d_frame_id
+        timestamp, base = self._sensor_time(frame)
+        # Fourier phase must use a fixed scale, not a changing final frame count.
+        if base != 'seconds':
+            timestamp = frame / float(self.config['mapping']['u2d'].get('fallback_fps', 30.))
+        with self.video.get_lock():
+            uncertainty = self.video.uncertainties[video_idx].detach().clone()
+        result = self.u2d.update(frame, timestamp, view, view._u2d_raw_depth,
+                                  uncertainty, self.gaussians)
+        self.printer.print(f"Dynamic frame {frame}: {result['dynamic_count']} points, "
+                           f"{result['pairs']} pairs, {result['iterations']} steps", FontColor.MAPPER)
+
+    def _prepare_dynamic(self, video_idx, viewpoint=None):
+        if self.u2d is None:
+            return
+        view = self.cameras[video_idx] if viewpoint is None else viewpoint
+        frame = view._u2d_frame_id
+        timestamp, base = self._sensor_time(frame)
+        if base != 'seconds':
+            timestamp = frame/float(self.config['mapping']['u2d'].get('fallback_fps', 30.))
+        with self.video.get_lock():
+            uncertainty = self.video.uncertainties[video_idx].detach().clone()
+        self.u2d.prepare(frame, timestamp, view, view._u2d_raw_depth, uncertainty)
+
+    def render_reconstruction(self, video_idx, mode='joint'):
+        """Backend render selection; native static training never uses joint stats."""
+        if mode not in ('static', 'dynamic', 'joint'):
+            raise ValueError('render mode must be static, dynamic or joint')
+        if mode == 'dynamic' and self.u2d is None:
+            raise ValueError('dynamic reconstruction is not enabled')
+        if mode == 'static' or self.u2d is None:
+            return render(self.cameras[video_idx], self.gaussians, self.pipeline_params, self.background)
+        from src.flow_droid.rendering.u2d_renderer import render_scene
+        view = self.cameras[video_idx]
+        return render_scene(view, self.gaussians, self.u2d.cloud,
+                            view._u2d_frame_id, self.pipeline_params, self.background, mode)
 
     @staticmethod
     def _to_uint8_hwc(image) -> np.ndarray:
@@ -653,6 +733,8 @@ class Mapper(object):
         viewpoint.update_RT(viewpoint.R_gt, viewpoint.T_gt)
         viewpoint.compute_grad_mask(self.config)
 
+        self._prepare_dynamic_frame(viewpoint, frame_idx)
+
         return viewpoint, invalid
 
     def _update_keyframes_from_frontend(self):
@@ -689,6 +771,8 @@ class Mapper(object):
             self.cameras[keyframe_idx].update_RT(
                 w2c_updated[:3, :3], w2c_updated[:3, 3]
             )
+            if self.u2d is not None:
+                self.u2d.revise_camera(frame_idx, self.cameras[keyframe_idx])
             if depth_updated is not None:
                 self.cameras[keyframe_idx].depth = depth_updated.cpu().numpy()
                 self.depth_dict[keyframe_idx] = depth_updated
@@ -959,6 +1043,12 @@ class Mapper(object):
                 mode="bilinear",
                 align_corners=False,
             ).squeeze(0).squeeze(0)
+        if self.u2d is not None:
+            view = self.cameras[kf_idx]
+            owned = self.u2d.owned_pixels(view, view._u2d_raw_depth, view._u2d_frame_id)
+            if tuple(owned.shape) != target_shape:
+                owned = F.interpolate(owned[None, None].float(), target_shape, mode='nearest')[0, 0].bool()
+            mask = mask.masked_fill(owned, 0.)
         return mask
 
     def _add_to_window(
@@ -1078,6 +1168,7 @@ class Mapper(object):
             self.video_idxs.append(video_idx)
 
             viewpoint, invalid = self._get_viewpoint(video_idx, frame_idx)
+            self._prepare_dynamic(video_idx, viewpoint)
             # Dictionary of Camera objects at the frame index
             self.cameras[video_idx] = viewpoint
 
@@ -1109,6 +1200,7 @@ class Mapper(object):
                 depth_filter = viewpoint.depth.detach().clone()
                 uncer_pred = uncer_pred.to(self.device)
             depth_filter[uncer_pred > 0.7] = 0.0
+            depth_filter = self._dynamic_static_depth(viewpoint, depth_filter)
             self.gaussians.extend_from_pcd_seq(
                 viewpoint, kf_id=video_idx, init=True, depthmap=depth_filter
             )
@@ -1134,6 +1226,9 @@ class Mapper(object):
         self.keyframe_optimizers = torch.optim.Adam(opt_params)
 
         self.initialize_map_opt()
+        if self.u2d is not None:
+            for video_idx in range(cur_video_idx + 1):
+                self._update_dynamic(video_idx)
         # Only keep the recent <self.window_size> number of keyframes in the window
         self.current_window = self.current_window[-self.window_size :]
 

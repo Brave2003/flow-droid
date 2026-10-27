@@ -35,6 +35,8 @@ if __name__ == '__main__':
         cfg['max_frames'] = args.max_frames
     if args.output is not None:
         cfg['data']['output'] = args.output
+    from src.flow_droid.mapping.u2d_runtime import validate_config
+    validate_config(cfg)
     setup_seed(cfg['setup_seed'])
     if cfg['fast_mode']:
         # Force the final refine iterations to be 3000 if in fast mode
@@ -42,6 +44,8 @@ if __name__ == '__main__':
 
     output_dir = cfg['data']['output']
     output_dir = output_dir+f"/{cfg['scene']}"
+    from src.flow_droid.mapping.u2d_runtime import validate_output
+    validate_output(cfg, output_dir)
 
     # clean the rerun_stream.rrd
     if os.path.exists(f"{output_dir}/rerun_stream.rrd"):

@@ -1,0 +1,180 @@
+"""Dynamic-only offsets and Fourier appearance; no static prune/reset rules.
+
+Flow4D's per-keyframe displacement idea is retained. Unlike the discarded
+all-scene mapper, static background never receives these motion parameters.
+"""
+import math
+import torch
+from torch import nn
+
+
+def quat_multiply(a, b):
+    aw, ax, ay, az = a.unbind(-1)
+    bw, bx, by, bz = b.unbind(-1)
+    return torch.stack((aw*bw-ax*bx-ay*by-az*bz, aw*bx+ax*bw+ay*bz-az*by,
+                        aw*by-ax*bz+ay*bw+az*bx, aw*bz+ax*by-ay*bx+az*bw), -1)
+
+
+class DynamicCloud(nn.Module):
+    def __init__(self, device='cuda', max_points=50000, fourier_k=4, time_scale=300.):
+        super().__init__()
+        if max_points < 1 or fourier_k < 0 or time_scale <= 0:
+            raise ValueError('invalid dynamic capacity or Fourier time scale')
+        self.device = torch.device(device)
+        self.max_points, self.k, self.time_scale = max_points, fourier_k, time_scale
+        self.register_buffer('reference', torch.empty(0, 3, device=self.device))
+        self.register_buffer('birth', torch.empty(0, dtype=torch.long, device=self.device))
+        self.register_buffer('anchors', torch.empty(0, dtype=torch.long, device=self.device))
+        self.register_buffer('ids', torch.empty(0, dtype=torch.long, device=self.device))
+        self.color = nn.Parameter(torch.empty(0, 3, device=self.device))
+        self.scale = nn.Parameter(torch.empty(0, 3, device=self.device))
+        self.rotation = nn.Parameter(torch.empty(0, 4, device=self.device))
+        self.opacity = nn.Parameter(torch.empty(0, 1, device=self.device))
+        self.fourier_opacity = nn.Parameter(torch.empty(0, 2*fourier_k, device=self.device))
+        self.fourier_rotation = nn.Parameter(torch.empty(0, 2*fourier_k, 3, device=self.device))
+        self.offsets = nn.ParameterDict()
+        self.times = {}
+        self.optimizer = None
+        self.next_id = 0
+
+    def __len__(self):
+        return len(self.reference)
+
+    @classmethod
+    def from_checkpoint(cls, payload, device='cuda'):
+        import copy
+        config = payload.get('model', {})
+        if not config:
+            source = payload.get('config', {})
+            config = {'max_points': source.get('max_points', 50000),
+                      'fourier_k': source.get('fourier_k', 4)}
+        model = cls(device=device, **config)
+        for frame, timestamp in sorted(payload['times'].items()):
+            model.begin_frame(int(frame), timestamp)
+        state = payload['state']
+        if len(state['reference']):
+            model.append(state['reference'], state['color'].sigmoid(), state['scale'].exp(),
+                         frame=min(model.times), anchor=0)
+        model.load_state_dict(state)
+        model.next_id = payload['next_id']
+        if payload.get('optimizer') is not None:
+            model.optimizer.load_state_dict(copy.deepcopy(payload['optimizer']))
+        return model
+
+    def _capture(self):
+        if self.optimizer is None:
+            return {}
+        return {name: self.optimizer.state.get(parameter, {})
+                for name, parameter in self.named_parameters()}
+
+    def _optimizer(self, old):
+        if not len(self):
+            return
+        groups = [{'params': [p], 'lr': .01 if name.startswith('offsets.') else .0025}
+                  for name, p in self.named_parameters() if p.numel()]
+        self.optimizer = torch.optim.Adam(groups)
+        for name, parameter in self.named_parameters():
+            if not parameter.numel():
+                continue
+            for key, value in old.get(name, {}).items():
+                if torch.is_tensor(value) and value.ndim:
+                    expanded = torch.zeros_like(parameter)
+                    expanded[tuple(slice(0, s) for s in value.shape)] = value
+                    self.optimizer.state[parameter][key] = expanded
+                else:
+                    self.optimizer.state[parameter][key] = value.clone() if torch.is_tensor(value) else value
+
+    def begin_frame(self, frame, timestamp):
+        frame = int(frame)
+        if frame in self.times:
+            return
+        if self.times and frame <= max(self.times):
+            raise ValueError('dynamic frames must be chronological')
+        if len(self.times) >= 512:
+            raise RuntimeError('dynamic timestamp budget exhausted (512)')
+        old = self._capture()
+        previous = self.offsets[str(max(self.times))].detach() if self.times else torch.zeros_like(self.reference)
+        self.times[frame] = float(timestamp)
+        self.offsets[str(frame)] = nn.Parameter(previous.clone())
+        self._optimizer(old)
+
+    def append(self, points, colors, scales, *, frame, anchor):
+        count = min(len(points), self.max_points - len(self))
+        if count <= 0:
+            return 0
+        if frame not in self.times:
+            raise ValueError('begin_frame must precede birth')
+        old = self._capture()
+        points, colors, scales = [value[:count].detach().to(self.device).float()
+                                  for value in (points, colors, scales)]
+        if not torch.isfinite(points).all() or not torch.isfinite(scales).all() or (scales <= 0).any():
+            raise ValueError('birth geometry must be finite with positive scales')
+        self.reference = torch.cat((self.reference, points))
+        for name, value in [('birth', frame), ('anchors', anchor)]:
+            setattr(self, name, torch.cat((getattr(self, name),
+                    torch.full((count,), int(value), device=self.device, dtype=torch.long))))
+        self.ids = torch.cat((self.ids, torch.arange(self.next_id, self.next_id+count, device=self.device)))
+        self.next_id += count
+        rotation = torch.zeros(count, 4, device=self.device)
+        rotation[:, 0] = 1
+        values = {'color': torch.logit(colors.clamp(.001, .999)),
+                  'scale': scales.log(), 'rotation': rotation,
+                  'opacity': torch.full((count, 1), math.log(9), device=self.device),
+                  'fourier_opacity': torch.zeros(count, 2*self.k, device=self.device),
+                  'fourier_rotation': torch.zeros(count, 2*self.k, 3, device=self.device)}
+        for name, value in values.items():
+            setattr(self, name, nn.Parameter(torch.cat((getattr(self, name).detach(), value))))
+        for key in list(self.offsets):
+            self.offsets[key] = nn.Parameter(torch.cat((self.offsets[key].detach(), torch.zeros(count, 3, device=self.device))))
+        self._optimizer(old)
+        return count
+
+    def state(self, frame, *, detach_offsets=False):
+        key = max((key for key in self.times if key <= frame), default=min(self.times))
+        offset = self.offsets[str(key)]
+        if detach_offsets:
+            offset = offset.detach()
+        phase = torch.arange(1, self.k+1, device=self.device) * (2*math.pi * (self.times[key]-min(self.times.values()))/self.time_scale)
+        basis = torch.cat((phase.cos(), phase.sin()))
+        op_delta = (self.fourier_opacity*basis).sum(-1, keepdim=True)
+        vector = (self.fourier_rotation*basis[None, :, None]).sum(1)
+        angle = vector.norm(dim=-1, keepdim=True)
+        delta_q = torch.cat(((angle*.5).cos(), .5*torch.sinc(angle/(2*math.pi))*vector), -1)
+        rotation = quat_multiply(torch.nn.functional.normalize(self.rotation, dim=-1), delta_q)
+        return {'xyz': self.reference + offset, 'color': self.color.sigmoid(),
+                'scale': self.scale.exp().clamp(1e-5, 1.), 'rotation': rotation,
+                'opacity': (self.opacity+op_delta).sigmoid()*(self.birth[:, None] <= frame)}
+
+    @torch.no_grad()
+    def revise_camera(self, frame, old_tcw, new_tcw, observed):
+        """Correct this node's measured world positions, without double gauge shifts.
+
+        Reference changes are compensated in every offset column first. Other
+        observed nodes keep their world positions until their own camera is
+        revised. A common camera gauge update therefore applies exactly once.
+        """
+        from scipy.spatial.transform import Rotation
+        if str(frame) not in self.offsets:
+            return
+        delta = torch.linalg.inv(new_tcw.to(self.device)) @ old_tcw.to(self.device)
+        r, t = delta[:3, :3], delta[:3, 3]
+        mask = self.anchors == frame
+        if bool(mask.any()):
+            old_reference = self.reference[mask].clone()
+            self.reference[mask] = old_reference @ r.T + t
+            shift = old_reference-self.reference[mask]
+            for offset in self.offsets.values():
+                offset[mask] += shift
+            xyzw = Rotation.from_matrix(r.cpu().numpy()).as_quat()
+            q = torch.tensor(xyzw[[3, 0, 1, 2]], device=self.device, dtype=self.rotation.dtype)
+            self.rotation[mask] = quat_multiply(q.expand_as(self.rotation[mask]), self.rotation[mask])
+        supported = torch.zeros(len(self), device=self.device, dtype=torch.bool)
+        supported[:len(observed)] = observed
+        offset = self.offsets[str(frame)]
+        xyz = self.reference[supported]+offset[supported]
+        offset[supported] = xyz @ r.T+t-self.reference[supported]
+        if self.optimizer is not None:
+            for p, rows in ((self.rotation, mask), (offset, supported)):
+                for key in ('exp_avg', 'exp_avg_sq'):
+                    if key in self.optimizer.state.get(p, {}):
+                        self.optimizer.state[p][key][rows] = 0

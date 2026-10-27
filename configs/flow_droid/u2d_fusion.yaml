@@ -1,0 +1,34 @@
+# Native DROID-W tracking/static reconstruction + uncertain-region Flow4D motion.
+inherit_from: ./configs/Dynamic/Bonn/bonn_balloon.yaml
+setup_seed: 43
+fast_mode: True
+gui: False
+droidvis: False
+data:
+  output: ./Outputs/flow_droid_u2d
+tracking:
+  frontend:
+    enable_loop: False
+    enable_online_ba: False
+  backend:
+    final_ba: False
+mapping:
+  enable: True
+  full_resolution: False
+  u2d:
+    enable: True
+    raft_weights: ./pretrained/raft-things.pth
+    flow_scale: 0.5
+    flow_iterations: 12
+    u_threshold: 0.7
+    iterations: 20
+    # Flow4D units: 2*flow/[W,H]. Correspondences remain in pixel units.
+    flow_weight: 3.0
+    max_points: 50000
+    max_birth: 2000
+    birth_stride: 4
+    fourier_k: 4
+    fallback_fps: 30.0
+visualization:
+  enable: False
+  final_refine: False

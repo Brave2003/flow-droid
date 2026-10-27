@@ -354,8 +354,16 @@ class SLAM:
             self.visualizer.start()
 
 
-        for p in processes:
-            p.join()
+        if self.cfg.get('mapping', {}).get('u2d', {}).get('enable', False):
+            from src.flow_droid.mapping.u2d_runtime import wait_for_children
+            try:
+                wait_for_children(processes)
+            except BaseException:
+                self.printer.terminate()
+                raise
+        else:
+            for p in processes:
+                p.join()
         
         # detect if the visualizer is still running
         if self.cfg['droidvis'] and self.visualizer.is_alive():

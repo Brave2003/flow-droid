@@ -1,0 +1,8 @@
+# Smoke only: deliberately small dynamic budget, not a quality comparison.
+inherit_from: ./configs/flow_droid/u2d_fusion.yaml
+mapping:
+  u2d:
+    iterations: 2
+    flow_iterations: 2
+    max_points: 12000
+    max_birth: 1000

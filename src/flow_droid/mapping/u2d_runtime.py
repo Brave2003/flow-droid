@@ -1,0 +1,56 @@
+"""Preflight and child-failure handling for the opt-in fused backend."""
+from pathlib import Path
+
+
+def validate_config(config):
+    mapping = config.get('mapping', {})
+    dynamic = mapping.get('u2d', {})
+    if not dynamic.get('enable', False):
+        return
+    tracking = config.get('tracking', {})
+    uncertainty = tracking.get('uncertainty_params', {})
+    if not mapping.get('enable') or mapping.get('dynamic', {}).get('enable', False):
+        raise ValueError('u2d requires only the original mapper, not the old core mapper')
+    if uncertainty.get('source', 'original') != 'original' or uncertainty.get('ba_prior', {}).get('mode', 'shadow') != 'shadow':
+        raise ValueError('u2d cannot replace or feed back into original DROID uncertainty')
+    if not uncertainty.get('activate') or not uncertainty.get('enable_affine_transform'):
+        raise ValueError('original uncertainty and affine must remain enabled')
+    frontend = tracking.get('frontend', {})
+    if frontend.get('enable_loop') or frontend.get('enable_online_ba') or tracking.get('backend', {}).get('final_ba'):
+        raise ValueError('u2d comparisons require loop/global BA disabled')
+    if mapping.get('full_resolution') or mapping.get('Training', {}).get('spherical_harmonics'):
+        raise ValueError('u2d first version requires native resolution and SH degree zero')
+    if float(dynamic.get('u_threshold', .7)) != .7:
+        raise ValueError('u2d candidate threshold must match native static birth threshold 0.7')
+    if int(dynamic.get('iterations', 20)) <= 0 or float(dynamic.get('fallback_fps', 30)) <= 0:
+        raise ValueError('positive iteration/fallback fps budget required')
+    if not Path(dynamic.get('raft_weights', 'pretrained/raft-things.pth')).is_file():
+        raise FileNotFoundError('provide mapping.u2d.raft_weights before starting SLAM processes')
+
+
+def wait_for_children(children):
+    """An exited mapper must not leave a sibling blocked on pipe.recv/barrier."""
+    try:
+        while True:
+            failures = [(child.pid, child.exitcode) for child in children
+                        if child.exitcode is not None and child.exitcode != 0]
+            if failures:
+                raise RuntimeError(f'SLAM child failure: {failures}')
+            alive = [child for child in children if child.is_alive()]
+            if not alive:
+                return
+            alive[0].join(timeout=.1)
+    except BaseException:
+        for child in children:
+            if child.is_alive():
+                child.terminate()
+        for child in children:
+            child.join(timeout=5)
+        raise
+
+
+def validate_output(config, output):
+    if config.get('mapping', {}).get('u2d', {}).get('enable', False):
+        path = Path(output)
+        if path.exists() and any(path.iterdir()):
+            raise FileExistsError(f'refusing to overwrite previous u2d run: {path}; choose a new --output')

@@ -1,0 +1,4 @@
+inherit_from: ./configs/flow_droid/u2d_smoke.yaml
+mapping:
+  u2d:
+    enable: False
