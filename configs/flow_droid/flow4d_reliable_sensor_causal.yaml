@@ -1,0 +1,5 @@
+inherit_from: ./configs/flow_droid/flow4d_sensor_causal.yaml
+tracking:
+  sensor_depth_filter: edges
+data:
+  output: ./Outputs/flow4d_reliable_sensor_causal

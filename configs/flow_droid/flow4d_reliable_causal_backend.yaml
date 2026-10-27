@@ -1,0 +1,7 @@
+# Experimental causal poses + reliable sensor prior + original Flow4D mapping.
+inherit_from: ./configs/flow_droid/flow4d_reliable_sensor_causal.yaml
+mapping:
+  enable: True
+  backend: flow4d
+data:
+  output: ./Outputs/flow4d_reliable_causal_backend

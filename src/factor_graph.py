@@ -234,7 +234,8 @@ class FactorGraph:
     @torch.amp.autocast('cuda',enabled=True)
     @torch.no_grad()
     def update(self, t0=None, t1=None, itrs=2, use_inactive=False,
-               EP=1e-7, motion_only=False, enable_update_uncer=True, enable_udba=True, visualization_stage=False):
+               EP=1e-7, motion_only=False, enable_update_uncer=True, enable_udba=True, visualization_stage=False,
+               upsample=True):
         """ run update operator on factor graph """
 
         # motion features
@@ -279,7 +280,8 @@ class FactorGraph:
                 enable_udba=enable_udba, 
                 visualization_stage=visualization_stage)
         
-            self.video.upsample(torch.unique(self.ii), upmask)
+            if upsample:
+                self.video.upsample(torch.unique(self.ii), upmask)
 
         self.age += 1
 

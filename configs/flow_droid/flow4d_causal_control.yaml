@@ -1,0 +1,6 @@
+# Same learned-prior keyframes; also estimate causal non-keyframe poses.
+inherit_from: ./configs/flow_droid/flow4d_tracking_control.yaml
+tracking:
+  causal_tracking: True
+data:
+  output: ./Outputs/flow4d_causal_control

@@ -10,6 +10,7 @@ from src.utils.datasets import RGB_NoPose
 from src.utils.eval_traj import kf_traj_eval, full_traj_eval
 from src.utils.sys_timer import timer
 import os
+import time
 from torch.utils.tensorboard import SummaryWriter
 
 class Tracker:
@@ -37,11 +38,21 @@ class Tracker:
         self.printer:Printer = slam.printer
 
         self.prev_kf_counter = 0
+        self.causal_filler = slam.traj_filler if self.cfg['tracking'].get('causal_tracking',False) else None
+        self.pose_journal = None
 
         # write the config to the event writer
         self.event_writer.add_text("config", str(self.cfg))
 
     def run(self, stream:BaseDataset):
+        if self.causal_filler is None:
+            return self._run(stream)
+        from src.flow_droid.observability.trajectory import CausalPoseJournal
+        with CausalPoseJournal(self.output,self.cfg) as journal:
+            self.pose_journal = journal
+            return self._run(stream)
+
+    def _run(self, stream:BaseDataset):
         '''
         Trigger the tracking process.
         1. check whether there is enough motion between the current frame and last keyframe by motion_filter
@@ -58,6 +69,9 @@ class Tracker:
         intrinsic = stream.get_intrinsic()
         # for (timestamp, image, _, _) in tqdm(stream):
         for i in range(len(stream)):        # iterate through the stream
+            step_started, mapping_wait = time.perf_counter(),0.
+            if self.pose_journal is not None:
+                self.pose_journal.begin_frame(i)
             timestamp, image, sensor_depth, _ = stream[i]
             with torch.no_grad():
                 starting_count = self.video.counter.value
@@ -115,7 +129,9 @@ class Tracker:
                         self.pipe.send({"is_keyframe":True, "video_idx":curr_kf_idx,
                                         "timestamp":timestamp, "just_initialized": True, 
                                         "end":False})
+                        wait_started = time.perf_counter()
                         self.pipe.recv()
+                        mapping_wait += time.perf_counter()-wait_started
                 else:
                     if self.enable_online_ba and curr_kf_idx >= prev_ba_idx + self.ba_freq:
                         with timer.section("Online BA"):
@@ -134,9 +150,25 @@ class Tracker:
                         self.pipe.send({"is_keyframe":True, "video_idx":curr_kf_idx,
                                         "timestamp":timestamp, "just_initialized": False, 
                                         "end":False})
+                        wait_started = time.perf_counter()
                         self.pipe.recv()
+                        mapping_wait += time.perf_counter()-wait_started
 
             prev_kf_idx = curr_kf_idx
+            if self.pose_journal is not None:
+                references,pose,status = [],None,'warmup'
+                if self.frontend.is_initialized:
+                    if int(self.video.timestamp[curr_kf_idx]) == timestamp:
+                        pose,status = self.video.get_pose(curr_kf_idx,self.device),'tracked_keyframe'
+                    else:
+                        pose,references = self.causal_filler.estimate_causal(
+                            timestamp,image,intrinsic,self.motion_filter.current_features)
+                        status = 'tracked_local'
+                    pose = pose.detach().cpu().numpy()
+                self.pose_journal.record(timestamp,status,pose,references,
+                    time.perf_counter()-step_started-mapping_wait,
+                    mapping_wait_seconds=mapping_wait,keyframe_count=self.video.counter.value,
+                    last_depth_prior=getattr(self.motion_filter,'last_prior_stats',None))
             self.printer.update_pbar()
 
         self.pipe.send({"is_keyframe":True, "video_idx":None,

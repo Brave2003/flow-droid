@@ -1,0 +1,5 @@
+inherit_from: ./configs/flow_droid/flow4d_sensor_tracking.yaml
+tracking:
+  causal_tracking: True
+data:
+  output: ./Outputs/flow4d_sensor_causal

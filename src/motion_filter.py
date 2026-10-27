@@ -67,6 +67,8 @@ class MotionFilter:
 
         # extract features
         gmap = self.__feature_encoder(inputs)       # [1, 128, 45, 80]
+        if self.cfg['tracking'].get('causal_tracking',False):
+            self.current_features = gmap.detach()
 
         force_to_add_keyframe = False
 
@@ -123,6 +125,12 @@ class MotionFilter:
         if self.cfg['tracking'].get('depth_prior', 'learned') == 'sensor':
             from src.flow_droid.tracking.depth_prior import sensor_depth_prior
             depth = sensor_depth_prior(sensor_depth,image.shape[-2:],self.device)
+            before = int((depth>0).sum())
+            if self.cfg['tracking'].get('sensor_depth_filter','none') == 'edges':
+                from src.flow_droid.tracking.depth_prior import reliable_depth_prior
+                depth = reliable_depth_prior(depth)
+            self.last_prior_stats = {'frame_id':int(tstamp),'valid_input_pixels':before,
+                                     'valid_prior_pixels':int((depth>0).sum())}
             if self.cfg.get('mono_prior',{}).get('save_depth',False) or self.cfg.get('mapping',{}).get('enable',False):
                 from pathlib import Path
                 from src.utils.mono_priors.metric_depth_estimators import _save_depth_map

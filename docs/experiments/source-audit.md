@@ -35,3 +35,19 @@ undistortion with nearest sampling and zero borders before existing resize/crop.
 This corrects the old reader's RGB-only rectification for this RGB-D experiment;
 the same rectified depth is consumed by its frontend and Flow4D backend.
 First exploratory unrectified sensor runs are superseded for acceptance.
+
+## Causal pose / reliable depth experiment — 2026-10-27
+
+`tracking.causal_tracking` adds per-input pose estimation through the existing
+filler and MotionFilter features, not a second frontend. It uses two past
+keyframes, a temporary slot, motion-only BA and original source uncertainty.
+Valid measured source depth is used in sensor mode with estimated fallback;
+all source/scratch state is restored. `FactorGraph.update(upsample=True)` gains
+an optional postprocessing flag; causal solves set it false to prevent source
+depth writeback. Default/keyframe/offline solver and uncertainty behavior stay
+unchanged. Global BA/loop remain disabled and map reads original keyframes only.
+
+`sensor_depth_filter: edges` gates frontend prior support by local hole/depth
+spread only; backend RGB-D and original motion mask remain unchanged. Journals
+and provenance live in observability, solver helpers in tracking, evaluation in
+evaluation. Failed single-reference/PnP variants are not live production modes.

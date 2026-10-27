@@ -6,6 +6,17 @@ def validate_config(config):
     mapping = config.get('mapping', {})
     tracking = config.get('tracking', {})
     depth_prior = tracking.get('depth_prior', 'learned')
+    depth_filter = tracking.get('sensor_depth_filter','none')
+    if depth_filter not in ('none','edges') or (depth_filter != 'none' and depth_prior != 'sensor'):
+        raise ValueError('sensor_depth_filter must be none, or edges with sensor input')
+    if tracking.get('causal_tracking',False):
+        if mapping.get('enable') and mapping.get('backend') != 'flow4d':
+            raise ValueError('causal tracking supports tracker-only or shared Flow4D mapping')
+        if tracking.get('uncertainty_params',{}).get('enable_bidirectional_uncer',False):
+            raise ValueError('causal tracking currently uses source-view uncertainty only')
+        if (tracking.get('frontend',{}).get('enable_loop') or tracking.get('frontend',{}).get('enable_online_ba')
+                or tracking.get('backend',{}).get('final_ba')):
+            raise ValueError('causal comparisons require loop/global BA disabled')
     if depth_prior not in ('learned','sensor'):
         raise ValueError('tracking.depth_prior must be learned or sensor')
     if depth_prior == 'sensor':
@@ -82,7 +93,8 @@ def wait_for_children(children):
 def validate_output(config, output):
     if (config.get('mapping', {}).get('u2d', {}).get('enable', False)
             or config.get('mapping', {}).get('backend') == 'flow4d'
-            or config.get('tracking', {}).get('depth_prior') == 'sensor'):
+            or config.get('tracking', {}).get('depth_prior') == 'sensor'
+            or config.get('tracking', {}).get('causal_tracking',False)):
         path = Path(output)
         if path.exists() and any(path.iterdir()):
             raise FileExistsError(f'refusing to overwrite previous mapping run: {path}; choose a new --output')

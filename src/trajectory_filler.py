@@ -39,7 +39,7 @@ class PoseTrajectoryFiller:
         """ features for correlation volume """
         return self.fnet(image)
 
-    def __fill(self, timestamps, images, depths, intrinsics, dino_features):
+    def __fill(self, timestamps, images, depths, intrinsics, dino_features, *, causal=False, fmap=None):
         """ fill operator """
         tt = torch.tensor(timestamps, device=self.device)
         images = torch.stack(images, dim=0)
@@ -58,8 +58,14 @@ class PoseTrajectoryFiller:
         Ps = SE3(self.video.poses[:N])
 
         # found the location of current timestamp in keyframe queue
-        t0 = torch.tensor([ts[ts<=t].shape[0] - 1 for t in timestamps])
-        t1 = torch.where(t0 < N-1, t0+1, t0)
+        if causal:
+            from src.flow_droid.tracking.causal_pose import past_references
+            first,second = past_references(ts,min(timestamps))
+            t0 = torch.full((M,),first,device=self.device,dtype=torch.long)
+            t1 = torch.full((M,),second,device=self.device,dtype=torch.long)
+        else:
+            t0 = torch.tensor([ts[ts<=t].shape[0] - 1 for t in timestamps])
+            t1 = torch.where(t0 < N-1, t0+1, t0)
 
         # time interval between nearby keyframes
         dt = ts[t1] - ts[t0] + 1e-3
@@ -70,8 +76,9 @@ class PoseTrajectoryFiller:
         Gs = SE3.exp(w) * Ps[t0]
 
         # extract features (no need for context features)
-        inputs = inputs.sub_(self.MEAN).div_(self.STDV)
-        fmap = self.__feature_encoder(inputs)
+        if fmap is None:
+            inputs = inputs.sub_(self.MEAN).div_(self.STDV)
+            fmap = self.__feature_encoder(inputs)
 
         # temporally put the non-keyframe at the end of keyframe queue
         self.video.counter.value += M
@@ -80,21 +87,43 @@ class PoseTrajectoryFiller:
         if self.uncertainty_aware:
             # interpolate the uncertainty mask
             w0 = ((ts[t1] - tt) / dt).view(-1, 1, 1)
+            if causal:
+                w0 = w0.clamp(0,1)
             w1 = (1 - ((ts[t1] - tt) / dt)).view(-1, 1, 1)
             self.video.uncertainties[N:N+M] = w0 * self.video.uncertainties[t0] + w1 * self.video.uncertainties[t1]
 
-        graph = FactorGraph(self.video, self.update)
+        graph = FactorGraph(self.video, self.update, device=self.device)
         # build edge between current frame and nearby keyframes for optimization
         graph.add_factors(t0.cuda(), torch.arange(N, N+M).cuda())
         graph.add_factors(t1.cuda(), torch.arange(N, N+M).cuda())
 
         for _ in range(12):
-            graph.update(N, N+M, motion_only=True, enable_update_uncer=False, enable_udba=True)
+            graph.update(N, N+M, motion_only=True, enable_update_uncer=False, enable_udba=True,
+                         upsample=not causal)
 
         Gs = SE3(self.video.poses[N:N+M].clone())
         self.video.counter.value -= M
 
         return [Gs]
+
+    @torch.no_grad()
+    def estimate_causal(self, frame, image, intrinsics, feature):
+        """Estimate one current pose from past keyframes; restore scratch state."""
+        from src.flow_droid.tracking.causal_pose import past_references,temporary_video_slot
+        count = self.video.counter.value
+        first,second = past_references(self.video.timestamp[:count],frame)
+        references = [int(self.video.timestamp[index]) for index in (first,second)]
+        sources = (first,second) if self.cfg['tracking'].get('depth_prior') == 'sensor' else ()
+        with temporary_video_slot(self.video,source_indices=sources):
+            if sources:
+                measured = self.video.mono_disps[list(sources)]
+                estimated = self.video.disps[list(sources)]
+                valid = torch.isfinite(measured)&(measured>0)
+                self.video.disps[list(sources)] = torch.where(valid,measured,estimated)
+            estimate = self.__fill([frame],[image],None,[intrinsics],None,
+                                   causal=True,fmap=feature[None])
+            c2w = estimate[0].inv().matrix()[0].clone()
+        return c2w,references
 
     @torch.no_grad()
     def __call__(self, image_stream:BaseDataset):

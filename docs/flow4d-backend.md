@@ -91,8 +91,8 @@ poses alone does not fix birth membership or establish single-variable gains.
 
 New full Flow4D runs automatically save `<run>/<scene>/paired_evaluation.json`.
 This groups before/after reconstruction with final-keyframe and offline-filled
-full-trajectory ATE/RPE. It explicitly leaves causal-online ATE unavailable:
-the current run format does not retain that trajectory. Scale is fixed at one;
+full-trajectory ATE/RPE. Default runs leave causal-online ATE unavailable;
+the opt-in causal path below records it independently. Scale is fixed at one;
 the inherited `traj/metrics_*.txt` uses a different protocol and is not the
 comparison result. JSON includes per-frame ATE and actual RPE frame pairs.
 
@@ -148,6 +148,58 @@ directory name, but contains measured depth in this mode when saving is requeste
 it using `tracking.depth_prior` from the saved config. Missing sensor pixels
 are not filled with predictions. See the depth-prior experiment report for
 matched results and unsuccessful alternatives.
+
+## Causal per-frame tracking and depth reliability
+
+These are experimental options; the default profile is unchanged.
+
+1. Original MotionFilter computes features and selects sparse keyframes.
+2. Original frontend local BA updates retained keyframes and uncertainty.
+3. With `tracking.causal_tracking: true`, a retained current keyframe uses its
+   current pose. Other frames reuse the existing features and filler solver
+   against the two latest past keyframes, with constant-velocity initialization.
+   No future keyframe, GT or map feedback is available to this solve.
+4. The current frame occupies a temporary video slot. Sensor mode uses valid
+   measured source disparities, falling back to optimized disparities at holes.
+   Source disparities, temporary arrays and counter are restored afterward.
+   Motion-only solves skip reference-depth upsampling/writeback; the original
+   keyframe BA and default offline filler retain their old behavior.
+5. Only original keyframes are sent to Flow4D mapping. Causal non-keyframes
+   are logged, not inserted as additional map/temporal nodes.
+
+`tracking.sensor_depth_filter: edges` excludes frontend prior measurements
+whose 3x3 neighborhood contains a hole or has depth spread above
+`max(0.03 m, 0.03 * depth)`. It retains original values on smooth surfaces;
+it does not smooth/fill sensor depth, gate RGB reconstruction, alter backend
+depth observations or replace the original 2D motion uncertainty.
+
+```bash
+# Learned-depth causal control:
+python run.py --config configs/flow_droid/flow4d_causal_control.yaml \
+  --seed 43 --max-frames 140 --output Outputs/new_causal_control
+# Sensor depth + reliability, tracker-only:
+python run.py --config configs/flow_droid/flow4d_reliable_sensor_causal.yaml \
+  --seed 43 --max-frames 140 --output Outputs/new_reliable_causal
+# Same candidate with original shared Flow4D mapping/refinement:
+python run.py --config configs/flow_droid/flow4d_reliable_causal_backend.yaml \
+  --seed 43 --max-frames 140 --output Outputs/new_reliable_map
+```
+
+Every input gets one `causal_trajectory.jsonl` record: frame ID, status, C2W,
+past reference IDs, tracker time, mapping wait, keyframe count and the most
+recent depth-prior support statistics (with that prior's own frame ID).
+Warmup poses are null. `causal_metadata.json` contains effective config, source
+hashes, base commit, device visibility, completion/failure/interruption status,
+counts, mean/P95 step time and Torch peak memory. It is separate from the
+offline-filled trajectory. Paired evaluation reports causal coverage and the
+offline trajectory on the same causal frame IDs, with no scale fit.
+
+Offline filling is still executed for diagnosis; current runs therefore contain
+both online local tracking and the old offline computation. No speed gain is
+claimed. Full439 seed43 has 83 warmup records and 356 causal poses. Reliable
+sensor improves ATE/RPE against raw sensor, but still regresses RPE against
+the learned-depth causal control. It is not accepted as the new default.
+See `docs/experiments/causal-depth-2026-10-27.md` for the matched evidence.
 
 ## Scope of evidence
 

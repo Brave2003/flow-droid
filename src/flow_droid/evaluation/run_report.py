@@ -73,10 +73,31 @@ def evaluate_droid_run(run_dir, ground_truth=None, start_frame=0, end_frame=None
         ids, poses = load_registered_tum(full_path, index_column=True)
         full, full_reason = measure(ids, poses)
         sources['offline_filled'] = source_record(full_path)
-    if not video_path.is_file() and not full_path.is_file():
+    causal_path = root/'causal_trajectory.jsonl'
+    causal, coverage, causal_offline = None, None, None
+    causal_reason = 'no retained causal per-frame trajectory in this run format'
+    if causal_path.is_file():
+        rows = [json.loads(line) for line in causal_path.read_text().splitlines()]
+        ids = frame_ids([row['frame_id'] for row in rows])
+        selected_rows = [row for row in rows if row['frame_id'] >= start_frame
+                         and (end_frame is None or row['frame_id'] < end_frame)]
+        valid = [row for row in selected_rows if row['status'].startswith('tracked_')]
+        counts = {status:sum(row['status']==status for row in selected_rows)
+                  for status in ('warmup','failed','tracked_local','tracked_keyframe')}
+        coverage = {**counts,'tracked':len(valid),'total_records':len(selected_rows)}
+        eligible = len(selected_rows)-counts['warmup']
+        coverage['failure_rate_after_warmup'] = counts['failed']/eligible if eligible else None
+        coverage['tracked_fraction_total'] = len(valid)/len(selected_rows) if selected_rows else None
+        causal, causal_reason = measure([row['frame_id'] for row in valid],[row['c2w'] for row in valid])
+        sources['causal_online'] = source_record(causal_path)
+        if valid and full_path.is_file():
+            full_ids, full_poses = load_registered_tum(full_path,index_column=True)
+            keep = np.isin(full_ids,[row['frame_id'] for row in valid])
+            causal_offline, _ = measure(full_ids[keep],full_poses[keep])
+    if not video_path.is_file() and not full_path.is_file() and not causal_path.is_file():
         raise FileNotFoundError('no video.npz or traj/est_poses_full.txt in run directory')
-    return {'sources': sources, 'causal_online': None,
-            'causal_online_unavailable_reason': 'no retained causal per-frame trajectory in this run format',
+    return {'sources': sources, 'causal_online': causal,'causal_coverage':coverage,
+            'offline_on_causal_frames':causal_offline,'causal_online_unavailable_reason':causal_reason,
             'final_keyframes': keyframes, 'final_keyframes_unavailable_reason': keyframe_reason,
             'offline_filled': full, 'offline_filled_unavailable_reason': full_reason}
 

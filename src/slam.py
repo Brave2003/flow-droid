@@ -252,7 +252,8 @@ class SLAM:
                 )
             full_traj_eval(traj_est, self.stream, self.printer, self.logger, f"{self.save_dir}/traj", "full_traj")
 
-        if self.cfg.get('mapping', {}).get('backend') == 'flow4d':
+        if (self.cfg.get('mapping', {}).get('backend') == 'flow4d'
+                or self.cfg.get('tracking', {}).get('causal_tracking',False)):
             import json
             from pathlib import Path
             from src.flow_droid.evaluation.run_report import evaluate_droid_run, reconstruction_reports
@@ -368,7 +369,8 @@ class SLAM:
 
 
         if (self.cfg.get('mapping', {}).get('u2d', {}).get('enable', False)
-                or self.cfg.get('mapping', {}).get('backend') == 'flow4d'):
+                or self.cfg.get('mapping', {}).get('backend') == 'flow4d'
+                or self.cfg.get('tracking', {}).get('causal_tracking',False)):
             from src.flow_droid.mapping.u2d_runtime import wait_for_children
             try:
                 wait_for_children(processes)
