@@ -271,6 +271,14 @@ control. Final refinement is optional and must be reported separately.
   work; minimum work may overshoot. Hybrid combinations must also execute a
   dense dynamic correction before stopping. Initialization is not truncated.
 
+The pilot's selected combination is `online_selected_budget.yaml`: normalized
+view rotation + low-memory mode,90 map steps/node, no final refinement.
+`online_selected.yaml` is the50-step fast variant, with lower training-view
+quality. `online_selected_fourier*.yaml` are separate frequency-basis trials.
+The center-contribution proxy, sampled plane/rigidity and soft time truncation
+are not included after validation. No selected profile has full live real-time
+or multi-sequence acceptance; keep the original profile as the default.
+
 With `profile_work`, `mapping.jsonl` records per-node phase CUDA-event elapsed
 times, render/network/upload counts and component memory. `optimization.jsonl`
 records each selected window/history set. Refinement has its own journal and

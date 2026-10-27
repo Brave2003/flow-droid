@@ -1,0 +1,6 @@
+inherit_from: ./configs/flow_droid/online_selected_fourier.yaml
+mapping:
+  flow4d:
+    iterations: 90
+data:
+  output: ./Outputs/online_selected_fourier_budget

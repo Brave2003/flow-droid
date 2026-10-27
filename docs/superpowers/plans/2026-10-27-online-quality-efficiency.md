@@ -75,10 +75,11 @@ Files: efficiency helpers/reference mapping hooks/configs/tests.
 
 ### Task 6: Independent trials and final review
 
-- [ ] Run all flags independently at common fixed poses/U/RGB-D, seeded births, matched online budgets. Compare before/final refinement and disjoint held-out inputs. Fork opacity-family comparisons from initialization, not by relabelling a trained GMM map.
-- [ ] Report PSNR/SSIM, raw/expected depth and opacity coverage, actual camera ATE/RPE, render/flow counts, wall/CUDA times, per-component resident/peak memory and external GPU contention.
-- [ ] Select promising variants for same-wall-budget trials; do not stack failed variants or claim real-time from tracker-only FPS.
-- [ ] One fresh read-only review, regression suite/activation, source audit/report, updated workspace lock/bundle. Longer/multiple-seed real-time acceptance remains explicitly pending unless actually executed.
+- [x] All28 pilot processes/evaluations complete. Independent fixed-pose/U/RGB-D comparisons, plus repeat/prototype-correction/combination controls. Basis families start from fresh initialization. All pilots compare before refinement (refine0); previous final-refinement evidence is separate, not rerun or claimed here.
+- [x] Report PSNR/SSIM, both depth conventions/coverage, actual camera ATE/RPE, render/flow/transfer counts, timings and resident/peak memory; record shared-GPU contention.
+- [x] Spend saved view budget on90 steps versus control50; observed map time remains below control. This is not exact wall-clock stopping. Reject contribution/plane/rigidity/time truncation; keep Fourier optional after quality loss. No end-to-end real-time claim.
+- [x] Fresh read-only review and regressions;125 tests and activation pass. Source audit/report complete. Workspace source lock/bundle updated after evidence commit.
+- [ ] Longer/multiple-seed live real-time and independent surface/dynamic-object acceptance remain pending. Fast balloon intermediate-frame mismatch is retained in qualitative evidence.
 
 ## Execution ledger
 
@@ -86,3 +87,4 @@ Files: efficiency helpers/reference mapping hooks/configs/tests.
 - Ruling: original efficient model includes silent temporal-row mismatch fallbacks; port strict contracts instead. Existing source already uses dynamic-only offsets and CPU RGB/flow, so measure only additional savings.
 - First12 arms completed; extra calibration/memory/repeat/view-correction controls and candidates run separately. Do not reinterpret early source hashes as final-code execution.
 - Ruling: sparse flow reduces flow render count about76% but not total observed time. View scheduling halves RGB-D render count and is the leading candidate; combine only neutral/beneficial resource/growth options. Test90 iterations with reduced view cost against the original50 at observed wall budget. Fourier remains experimental if it loses quality.
+- Final selection: normalized views + low-memory mode,90 map iterations/node. Contribution center proxy rejected after birth/touched eligibility correction; selected profiles omit it. Fourier90 remains lower validation RGB and worse expected depth than GMM90. Default reference remains unchanged.
