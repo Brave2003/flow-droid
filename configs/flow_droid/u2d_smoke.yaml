@@ -2,6 +2,7 @@
 inherit_from: ./configs/flow_droid/u2d_fusion.yaml
 mapping:
   u2d:
+    init_iterations: 2
     iterations: 2
     flow_iterations: 2
     max_points: 12000

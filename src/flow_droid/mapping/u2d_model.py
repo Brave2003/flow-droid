@@ -26,6 +26,8 @@ class DynamicCloud(nn.Module):
         self.register_buffer('birth', torch.empty(0, dtype=torch.long, device=self.device))
         self.register_buffer('anchors', torch.empty(0, dtype=torch.long, device=self.device))
         self.register_buffer('ids', torch.empty(0, dtype=torch.long, device=self.device))
+        for name in ('grad_sum', 'grad_count', 'max_radii'):
+            self.register_buffer(name, torch.empty(0, device=self.device))
         self.color = nn.Parameter(torch.empty(0, 3, device=self.device))
         self.scale = nn.Parameter(torch.empty(0, 3, device=self.device))
         self.rotation = nn.Parameter(torch.empty(0, 4, device=self.device))
@@ -36,6 +38,7 @@ class DynamicCloud(nn.Module):
         self.times = {}
         self.optimizer = None
         self.next_id = 0
+        self.flow4d_rates = False
 
     def __len__(self):
         return len(self.reference)
@@ -49,6 +52,7 @@ class DynamicCloud(nn.Module):
             config = {'max_points': source.get('max_points', 50000),
                       'fourier_k': source.get('fourier_k', 4)}
         model = cls(device=device, **config)
+        model.flow4d_rates = payload.get('flow4d_rates', False)
         for frame, timestamp in sorted(payload['times'].items()):
             model.begin_frame(int(frame), timestamp)
         state = payload['state']
@@ -70,9 +74,13 @@ class DynamicCloud(nn.Module):
     def _optimizer(self, old):
         if not len(self):
             return
-        groups = [{'params': [p], 'lr': .01 if name.startswith('offsets.') else .0025}
+        rates = {'color': .0025, 'scale': .005, 'rotation': .001,
+                 'opacity': .05, 'fourier_opacity': .001, 'fourier_rotation': .001}
+        groups = [{'params': [p], 'name': name,
+                   'lr': ((.0008 if name.startswith('offsets.') else rates[name])
+                          if self.flow4d_rates else (.01 if name.startswith('offsets.') else .0025))}
                   for name, p in self.named_parameters() if p.numel()]
-        self.optimizer = torch.optim.Adam(groups)
+        self.optimizer = torch.optim.Adam(groups, eps=1e-15 if self.flow4d_rates else 1e-8)
         for name, parameter in self.named_parameters():
             if not parameter.numel():
                 continue
@@ -115,6 +123,8 @@ class DynamicCloud(nn.Module):
                     torch.full((count,), int(value), device=self.device, dtype=torch.long))))
         self.ids = torch.cat((self.ids, torch.arange(self.next_id, self.next_id+count, device=self.device)))
         self.next_id += count
+        for name in ('grad_sum', 'grad_count', 'max_radii'):
+            setattr(self, name, torch.cat((getattr(self, name), torch.zeros(count, device=self.device))))
         rotation = torch.zeros(count, 4, device=self.device)
         rotation[:, 0] = 1
         values = {'color': torch.logit(colors.clamp(.001, .999)),
@@ -128,6 +138,88 @@ class DynamicCloud(nn.Module):
             self.offsets[key] = nn.Parameter(torch.cat((self.offsets[key].detach(), torch.zeros(count, 3, device=self.device))))
         self._optimizer(old)
         return count
+
+    @torch.no_grad()
+    def accumulate(self, package, static_count):
+        screen = package.get('viewspace_points')
+        if screen is None or screen.grad is None:
+            return
+        radii = package['radii'][static_count:]
+        visible = radii > 0
+        self.max_radii[visible] = torch.maximum(self.max_radii[visible], radii[visible].float())
+        self.grad_sum[visible] += screen.grad[static_count:][visible, :2].norm(dim=-1)
+        self.grad_count[visible] += 1
+
+    @torch.no_grad()
+    def densify_and_prune(self, threshold, min_opacity, extent, max_screen_size, *, generator):
+        """Flow4D clone/split rules; preserve every time column and Adam row.
+
+        No visibility-count pruning or opacity reset: reference offset mode
+        explicitly exempts dynamic Gaussians from nonvisible opacity reset.
+        Returns new-row -> old-row mapping for observation support bookkeeping.
+        """
+        old = self._capture()
+        gradient = self.grad_sum/self.grad_count.clamp_min(1)
+        scales = self.scale.exp()
+        prune = self.opacity.sigmoid()[:, 0] < min(.4, min_opacity)
+        eligible = (gradient >= threshold) & ~prune
+        small = scales.max(-1).values <= .01*extent
+        clone = torch.where(eligible & small)[0]
+        split = torch.where(eligible & ~small)[0]
+        # Both cloning and a two-way split add one net row per selected parent.
+        budget = max(0, self.max_points-int((~prune).sum()))
+        clone = clone[:budget]
+        split = split[:max(0, budget-len(clone))]
+        keep = ~prune
+        keep[split] = False
+        kept = torch.where(keep)[0]
+        children = torch.cat((clone, split.repeat(2)))
+        rows = torch.cat((kept, children))
+        split_child = torch.zeros(len(rows), dtype=torch.bool, device=self.device)
+        split_child[len(kept)+len(clone):] = True
+        new_scale = self.scale[rows].clone()
+        new_scale[split_child] -= math.log(1.6)
+        # Reference ordering matters: large high-gradient parents may split
+        # into valid children. Prune the resulting geometry, not the parents.
+        radii = self.max_radii[rows].clone()
+        radii[len(kept):] = 0
+        size_prune = torch.zeros(len(rows), dtype=torch.bool, device=self.device)
+        if max_screen_size:
+            size_prune = (radii > max_screen_size) | (new_scale.exp().max(-1).values > .1*extent)
+        kept_count = int((~size_prune[:len(kept)]).sum())
+        rows, split_child, new_scale = rows[~size_prune], split_child[~size_prune], new_scale[~size_prune]
+        for name in ('reference', 'birth', 'anchors', 'ids'):
+            setattr(self, name, getattr(self, name)[rows].clone())
+        child_count = len(rows)-kept_count
+        self.ids[kept_count:] = torch.arange(self.next_id, self.next_id+child_count, device=self.device)
+        self.next_id += child_count
+        for name, parameter in list(self.named_parameters()):
+            value = nn.Parameter(parameter.detach()[rows].clone())
+            if name.startswith('offsets.'):
+                self.offsets[name.split('.')[1]] = value
+            else:
+                setattr(self, name, value)
+        self.scale.copy_(new_scale)
+        if bool(split_child.any()):
+            # Rotate sampled local offsets into the reference Gaussian frame.
+            noise = torch.randn(int(split_child.sum()), 3, generator=generator).to(self.device)*scales[rows[split_child]]
+            q = torch.nn.functional.normalize(self.rotation[split_child], dim=-1)
+            noise = noise+2*torch.cross(q[:, 1:], torch.cross(q[:, 1:], noise, dim=-1)+q[:, :1]*noise, dim=-1)
+            self.reference[split_child] += noise
+        selected_old = {}
+        for name, state in old.items():
+            selected_old[name] = {}
+            for key, value in state.items():
+                if torch.is_tensor(value) and value.ndim:
+                    value = value[rows].clone()
+                    value[kept_count:] = 0
+                selected_old[name][key] = value
+        self.optimizer = None
+        self._optimizer(selected_old)
+        for name in ('grad_sum', 'grad_count', 'max_radii'):
+            setattr(self, name, torch.zeros(len(rows), device=self.device))
+        return rows, {'cloned': len(clone), 'split': len(split),
+                      'pruned': int(prune.sum())+int(size_prune.sum())}
 
     def state(self, frame, *, detach_offsets=False):
         key = max((key for key in self.times if key <= frame), default=min(self.times))

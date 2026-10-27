@@ -401,6 +401,7 @@ class Mapper(object):
             timestamp = frame / float(self.config['mapping']['u2d'].get('fallback_fps', 30.))
         with self.video.get_lock():
             uncertainty = self.video.uncertainties[video_idx].detach().clone()
+        self.u2d.refresh_exposures(self.cameras.values())
         result = self.u2d.update(frame, timestamp, view, view._u2d_raw_depth,
                                   uncertainty, self.gaussians)
         self.printer.print(f"Dynamic frame {frame}: {result['dynamic_count']} points, "

@@ -21,7 +21,22 @@ mapping:
     flow_scale: 0.5
     flow_iterations: 12
     u_threshold: 0.7
-    iterations: 20
+    # Flow4D Bonn budgets; native DROID static optimization is additional.
+    init_iterations: 1050
+    iterations: 50
+    window_size: 8
+    alpha: 0.9
+    mask_weight: 0.01
+    gaussian_update_every: 150
+    gaussian_update_offset: 50
+    init_gaussian_update: 100
+    init_min_opacity: 0.005
+    init_gaussian_extent: 30.0
+    min_opacity: 0.4
+    gaussian_extent: 1.0
+    size_threshold: 20.0
+    densify_grad_threshold: 0.0002
+    save_images: True
     # Flow4D units: 2*flow/[W,H]. Correspondences remain in pixel units.
     flow_weight: 3.0
     max_points: 50000

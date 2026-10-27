@@ -37,7 +37,8 @@ def rasterize(camera, state, background, features=None):
         rotations=state['rotation'].contiguous(), cov3D_precomp=None,
         theta=camera.cam_rot_delta.detach(), rho=camera.cam_trans_delta.detach())
     return {'render': rgb, 'depth': depth, 'opacity': opacity, 'radii': radii,
-            'n_touched': touched}
+            'n_touched': touched, 'viewspace_points': screen,
+            'visibility_filter': radii > 0}
 
 
 def render_scene(camera, static, dynamic, frame, pipe, background, mode='joint'):
@@ -54,16 +55,16 @@ def render_scene(camera, static, dynamic, frame, pipe, background, mode='joint')
 
 
 def render_motion(source_camera, target_camera, dynamic, source, target, background,
-                  *, source_depth=None, target_depth=None, train_frame=None):
+                  *, source_depth=None, target_depth=None, train_frame=None,
+                  static=None, flow4d=False):
     """Rasterize per-Gaussian projected displacement, as in Flow4D render_flow.
 
     Signed precomputed features avoid SH color clamping. Normalize by alpha;
     the observation validity mask, not rendered alpha, selects supervision.
     Only dynamic surfaces are rendered; measured-depth checks remove occlusion.
     """
-    train_frame = max(dynamic.times) if train_frame is None else train_frame
-    first = dynamic.state(source, detach_offsets=source != train_frame)
-    second = dynamic.state(target, detach_offsets=target != train_frame)
+    first = dynamic.state(source, detach_offsets=train_frame is not None and source != train_frame)
+    second = dynamic.state(target, detach_offsets=train_frame is not None and target != train_frame)
     uv1, z1 = project(first['xyz'], source_camera)
     uv2, z2 = project(second['xyz'], target_camera)
     valid = ((dynamic.birth <= min(source, target)) & (z1 > 0) & (z2 > 0))
@@ -81,6 +82,21 @@ def render_motion(source_camera, target_camera, dynamic, source, target, backgro
     state['scale'] = first['scale'].detach()
     state['rotation'] = first['rotation'].detach()
     features = torch.cat((uv2-uv1, torch.ones_like(z1[:, None])), -1)
+    if flow4d:
+        # Flow4D renders NDC displacement, raw alpha-composited, with static
+        # surfaces present for occlusion. Appearance cannot evade flow loss.
+        features = features*features.new_tensor([2./source_camera.image_width,
+                                                2./source_camera.image_height, 1.])
+        if static is not None:
+            fixed = static_state(static)
+            a, _ = project(fixed['xyz'], source_camera)
+            b, _ = project(fixed['xyz'], target_camera)
+            fixed_features = torch.cat((b-a, torch.zeros_like(a[:, :1])), -1)
+            fixed_features *= fixed_features.new_tensor([2./source_camera.image_width,
+                                                        2./source_camera.image_height, 1.])
+            features = torch.cat((fixed_features, features))
+            state = {name: torch.cat((fixed[name], state[name])) for name in fixed}
     result = rasterize(source_camera, state, torch.zeros_like(background), features)
-    result['flow'] = result['render'][:2] / result['opacity'].clamp_min(1e-6)
+    result['flow'] = (result['render'][:2] if flow4d else
+                      result['render'][:2] / result['opacity'].clamp_min(1e-6))
     return result
