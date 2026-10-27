@@ -52,13 +52,12 @@ depth-prior weight, shorter keyframe interval and scale-only predicted-depth
 calibration did not pass both metrics. The unsuccessful scale-only prototype
 was archived with its run and removed from live code.
 
-Next diagnostic priority: separate causal per-frame pose estimation from sparse
-mapping keyframes, rather than force every tracked frame into the map. Current
-trajectory filling is offline and cannot substitute for causal acceptance.
-Then test sensor-depth confidence (depth discontinuities, occlusion, multi-view
-agreement) within original uncertainty-aware local BA; do not introduce map
-feedback or replace DROID's uncertainty model. Accept only when both ATE/RPE
-meet the matched baseline and reconstruction is not degraded.
+Causal per-frame estimation and local edge/hole reliability are now implemented
+and evaluated in `2026-10-27-causal-tracking.md`. Sparse map keyframes remain
+unchanged; causal and offline trajectories are independently recorded. Next is
+cross-view depth/visibility consistency within original uncertainty-aware local
+BA. Do not introduce map feedback or replace DROID's uncertainty model. Accept
+only when both ATE/RPE meet the matched baseline and reconstruction is stable.
 
 ## Task 2: Exposure consistency (item 1)
 
