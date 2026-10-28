@@ -26,8 +26,9 @@ def main():
     parser.add_argument('--consistent-exposure',action='store_true')
     parser.add_argument('--isotropic-weight',type=float)
     parser.add_argument('--geometry-depth',choices=['accumulated','expected'])
+    parser.add_argument('--view-limit',type=int,help='Training views per refinement step; zero keeps source limit10')
     args=parser.parse_args()
-    if args.iterations<1 or (args.output.exists() and any(args.output.iterdir())):
+    if args.iterations<1 or (args.view_limit is not None and args.view_limit<0) or (args.output.exists() and any(args.output.iterdir())):
         parser.error('positive budget and fresh output required')
     setup_seed(args.seed)
     cfg=config.load_config(str(args.source_run/'cfg.yaml'));cfg['save_gt_poses']=False
@@ -39,6 +40,8 @@ def main():
         options['isotropic_weight']=args.isotropic_weight
     if args.geometry_depth is not None:
         options['geometry_depth']=args.geometry_depth
+    if args.view_limit is not None:
+        options['refine_view_limit']=args.view_limit
     started=time.perf_counter()
     backend=load_map(args.checkpoint,args.output/'flow4d',args.device,trainable=True,overrides=options)
     backend.save('fork_start.pt')
