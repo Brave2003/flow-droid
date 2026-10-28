@@ -1,0 +1,8 @@
+# Single-factor online auxiliary DSSIM; compare before refinement.
+inherit_from: ./configs/flow_droid/delayed_observations.yaml
+mapping:
+  flow4d:
+    online_dssim_weight: 0.05
+    refine_iterations: 0
+data:
+  output: ./Outputs/delayed_ssim005
