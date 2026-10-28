@@ -39,6 +39,15 @@ def temporal_weights(frame, keyframes):
     return previous,index,float(weight)
 
 
+def depth_coverage(depth, opacity):
+    valid = torch.isfinite(depth)&(depth>.01)
+    count = int(valid.sum())
+    if not count:
+        return 0,None,None
+    covered = opacity[valid]
+    return count,float(covered.mean()),float((covered>=.5).float().mean())
+
+
 @torch.no_grad()
 def evaluate_heldout(backend, reader, pose_ids, poses, output, *, save_images=False, frame_ids=None,
                      pose_provenance='offline-filled DROID poses'):
@@ -81,15 +90,19 @@ def evaluate_heldout(backend, reader, pose_ids, poses, output, *, save_images=Fa
             valid = torch.isfinite(depth)&(depth>.01)
             mask = (rgb>0)&valid[None]
             expected = package['depth'][0]/package['opacity'][0].clamp_min(1e-6)
+            valid_count,mean_opacity,opacity_fraction = depth_coverage(depth,package['opacity'][0])
             records.append({'frame_id':frame,'left_node':nodes[left],'right_node':nodes[right],
-                            'time_weight':weight,'psnr_raw':masked_psnr(raw,rgb,mask),
+                            'time_weight':weight,'valid_depth_pixels':valid_count,
+                            'mean_opacity_valid_depth':mean_opacity,'opacity_ge_0_5_fraction_valid_depth':opacity_fraction,
+                            'psnr_raw':masked_psnr(raw,rgb,mask),
                             'psnr_observed':masked_psnr(image,rgb,mask),
                             'psnr_observed_full':masked_psnr(image,rgb),'ssim_observed':float(ssim(image,rgb)),
                             'depth_l1_raw':float((package['depth'][0][valid]-depth[valid]).abs().mean()) if bool(valid.any()) else None,
                             'depth_l1_expected':float((expected[valid]-depth[valid]).abs().mean()) if bool(valid.any()) else None})
             if save_images:
                 Image.fromarray((image.permute(1,2,0).cpu().numpy()*255).astype(np.uint8)).save(output/f'{frame:06d}_observed.png')
-    keys = ['psnr_raw','psnr_observed','psnr_observed_full','ssim_observed','depth_l1_raw','depth_l1_expected']
+    keys = ['psnr_raw','psnr_observed','psnr_observed_full','ssim_observed','depth_l1_raw','depth_l1_expected',
+            'mean_opacity_valid_depth','opacity_ge_0_5_fraction_valid_depth']
     mean = {}
     for key in keys:
         values = [record[key] for record in records if record[key] is not None]

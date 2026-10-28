@@ -1,0 +1,15 @@
+inherit_from: ./configs/flow_droid/delayed_observations.yaml
+mapping:
+  flow4d:
+    device: cuda:1
+    observation_stride: 3
+    init_iterations: 1050
+    iterations: 50
+    refine_iterations: 0
+    isotropic_weight: 10
+    online_dssim_weight: 0
+    surface_birth: False
+    view_limit: 0
+    history_views: 2
+data:
+  output: ./Outputs/nonkeyframe_full_window

@@ -7,6 +7,7 @@ import time
 import random
 import torch
 import numpy as np
+import matplotlib.pyplot as plt
 import torch.nn.functional as F
 from tqdm import tqdm
 from scipy import ndimage as ndi
@@ -115,6 +116,9 @@ class ReferenceMapping:
 
         motion_start = {}
         rgb_start = {}
+        output_dir = os.path.join(self.config["Results"]["save_dir"], "mapping")
+        if self.save_results:
+            os.makedirs(output_dir, exist_ok=True)
         first_uid = self.viewpoint_stack[0].uid
 
 
@@ -254,7 +258,6 @@ class ReferenceMapping:
                         render_mask=True,
                     )
 
-                    opacity_np_dygs = render_pkg_dygs["render"][0, :, :].detach().cpu().squeeze(0).numpy()
                     mask_loss = F.binary_cross_entropy(render_pkg_dygs["render"][0:1, :, :],
                                                        (~viewpoint.motion_mask.unsqueeze(0)).type(torch.float32))
 
@@ -270,10 +273,6 @@ class ReferenceMapping:
 
                 if i==0 and self.save_results:
                     rgb_start[cam_idx] = image.detach().cpu()
-
-                # Setup output directory
-                output_dir = os.path.join(self.config["Results"]["save_dir"], "mapping")
-                os.makedirs(output_dir, exist_ok=True)
 
                 if iters-1 == i and self.save_results and iters>1:
                     #---------- Save RGB ----------
@@ -310,7 +309,7 @@ class ReferenceMapping:
                     axes[2].axis("off")
 
                     if use_mask_loss:
-
+                        opacity_np_dygs = render_pkg_dygs["render"][0, :, :].detach().cpu().squeeze(0).numpy()
                         axes[3].imshow(opacity_np_dygs, cmap='viridis', vmin=0, vmax=1, origin='upper')
                         axes[3].set_title("Rendered Dynamic Mask")
                         axes[3].axis("off")
@@ -818,7 +817,6 @@ class ReferenceMapping:
                         render_mask=True,
                     )
 
-                    opacity_np_dygs = render_pkg_dygs["render"][0, :, :].detach().cpu().squeeze(0).numpy()
                     mask_loss = F.binary_cross_entropy(render_pkg_dygs["render"][0:1, :, :],
                                                        (~viewpoint_cam.motion_mask.unsqueeze(0)).type(torch.float32),
                                                        weight=viewpoint_cam.motion_mask.unsqueeze(0).type(torch.float32)+1e-6)

@@ -24,7 +24,8 @@ from .u2d_flow import FlowEstimator
 from .u2d_geometry import project, unproject, tcw, sample
 from .photometric import ExposureOptimizer, observed_image, masked_psnr
 from .efficiency import TensorLRU, WorkStats, sparse_projection_loss, ContributionFilter
-from .map_geometry import SparseGeometry, redundant_pixels, pixel_scales
+from .map_geometry import (SparseGeometry, redundant_pixels, pixel_scales,
+                           surface_birth_parameters, validate_surface_thickness)
 
 
 def static_motion_mask(uncertainty, shape, threshold=.7):
@@ -75,6 +76,10 @@ class FlowCamera(SimpleNamespace):
 class Flow4DBackend(ReferenceMapping):
     def __init__(self, options, device, output, *, nframes, flow_estimator=None):
         self.options = dict(options)
+        self.surface_birth = bool(options.get('surface_birth',False))
+        self.surface_thickness_ratio = validate_surface_thickness(options.get('surface_thickness_ratio',.25))
+        if self.surface_birth and options.get('birth_pixel_scale',False):
+            raise ValueError('surface_birth and birth_pixel_scale require separate ablations')
         self.persistent_exposure = bool(options.get('persistent_exposure',False))
         self.refine_exposure = bool(options.get('refine_exposure',False))
         self.refinement_completed = False
@@ -230,6 +235,7 @@ class Flow4DBackend(ReferenceMapping):
         return previous
 
     def _insert(self, camera, first):
+        self._last_birth_geometry = dict(static_candidates=0,oriented=0,fallback_static=0,dynamic_unchanged=0)
         depth = camera.depth.copy()
         new_mask = None
         if not first and len(self.gaussians.get_xyz):
@@ -270,6 +276,16 @@ class Flow4DBackend(ReferenceMapping):
         inside = ((z>0)&(uv[:,0]>=0)&(uv[:,0]<camera.image_width)&(uv[:,1]>=0)&(uv[:,1]<camera.image_height))
         dynamic = torch.zeros(len(xyz),dtype=torch.bool,device=self.device)
         dynamic[inside] = ~camera.motion_mask[uv[inside,1],uv[inside,0]] if first else values[5][inside]
+        if self.surface_birth:
+            values = list(values)
+            values[2],values[3],applied = surface_birth_parameters(
+                xyz,values[2],values[3],dynamic,camera,thickness_ratio=self.surface_thickness_ratio)
+            static_count,oriented = int((~dynamic).sum()),int(applied.sum())
+            self._last_birth_geometry = dict(static_candidates=static_count,oriented=oriented,
+                                             fallback_static=static_count-oriented,
+                                             dynamic_unchanged=int(dynamic.sum()))
+            if self.work_stats:
+                self.work_stats.counts['surface_birth_points'] += oriented
         self.gaussians.extend_from_pcd(*values[:5],camera.uid,False,dynamic)
         return len(xyz)
 
@@ -329,6 +345,8 @@ class Flow4DBackend(ReferenceMapping):
                           window_frames=self.current_window,depth_source='measured_rgbd',
                           seconds=time.perf_counter()-started,
                           last_objective=getattr(self,'last_loss',None))
+            if self.surface_birth:
+                result['birth_geometry'] = self._last_birth_geometry
             if self.work_stats:
                 result['work']=self.work_stats.finish()
                 result['memory']=self.memory_report()

@@ -1,4 +1,4 @@
-"""Fixed final-DROID-trajectory reconstruction; never uses dataset GT poses.
+"""Stored-archive pose replay for reconstruction; never uses dataset GT poses.
 
 Run from DROID-W with the same flow-droid environment as run.py. This is an
 offline map-quality experiment, not an online localization measurement.
@@ -17,9 +17,21 @@ import yaml
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
 
+def replay_frame_ids(video, reader):
+    from src.flow_droid.evaluation.trajectory import frame_ids
+    ids=frame_ids(video['timestamps'])
+    if not len(ids):
+        raise ValueError('stored archive must contain at least one frame')
+    if (len(ids)>1 and not np.all(ids[1:]>ids[:-1])) or (ids>=len(reader)).any():
+        raise ValueError('stored frame IDs must be strictly increasing and within the dataset')
+    if len(video['poses'])!=len(ids) or len(video['uncertainties'])!=len(ids):
+        raise ValueError('stored frame IDs, poses and uncertainties must have equal lengths')
+    return ids
+
+
 def replay_observations(video, reader):
-    for index,value in enumerate(video['timestamps']):
-        frame=int(value)
+    for index,frame in enumerate(replay_frame_ids(video, reader)):
+        frame=int(frame)
         _,rgb,depth,_=reader[frame]
         c2w=torch.from_numpy(np.asarray(video['poses'][index]).copy()).float()
         uncertainty=torch.from_numpy(np.asarray(video['uncertainties'][index]).copy()).float()
@@ -36,6 +48,7 @@ def replay_frame_limit(video_path, explicit):
 
 
 def main():
+    script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     from src import config
     from src.utils.common import setup_seed
     from src.utils.datasets import get_dataset
@@ -53,11 +66,18 @@ def main():
     parser.add_argument('--refine-iterations',type=int,default=0)
     parser.add_argument('--time-horizon-frames',type=int,
                         help='Default: source run max_frames, otherwise complete dataset')
+    parser.add_argument('--pose-provenance',default='unknown',
+                        help='Source of the stored archive poses (default: unknown)')
     args=parser.parse_args()
+    if not args.pose_provenance.strip():
+        parser.error('pose provenance must not be empty')
     cfg=config.load_config(args.config)
     if cfg['mapping'].get('backend')!='flow4d':
         parser.error('select the Flow4D shared-map profile')
     options=cfg['mapping']['flow4d']
+    if options.get('observation_stride',0)!=0:
+        parser.error('offline replay cannot add live observations: set observation_stride to 0 '
+                     'and provide a prepared archive, or use the live path')
     options['refine_iterations']=args.refine_iterations
     if args.device:
         options['device']=args.device
@@ -75,6 +95,8 @@ def main():
     device=torch.device(options.get('device',cfg['device']))
     reader=get_dataset(cfg,device=device,rectify_depth=options.get('rectify_depth'))
     video=np.load(args.video)
+    replay_frame_ids(video,reader)
+    replayed_frame_ids=[]
     started=time.perf_counter()
     backend=Flow4DBackend(options,device,output/'flow4d',nframes=len(reader))
     projection=projection_for_dataset(reader).to(device)
@@ -85,6 +107,7 @@ def main():
                       reader.H_out,reader.W_out,device=device)
         camera.update_RT(w2c[:3,:3],w2c[:3,3])
         backend.step(frame,camera,rgb,depth,u)
+        replayed_frame_ids.append(frame)
     with torch.cuda.device(device):
         backend.save('before_refine.pt')
         backend.save()
@@ -93,16 +116,19 @@ def main():
             backend.color_refinement(dynamic_network='offset')
             backend.save()
             backend.evaluate('after_refine',ground_truth=reader.poses)
-    manifest={'mode':'offline final-DROID-pose replay; not causal online localization',
+    manifest={'mode':'offline stored-archive pose replay; not causal online localization',
+              'pose_provenance':args.pose_provenance,'replayed_frame_ids':replayed_frame_ids,
               'output':str(output.resolve()),'config_argument':args.config,
               'video':str(Path(args.video).resolve()),
               'video_sha256':hashlib.sha256(Path(args.video).read_bytes()).hexdigest(),
-              'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              'script_sha256':script_sha256,
               'seed':args.seed,'nodes':len(backend.viewpoints),
               'time_horizon_frames':backend.gaussians.nframes,
               'seconds':time.perf_counter()-started,
               'peak_torch_cuda_bytes':torch.cuda.max_memory_allocated(device),
-              'ground_truth_poses_used':False,'ground_truth_usage':'evaluation only',
+              'dataset_ground_truth_poses_used_for_mapping':False,
+              'archive_ground_truth_poses_used':None,
+              'ground_truth_usage':'dataset poses used for evaluation only; archive pose origin unknown',
               'tracking_claim':'input trajectory inherited; replay cannot demonstrate tracking improvement',
               'map_depth_source':'measured_rgbd'}
     manifest['depth_rectification']=bool(reader.rectify_depth_for_sensor)

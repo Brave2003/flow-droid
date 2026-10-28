@@ -6,6 +6,23 @@ import numpy as np
 import torch
 
 
+class CoverageEvaluationTests(unittest.TestCase):
+    def test_coverage_excludes_invalid_depth_and_uses_valid_pixel_denominator(self):
+        from src.flow_droid.evaluation.reconstruction import depth_coverage
+        depth = torch.tensor([[1., 2., 0., float('nan')], [.01, float('inf'), 3., 4.]])
+        opacity = torch.tensor([[0., .5, 1., 1.], [1., 1., .75, .25]])
+        count, mean, fraction = depth_coverage(depth, opacity)
+        self.assertEqual(count, 4)
+        self.assertAlmostEqual(mean, .375)
+        self.assertAlmostEqual(fraction, .5)
+
+    def test_coverage_with_no_valid_depth_is_explicitly_missing(self):
+        from src.flow_droid.evaluation.reconstruction import depth_coverage
+        depth = torch.tensor([[0., .01, float('nan'), float('inf')]])
+        opacity = torch.tensor([[.1, .2, .3, .4]])
+        self.assertEqual(depth_coverage(depth, opacity), (0, None, None))
+
+
 class TemporalEvaluationTests(unittest.TestCase):
     def test_common_validation_frames_reject_training_overlap_and_missing_poses(self):
         from src.flow_droid.evaluation.reconstruction import validation_frames

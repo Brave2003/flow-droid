@@ -1,0 +1,10 @@
+# Pending A/B/C experiment. Code authored only; no runtime acceptance yet.
+inherit_from: ./configs/flow_droid/delayed_observations.yaml
+mapping:
+  flow4d:
+    surface_birth: false
+    isotropic_weight: 10.0
+    online_dssim_weight: 0.0
+    refine_iterations: 0
+data:
+  output: ./Outputs/surface_reference

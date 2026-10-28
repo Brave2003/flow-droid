@@ -80,6 +80,7 @@ def predict_metric_depth(
     cfg: Dict,
     device: str,
     save_depth: bool = True,
+    *, input_fx=None,
 ) -> torch.Tensor:
     """
     Predict metric depth using the given model.
@@ -97,7 +98,7 @@ def predict_metric_depth(
     """
     depth_model = cfg["mono_prior"]["depth"]
     if "metric3d_vit" in depth_model:
-        output = _predict_metric3d_depth(model, input_tensor, cfg, device)
+        output = _predict_metric3d_depth(model, input_tensor, cfg, device, input_fx=input_fx)
     elif "dpt2" in depth_model:
         # dpt2 model takes np.uint8 as the dtype of input
         input_numpy = (255.0 * input.squeeze().permute(1, 2, 0).cpu().numpy()).astype(
@@ -116,8 +117,14 @@ def predict_metric_depth(
 
 
 def _predict_metric3d_depth(
-    model: torch.nn.Module, input_tensor: torch.Tensor, cfg: Dict, device: str
+    model: torch.nn.Module, input_tensor: torch.Tensor, cfg: Dict, device: str, *, input_fx=None
 ) -> torch.Tensor:
+    try:
+        focal = float(input_fx)
+    except (TypeError, ValueError, OverflowError):
+        raise ValueError('Metric3D input_fx must be a finite positive scalar') from None
+    if not np.isfinite(focal) or focal <= 0:
+        raise ValueError('Metric3D input_fx must be a finite positive scalar')
     # Refer from: https://github.com/YvanYin/Metric3D/blob/34afafe58d9543f13c01b65222255dab53333838/hubconf.py#L181
     image_size = (616, 1064)
     h, w = input_tensor.shape[-2:]
@@ -151,7 +158,7 @@ def _predict_metric3d_depth(
         pred_depth[None, None, :, :], (h, w), mode="bicubic"
     ).squeeze()
 
-    canonical_to_real_scale = cfg["cam"]["fx"] / 1000.0
+    canonical_to_real_scale = focal * scale / 1000.0
     pred_depth = pred_depth * canonical_to_real_scale
     return torch.clamp(pred_depth, 0, 300)
 

@@ -111,6 +111,13 @@ truncation is not ported. Original saturation-prone opacity bias8 and a separate
 calibrated bias.4 trial are both retained as explicit options. No model-family
 or Fourier-capacity relabelling is allowed when loading a trained checkpoint.
 
+Code-only follow-up (2026-10-28, unverified): `mapping.py` gates the mapping
+mask NumPy export on its debug consumer, removes the unused refinement export
+and creates the debug directory once per mapping call. Tensor losses and render
+calls remain. Surface-oriented static birth is an opt-in adapter in
+`../map_geometry.py`/`../flow4d_backend.py`; source dynamic initialization remains
+unchanged. See the budgeted-reconstruction plan for pending A/B/C acceptance.
+
 Original file SHA-256:
 
 - `gaussian_splatting/utils/general_utils.py`: `9384805e142147bb6f20b03334e06698d673c19dc8284b08b4bcdf27ec2a0542`

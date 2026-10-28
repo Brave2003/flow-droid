@@ -18,6 +18,7 @@ class MotionMaskTests(unittest.TestCase):
     def test_fixed_replay_uses_droid_poses_and_measured_depth(self):
         from scripts.replay_flow4d import replay_observations
         class Reader:
+            def __len__(self): return 6
             def __getitem__(self,frame):
                 return frame,torch.ones(1,3,2,2),torch.ones(2,2)*2,torch.eye(4)*99
         c2w=np.eye(4,dtype=np.float32)[None]
@@ -30,6 +31,111 @@ class MotionMaskTests(unittest.TestCase):
         self.assertEqual(float(depth.mean()),2.)
         self.assertAlmostEqual(float(w2c[0,3]),-.3,places=6)
         self.assertAlmostEqual(float(u.mean()),.9,places=6)
+
+    def test_replay_rejects_live_observation_stride_before_gpu_setup(self):
+        import os
+        import subprocess
+        import sys
+        from pathlib import Path
+        import yaml
+        with tempfile.TemporaryDirectory() as directory:
+            cfg = Path(directory, 'cfg.yaml')
+            cfg.write_text(yaml.safe_dump({'mapping': {'backend': 'flow4d',
+                'flow4d': {'observation_stride': 4}}}))
+            env = dict(os.environ, CUDA_VISIBLE_DEVICES='')
+            result = subprocess.run([sys.executable, 'scripts/replay_flow4d.py',
+                '--config', str(cfg), '--video', str(Path(directory, 'missing.npz')),
+                '--output', str(Path(directory, 'output'))], capture_output=True,
+                text=True, env=env)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('observation_stride', result.stderr)
+            self.assertIn('archive', result.stderr)
+            self.assertFalse(Path(directory, 'output').exists())
+
+    def test_replay_rejects_invalid_stored_frame_order_and_range(self):
+        from scripts.replay_flow4d import replay_observations
+        class Reader:
+            def __len__(self): return 5
+            def __getitem__(self, frame):
+                return frame, torch.ones(1,3,2,2), torch.ones(2,2), torch.eye(4)
+        for ids, count in (([], 0), ([1, 1], 2), ([3, 1], 2), ([1, 5], 2),
+                           ([1, 2.5], 2), ([1, 3], 1)):
+            video = {'timestamps': np.array(ids), 'poses': np.tile(np.eye(4), (count,1,1)),
+                     'uncertainties': np.ones((count,2,2))}
+            with self.subTest(ids=ids), self.assertRaises(ValueError):
+                list(replay_observations(video, Reader()))
+
+    def test_replay_manifest_records_stored_frames_pose_source_and_startup_script_hash(self):
+        import contextlib
+        import hashlib
+        import json
+        import sys
+        from pathlib import Path
+        from unittest.mock import patch
+        from scripts import replay_flow4d
+        class Reader:
+            fx = fy = cx = cy = fovx = fovy = 1
+            H_out = W_out = 2
+            rectify_depth_for_sensor = False
+            poses = 'evaluation-only ground truth'
+            def __len__(self): return 6
+            def __getitem__(self, frame):
+                return frame, torch.ones(1,3,2,2), torch.ones(2,2)*2, torch.eye(4)*99
+        class Camera:
+            def __init__(self, *args, **kwargs): pass
+            def update_RT(self, *args): pass
+        class Backend:
+            def __init__(self, options, device, output, nframes):
+                self.viewpoints = {}
+                self.gaussians = SimpleNamespace(nframes=nframes)
+            def step(self, frame, camera, rgb, depth, u):
+                self.viewpoints[frame] = camera
+            def save(self, *args): changed[0] = True
+            def evaluate(self, *args, **kwargs): pass
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory)
+            video = directory/'video.npz'
+            np.savez(video, timestamps=np.array([1,4]),
+                     poses=np.tile(np.eye(4), (2,1,1)), uncertainties=np.ones((2,2,2)))
+            cfg = {'mapping': {'backend': 'flow4d', 'flow4d': {}}, 'device': 'cpu'}
+            output = directory/'output'
+            changed = [False]
+            original_read = Path.read_bytes
+            script = Path(replay_flow4d.__file__)
+            startup_hash = hashlib.sha256(original_read(script)).hexdigest()
+            def read_bytes(path):
+                if path == script and changed[0]: return b'edited after startup'
+                return original_read(path)
+            args = ['replay_flow4d.py', '--config', 'unused', '--video', str(video),
+                    '--output', str(output), '--pose-provenance', 'supplied fixture poses']
+            with patch.object(sys, 'argv', args), \
+                 patch('src.config.load_config', return_value=cfg), \
+                 patch('src.config.save_config'), \
+                 patch('src.flow_droid.mapping.u2d_runtime.validate_config'), \
+                 patch('src.flow_droid.mapping.u2d_runtime.validate_output'), \
+                 patch('src.utils.common.setup_seed'), \
+                 patch('src.utils.datasets.get_dataset', return_value=Reader()), \
+                 patch('src.utils.camera_utils.Camera', Camera), \
+                 patch('src.flow_droid.mapping.flow4d_backend.Flow4DBackend', Backend), \
+                 patch('src.flow_droid.mapping.flow4d_mapper.projection_for_dataset', return_value=torch.eye(4)), \
+                 patch('torch.cuda.device', return_value=contextlib.nullcontext()), \
+                 patch('torch.cuda.max_memory_allocated', return_value=0), \
+                 patch.object(Path, 'read_bytes', read_bytes):
+                replay_flow4d.main()
+                changed[0] = False
+                sys.argv = args[:-2]
+                sys.argv[sys.argv.index('--output')+1] = str(directory/'default-output')
+                replay_flow4d.main()
+            default_manifest = json.loads((directory/'default-output'/'replay_manifest.json').read_text())
+            self.assertEqual(default_manifest['pose_provenance'], 'unknown')
+            manifest = json.loads((output/'replay_manifest.json').read_text())
+            self.assertEqual(manifest['replayed_frame_ids'], [1,4])
+            self.assertEqual(manifest['pose_provenance'], 'supplied fixture poses')
+            self.assertEqual(manifest['script_sha256'], startup_hash)
+            self.assertFalse(manifest['dataset_ground_truth_poses_used_for_mapping'])
+            self.assertIsNone(manifest['archive_ground_truth_poses_used'])
+            self.assertIn('unknown', manifest['ground_truth_usage'])
+            self.assertEqual(manifest['map_depth_source'], 'measured_rgbd')
 
     def test_dataset_projection_keeps_focal_length_and_principal_point_distinct(self):
         from src.flow_droid.mapping.flow4d_mapper import projection_for_dataset

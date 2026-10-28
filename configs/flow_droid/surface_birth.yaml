@@ -1,0 +1,8 @@
+# C: same budget/regularizer as B; only reliable static birth shape changes.
+inherit_from: ./configs/flow_droid/surface_relaxed.yaml
+mapping:
+  flow4d:
+    surface_birth: true
+    surface_thickness_ratio: 0.25
+data:
+  output: ./Outputs/surface_birth

@@ -1,7 +1,9 @@
 """Sampled RGB-D surfaces, insertion filtering and cached local rigidity."""
+import math
+
 import torch
 
-from .u2d_geometry import project, unproject
+from .u2d_geometry import project, unproject, tcw
 from .efficiency import TensorLRU
 
 
@@ -26,6 +28,69 @@ def depth_surface(depth, camera):
     valid[[0,-1]]=False;valid[:,[0,-1]]=False
     normal=normal/norm.clamp_min(1e-8)[...,None]
     return points,normal,valid
+
+
+def validate_surface_thickness(value):
+    ratio = float(value)
+    if not math.isfinite(ratio) or not .125 <= ratio <= 1.:
+        raise ValueError('surface_thickness_ratio must be finite and between .125 and 1')
+    return ratio
+
+
+@torch.no_grad()
+def surface_birth_parameters(points, scales, rotations, dynamic, camera, *, thickness_ratio=.25):
+    """Orient reliable static births using measured depth; preserve all fallback rows.
+
+    Scales are log standard deviations and quaternions are world-space wxyz.
+    Tangent scales retain the source spherical NN estimate; only thickness shrinks.
+    No normals from motion-filled depth or dynamic temporal rotations are used.
+    """
+    ratio = validate_surface_thickness(thickness_ratio)
+    count = len(points)
+    if (points.shape != (count,3) or scales.shape != (count,3)
+            or rotations.shape != (count,4) or dynamic.shape != (count,)):
+        raise ValueError('surface birth requires aligned Nx3/Nx3/Nx4/N parameters')
+    applied = torch.zeros(count,dtype=torch.bool,device=points.device)
+    if not count or getattr(camera,'motion_mask',None) is None:
+        return scales,rotations,applied
+    depth = torch.as_tensor(camera.depth,device=points.device,dtype=points.dtype)
+    mask = torch.as_tensor(camera.motion_mask,device=points.device,dtype=torch.bool)
+    if depth.ndim != 2 or mask.shape != depth.shape:
+        raise ValueError('surface birth requires matching measured depth and static mask')
+    h,w = depth.shape
+    if min(h,w) < 3:
+        return scales,rotations,applied
+    _,normals,valid = depth_surface(depth,camera)
+    # A static center alone cannot certify the normal stencil at a motion edge.
+    valid &= mask
+    for dy,dx in ((0,1),(0,-1),(1,0),(-1,0)):
+        valid &= torch.roll(mask,(dy,dx),(0,1))
+    uv,z = project(points,camera)
+    finite = torch.isfinite(points).all(-1)&torch.isfinite(uv).all(-1)&torch.isfinite(z)
+    pixels = torch.nan_to_num(uv,nan=-1.,posinf=-1.,neginf=-1.).round().long()
+    x,y = pixels.unbind(-1)
+    inside = finite&(z>.01)&(x>=0)&(x<w)&(y>=0)&(y<h)
+    x,y = x.clamp(0,w-1),y.clamp(0,h-1)
+    normal = normals[y,x]
+    center = torch.linalg.inv(tcw(camera,points.device))[:3,3]
+    ray = points-center
+    facing = (normal*torch.nn.functional.normalize(ray,dim=-1)).sum(-1).abs()
+    lower,upper = scales.amin(-1),scales.amax(-1)
+    applied = (inside&~dynamic&valid[y,x]&((z-depth[y,x]).abs()<.03+.03*depth[y,x])
+               &torch.isfinite(scales).all(-1)&torch.isfinite(rotations).all(-1)
+               &(rotations.norm(dim=-1)>1e-8)&(lower>=math.log(1e-4))
+               &(upper-lower<=1e-6)&(facing>=.25))
+    # Shortest-arc rotation from local +z; handle the antiparallel normal explicitly.
+    q = torch.stack((1+normal[:,2],-normal[:,1],normal[:,0],torch.zeros_like(z)),-1)
+    opposite = q.norm(dim=-1)<1e-6
+    q[opposite] = q.new_tensor([0.,1.,0.,0.])
+    q = torch.nn.functional.normalize(q,dim=-1)
+    thickness = (scales[:,:2].mean(-1)+math.log(ratio)).minimum(scales[:,2])
+    thickness = thickness.maximum(upper-math.log(8.)).clamp_min(math.log(1e-4))
+    new_scales,new_rotations = scales.clone(),rotations.clone()
+    new_scales[applied,2] = thickness[applied]
+    new_rotations[applied] = q[applied]
+    return new_scales,new_rotations,applied
 
 
 def plane_loss(points, camera, depth, surface, normals, valid):

@@ -76,7 +76,7 @@ class MotionFilter:
         if self.video.counter.value == 0:
             net, inp = self.__context_encoder(inputs[:,[0]])
             self.net, self.inp, self.fmap = net, inp, gmap
-            mono_depth = self.depth_prior(tstamp,image,sensor_depth)
+            mono_depth = self.depth_prior(tstamp,image,sensor_depth,intrinsics=intrinsics)
             if self.uncertainty_aware:
                 dino_features = predict_img_features(self.feat_extractor,tstamp,image,self.cfg,self.device,save_feat=self.cfg['mono_prior']['save_feature'])
             else:
@@ -105,7 +105,7 @@ class MotionFilter:
                 self.count = 0
                 net, inp = self.__context_encoder(inputs[:,[0]])
                 self.net, self.inp, self.fmap = net, inp, gmap
-                mono_depth = self.depth_prior(tstamp,image,sensor_depth)
+                mono_depth = self.depth_prior(tstamp,image,sensor_depth,intrinsics=intrinsics)
                 if self.uncertainty_aware:
                     dino_features = predict_img_features(self.feat_extractor,tstamp,image,self.cfg,self.device,save_feat=self.cfg['mono_prior']['save_feature'])
                 else:
@@ -121,7 +121,7 @@ class MotionFilter:
 
         return force_to_add_keyframe
 
-    def depth_prior(self, tstamp, image, sensor_depth):
+    def depth_prior(self, tstamp, image, sensor_depth, *, intrinsics=None):
         if self.cfg['tracking'].get('depth_prior', 'learned') == 'sensor':
             from src.flow_droid.tracking.depth_prior import sensor_depth_prior
             depth = sensor_depth_prior(sensor_depth,image.shape[-2:],self.device)
@@ -138,8 +138,10 @@ class MotionFilter:
                 folder.mkdir(parents=True,exist_ok=True)
                 _save_depth_map(depth,self.cfg,tstamp)
             return depth
+        input_fx = None if intrinsics is None else intrinsics[0]
         return predict_metric_depth(self.metric_depth_estimator,tstamp,image,self.cfg,self.device,
-                                    save_depth=(self.cfg['mono_prior']['save_depth'] or self.cfg['mapping']['enable']))
+                                    save_depth=(self.cfg['mono_prior']['save_depth'] or self.cfg['mapping']['enable']),
+                                    input_fx=input_fx)
 
     @torch.no_grad()
     def get_img_feature(self, tstamp, image, suffix=''):

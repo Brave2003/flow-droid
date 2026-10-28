@@ -1,0 +1,7 @@
+# B: isolate the regularizer change from the initializer.
+inherit_from: ./configs/flow_droid/surface_reference.yaml
+mapping:
+  flow4d:
+    isotropic_weight: 1.0
+data:
+  output: ./Outputs/surface_relaxed
