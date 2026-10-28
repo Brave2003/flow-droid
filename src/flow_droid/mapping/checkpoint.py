@@ -18,6 +18,8 @@ def load_map(checkpoint, output, device, *, trainable=False, overrides=None, flo
     if 'refinement_completed' not in saved:
         raise ValueError('checkpoint lacks explicit photometric stage; use a stage-tagged archive')
     options = {**saved['options'],**(overrides or {})}
+    if options.get('nonrigid_evidence', False) != saved['options'].get('nonrigid_evidence', False):
+        raise ValueError('evidence mask changes require a fresh map, not checkpoint relabelling')
     for name,default in (('surface_birth',False),('surface_thickness_ratio',.25)):
         if options.get(name,default) != saved['options'].get(name,default):
             raise ValueError('birth geometry changes require a fresh map, not checkpoint relabelling')

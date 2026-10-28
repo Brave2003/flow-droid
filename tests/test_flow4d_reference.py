@@ -164,6 +164,50 @@ class MotionMaskTests(unittest.TestCase):
 
 @unittest.skipUnless(torch.cuda.is_available(), 'CUDA reference renderer required')
 class ReferenceBackendTests(unittest.TestCase):
+    def test_nonrigid_evidence_cache_revision_checkpoint_and_refinement(self):
+        from pathlib import Path
+        import hashlib
+        from src.flow_droid.mapping.flow4d_backend import Flow4DBackend
+        from src.flow_droid.mapping.checkpoint import load_map
+        from test_u2d_rendering import camera
+        calls = []
+        def flow(a, b):
+            calls.append(1)
+            return torch.zeros_like(a[:2])
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as restored:
+            backend = Flow4DBackend(dict(init_iterations=1, iterations=1, refine_iterations=1,
+                                         pcd_downsample_init=1, pcd_downsample=1,
+                                         nonrigid_evidence=True, save_images=False),
+                                    'cuda', directory, nframes=30, flow_estimator=flow)
+            evidence_source = Path('src/flow_droid/mapping/nonrigid_evidence.py')
+            self.assertEqual(backend.source_hashes[str(evidence_source)],
+                             hashlib.sha256(evidence_source.read_bytes()).hexdigest())
+            rgb = torch.ones(3, 16, 16, device='cuda') * .5
+            depth = torch.ones(16, 16, device='cuda')
+            u0 = depth * .1
+            u0[:, 8:] = .9
+            backend.step(0, camera(), rgb, depth, u0)
+            self.assertTrue(torch.equal(backend.viewpoints[0].motion_mask, u0 <= .7))
+            backend.step(1, camera(), rgb, depth * 1.1, depth * .1)
+            self.assertEqual(len(calls), 2)
+            cur = backend.viewpoints[1]
+            self.assertTrue(bool((cur.nonrigid_evidence == 2).any()))
+            saved_mask = cur.motion_mask.clone()
+            backend.update_evidence_uncertainty(1, depth * .1)
+            self.assertTrue(torch.equal(cur.motion_mask, saved_mask))
+            backend.refresh_revised_evidence(2)
+            self.assertEqual(len(calls), 2)
+            backend.save()
+            restored_map = load_map(Path(directory) / 'flow4d_map.pt', restored, 'cuda',
+                                    trainable=True, flow_estimator=flow)
+            restored_cur = restored_map.viewpoints[1]
+            self.assertTrue(torch.equal(restored_cur.motion_mask, cur.motion_mask))
+            self.assertTrue(torch.equal(restored_cur.nonrigid_evidence, cur.nonrigid_evidence))
+            self.assertEqual(restored_cur.evidence_anchor, cur.evidence_anchor)
+            self.assertEqual(len(restored_map.gaussians._delta_xyz), len(backend.gaussians._delta_xyz))
+            restored_map.color_refinement()
+            self.assertTrue(torch.equal(restored_cur.motion_mask, cur.motion_mask))
+
     def test_pruning_last_dynamic_row_keeps_empty_temporal_parameters_aligned(self):
         from src.flow_droid.mapping.flow4d_backend import Flow4DBackend
         from test_u2d_rendering import camera

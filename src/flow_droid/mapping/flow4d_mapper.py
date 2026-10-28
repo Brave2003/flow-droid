@@ -49,10 +49,15 @@ class Flow4DMapper:
                 with self.video.get_lock():
                     u = self.video.uncertainties[old_index].detach().to(self.device).clone()
             old = self.backend.viewpoints[old_frame]
-            old.motion_mask = static_motion_mask(u,old.depth.shape,
-                                float(self.backend.options.get('u_threshold',.7)))
+            if getattr(self.backend, 'nonrigid_evidence', False):
+                self.backend.update_evidence_uncertainty(old_frame, u, snapshot.available_frame if snapshot is not None else int(self.video.timestamp[video_idx]))
+            else:
+                old.motion_mask = static_motion_mask(u,old.depth.shape,
+                                    float(self.backend.options.get('u_threshold',.7)))
         if snapshot is not None:
             self._revise_observations(snapshot)
+        if getattr(self.backend, 'nonrigid_evidence', False):
+            self.backend.refresh_revised_evidence(snapshot.available_frame if snapshot is not None else int(self.video.timestamp[video_idx]))
         frame = int(snapshot.timestamps[video_idx] if snapshot is not None else self.video.timestamp[video_idx])
         if snapshot is not None and self.frame_idxs:
             self._extra_nodes(self.video_idxs[-1],video_idx,snapshot)
@@ -82,6 +87,8 @@ class Flow4DMapper:
                             self.reader.fovx,self.reader.fovy,self.reader.H_out,self.reader.W_out,
                             device=self.device)
             camera.update_RT(pose[:3,:3],pose[:3,3])
+            if getattr(self.backend, 'nonrigid_evidence', False):
+                camera.evidence_available_frame = snapshot.available_frame if snapshot is not None else frame
             self.backend.step(frame,camera,rgb.squeeze(0),depth,uncertainty)
         except BaseException as exc:
             if self.observation_journal is not None:
@@ -137,8 +144,11 @@ class Flow4DMapper:
                 snapshot.poses[left],snapshot.poses[right],item['weight'])
             self.backend.revise_pose(frame,torch.linalg.inv(pose))
             uncertainty=warp_uncertainty(snapshot.uncertainties[left],item['flow'].to(self.device))
-            self.backend.viewpoints[frame].motion_mask=static_motion_mask(uncertainty,
-                self.backend.viewpoints[frame].depth.shape,float(self.backend.options.get('u_threshold',.7)))
+            if getattr(self.backend, 'nonrigid_evidence', False):
+                self.backend.update_evidence_uncertainty(frame, uncertainty, snapshot.available_frame)
+            else:
+                self.backend.viewpoints[frame].motion_mask=static_motion_mask(uncertainty,
+                    self.backend.viewpoints[frame].depth.shape,float(self.backend.options.get('u_threshold',.7)))
 
     def run(self):
         try:

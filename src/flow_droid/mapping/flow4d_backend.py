@@ -23,6 +23,8 @@ from .reference.renderer import render, render_flow
 from .u2d_flow import FlowEstimator
 from .u2d_geometry import project, unproject, tcw, sample
 from .photometric import ExposureOptimizer, observed_image, masked_psnr
+from .nonrigid_evidence import (initialize_camera_evidence, update_camera_uncertainty,
+                                 refresh_camera_evidence, clear_camera_evidence)
 from .efficiency import TensorLRU, WorkStats, sparse_projection_loss, ContributionFilter
 from .map_geometry import (SparseGeometry, redundant_pixels, pixel_scales,
                            surface_birth_parameters, validate_surface_thickness)
@@ -76,6 +78,7 @@ class FlowCamera(SimpleNamespace):
 class Flow4DBackend(ReferenceMapping):
     def __init__(self, options, device, output, *, nframes, flow_estimator=None):
         self.options = dict(options)
+        self.nonrigid_evidence = bool(options.get('nonrigid_evidence', False))
         self.surface_birth = bool(options.get('surface_birth',False))
         self.surface_thickness_ratio = validate_surface_thickness(options.get('surface_thickness_ratio',.25))
         if self.surface_birth and options.get('birth_pixel_scale',False):
@@ -142,6 +145,7 @@ class Flow4DBackend(ReferenceMapping):
         paths += [Path(__file__).parent/'checkpoint.py']
         paths += [Path(__file__).parent/'efficiency.py',Path(__file__).parent/'temporal.py']
         paths += [Path(__file__).parent/'map_geometry.py']
+        paths += [Path(__file__).parent/'nonrigid_evidence.py']
         paths += [Path(__file__).parent/'delayed.py',Path(__file__).parent/'observations.py',
                   root/'src/flow_droid/observability/mapping.py']
         paths += list((root/'src/flow_droid/evaluation').glob('*.py'))
@@ -202,6 +206,8 @@ class Flow4DBackend(ReferenceMapping):
         values['exposure_b'] = torch.nn.Parameter(torch.zeros(1,device=self.device))
         values['motion_mask'] = static_motion_mask(uncertainty.to(self.device),depth.shape,
                                                   float(self.options.get('u_threshold',.7)))
+        if self.nonrigid_evidence:
+            values['evidence_available_frame'] = getattr(viewpoint, 'evidence_available_frame', frame)
         values['w2c'] = tcw(viewpoint,self.device).detach().clone()
         intrinsic = torch.eye(3,device=self.device)
         intrinsic[0,0],intrinsic[1,1] = values['fx'],values['fy']
@@ -212,7 +218,10 @@ class Flow4DBackend(ReferenceMapping):
                               torch.arange(w,device=self.device)+.5,indexing='ij')
         self.def_pix = torch.stack((xx,yy,torch.ones_like(xx)),-1).reshape(-1,3)
         self.pix_ones = torch.ones(h*w,1,device=self.device)
-        return FlowCamera(**values)
+        camera = FlowCamera(**values)
+        if self.nonrigid_evidence:
+            initialize_camera_evidence(camera, camera.motion_mask, camera.evidence_available_frame)
+        return camera
 
     @torch.no_grad()
     def _new_node(self, camera):
@@ -247,6 +256,8 @@ class Flow4DBackend(ReferenceMapping):
                 depth[(dynamic['render'][0]>.5).cpu().numpy()] = 0
                 previous = self.viewpoints[self.find_closest_keyframe(camera.uid)]
                 _,backward = camera.generate_flow(camera.original_image.to(self.device),previous.original_image.to(self.device))
+                if self.nonrigid_evidence:
+                    self._refresh_nonrigid_evidence(camera, previous, camera.evidence_available_frame, 'birth')
                 new_mask = self.insertion_mask(camera,backward,previous)
                 depth = self.fill_depth_holes_with_motion_nn_np(depth,new_mask.cpu().numpy(),
                                                                (~camera.motion_mask).cpu().numpy())
@@ -288,6 +299,59 @@ class Flow4DBackend(ReferenceMapping):
                 self.work_stats.counts['surface_birth_points'] += oriented
         self.gaussians.extend_from_pcd(*values[:5],camera.uid,False,dynamic)
         return len(xyz)
+
+    def _refresh_nonrigid_evidence(self, camera, previous, available_frame, reason):
+        # Read only the flow already computed by the original mapping path.
+        pair = self.flow_cache.get((camera.uid, previous.uid))
+        started = time.perf_counter()
+        before = self.work_stats.counts.get('flow_network_calls', 0) if self.work_stats else 0
+        counts = refresh_camera_evidence(camera, previous, pair, available_frame)
+        if self.device.type == 'cuda':
+            torch.cuda.synchronize(self.device)
+        after = self.work_stats.counts.get('flow_network_calls', 0) if self.work_stats else 0
+        if after != before:
+            raise RuntimeError('evidence evaluation must not invoke RAFT')
+        transfer_bytes = sum(x.numel() * x.element_size() for x in pair) if pair is not None else 0
+        if self.work_stats:
+            self.work_stats.counts['evidence_flow_upload_bytes'] += transfer_bytes
+        event = {'frame_id': int(camera.uid), 'anchor_id': int(previous.uid),
+                 'available_frame_id': int(available_frame) if available_frame is not None else None,
+                 'reason': reason, 'flow_cached': pair is not None, 'extra_flow_calls': after - before,
+                 'flow_upload_bytes': transfer_bytes, 'seconds': time.perf_counter() - started, **counts}
+        with (self.output / 'evidence_events.jsonl').open('a') as handle:
+            handle.write(json.dumps(event) + '\n')
+
+    def update_evidence_uncertainty(self, frame, uncertainty, available_frame=None):
+        camera = self.viewpoints[frame]
+        u = static_motion_mask(uncertainty, camera.depth.shape,
+                               float(self.options.get('u_threshold', .7)))
+        update_camera_uncertainty(camera, u, available_frame)
+
+    def refresh_revised_evidence(self, available_frame):
+        # All KF and delayed-observation poses have already been revised.
+        for camera in self.viewpoints.values():
+            anchor = camera.evidence_anchor
+            if anchor is None:
+                continue
+            previous = self.viewpoints.get(anchor)
+            if previous is None:
+                clear_camera_evidence(camera, available_frame)
+                event = {'frame_id': int(camera.uid), 'anchor_id': int(anchor),
+                         'available_frame_id': int(available_frame) if available_frame is not None else None,
+                         'reason': 'missing_anchor', 'flow_cached': False, 'extra_flow_calls': 0,
+                         'flow_upload_bytes': 0, 'seconds': 0.,
+                         'unknown': camera.nonrigid_evidence.numel(), 'reliable_rigid': 0,
+                         'nonrigid': 0, 'promoted': 0}
+                with (self.output / 'evidence_events.jsonl').open('a') as handle:
+                    handle.write(json.dumps(event) + '\n')
+                continue
+            current_pose, anchor_pose = tcw(camera, self.device), tcw(previous, self.device)
+            pair_present = (camera.uid, previous.uid) in self.flow_cache
+            if (pair_present != camera.evidence_flow_available
+                    or camera.evidence_current_pose is None or camera.evidence_anchor_pose is None
+                    or not torch.equal(current_pose, camera.evidence_current_pose)
+                    or not torch.equal(anchor_pose, camera.evidence_anchor_pose)):
+                self._refresh_nonrigid_evidence(camera, previous, available_frame, 'revision')
 
     def _window(self, camera):
         ids = sorted(self.viewpoints,reverse=True)
@@ -358,7 +422,7 @@ class Flow4DBackend(ReferenceMapping):
     def memory_report(self):
         gs=self.gaussians
         size=lambda tensors:sum(t.numel()*t.element_size() for t in tensors if torch.is_tensor(t))
-        return dict(offset_bytes=size(gs._delta_xyz),
+        result = dict(offset_bytes=size(gs._delta_xyz),
                     gaussian_parameter_bytes=size(p for g in gs.optimizer.param_groups for p in g['params']),
                     gaussian_adam_bytes=size(v for s in gs.optimizer.state.values() for v in s.values()),
                     cpu_rgb_bytes=size(c.original_image for c in self.viewpoints.values()),
@@ -370,6 +434,10 @@ class Flow4DBackend(ReferenceMapping):
                     temporal_parameter_bytes=size(p for g in gs.optimizer.param_groups
                                                   if g['name'].startswith(('fourier_','gmm_','rot_')) or g['name']=='tstart' for p in g['params']),
                     peak_torch_cuda_bytes=torch.cuda.max_memory_allocated(self.device))
+        if self.nonrigid_evidence:
+            result['gpu_evidence_mask_bytes'] = size(t for c in self.viewpoints.values()
+                for t in (c.u_static_mask, c.nonrigid_evidence))
+        return result
 
     def record_optimization(self, iteration, window, history):
         if not self.work_stats:return

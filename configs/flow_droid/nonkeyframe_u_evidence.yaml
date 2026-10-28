@@ -1,0 +1,6 @@
+inherit_from: ./configs/flow_droid/nonkeyframe_control.yaml
+data:
+  output: ./Outputs/nonkeyframe_u_evidence
+mapping:
+  flow4d:
+    nonrigid_evidence: true
