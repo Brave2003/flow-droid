@@ -1,4 +1,5 @@
-# Single-factor online auxiliary DSSIM; compare before refinement.
+# Archived experiment: excluded from the active method by user decision.
+# Retained only to reproduce the single-factor online DSSIM trial.
 inherit_from: ./configs/flow_droid/delayed_observations.yaml
 mapping:
   flow4d:

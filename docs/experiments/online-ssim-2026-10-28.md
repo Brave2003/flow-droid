@@ -1,5 +1,10 @@
 # Online SSIM supervision — 2026-10-28
 
+**Subsequent user decision:** Exclude online SSIM from the active optimization
+plan. Retain this report/configuration as historical reproducibility evidence.
+Future method comparisons use online weight0; original final-refinement SSIM
+remains unchanged. No new experiment is run during the user's runtime pause.
+
 ## Mechanism and protocol
 
 User requested SSIM in mapping. The source online RGB-D objective uses RGB L1

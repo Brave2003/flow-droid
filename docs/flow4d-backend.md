@@ -352,7 +352,8 @@ failure JSONL and all-input selection logs accompany the existing backend logs.
 Evidence and exact GPU/work/quality limits:
 `experiments/delayed-online-2026-10-28.md`.
 
-`delayed_ssim005.yaml` optionally adds auxiliary online DSSIM at weight.05
+`delayed_ssim005.yaml` is an archived, user-rejected experiment, retained only
+for reproduction. It adds auxiliary online DSSIM at weight.05
 (including initialization), with final refinement disabled for before-stage
 comparison. Existing final refinement already uses L1/DSSIM. The pilot gains
 .45dB before refinement at about7% extra map time but worsens depth there;
