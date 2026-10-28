@@ -106,3 +106,14 @@ tracking prior. Common held-out evaluation accepts explicit input IDs and
 exported actual cameras, rejects training overlap/missing cameras and records
 reference depth geometry. These are separate from optional online DSSIM and
 offline denser observation experiments. See `joint-target-2026-10-28.md`.
+
+## 2026-10-28: delayed live map-time observations
+
+Opt-in publisher synchronization and a compact owned DepthVideo snapshot avoid
+cross-process scratch writes. New public filler helper requires an owned
+snapshot; its optional upsampling suppression leaves existing filler/causal
+defaults unchanged. No native DROID uncertainty/affine/BA policy is replaced.
+Historical extra cameras use absolute endpoint corrections; new journal code
+belongs in observability. This is separate from source arithmetic compatibility
+and keeps the original Flow4D optimizer/representation. Runtime provenance now
+also hashes observation/snapshot/journal helpers. See `delayed-online-2026-10-28.md`.

@@ -137,6 +137,8 @@ class Flow4DBackend(ReferenceMapping):
         paths += [Path(__file__).parent/'checkpoint.py']
         paths += [Path(__file__).parent/'efficiency.py',Path(__file__).parent/'temporal.py']
         paths += [Path(__file__).parent/'map_geometry.py']
+        paths += [Path(__file__).parent/'delayed.py',Path(__file__).parent/'observations.py',
+                  root/'src/flow_droid/observability/mapping.py']
         paths += list((root/'src/flow_droid/evaluation').glob('*.py'))
         paths += [root/'src/tracker.py',root/'src/motion_filter.py',root/'src/utils/datasets.py',
                   root/'src/trajectory_filler.py',root/'src/factor_graph.py',

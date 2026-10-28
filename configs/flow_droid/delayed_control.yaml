@@ -1,0 +1,8 @@
+# Matched live profile, with additional observations disabled.
+inherit_from: ./configs/flow_droid/delayed_observations.yaml
+mapping:
+  flow4d:
+    observation_stride: 0
+    refine_iterations: 0
+data:
+  output: ./Outputs/delayed_control

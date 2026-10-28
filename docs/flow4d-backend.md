@@ -330,7 +330,29 @@ No evaluation-time exposure, geometry or pose fitting is allowed.
 
 Evidence: `experiments/joint-target-2026-10-28.md`.
 
-## Scope of earlier evidence
+## Delayed live observations
+
+`delayed_observations.yaml` brings stride3 intermediate observations into the
+existing live mapper. It snapshots native DROID state before acknowledging a
+tracker message and uses private native motion-only solves. It never reads
+final trajectories for mapping or sends map state to tracking. Original
+keyframe registry and default stride0 path remain. Historical extra cameras/U
+follow endpoint corrections; the existing Flow4D optimization receives all nodes.
+
+On this workstation run with `CUDA_VISIBLE_DEVICES=2,3`: frontend logical0,
+mapper logical1. Inspect card occupancy first. `delayed_control.yaml` disables
+extra nodes and final refinement for controlled before-refinement comparison.
+The existing `refine_flow4d.py --view-limit 10 --isotropic-weight 1` can fork
+the saved online pre-refinement map without changing its mapping-stage weight.
+
+This retains12-keyframe warmup and5-keyframe mapping delay. Additional nodes
+require a right keyframe; tails/camera-stop motion are not yet handled. It is
+delayed mapping, not zero-lag or real-time acceptance. Runtime node/availability/
+failure JSONL and all-input selection logs accompany the existing backend logs.
+Evidence and exact GPU/work/quality limits:
+`experiments/delayed-online-2026-10-28.md`.
+
+## Scope of earlier reference results
 
 Current results are in
 [`experiments/flow4d-reference-2026-10-27.md`](experiments/flow4d-reference-2026-10-27.md).

@@ -52,6 +52,13 @@ class Tracker:
             self.pose_journal = journal
             return self._run(stream)
 
+    def _send_mapping(self, message):
+        options=self.cfg.get('mapping',{}).get('flow4d',{})
+        if self.cfg.get('mapping',{}).get('backend')=='flow4d' and options.get('observation_stride',0):
+            # Mapper copies an owned snapshot while this process waits for ACK.
+            torch.cuda.synchronize(self.device)
+        self.pipe.send(message)
+
     def _run(self, stream:BaseDataset):
         '''
         Trigger the tracking process.
@@ -126,7 +133,7 @@ class Tracker:
                     self.frontend.initialize_second_stage(self.event_writer)
                     ## We just finish the initialization
                     if self.cfg['mapping']['enable']:
-                        self.pipe.send({"is_keyframe":True, "video_idx":curr_kf_idx,
+                        self._send_mapping({"is_keyframe":True, "video_idx":curr_kf_idx,
                                         "timestamp":timestamp, "just_initialized": True, 
                                         "end":False})
                         wait_started = time.perf_counter()
@@ -147,7 +154,7 @@ class Tracker:
                         prev_ba_idx = curr_kf_idx
                     # inform the mapper that the estimation of current pose and depth is finished
                     if self.cfg['mapping']['enable']:
-                        self.pipe.send({"is_keyframe":True, "video_idx":curr_kf_idx,
+                        self._send_mapping({"is_keyframe":True, "video_idx":curr_kf_idx,
                                         "timestamp":timestamp, "just_initialized": False, 
                                         "end":False})
                         wait_started = time.perf_counter()
@@ -171,7 +178,7 @@ class Tracker:
                     last_depth_prior=getattr(self.motion_filter,'last_prior_stats',None))
             self.printer.update_pbar()
 
-        self.pipe.send({"is_keyframe":True, "video_idx":None,
+        self._send_mapping({"is_keyframe":True, "video_idx":None,
                         "timestamp":None, "just_initialized": False, 
                         "end":True})
 

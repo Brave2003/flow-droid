@@ -1,5 +1,7 @@
 """Adapter for the existing DROID tracker pipe and the shared Flow4D backend."""
 from pathlib import Path
+import copy
+import time
 
 import torch
 
@@ -27,48 +29,148 @@ class Flow4DMapper:
         self.frame_idxs, self.video_idxs = [],[]
         self.cameras = {}
         self.projection = projection_for_dataset(self.reader).to(self.device)
+        self.observation_stride=int(self.backend.options.get('observation_stride',0))
+        self.extra_observations={}
+        self.observation_journal=None
+        if self.observation_stride:
+            from ..observability.mapping import MappingObservationJournal
+            self.observation_journal=MappingObservationJournal(self.backend.output)
+            self.pose_net=copy.deepcopy(slam.droid_net).to(self.device).eval().requires_grad_(False)
 
-    def _map(self, video_idx):
+    def _map(self, video_idx, snapshot=None):
+        from lietorch import SE3
         for old_index,old_frame in zip(self.video_idxs,self.frame_idxs):
-            revised = torch.linalg.inv(self.video.get_pose(old_index,self.device)).detach()
+            revised = (SE3(snapshot.poses[old_index]).matrix() if snapshot is not None else
+                       torch.linalg.inv(self.video.get_pose(old_index,self.device)).detach())
             self.backend.revise_pose(old_frame,revised)
-            with self.video.get_lock():
-                u = self.video.uncertainties[old_index].detach().to(self.device).clone()
+            if snapshot is not None:
+                u=snapshot.uncertainties[old_index]
+            else:
+                with self.video.get_lock():
+                    u = self.video.uncertainties[old_index].detach().to(self.device).clone()
             old = self.backend.viewpoints[old_frame]
             old.motion_mask = static_motion_mask(u,old.depth.shape,
                                 float(self.backend.options.get('u_threshold',.7)))
-        frame = int(self.video.timestamp[video_idx])
-        _,rgb,depth,_ = self.reader[frame]
-        pose = torch.linalg.inv(self.video.get_pose(video_idx,self.device)).detach()
-        with self.video.get_lock():
-            uncertainty = self.video.uncertainties[video_idx].detach().to(self.device).clone()
-        camera = Camera(frame,rgb.squeeze(0).to(self.device),depth.cpu().numpy(),pose,
-                        self.projection,self.reader.fx,self.reader.fy,self.reader.cx,self.reader.cy,
-                        self.reader.fovx,self.reader.fovy,self.reader.H_out,self.reader.W_out,
-                        device=self.device)
-        camera.update_RT(pose[:3,:3],pose[:3,3])
-        self.backend.step(frame,camera,rgb.squeeze(0),depth,uncertainty)
+        if snapshot is not None:
+            self._revise_observations(snapshot)
+        frame = int(snapshot.timestamps[video_idx] if snapshot is not None else self.video.timestamp[video_idx])
+        if snapshot is not None and self.frame_idxs:
+            self._extra_nodes(self.video_idxs[-1],video_idx,snapshot)
+        pose = (SE3(snapshot.poses[video_idx]).matrix() if snapshot is not None else
+                torch.linalg.inv(self.video.get_pose(video_idx,self.device)).detach())
+        if snapshot is not None:
+            uncertainty=snapshot.uncertainties[video_idx]
+        else:
+            with self.video.get_lock():
+                uncertainty=self.video.uncertainties[video_idx].detach().to(self.device).clone()
+        camera=self._map_node(frame,pose,uncertainty,snapshot,kind='keyframe')
+        self.cameras[video_idx] = camera
+        self.frame_idxs.append(frame)
+        self.video_idxs.append(video_idx)
+
+    def _map_node(self, frame, pose, uncertainty, snapshot, *, kind, **fields):
+        record=dict(kind=kind,**fields)
+        if self.observation_journal is not None:
+            record.update(available_frame_id=snapshot.available_frame,
+                          delay_frames=snapshot.available_frame-frame)
+            self.observation_journal.record(frame,'started',**record)
+        started=time.perf_counter()
+        try:
+            _,rgb,depth,_ = self.reader[frame]
+            camera = Camera(frame,rgb.squeeze(0).to(self.device),depth.cpu().numpy(),pose,
+                            self.projection,self.reader.fx,self.reader.fy,self.reader.cx,self.reader.cy,
+                            self.reader.fovx,self.reader.fovy,self.reader.H_out,self.reader.W_out,
+                            device=self.device)
+            camera.update_RT(pose[:3,:3],pose[:3,3])
+            self.backend.step(frame,camera,rgb.squeeze(0),depth,uncertainty)
+        except BaseException as exc:
+            if self.observation_journal is not None:
+                self.observation_journal.record(frame,'failed',error=repr(exc),**record)
+            raise
+        if self.observation_journal is not None:
+            self.observation_journal.record(frame,'completed',seconds=time.perf_counter()-started,
+                w2c=pose.detach().cpu().tolist(),**record)
         if self.backend.options.get('memory_efficient',False):
             # Backend already owns a CPU RGB archive. Keep compatibility cameras
             # for trajectory consumers without retaining a second GPU image.
             camera.original_image=camera.original_image.detach().cpu()
             if torch.is_tensor(camera.grad_mask):
                 camera.grad_mask=camera.grad_mask.detach().cpu()
-        self.cameras[video_idx] = camera
-        self.frame_idxs.append(frame)
-        self.video_idxs.append(video_idx)
+        return camera
+
+    def _extra_nodes(self, left, right, snapshot):
+        from src.trajectory_filler import PoseTrajectoryFiller
+        from .observations import warp_uncertainty
+        filler=PoseTrajectoryFiller(snapshot.video.cfg,self.pose_net,snapshot.video,
+                                    self.video.printer,device=str(self.device))
+        lo,hi=int(snapshot.timestamps[left]),int(snapshot.timestamps[right])
+        for frame in range(lo+1,hi):
+            if frame%self.observation_stride!=1%self.observation_stride:continue
+            started=time.perf_counter()
+            self.observation_journal.record(frame,'pose_started',references=[lo,hi],
+                                            available_frame_id=snapshot.available_frame)
+            try:
+                _,rgb,_,_=self.reader[frame]
+                pose,refs=filler.estimate_intermediate(frame,rgb,self.reader.get_intrinsic())
+                if refs!=[lo,hi] or not bool(torch.isfinite(pose).all()):
+                    raise ValueError('invalid intermediate mapping pose/references')
+                _,past,_,_=self.reader[lo]
+                flow=self.backend.flow(rgb.squeeze(0),past.squeeze(0))
+                uncertainty=warp_uncertainty(snapshot.uncertainties[left],flow)
+                seconds=time.perf_counter()-started
+            except BaseException as exc:
+                self.observation_journal.record(frame,'failed',references=[lo,hi],
+                    available_frame_id=snapshot.available_frame,error=repr(exc))
+                raise
+            self._map_node(frame,torch.linalg.inv(pose),uncertainty,snapshot,kind='additional',
+                           references=refs,pose_uncertainty_seconds=seconds)
+            self.extra_observations[frame]=dict(left=left,right=right,
+                original_left=snapshot.poses[left].clone(),original_right=snapshot.poses[right].clone(),
+                base_c2w=pose.clone(),weight=(frame-lo)/(hi-lo),flow=flow.cpu())
+
+    def _revise_observations(self, snapshot):
+        from .delayed import revised_observation_pose
+        from .observations import warp_uncertainty
+        for frame,item in self.extra_observations.items():
+            left,right=item['left'],item['right']
+            pose=revised_observation_pose(item['base_c2w'],item['original_left'],item['original_right'],
+                snapshot.poses[left],snapshot.poses[right],item['weight'])
+            self.backend.revise_pose(frame,torch.linalg.inv(pose))
+            uncertainty=warp_uncertainty(snapshot.uncertainties[left],item['flow'].to(self.device))
+            self.backend.viewpoints[frame].motion_mask=static_motion_mask(uncertainty,
+                self.backend.viewpoints[frame].depth.shape,float(self.backend.options.get('u_threshold',.7)))
 
     def run(self):
+        try:
+            self._run()
+        finally:
+            if self.observation_journal is not None:self.observation_journal.close()
+
+    def _run(self):
+        from .delayed import ready_keyframes,capture_snapshot
         pending, init_end, initialized = [],None,False
         with torch.cuda.device(self.device):
             while True:
                 message = self.pipe.recv()
-                if message['end']:
-                    if not initialized and init_end is not None:
-                        for index in range(init_end+1):
-                            self._map(index)
-                    for index in pending:
-                        self._map(index)
+                end=message['end']
+                if message['just_initialized']:
+                    init_end=int(message['video_idx'])
+                elif not end:
+                    pending.append(int(message['video_idx']))
+                ready,pending,initialized=ready_keyframes(pending,init_end,initialized,end)
+                snapshot=None
+                if self.observation_stride and ready:
+                    indices=sorted(set(ready+self.video_idxs[-1:]))
+                    available=len(self.reader)-1 if end else int(message['timestamp'])
+                    snapshot=capture_snapshot(self.video,indices,available,self.device)
+                if not end:self.pipe.send('continue')
+                for index in ready:self._map(index,snapshot)
+                if end:
+                    if self.observation_journal is not None:
+                        self.observation_journal.selection(len(self.reader),set(self.frame_idxs),set(self.extra_observations))
+                        if self.frame_idxs and self.frame_idxs[-1]<len(self.reader)-1:
+                            self.observation_journal.record(self.frame_idxs[-1]+1,'tail_no_bracket',
+                                end_frame_id=len(self.reader)-1)
                     self.backend.save('before_refine.pt')
                     self.backend.save()
                     self.backend.evaluate('before_refine',ground_truth=self.reader.poses)
@@ -78,17 +180,6 @@ class Flow4DMapper:
                         self.backend.evaluate('after_refine',ground_truth=self.reader.poses)
                     self.backend.save()
                     return
-                if message['just_initialized']:
-                    init_end = int(message['video_idx'])
-                else:
-                    pending.append(int(message['video_idx']))
-                self.pipe.send('continue')
-                if not initialized and init_end is not None and len(pending)>=5:
-                    for index in range(init_end+1):
-                        self._map(index)
-                    initialized = True
-                if initialized and len(pending)>5:
-                    self._map(pending.pop(0))
 
     def save_all_kf_figs(self, *args, **kwargs):
         # Already exported before/after refinement inside the same mapping process.

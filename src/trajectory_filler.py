@@ -39,7 +39,7 @@ class PoseTrajectoryFiller:
         """ features for correlation volume """
         return self.fnet(image)
 
-    def __fill(self, timestamps, images, depths, intrinsics, dino_features, *, causal=False, fmap=None):
+    def __fill(self, timestamps, images, depths, intrinsics, dino_features, *, causal=False, fmap=None, upsample=True):
         """ fill operator """
         tt = torch.tensor(timestamps, device=self.device)
         images = torch.stack(images, dim=0)
@@ -99,12 +99,30 @@ class PoseTrajectoryFiller:
 
         for _ in range(12):
             graph.update(N, N+M, motion_only=True, enable_update_uncer=False, enable_udba=True,
-                         upsample=not causal)
+                         upsample=upsample and not causal)
 
         Gs = SE3(self.video.poses[N:N+M].clone())
         self.video.counter.value -= M
 
         return [Gs]
+
+    @torch.no_grad()
+    def estimate_intermediate(self, frame, image, intrinsics):
+        """Solve a bracketed map-time pose on an OWNED snapshot, never shared video."""
+        from src.flow_droid.tracking.causal_pose import temporary_video_slot
+        if not getattr(self.video,'_mapping_snapshot',False):
+            raise ValueError('intermediate map pose requires an owned video snapshot')
+        times=self.video.timestamp[:self.video.counter.value]
+        if (len(times)<2 or not bool((times[1:]>times[:-1]).all())
+                or frame<=float(times[0]) or frame>=float(times[-1])
+                or bool((times==frame).any())):
+            raise ValueError('intermediate pose requires two observed bracketing keyframes')
+        left=int((times<frame).sum())-1
+        references=[int(times[left]),int(times[left+1])]
+        with torch.cuda.device(self.device),temporary_video_slot(self.video):
+            result=self.__fill([frame],[image],None,[intrinsics],None,upsample=False)
+            pose=result[0].inv().matrix()[0].clone()
+        return pose,references
 
     @torch.no_grad()
     def estimate_causal(self, frame, image, intrinsics, feature):

@@ -1,0 +1,10 @@
+inherit_from: ./configs/flow_droid/joint_rectified.yaml
+mapping:
+  flow4d:
+    device: cuda:1
+    observation_stride: 3
+    iterations: 50
+    refine_iterations: 1500
+    refine_view_limit: 10
+data:
+  output: ./Outputs/delayed_observations

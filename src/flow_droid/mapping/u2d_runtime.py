@@ -40,6 +40,9 @@ def validate_config(config):
                 or config.get('visualization', {}).get('final_refine')):
             raise ValueError('use mapping.flow4d.refine_iterations and saved reconstruction artifacts')
         options = mapping.get('flow4d', {})
+        stride=options.get('observation_stride',0)
+        if int(stride)!=stride or int(stride)<0:
+            raise ValueError('observation_stride must be a nonnegative integer')
         if min(int(options.get('init_iterations',1050)),int(options.get('iterations',50))) < 1:
             raise ValueError('positive Flow4D budgets required')
         if not Path(options.get('raft_weights','pretrained/raft-things.pth')).is_file():
