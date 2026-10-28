@@ -1,0 +1,8 @@
+# Offline dense-observation diagnosis: use prepare_mapping_observations.py.
+# 64 nodes at 25 steps versus 18 at 90 in the 140-input pilot, same init1050.
+inherit_from: ./configs/flow_droid/joint_rectified.yaml
+mapping:
+  flow4d:
+    iterations: 25
+data:
+  output: ./Outputs/offline_dense25

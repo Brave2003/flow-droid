@@ -79,6 +79,8 @@ class Flow4DBackend(ReferenceMapping):
         self.refine_exposure = bool(options.get('refine_exposure',False))
         self.refinement_completed = False
         self.isotropic_weight = float(options.get('isotropic_weight',10.))
+        if not np.isfinite(float(options.get('online_dssim_weight',0.))) or not 0 <= float(options.get('online_dssim_weight',0.)) <= 1:
+            raise ValueError('online_dssim_weight must be finite and between zero and one')
         if options.get('geometry_depth','accumulated') not in ('accumulated','expected'):
             raise ValueError('geometry_depth must be accumulated or expected')
         for name in ('dense_flow_every','sparse_flow_points'):
@@ -109,7 +111,7 @@ class Flow4DBackend(ReferenceMapping):
         train.update(monocular=False, pose_window=0)
         train['init_itr_num'] = int(options.get('init_iterations', 1050))
         train['mapping_itr_num'] = int(options.get('iterations', 50))
-        for name in ('gaussian_update_every','gaussian_update_offset','init_gaussian_update','mask_loss','flow_loss','geometry_depth'):
+        for name in ('gaussian_update_every','gaussian_update_offset','init_gaussian_update','mask_loss','flow_loss','geometry_depth','online_dssim_weight'):
             if name in options:
                 train[name] = options[name]
         if train['init_itr_num'] < 1 or train['mapping_itr_num'] < 1:
@@ -512,6 +514,7 @@ class Flow4DBackend(ReferenceMapping):
                    'source_commit':self.source_commit,'source_hashes':self.source_hashes,
                    'raft_sha256':getattr(self.flow,'weight_sha256',None),
                    'config':self.config,'options':self.options,'nframes':self.gaussians.nframes,
+                   'background':self.background.detach().cpu(),
                    'state':{name:getattr(self.gaussians,name).detach().cpu() for name in names if hasattr(self.gaussians,name)},
                    'temporal_state':{f'fourier_{k}':v.detach().cpu() for k,v in self.gaussians.fourier.fields.items()}
                                      if self.gaussians.fourier is not None else None,

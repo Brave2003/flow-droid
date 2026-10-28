@@ -121,4 +121,12 @@ def get_loss_mapping_rgbd(config, image, depth, viewpoint, alpha=None, rm_dynami
             l1_rgb[~viewpoint.motion_mask.view(*depth.shape).repeat(3, 1, 1)] *= 2
     ######
 
-    return alpha * l1_rgb.mean() + (1 - alpha) * l1_depth.mean()
+    loss = alpha * l1_rgb.mean() + (1 - alpha) * l1_depth.mean()
+    weight = float(config['Training'].get('online_dssim_weight',0.))
+    if weight:
+        from .loss_utils import ssim
+        # Reuse this RGB-D render and its exposure correction. Mask before local
+        # statistics so excluded pixels receive no photometric gradients.
+        support = rgb_pixel_mask.to(image.dtype)
+        loss = loss + alpha*weight*(1-ssim(image*support,gt_image*support))
+    return loss

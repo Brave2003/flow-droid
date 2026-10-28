@@ -8,6 +8,20 @@ import torch
 
 from ..mapping.photometric import observed_image, masked_psnr
 from .run_report import mapping_trajectory
+from .trajectory import frame_ids as checked_frame_ids
+from .trajectory import validate_poses
+
+
+def validation_frames(count, training, pose_ids, selected=None):
+    """Freeze common unseen inputs without silently dropping missing cameras."""
+    training = set(training)
+    pose_ids = checked_frame_ids(pose_ids)
+    frames = list(checked_frame_ids(selected)) if selected is not None else [
+        frame for frame in range(count) if frame not in training]
+    if (not frames or any(frame < 0 or frame >= count or frame in training for frame in frames)
+            or not set(frames).issubset(set(pose_ids))):
+        raise ValueError('validation requires non-training input IDs and a pose for every selected frame')
+    return [int(frame) for frame in frames]
 
 
 def temporal_weights(frame, keyframes):
@@ -26,7 +40,8 @@ def temporal_weights(frame, keyframes):
 
 
 @torch.no_grad()
-def evaluate_heldout(backend, reader, pose_ids, poses, output, *, save_images=False):
+def evaluate_heldout(backend, reader, pose_ids, poses, output, *, save_images=False, frame_ids=None,
+                     pose_provenance='offline-filled DROID poses'):
     from PIL import Image
     from src.utils.camera_utils import Camera
     from ..mapping.flow4d_mapper import projection_for_dataset
@@ -35,11 +50,12 @@ def evaluate_heldout(backend, reader, pose_ids, poses, output, *, save_images=Fa
 
     output = Path(output)
     output.mkdir(parents=True,exist_ok=True)
+    pose_ids,poses = checked_frame_ids(pose_ids),validate_poses(poses)
+    if len(pose_ids)!=len(poses):
+        raise ValueError('pose IDs and camera matrices must have equal lengths')
     lookup = {int(frame):pose for frame,pose in zip(pose_ids,poses)}
     nodes = backend.gaussians.kf_list
-    frames = [frame for frame in range(len(reader)) if frame not in set(nodes)]
-    if not frames or any(frame not in lookup for frame in frames):
-        raise ValueError('held-out evaluation requires poses for every non-training input frame')
+    frames = validation_frames(len(reader),nodes,pose_ids,frame_ids)
     records = []
     with torch.cuda.device(backend.device):
         projection = projection_for_dataset(reader).to(backend.device)
@@ -78,8 +94,9 @@ def evaluate_heldout(backend, reader, pose_ids, poses, output, *, save_images=Fa
     for key in keys:
         values = [record[key] for record in records if record[key] is not None]
         mean[key] = sum(values)/len(values) if values else None
-    report = {'protocol':'Held-out Gaussian-mapping inputs; offline-filled poses; no fitting during evaluation',
-              'interpolation':'linear offsets, log-gain and bias; endpoint hold; original continuous GMM',
+    report = {'protocol':'Held-out Gaussian-mapping inputs; estimated cameras; no fitting during evaluation',
+              'pose_provenance':pose_provenance,
+              'interpolation':'linear offsets, log-gain and bias; endpoint hold; continuous '+backend.options.get('temporal_model','gmm'),
               'training_frame_ids':nodes,'frames':records,'mean':mean}
     report.update(mapping_trajectory(frames,np.asarray([lookup[frame] for frame in frames]),reader.poses))
     (output/'metrics.json').write_text(json.dumps(report,indent=2,allow_nan=False))

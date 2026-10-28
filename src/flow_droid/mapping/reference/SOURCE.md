@@ -45,6 +45,11 @@ Compatibility fixes and integration boundaries:
 
 Opt-in quality experiments (not compatibility fixes; defaults retain source):
 
+- `online_dssim_weight` adds auxiliary structural RGB supervision to online
+  RGB-D loss, after the existing exposure transform and visibility/motion
+  support mask. It reuses the current render and leaves depth/flow terms intact.
+  Default0 preserves source arithmetic. The .2 pilot improves RGB/SSIM but
+  worsens depth and memory; it is not promoted as a general quality default.
 - `sampling_seed`: a per-model NumPy generator controls uniform and stratified
   point selection. Unseeded sampling retains the source path. CUDA accumulation
   and topology are still nondeterministic.

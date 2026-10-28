@@ -1,0 +1,17 @@
+# Clean original learned-prior DROID tracking; selected mapping-only changes.
+inherit_from: ./configs/flow_droid/flow4d_backend.yaml
+mapping:
+  flow4d:
+    iterations: 90
+    view_limit: 3
+    history_views: 1
+    refine_view_limit: 3
+    memory_efficient: True
+    image_cache_mb: 0
+    flow_cache_mb: 0
+    sampling_seed: 43
+    profile_work: True
+    refine_iterations: 0
+    save_images: False
+data:
+  output: ./Outputs/joint_quality

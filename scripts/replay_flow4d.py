@@ -73,7 +73,7 @@ def main():
     config.save_config(cfg,str(output/'cfg.yaml'))
     setup_seed(args.seed)
     device=torch.device(options.get('device',cfg['device']))
-    reader=get_dataset(cfg,device=device)
+    reader=get_dataset(cfg,device=device,rectify_depth=options.get('rectify_depth'))
     video=np.load(args.video)
     started=time.perf_counter()
     backend=Flow4DBackend(options,device,output/'flow4d',nframes=len(reader))
@@ -105,6 +105,7 @@ def main():
               'ground_truth_poses_used':False,'ground_truth_usage':'evaluation only',
               'tracking_claim':'input trajectory inherited; replay cannot demonstrate tracking improvement',
               'map_depth_source':'measured_rgbd'}
+    manifest['depth_rectification']=bool(reader.rectify_depth_for_sensor)
     (output/'replay_manifest.json').write_text(json.dumps(manifest,indent=2))
     print(json.dumps(manifest,indent=2))
 

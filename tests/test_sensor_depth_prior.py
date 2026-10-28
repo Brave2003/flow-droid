@@ -8,6 +8,27 @@ import torch
 
 
 class SensorDepthPriorTests(unittest.TestCase):
+    def test_mapping_rectification_override_does_not_change_frontend_configuration(self):
+        import numpy as np
+        from src.utils.datasets import BaseDataset,get_dataset
+        cfg={'dataset':'fixture','tracking':{'depth_prior':'learned'}}
+        class Reader:
+            def __init__(self,cfg,device):
+                self.rectify_depth_for_sensor=cfg['tracking']['depth_prior']=='sensor'
+                self.fx_orig=self.fy_orig=2.;self.cx_orig=self.cy_orig=2.
+                self.distortion=np.array([1.,0.,0.,0.,0.])
+        raw=np.arange(1,26,dtype=np.uint16).reshape(5,5)
+        with patch.dict('src.utils.datasets.dataset_dict',{'fixture':Reader}):
+            frontend=get_dataset(cfg,'cpu')
+            mapping=get_dataset(cfg,'cpu',rectify_depth=True)
+        with patch('src.utils.datasets.cv2.imread',return_value=raw):
+            a=BaseDataset.depthloader(frontend,0,['depth.png'],1.)
+            b=BaseDataset.depthloader(mapping,0,['depth.png'],1.)
+        self.assertEqual(a[2,4],15.)
+        self.assertEqual(b[2,4],0.)
+        self.assertEqual(cfg['tracking']['depth_prior'],'learned')
+        self.assertFalse(frontend.rectify_depth_for_sensor)
+
     def test_preflight_requires_metric_ba_and_refuses_native_mapper_and_reused_output(self):
         from src.flow_droid.mapping.u2d_runtime import validate_config,validate_output
         config = {'tracking': {'depth_prior': 'sensor','backend': {'metric_depth_reg': True}},

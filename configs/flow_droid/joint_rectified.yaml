@@ -1,0 +1,7 @@
+inherit_from: ./configs/flow_droid/joint_quality.yaml
+mapping:
+  flow4d:
+    device: cuda:2
+    rectify_depth: True
+data:
+  output: ./Outputs/joint_rectified

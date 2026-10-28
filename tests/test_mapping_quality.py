@@ -8,6 +8,27 @@ import torch
 
 
 class PhotometricTests(unittest.TestCase):
+    def test_online_structural_loss_respects_static_mask_and_keeps_depth_gradient(self):
+        from src.flow_droid.mapping.reference.mapping_loss import get_loss_mapping
+        rgb=torch.full((3,16,16),.5)
+        view=SimpleNamespace(original_image=rgb,depth=np.ones((16,16),np.float32),
+                             motion_mask=torch.arange(16)[:,None].expand(16,16)<8,
+                             exposure_a=torch.tensor(0.),exposure_b=torch.tensor(0.))
+        config={'Training':{'monocular':False,'alpha':.9,'rgb_boundary_threshold':.01,
+                            'online_dssim_weight':.2}}
+        image=torch.full_like(rgb,.3,requires_grad=True)
+        depth=torch.full((1,16,16),.8,requires_grad=True)
+        loss=get_loss_mapping(config,image,depth,view,torch.ones_like(depth),rm_dynamic=True)
+        loss.backward();gradient=depth.grad.clone()
+        self.assertGreater(float(image.grad[:,:8].abs().sum()),0.)
+        self.assertEqual(float(image.grad[:,8:].abs().sum()),0.)
+        config['Training']['online_dssim_weight']=0.
+        image2=image.detach().clone().requires_grad_();depth2=depth.detach().clone().requires_grad_()
+        plain=get_loss_mapping(config,image2,depth2,view,torch.ones_like(depth2),rm_dynamic=True)
+        plain.backward()
+        self.assertGreater(float(loss),float(plain))
+        torch.testing.assert_close(depth2.grad,gradient)
+
     def test_expected_depth_supervision_separates_geometry_from_opacity(self):
         from src.flow_droid.mapping.reference.mapping_loss import geometry_depth
         z=torch.tensor([3.],requires_grad=True)

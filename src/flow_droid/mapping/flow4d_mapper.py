@@ -19,7 +19,8 @@ class Flow4DMapper:
         self.config, self.video, self.pipe = slam.cfg,slam.video,pipe
         self.device = torch.device(self.config['mapping']['flow4d'].get('device',self.config['device']))
         self.save_dir = Path(slam.save_dir)
-        self.reader = get_dataset(self.config,device=self.device)
+        self.reader = get_dataset(self.config,device=self.device,
+                                  rectify_depth=self.config['mapping']['flow4d'].get('rectify_depth'))
         self.backend = Flow4DBackend(self.config['mapping']['flow4d'],self.device,
                                      self.save_dir/'flow4d',nframes=len(self.reader))
         self.gaussians = self.backend.gaussians

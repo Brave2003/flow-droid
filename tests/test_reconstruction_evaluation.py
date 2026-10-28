@@ -7,6 +7,17 @@ import torch
 
 
 class TemporalEvaluationTests(unittest.TestCase):
+    def test_common_validation_frames_reject_training_overlap_and_missing_poses(self):
+        from src.flow_droid.evaluation.reconstruction import validation_frames
+        self.assertEqual(validation_frames(6,[0,3],range(6),[1,4]),[1,4])
+        for ids,poses in [([0,4],range(6)),([1,1],range(6)),([1,6],range(7)),
+                          ([1,4],[0,1,2,3,5])]:
+            with self.assertRaises(ValueError):
+                validation_frames(6,[0,3],poses,ids)
+        self.assertEqual(validation_frames(6,[0,3],range(6)),[1,2,4,5])
+        with self.assertRaises(ValueError):
+            validation_frames(6,[0,3],[0,1,1,2,3,4,5],[1,4])
+
     def test_refined_checkpoint_cannot_be_relabelled_by_a_mode_override(self):
         from src.flow_droid.mapping.checkpoint import load_map
         with tempfile.TemporaryDirectory() as directory:
@@ -35,6 +46,21 @@ class TemporalEvaluationTests(unittest.TestCase):
 
 @unittest.skipUnless(torch.cuda.is_available(),'CUDA saved-map rendering required')
 class CheckpointEvaluationTests(unittest.TestCase):
+    def test_checkpoint_roundtrip_preserves_render_background(self):
+        from src.flow_droid.mapping.flow4d_backend import Flow4DBackend
+        from src.flow_droid.mapping.checkpoint import load_map
+        from test_u2d_rendering import camera
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);flow=lambda a,b:torch.zeros_like(a[:2])
+            model=Flow4DBackend(dict(init_iterations=1,iterations=1,sampling_seed=43),
+                                'cuda',root/'source',nframes=30,flow_estimator=flow)
+            depth=torch.ones(16,16,device='cuda')
+            model.step(0,camera(),torch.ones(3,16,16,device='cuda')*.4,depth,depth*.1)
+            model.background=torch.ones(3,device='cuda');model.save()
+            restored=load_map(root/'source/flow4d_map.pt',root/'restored','cuda')
+            torch.testing.assert_close(restored.background,model.background)
+            torch.testing.assert_close(restored.render(0)['render'],model.render(0)['render'])
+
     def test_saved_map_restores_render_optimizer_binding_and_refuses_online_resume(self):
         from src.flow_droid.mapping.flow4d_backend import Flow4DBackend
         from src.flow_droid.mapping.checkpoint import load_map

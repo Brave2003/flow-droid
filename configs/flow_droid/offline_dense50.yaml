@@ -1,0 +1,7 @@
+# Higher quality budget for the same offline observation schedule.
+inherit_from: ./configs/flow_droid/offline_dense25.yaml
+mapping:
+  flow4d:
+    iterations: 50
+data:
+  output: ./Outputs/offline_dense50

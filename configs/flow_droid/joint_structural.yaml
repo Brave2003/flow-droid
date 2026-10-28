@@ -1,0 +1,8 @@
+# Experimental auxiliary DSSIM on existing online RGB-D renders.
+inherit_from: ./configs/flow_droid/joint_quality.yaml
+mapping:
+  flow4d:
+    device: cuda:2
+    online_dssim_weight: 0.2
+data:
+  output: ./Outputs/joint_structural

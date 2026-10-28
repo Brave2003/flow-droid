@@ -95,3 +95,14 @@ unchanged. Global BA/loop remain disabled and map reads original keyframes only.
 spread only; backend RGB-D and original motion mask remain unchanged. Journals
 and provenance live in observability, solver helpers in tracking, evaluation in
 evaluation. Failed single-reference/PnP variants are not live production modes.
+
+## 2026-10-28 mapping/evaluation compatibility notes
+
+Checkpoints now persist render background (real CUDA roundtrip regression);
+legacy archives without the field keep black. `get_dataset` accepts a
+mapping-only measured-depth rectification override. The default and all
+frontend call sites remain unchanged; the override does not select a different
+tracking prior. Common held-out evaluation accepts explicit input IDs and
+exported actual cameras, rejects training overlap/missing cameras and records
+reference depth geometry. These are separate from optional online DSSIM and
+offline denser observation experiments. See `joint-target-2026-10-28.md`.

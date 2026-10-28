@@ -62,8 +62,13 @@ def load_img_feature(idx,path,suffix=''):
     return feat_tensor  
 
 
-def get_dataset(cfg, device='cuda:0'):
-    return dataset_dict[cfg['dataset']](cfg, device=device)
+def get_dataset(cfg, device='cuda:0', *, rectify_depth=None):
+    reader=dataset_dict[cfg['dataset']](cfg, device=device)
+    if rectify_depth is not None:
+        # Mapping owns a separate reader; leave frontend depth priors/config
+        # unchanged while explicitly matching measured depth to rectified RGB.
+        reader.rectify_depth_for_sensor=bool(rectify_depth)
+    return reader
 
 
 class BaseDataset(Dataset):

@@ -290,7 +290,47 @@ Trial evidence: `experiments/online-efficiency-2026-10-27.md`; plan:
 `superpowers/plans/2026-10-27-online-quality-efficiency.md`. Initial view-budget
 and cache-only prototypes are retained separately from corrected trials.
 
-## Scope of evidence
+## Joint target experiments (2026-10-28)
+
+`joint_quality.yaml` applies the selected low-memory/view-budget mapping
+settings to the **original learned-prior** DROID frontend. Earlier
+`online_selected*` profiles inherit a sensor-prior study; they are not the
+clean-frontend localization control. `joint_rectified.yaml` independently
+rectifies the mapper's measured depth; frontend RGB/depth/BA stay unchanged.
+This is optional and did not improve the first joint quality pilot.
+`joint_structural.yaml` tests auxiliary online DSSIM at unchanged iterations;
+it improves RGB but worsens depth/memory and remains experimental.
+
+Denser **offline** map-time observations reuse the same mapper, saved DROID
+estimated poses, original U at keyframes, and current-to-past RAFT-warped U
+elsewhere. No new frontend or live pose feedback is introduced:
+
+```bash
+python scripts/prepare_mapping_observations.py \
+  --source-run Outputs/your_tracking_run/bonn_balloon \
+  --output Outputs/new_observations --device cuda:0
+python scripts/replay_flow4d.py --config configs/flow_droid/offline_dense25.yaml \
+  --video Outputs/new_observations/video.npz --output Outputs/new_dense_map \
+  --device cuda:0 --seed 43
+```
+
+`offline_dense50.yaml` tests a higher optimization budget on the same schedule.
+The stride3 diagnosis decouples camera keyframes from motion observations;
+it is not an online solution or a real-time result. Count observation
+preparation, CPU/GPU archives and extra time-node storage in the total cost.
+
+For cross-system evaluation, pass a JSON list using `--frame-ids` that excludes
+**all** compared systems' training nodes. `--trajectory-npz` reads exported
+actual source-system cameras (`frame_ids`, `c2w`), rather than borrowing DROID
+cameras for another map. Use identical explicit `--rectify-depth` settings
+across methods; the evaluator otherwise follows the source dataset reader,
+not the mapper's independent override. Checkpoints preserve render background;
+older archives without that field retain their historical black background.
+No evaluation-time exposure, geometry or pose fitting is allowed.
+
+Evidence: `experiments/joint-target-2026-10-28.md`.
+
+## Scope of earlier evidence
 
 Current results are in
 [`experiments/flow4d-reference-2026-10-27.md`](experiments/flow4d-reference-2026-10-27.md).

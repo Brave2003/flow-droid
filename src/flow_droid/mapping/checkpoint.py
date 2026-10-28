@@ -28,6 +28,8 @@ def load_map(checkpoint, output, device, *, trainable=False, overrides=None, flo
     from ..evaluation.run_report import source_record
     backend = Flow4DBackend(options,device,output,nframes=saved['nframes'],
                            flow_estimator=flow_estimator if trainable else _no_flow)
+    if 'background' in saved:
+        backend.background=saved['background'].to(backend.device)
     backend.config = copy.deepcopy(saved['config'])
     backend.config['Results']['save_dir'] = str(backend.output)
     if 'geometry_depth' in options:
