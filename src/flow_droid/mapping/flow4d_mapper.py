@@ -137,14 +137,16 @@ class Flow4DMapper:
             camera.update_RT(pose[:3,:3],pose[:3,3])
             if getattr(self.backend, 'nonrigid_evidence', False):
                 camera.evidence_available_frame = snapshot.available_frame if snapshot is not None else frame
-            self.backend.step(frame,camera,rgb.squeeze(0),depth,uncertainty)
+            result = self.backend.step(frame,camera,rgb.squeeze(0),depth,uncertainty)
         except BaseException as exc:
             if self.observation_journal is not None:
                 self.observation_journal.record(frame,'failed',error=repr(exc),**record)
             raise
         if self.observation_journal is not None:
+            active = self.backend.viewpoints[frame].w2c.detach().cpu().tolist()
             self.observation_journal.record(frame,'completed',seconds=time.perf_counter()-started,
-                w2c=pose.detach().cpu().tolist(),**record)
+                w2c=pose.detach().cpu().tolist(),source_w2c=pose.detach().cpu().tolist(),
+                active_w2c=active,prebirth_pose=result.get('prebirth_pose'),**record)
         if self.backend.options.get('memory_efficient',False):
             # Backend already owns a CPU RGB archive. Keep compatibility cameras
             # for trajectory consumers without retaining a second GPU image.

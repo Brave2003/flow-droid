@@ -640,6 +640,13 @@ class ReferenceMapping:
                 reference_views=len(current_window)+min(2,len(random_viewpoint_stack))
                 view_budget_scale=reference_views/max(1,len(selected_views)+len(random_views))
                 loss_mapping*=view_budget_scale
+            if (self.dynamic_model=='offset' and not static_stage
+                    and self.gaussians.fourier is not None):
+                node_ids=[self.viewpoints[key].uid for key in current_window if key in self.viewpoints]
+                temporal_loss=self.gaussians.fourier.regularization(
+                    self.gaussians.get_opacity,self.gaussians.dygs,node_ids,self.gaussians.kf_list)
+                if temporal_loss is not None:
+                    loss_mapping+=temporal_loss
             scaling = self.gaussians.get_scaling
             isotropic_loss = torch.abs(scaling - scaling.mean(dim=1).view(-1, 1))
             loss_mapping += getattr(self,'isotropic_weight',10.) * isotropic_loss.mean()
@@ -935,6 +942,11 @@ class ReferenceMapping:
 
             if view_limit:
                 loss*=min(10,len(self.viewpoints))/len(viewpoint_list)
+            if self.dynamic_model=='offset' and self.gaussians.fourier is not None:
+                temporal_loss=self.gaussians.fourier.regularization(
+                    self.gaussians.get_opacity,self.gaussians.dygs,viewpoint_list,self.gaussians.kf_list)
+                if temporal_loss is not None:
+                    loss+=temporal_loss
             scaling = self.gaussians.get_scaling
             # print('scaling.shape:', scaling.shape)
             isotropic_loss = torch.abs(scaling - scaling.mean(dim=1).view(-1, 1))

@@ -5,10 +5,54 @@ from types import SimpleNamespace
 import torch
 
 from .photometric import ExposureOptimizer
+from .temporal import FourierTemporal, validate_fourier_profile
 
 
 def _no_flow(*args, **kwargs):
     raise RuntimeError('flow inference is unavailable in an evaluation-only map')
+
+
+def _validate_fourier_checkpoint(saved, options):
+    """Reject incomplete temporal topology/configuration before CUDA allocation."""
+    profile = validate_fourier_profile(options)
+    if options.get('temporal_model', 'gmm') != 'fourier':
+        return
+    if profile == 'faithful':
+        model = saved.get('config', {}).get('model_params', {})
+        train = saved.get('config', {}).get('Training', {})
+        expected_model = dict(temporal_model='fourier', fourier_profile='faithful',
+                              fourier_order=4, fourier_opacity_bias=2.,
+                              fourier_opacity_bias_lr=.01, fourier_coefficient_lr=.001, fourier_birth_lr=.04)
+        expected_train = dict(fourier_highfreq_loss=.001, temporal_opacity_loss=.001)
+        groups = saved.get('optimizer', {}).get('param_groups', [])
+        rates = {g['name']: g['lr'] for g in groups if 'name' in g and 'lr' in g}
+        expected_rates = {'fourier_opacity_bias': .01, 'fourier_birth': .04, **{f'fourier_{key}': .001 for key in
+                          ('opacity_cos', 'opacity_sin', 'rotation_cos', 'rotation_sin', 'rotation_bias')}}
+        if (any(model.get(k) != v for k, v in expected_model.items())
+                or any(train.get(k) != v for k, v in expected_train.items())
+                or any(rates.get(k) != v for k, v in expected_rates.items())):
+            raise ValueError('faithful Fourier checkpoint configuration or Adam rates do not match the profile')
+    temporal = saved.get('temporal_state')
+    state = saved.get('state', {})
+    dynamic = state.get('dygs')
+    if not isinstance(temporal, dict) or not torch.is_tensor(dynamic) or dynamic.dtype != torch.bool or dynamic.ndim != 1:
+        raise ValueError('Fourier checkpoint lacks temporal state or dynamic mask')
+    count = int(dynamic.sum())
+    module = FourierTemporal(options.get('fourier_order', 2), saved['nframes'], 'cpu',
+                             opacity_bias=options.get('fourier_opacity_bias', 8.), profile=profile)
+    expected = {f'fourier_{key}': (count, *shape) for key, shape in module.shapes.items()}
+    if set(temporal) != set(expected):
+        raise ValueError('Fourier checkpoint temporal fields differ from the model')
+    for name, shape in expected.items():
+        value = temporal[name]
+        if (not torch.is_tensor(value) or not value.is_floating_point()
+                or tuple(value.shape) != shape or not bool(torch.isfinite(value).all())):
+            raise ValueError(f'Fourier checkpoint invalid temporal shape or values: {name}')
+    birth = temporal['fourier_birth']
+    if bool(((birth < 0) | (birth > 1)).any()):
+        raise ValueError('Fourier checkpoint birth must be normalized frame/nframes')
+    if any(name.startswith(('_gmm_', '_rot_')) for name in state):
+        raise ValueError('Fourier checkpoint cannot contain GMM temporal state')
 
 
 def load_map(checkpoint, output, device, *, trainable=False, overrides=None, flow_estimator=None):
@@ -25,8 +69,13 @@ def load_map(checkpoint, output, device, *, trainable=False, overrides=None, flo
             raise ValueError('birth geometry changes require a fresh map, not checkpoint relabelling')
     if options.get('temporal_model','gmm')!=saved['options'].get('temporal_model','gmm'):
         raise ValueError('temporal model changes require a fresh map, not checkpoint relabelling')
+    if options.get('fourier_profile','legacy')!=saved['options'].get('fourier_profile','legacy'):
+        raise ValueError('Fourier profile changes require a fresh map, not checkpoint relabelling')
     if options.get('temporal_model')=='fourier' and int(options.get('fourier_order',2))!=int(saved['options'].get('fourier_order',2)):
         raise ValueError('Fourier capacity changes require a fresh map')
+    if options.get('temporal_model')=='fourier' and options.get('fourier_opacity_bias',8.)!=saved['options'].get('fourier_opacity_bias',8.):
+        raise ValueError('Fourier birth bias changes require a fresh map')
+    _validate_fourier_checkpoint(saved, options)
     if saved['refinement_completed'] and bool(options.get('refine_exposure',False)) != bool(saved['options'].get('refine_exposure',False)):
         raise ValueError('cannot change the image model of an already-refined checkpoint')
     from .flow4d_backend import Flow4DBackend, FlowCamera

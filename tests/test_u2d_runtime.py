@@ -4,7 +4,8 @@ from pathlib import Path
 import time
 import unittest
 
-from src.flow_droid.mapping.u2d_runtime import validate_config, validate_output, wait_for_children
+from src.flow_droid.mapping.u2d_runtime import (validate_config, validate_output,
+                                             validate_flow4d_refinement, wait_for_children)
 
 
 def fail_child():
@@ -35,6 +36,12 @@ class RuntimeTests(unittest.TestCase):
 
     def test_disabled_config_does_not_require_raft(self):
         validate_config({'mapping': {}})
+
+    def test_prebirth_iterations_rejected_before_creating_workers(self):
+        for value in (-1, 1.5, True, float('nan'), 'invalid'):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                validate_flow4d_refinement({'prebirth_pose_iterations': value})
+        validate_flow4d_refinement({'prebirth_pose_iterations': 15})
 
     def test_existing_archive_rejected_without_touching_files(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -22,7 +22,7 @@ python run.py \
   --output ./Outputs/unified_run
 ```
 
-当前 GPU 实验仍暂停；上面是恢复运行后的入口。运行时通过
+当前允许 GPU 2、3 各最多两个实验任务。运行时通过
 `CUDA_VISIBLE_DEVICES` 指定允许使用的物理卡，配置中的 `cuda:0`
 指该进程可见的第一张卡。数据和权重沿用本机 `datasets`、`pretrained`
 链接，不随 Git 分支复制。
@@ -57,7 +57,11 @@ mapping:
     refine_isotropic_weight: 0.0
     refine_view_limit: 0
     refine_exposure: false
-    temporal_model: gmm
+    temporal_model: fourier
+    fourier_profile: faithful
+    fourier_order: 4
+    fourier_opacity_bias: 2.0
+    prebirth_pose_iterations: 0
 ```
 
 `mapping.flow4d.refine_iterations` 是该 backend 唯一的最终精修预算；
@@ -69,7 +73,13 @@ mapping:
 `refine_view_limit: 0` 表示每步从全部已入图节点随机抽最多 10 个，
 包括非关键帧节点；下一步重新从完整池抽取。相机和 Gaussian 拓扑
 保持固定，优化 Gaussian 参数和动态 offsets。深度损失继续使用
-accumulated depth，GMM 为昨天实际采用的时间模型。
+accumulated depth。GMM 是昨天的历史时间模型；当前默认移植
+efficient-4DGS-SLAM 的 Fourier opacity + rotation，K=4。
+
+`prebirth_pose_iterations: 15` 启用实验性的插点前相机校正。每个新节点
+先使用当时已有静态地图拟合当前 RGB-D，再插点并进行原有建图。
+默认设为 0，待完整对照测量后再决定是否启用。原始 source 位姿和完整
+DROID 轨迹保持独立，active 位姿仅用于建图，不回传前端。
 
 全局 BA、回环和 map-to-tracker feedback 保持关闭；原有 local BA、
 uncertainty、affine 和 DINO 策略继续使用。最终精修不会改写 DROID
@@ -95,3 +105,17 @@ python scripts/evaluate_full_sequence.py \
 CPU 验证及尚未执行的 CUDA 检查见
 [集成验证记录](docs/experiments/automatic-final-refine-20261031.md)。
 此次整理不代表定位精度已有提升，也不代表 Fig. 1 的动态高斯残影已修复。
+
+## 当前四组对照
+
+```bash
+python -B scripts/run_temporal_pose_matrix.py \
+  --output-root Outputs/temporal_pose_matrix_20261031 --run
+```
+
+不加 `--run` 仅打印计划。控制器先执行两个 64 帧短验，验证原生
+相机梯度、实际位姿更新、Fourier 渲染梯度和自动精修，再执行
+Sync2 全序列 GMM/Fourier × pose 0/15 四组及全帧评估。
+源码、配置、权重来源、随机种子、每组命令、耗时和显存见输出记录。
+具体约束和未解决问题见
+[本次实验记录](docs/experiments/temporal-pose-20261031.md)。

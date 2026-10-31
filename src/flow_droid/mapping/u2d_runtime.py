@@ -6,7 +6,7 @@ import math
 def validate_flow4d_refinement(options):
     """Reject invalid final-stage settings before creating CUDA workers."""
     for name, default in (('refine_iterations', 0), ('refine_view_limit', 0),
-                          ('refine_seed', 43)):
+                          ('refine_seed', 43), ('prebirth_pose_iterations', 0)):
         raw = options.get(name, default)
         try:
             value = float(raw)
@@ -69,6 +69,8 @@ def validate_config(config):
             raise ValueError('use mapping.flow4d.refine_iterations and saved reconstruction artifacts')
         options = mapping.get('flow4d', {})
         validate_flow4d_refinement(options)
+        from .temporal import validate_fourier_profile
+        validate_fourier_profile(options)
         stride=options.get('observation_stride',0)
         if int(stride)!=stride or int(stride)<0:
             raise ValueError('observation_stride must be a nonnegative integer')

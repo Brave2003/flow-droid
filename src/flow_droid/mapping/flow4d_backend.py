@@ -23,11 +23,13 @@ from .reference.renderer import render, render_flow
 from .u2d_flow import FlowEstimator
 from .u2d_geometry import project, unproject, tcw, sample
 from .photometric import ExposureOptimizer, observed_image, masked_psnr
+from .temporal import validate_fourier_profile, apply_fourier_profile
 from .nonrigid_evidence import (initialize_camera_evidence, update_camera_uncertainty,
                                  refresh_camera_evidence, clear_camera_evidence)
 from .efficiency import TensorLRU, WorkStats, sparse_projection_loss, ContributionFilter
 from .map_geometry import (SparseGeometry, redundant_pixels, pixel_scales,
                            surface_birth_parameters, validate_surface_thickness)
+from .prebirth_pose import refine_prebirth_pose, validate_prebirth_iterations
 
 
 def static_motion_mask(uncertainty, shape, threshold=.7):
@@ -91,6 +93,7 @@ class Flow4DBackend(ReferenceMapping):
     def __init__(self, options, device, output, *, nframes, flow_estimator=None):
         from .u2d_runtime import validate_flow4d_refinement
         validate_flow4d_refinement(options)
+        validate_fourier_profile(options)
         self.options = dict(options)
         self.nonrigid_evidence = bool(options.get('nonrigid_evidence', False))
         self.surface_birth = bool(options.get('surface_birth',False))
@@ -102,6 +105,7 @@ class Flow4DBackend(ReferenceMapping):
         self.pose_window = int(options.get('pose_window',0))
         if self.pose_window < 0:
             raise ValueError('pose_window must be nonnegative')
+        self.prebirth_pose_iterations = validate_prebirth_iterations(options.get('prebirth_pose_iterations',0))
         self.refinement_completed = False
         self.isotropic_weight = float(options.get('isotropic_weight',10.))
         if not np.isfinite(float(options.get('online_dssim_weight',0.))) or not 0 <= float(options.get('online_dssim_weight',0.)) <= 1:
@@ -133,6 +137,7 @@ class Flow4DBackend(ReferenceMapping):
                                           fourier_order=int(options.get('fourier_order',2)),
                                           fourier_opacity_bias=float(options.get('fourier_opacity_bias',8.)))
         train = self.config['Training']
+        apply_fourier_profile(options, self.config)
         train.update(monocular=False, pose_window=self.pose_window)
         train['init_itr_num'] = int(options.get('init_iterations', 1050))
         train['mapping_itr_num'] = int(options.get('iterations', 50))
@@ -164,6 +169,7 @@ class Flow4DBackend(ReferenceMapping):
         paths += [Path(__file__).parent/'efficiency.py',Path(__file__).parent/'temporal.py']
         paths += [Path(__file__).parent/'map_geometry.py']
         paths += [Path(__file__).parent/'nonrigid_evidence.py']
+        paths += [Path(__file__).parent/'prebirth_pose.py']
         paths += [Path(__file__).parent/'delayed.py',Path(__file__).parent/'observations.py',
                   root/'src/flow_droid/observability/mapping.py']
         paths += list((root/'src/flow_droid/evaluation').glob('*.py'))
@@ -219,10 +225,10 @@ class Flow4DBackend(ReferenceMapping):
         values.update(uid=int(frame),fid=int(frame),time=float(frame)/self.gaussians.nframes,
                       original_image=rgb.detach().cpu().clone(),
                       depth=depth.detach().cpu().numpy().copy(),backend=self)
-        values['cam_rot_delta'] = (torch.nn.Parameter(torch.zeros(3,device=self.device))
-                                   if self.pose_window else torch.zeros(3,device=self.device))
-        values['cam_trans_delta'] = (torch.nn.Parameter(torch.zeros(3,device=self.device))
-                                     if self.pose_window else torch.zeros(3,device=self.device))
+        values['cam_rot_delta'] = (torch.nn.Parameter(torch.zeros(3,device=self.device),requires_grad=bool(self.pose_window))
+                                   if self.pose_window or self.prebirth_pose_iterations else torch.zeros(3,device=self.device))
+        values['cam_trans_delta'] = (torch.nn.Parameter(torch.zeros(3,device=self.device),requires_grad=bool(self.pose_window))
+                                     if self.pose_window or self.prebirth_pose_iterations else torch.zeros(3,device=self.device))
         values['exposure_a'] = torch.nn.Parameter(torch.zeros(1,device=self.device))
         values['exposure_b'] = torch.nn.Parameter(torch.zeros(1,device=self.device))
         values['motion_mask'] = static_motion_mask(uncertainty.to(self.device),depth.shape,
@@ -244,6 +250,23 @@ class Flow4DBackend(ReferenceMapping):
         if self.nonrigid_evidence:
             initialize_camera_evidence(camera, camera.motion_mask, camera.evidence_available_frame)
         return camera
+
+    def _prebirth_pose(self, camera, first):
+        """Run before registering the incoming node or creating its offsets."""
+        static = ~self.gaussians.dygs
+        skip_reason = 'first_node_anchor' if first else ('no_static_map' if not bool(static.any()) else None)
+        result = refine_prebirth_pose(camera, self.gaussians,
+            lambda view: render(view,self.gaussians,self.pipeline_params,self.background,mask=static),
+            iterations=self.options.get('prebirth_pose_iterations',0),
+            rotation_lr=float(self.config['Training']['lr']['cam_rot_delta']),
+            translation_lr=float(self.config['Training']['lr']['cam_trans_delta']),
+            skip_reason=skip_reason)
+        result.update(frame_id=int(camera.uid), static_map_gaussians=int(static.sum()),
+                      map_nodes_before=len(self.viewpoints),
+                      dynamic_map_gaussians=int(self.gaussians.dygs.sum()))
+        with (self.output/'prebirth_pose.jsonl').open('a') as handle:
+            handle.write(json.dumps(result,allow_nan=False)+'\n')
+        return result
 
     @torch.no_grad()
     def _new_node(self, camera):
@@ -400,6 +423,8 @@ class Flow4DBackend(ReferenceMapping):
             depth = torch.where(torch.isfinite(depth)&(depth>.01),depth,0.)
             camera = self._camera(frame,viewpoint,rgb,depth,uncertainty)
             first = not self.viewpoints
+            with self.work_stats.phase('prebirth_pose') if self.work_stats else nullcontext():
+                prebirth = self._prebirth_pose(camera,first)
             with self.work_stats.phase('motion_initialization') if self.work_stats else nullcontext():
                 self._new_node(camera)
             self.viewpoints[frame] = camera
@@ -451,6 +476,7 @@ class Flow4DBackend(ReferenceMapping):
             result = dict(frame_id=int(frame),iterations=steps,born=born,
                           static_count=int((~self.gaussians.dygs).sum()),dynamic_count=int(self.gaussians.dygs.sum()),
                           window_frames=self.current_window,depth_source='measured_rgbd',
+                          prebirth_pose=prebirth,
                           seconds=time.perf_counter()-started,
                           last_objective=getattr(self,'last_loss',None))
             if self.surface_birth:

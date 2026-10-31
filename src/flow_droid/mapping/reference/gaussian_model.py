@@ -92,7 +92,8 @@ class GaussianModel:
             from ..temporal import FourierTemporal
             self.use_gmm=self.use_gmm_rot=False
             self.fourier=FourierTemporal(int(config['model_params'].get('fourier_order',2)),nframes,'cuda',
-                                         opacity_bias=float(config['model_params'].get('fourier_opacity_bias',8.)))
+                                         opacity_bias=float(config['model_params'].get('fourier_opacity_bias',8.)),
+                                         profile=config['model_params'].get('fourier_profile','legacy'))
         self.use_tsh = config['model_params'].get('use_tsh', False)
         self.ply_input = None
 
@@ -866,7 +867,9 @@ class GaussianModel:
             new_gmm_amp=new_gmm_amp,
             new_rot_logits=new_rot_logits,
             new_rot_quat=new_rot_quat,
-            temporal_values=self.fourier.new_values(int(new_dygs.sum()),float(kf_id)/self.nframes)
+            temporal_values=self.fourier.new_values(
+                                int(new_dygs.sum()),
+                                0. if add_dygs and self.fourier.profile=='faithful' else float(kf_id)/self.nframes)
                             if self.fourier is not None else None,
             reset=False,
         )
@@ -1469,6 +1472,7 @@ class GaussianModel:
         new_rot_quat=None,
         temporal_values=None,
         reset=True,
+        new_max_radii2D=None,
     ):
         d = {
             "xyz": new_xyz,
@@ -1575,7 +1579,11 @@ class GaussianModel:
 
         self.xyz_gradient_accum = torch.zeros((self.get_xyz.shape[0], 1), device="cuda")
         self.denom = torch.zeros((self.get_xyz.shape[0], 1), device="cuda")
-        self.max_radii2D = torch.zeros((self.get_xyz.shape[0]), device="cuda")
+        # Retain measured history until densify_and_prune consumes it. New
+        # centers have no history; identical clones supply their parent's value.
+        if new_max_radii2D is None:
+            new_max_radii2D = new_xyz.new_zeros(new_xyz.shape[0])
+        self.max_radii2D = torch.cat((self.max_radii2D, new_max_radii2D))
 
         if new_kf_ids is not None:
             self.unique_kfIDs = torch.cat((self.unique_kfIDs, new_kf_ids)).int()
@@ -1722,6 +1730,8 @@ class GaussianModel:
             new_rot_logits=new_rot_logits,
             new_rot_quat=new_rot_quat,
             temporal_values=self.fourier.selected(dygs_mask,N) if self.fourier is not None else None,
+            # Split centers/scales change, so parent screen radii do not apply.
+            new_max_radii2D=new_xyz.new_zeros(new_xyz.shape[0]),
         )
 
         prune_filter = torch.cat(
@@ -1827,6 +1837,7 @@ class GaussianModel:
             new_rot_logits=new_rot_logits if self.use_gmm_rot else None,
             new_rot_quat=new_rot_quat if self.use_gmm_rot else None,
             temporal_values=self.fourier.selected(dygs_mask) if self.fourier is not None else None,
+            new_max_radii2D=self.max_radii2D[selected_pts_mask],
         )
 
 
@@ -1852,6 +1863,7 @@ class GaussianModel:
         prune_dygs_mask = torch.gather(prune_mask, 0, torch.nonzero(self.dygs, as_tuple=False).squeeze(1))
 
         self.prune_points(prune_mask, prune_dygs_mask)
+        self.max_radii2D.zero_()
 
     def add_densification_stats(self, viewspace_point_tensor, update_filter, gradient_scale=1.):
         self.xyz_gradient_accum[update_filter] += torch.norm(

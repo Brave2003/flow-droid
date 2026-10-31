@@ -12,7 +12,11 @@ mapping:
     isotropic_weight: 1.0
     refine_isotropic_weight: 0.0
     refine_exposure: false
-    temporal_model: gmm
+    temporal_model: fourier
+    fourier_profile: faithful
+    fourier_order: 4
+    fourier_opacity_bias: 2.0
+    prebirth_pose_iterations: 0
     sparse_flow: true
     memory_efficient: true
     image_cache_mb: 0
