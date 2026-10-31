@@ -41,6 +41,14 @@ class Flow4DMapper:
             self.observation_journal=MappingObservationJournal(self.backend.output)
             self.pose_net=copy.deepcopy(slam.droid_net).to(self.device).eval().requires_grad_(False)
 
+    def _release_unused_cuda_cache(self):
+        """Return only unused allocator blocks at finished mapper work boundaries."""
+        if (self.backend.options.get('memory_efficient', False)
+                and self.device.type == 'cuda'):
+            with torch.cuda.device(self.device):
+                torch.cuda.synchronize(self.device)
+                torch.cuda.empty_cache()
+
     def _map(self, video_idx, snapshot=None):
         from lietorch import SE3
         for old_index,old_frame in zip(self.video_idxs,self.frame_idxs):
@@ -73,6 +81,7 @@ class Flow4DMapper:
             with self.video.get_lock():
                 uncertainty=self.video.uncertainties[video_idx].detach().to(self.device).clone()
         camera=self._map_node(frame,pose,uncertainty,snapshot,kind='keyframe')
+        self._release_unused_cuda_cache()
         self.cameras[video_idx] = camera
         self.frame_idxs.append(frame)
         self.video_idxs.append(video_idx)
@@ -169,6 +178,7 @@ class Flow4DMapper:
             try:
                 _,rgb,_,_=self.reader[frame]
                 pose,refs=filler.estimate_intermediate(frame,rgb,self.reader.get_intrinsic())
+                self._release_unused_cuda_cache()
                 if refs!=[lo,hi] or not bool(torch.isfinite(pose).all()):
                     raise ValueError('invalid intermediate mapping pose/references')
                 _,past,_,_=self.reader[lo]
@@ -186,6 +196,7 @@ class Flow4DMapper:
             self.extra_observations[frame]=dict(left=left,right=right,
                 original_left=snapshot.poses[left].clone(),original_right=snapshot.poses[right].clone(),
                 base_c2w=pose.clone(),weight=(frame-lo)/(hi-lo),flow=flow.cpu())
+            self._release_unused_cuda_cache()
 
     def _revise_observations(self, snapshot):
         from .delayed import revised_observation_pose
@@ -227,6 +238,9 @@ class Flow4DMapper:
                     snapshot=capture_snapshot(self.video,indices,available,self.device)
                 if not end and not self.pose_feedback:self.pipe.send('continue')
                 for index in ready:self._map(index,snapshot)
+                snapshot = None
+                if ready:
+                    self._release_unused_cuda_cache()
                 if not end and self.pose_feedback:
                     self.pipe.send({'type':'continue','pose_feedback':self._pose_feedback()})
                 if end:

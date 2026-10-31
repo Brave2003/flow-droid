@@ -29,3 +29,18 @@ manifests/trajectories/config/source provenance, measured quality/localization/
 work/memory, and explicit negative results or unresolved limitations. Per-point
 observation lifecycle/association, coverage loss and relative pose prior remain
 separate mechanisms and are not silently bundled into this matrix.
+
+## Execution status — 2026-10-31
+
+Steps1–6 are complete at training commit `3f8799f`: two native160-frame
+smokes, four full358-frame automatic-final4500 arms, seven full-frame
+evaluations and96 common-camera native render passes. All four node-ID sets
+are identical (196); common nontraining support is162 frames. Full results,
+retry provenance and negative conclusions are appended to
+`docs/experiments/temporal-pose-20261031.md`.
+
+Prebirth15 regresses reconstruction and active-node pose accuracy in both
+temporal models. It remains disabled by default. Fourier K4 is the requested
+faithful port, not a validated quality improvement. All four maps retain the
+right-edge dynamic ghost and severe final-refinement scale growth. The
+separate lifecycle/association and final-geometry experiments remain pending.

@@ -78,7 +78,7 @@ efficient-4DGS-SLAM 的 Fourier opacity + rotation，K=4。
 
 `prebirth_pose_iterations: 15` 启用实验性的插点前相机校正。每个新节点
 先使用当时已有静态地图拟合当前 RGB-D，再插点并进行原有建图。
-默认设为 0，待完整对照测量后再决定是否启用。原始 source 位姿和完整
+默认设为 0；下述完整 Sync2 对照未测得提升。原始 source 位姿和完整
 DROID 轨迹保持独立，active 位姿仅用于建图，不回传前端。
 
 全局 BA、回环和 map-to-tracker feedback 保持关闭；原有 local BA、
@@ -110,7 +110,7 @@ CPU 验证及尚未执行的 CUDA 检查见
 
 ```bash
 python -B scripts/run_temporal_pose_matrix.py \
-  --output-root Outputs/temporal_pose_matrix_20261031_r2 --run
+  --output-root Outputs/temporal_pose_matrix_new --run
 ```
 
 不加 `--run` 仅打印计划。控制器先执行两个 160 帧短验，验证原生
@@ -119,3 +119,28 @@ Sync2 全序列 GMM/Fourier × pose 0/15 四组及全帧评估。
 源码、配置、权重来源、随机种子、每组命令、耗时和显存见输出记录。
 具体约束和未解决问题见
 [本次实验记录](docs/experiments/temporal-pose-20261031.md)。
+
+已完成的四组证据保留在 `Outputs/temporal_pose_matrix_20261031_r2`，
+训练源码固定为 `3f8799f`。Sync2 单种子实验中，GMM 的全图 PSNR
+从关闭 prebirth 时的 28.412dB 降至开启后的 26.838dB；Fourier
+从 27.962dB 降至 27.578dB。两种时间模型的 active-node ATE 均变差，
+右侧动态伪影仍存在。因此 prebirth 保持默认关闭；Fourier 默认值遵循
+用户指定的来源和 K4，不代表已经测得质量增益。历史 15 个论文场景
+属于旧 GMM 实验，不能标成新 Fourier 结果。
+
+新控制器按实际空闲显存选择 GPU2/3；训练至少留 18000MiB，评估和
+梯度检查至少 9500MiB，每卡最多两个自有任务。GPU3 的训练要求
+无其他自有任务；已有训练输出 `Tracking Done!` 后才允许考虑同卡
+第二项任务。不同 full/eval 任务的失败单独保留并清理其自有进程组，
+有效任务继续；源码变化和 smoke 失败会阻止整批继续。可先运行
+`--smoke-only --run` 验证完整入口。每次使用新输出目录，禁止覆盖旧结果。
+
+mapper 的既有 `memory_efficient: true` 会在已完成的工作边界释放
+未占用 CUDA 缓存，并在接收下一批前释放旧 snapshot；不重建模型、
+Adam 或修改损失。释放缓存可能改变异步调度，不保证完整 SLAM
+结果逐位相同，也不保证任意长序列都能放入显存。
+
+原生 evo 日志使用带尺度拟合的 Sim(3) 协议；当前兼容修复会正确
+消费旧 evo 返回的 aligned copy。论文中的严格结果继续使用独立的
+SE(3)、scale=1 评估；完整 source 轨迹属于离线填充结果，不能称为
+因果在线 ATE。旧日志保留原样，不将其历史未对齐 APE 当成正式结果。

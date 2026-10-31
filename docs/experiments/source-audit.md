@@ -154,3 +154,42 @@ branch. Previously importing `SLAM` with CUDA hidden imported the OpenGL
 sorter, which immediately raised `ImportError`; moving this import permits
 real CPU termination/entrypoint checks without changing rendering or SLAM
 algorithms. No dependency installation or shared-environment change was made.
+
+## 2026-10-31: post-matrix compatibility and resource supervision
+
+The completed four-arm matrix and its 96 native render passes stay pinned to
+`3f8799f`. The changes below are integrated only after all those jobs exit;
+their results are not relabeled with a later runtime commit.
+
+- `eval_traj.py`: installed evo 1.11 `align_trajectory` returns a new aligned
+  trajectory. The old compatibility fallback discarded it, so native APE used
+  unaligned positions despite printing fitted Sim(3) parameters. Both callers
+  now consume the aligned trajectory. Public return shapes and intentional
+  `correct_scale=True` stay unchanged; the independent SE(3)/scale-one evaluator
+  is untouched. Eight real-evo CPU regressions pass. The older in-place API
+  branch is reviewed but not exercised against a second installed evo version.
+- `Flow4DMapper`: under the existing `memory_efficient` option, synchronize and
+  release unused CUDA allocator blocks at finished mapper boundaries. Clear
+  the owned snapshot after the ready batch, before blocking on the next recv.
+  Five CPU contracts exercise actual mapper methods and real weak references,
+  Pipe, tensors, gradients, Adam and RNG. CUDA API mocks verify calls only;
+  a separate native allocator check is required. No math, frontend policy,
+  live parameter or observation/ACK ordering is changed. Wall-clock scheduling
+  can differ, so this is not a claim of bitwise whole-SLAM equivalence.
+- `run_temporal_pose_matrix.py`: training admission now requires 18000MiB;
+  evaluation/gradient admission requires 9500MiB. Selection/spawn/registry are
+  serialized; startup cooldown and completed-tracking evidence prevent two
+  heavy initializers sharing a card. Only authorized GPUs2/3, maximum two owned
+  jobs each, are considered. Independent full/eval failures clean only the
+  failed owned process group and produce partial_failed; smoke or source-pin
+  failure invalidates the matrix. Source pins are checked through final stage
+  completion, including child-group drain. Nineteen CPU regressions include
+  actual separate process sessions and fake resource readings; they do not
+  establish GPU memory safety for every sequence. The runtime watcher covers
+  tracked execution Python/YAML and HEAD; external renderer binaries and
+  weights need their separately recorded provenance and are not watched.
+
+Dedicated-environment CPU suite after integration: 281 tests, OK, skipped39
+(native CUDA); `/tmp/flow-droid-unified-final-cpu-20261031.log`.
+No shared-environment package or renderer binary was replaced. This patch
+does not implement dynamic support lifecycle or final-refinement scale bounds.
