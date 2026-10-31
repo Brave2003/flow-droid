@@ -59,6 +59,7 @@ mapping:
     refine_exposure: false
     temporal_model: gmm
     fourier_profile: legacy
+    screen_radius_pruning: false
     prebirth_pose_iterations: 0
 ```
 
@@ -74,7 +75,8 @@ mapping:
 accumulated depth。当前默认使用 GMM opacity + rotation。移植的
 efficient-4DGS-SLAM Fourier opacity + rotation 保留为可选对照；faithful
 配置使用 K=4、opacity bias 2.0。配置中保留的 Fourier 参数仅在选择
-Fourier 时间模型时生效。
+Fourier 时间模型时生效。默认关闭屏幕半径裁剪；Sync2 的冻结基线、归档运行
+来源和复现记录见 [恢复基线](docs/experiments/restored-gmm-20261031.md)。
 
 `prebirth_pose_iterations: 15` 启用实验性的插点前相机校正。每个新节点
 先使用当时已有静态地图拟合当前 RGB-D，再插点并进行原有建图。

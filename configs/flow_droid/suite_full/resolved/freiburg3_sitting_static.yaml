@@ -55,6 +55,7 @@ mapping:
   enable: true
   eval_before_final_ba: true
   flow4d:
+    screen_radius_pruning: false
     dense_flow_every: 4
     device: cuda:0
     dynamic_view_priority: false

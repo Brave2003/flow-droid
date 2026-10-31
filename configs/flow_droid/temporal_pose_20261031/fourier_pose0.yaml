@@ -2,6 +2,7 @@ inherit_from: ./configs/flow_droid/suite_full/resolved/bonn_synchronous2.yaml
 save_gt_poses: false
 mapping:
   flow4d:
+    screen_radius_pruning: true
     temporal_model: fourier
     fourier_profile: faithful
     fourier_order: 4

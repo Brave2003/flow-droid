@@ -1,0 +1,46 @@
+{
+  "schema": "flow-droid-restored-gmm-baseline.v1",
+  "result_kind": "offline_fixed_final_archive",
+  "training_source_commit": "5be4a908f3bdd686155babf7965b9b297ccc1da6",
+  "profile": "configs/flow_droid/restored_gmm_20261031/bonn_synchronous2.yaml",
+  "seed": 43,
+  "frame_count": 358,
+  "training_nodes": 196,
+  "nontraining_frames": 162,
+  "temporal_model": "gmm",
+  "screen_radius_pruning": false,
+  "prebirth_pose_iterations": 0,
+  "pose_window": 0,
+  "online_init_iterations": 1050,
+  "online_iterations": 50,
+  "final_refine_iterations": 4500,
+  "archive": {
+    "path": "/home/zhaoyong/code/Flow-Droid/DROID-W/Outputs/suite_appearance_direct_gpu1_next_synchronous2/bonn_synchronous2/flow4d/before_refine.pt",
+    "sha256": "92ae866a6384539cbf1671f3c4f440476b41ea5523b422996cf2e49b85865787"
+  },
+  "artifact_root": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/screen_pruning_archive_20261031",
+  "artifacts": {
+    "source_bundle": {"path": "provenance/screen_source_5be4a90.bundle", "sha256": "1ae927509710ca3fabfe5b414e74d2210270089c652091e65d8667edfdcd6112"},
+    "adapter": {"path": "provenance/snapshot_screen_off_358_verified/archive_adapter.py", "sha256": "9c425cea2ade0cdd32509780bb007cc34981d6cf607c751b71934aeb41babff8"},
+    "supervisor": {"path": "provenance/snapshot_screen_off_358_verified/supervisor.py", "sha256": "52156b82a7dc9e692f12afaee2004d1733927b9a345eceb17b008b2a81bc1a9c"},
+    "protocol": {"path": "provenance/snapshot_screen_off_358_verified/PROTOCOL.md", "sha256": "b652cc6299431a21cc213927fac13801c9c4622ea714861c55434354f79173fd"},
+    "candidate_manifest": {"path": "candidate/offline_manifest.json", "sha256": "b0b2e8a1eeb88b1f4b25f11509939c26ec8431d3f0e284c0f6769095a5c32930"},
+    "final_manifest": {"path": "candidate/flow4d/final_refine_manifest.json", "sha256": "299365a1323a657b228fb0c7248a5e5a4b9a7222c6c3a3204529e0f92465ff5a"},
+    "final_checkpoint": {"path": "candidate/flow4d/flow4d_map.pt", "sha256": "7687c50f833f8b26b39fd23d81f8d09f314002961dfe2023ceae9a2034299f25"},
+    "full_sequence_metrics": {"path": "evaluation/candidate_source/metrics.json", "sha256": "afb14da5aefae499c1d260b8ac22891e1e80f7d427f77e6e9b1036b5f6b09239"}
+  },
+  "evaluator_sha256": "3d9d3a5412c66411a9cc255afec1e712116beef60ecb6f7f3c6627b3a3f1249b",
+  "source_trajectory_sha256": "c27a5c9412270c5c23b4f8580771cd14d1ab1ec6c3b6c8662769f6b1647989ad",
+  "result": {
+    "metric": "mean per-frame raw RGB PSNR over positive RGB channels with valid depth",
+    "all_358_psnr_db": 35.658701321266214,
+    "nontraining_162_psnr_db": 34.82399209340414,
+    "all_358_full_image_psnr_db": 29.7326893566707,
+    "nontraining_162_full_image_psnr_db": 29.07173345118393,
+    "all_358_ssim": 0.9545052456123203,
+    "all_358_lpips": 0.07832012264130835,
+    "dynamic_gaussians": 8051,
+    "static_gaussians": 25468
+  },
+  "limitations": "Fixed final archived source poses and U masks; no source revisions; neither a fresh native online run nor a strict per-Gaussian counterfactual. Historical source trajectory is used for all 358 evaluation cameras."
+}
