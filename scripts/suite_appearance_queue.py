@@ -1,4 +1,4 @@
-"""Resumable full-sequence queue. Run only after the legacy queue is stopped.
+"""Historical 2026-10-30 queue; its CLI is retired.
 
 State and logs live under Outputs/suite_appearance_queue. No CUDA modules are
 imported here; workers run in the flow-droid conda environment.
@@ -14,12 +14,6 @@ import time
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-# The main checkout shares Outputs with the archived execution checkout, but
-# its generated suite configs are only present in that checkout.
-if not (ROOT / 'configs/flow_droid/suite_full/resolved').is_dir():
-    archive = ROOT / 'C:workspacefilestmpflow-droid-fused-reliability-20261029'
-    if (archive / 'configs/flow_droid/suite_full/resolved').is_dir():
-        ROOT = archive
 MANIFEST = ROOT / 'Outputs/suite_full_queue_manifest.json'
 QUEUE = ROOT / 'Outputs/suite_appearance_queue'
 GAP = 60
@@ -410,4 +404,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit('Historical queue retired: run.py now performs automatic final_refine. See README_EXECUTION.md.')

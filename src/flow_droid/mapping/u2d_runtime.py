@@ -1,5 +1,29 @@
 """Preflight and child-failure handling for the opt-in fused backend."""
 from pathlib import Path
+import math
+
+
+def validate_flow4d_refinement(options):
+    """Reject invalid final-stage settings before creating CUDA workers."""
+    for name, default in (('refine_iterations', 0), ('refine_view_limit', 0),
+                          ('refine_seed', 43)):
+        raw = options.get(name, default)
+        try:
+            value = float(raw)
+        except (TypeError, ValueError, OverflowError) as error:
+            raise ValueError(f'{name} must be a nonnegative integer') from error
+        if (isinstance(raw, bool) or not math.isfinite(value)
+                or value < 0 or value != int(value)):
+            raise ValueError(f'{name} must be a nonnegative integer')
+        if name == 'refine_seed' and value >= 2 ** 32:
+            raise ValueError('refine_seed must be below 2**32')
+    try:
+        weight = float(options.get('refine_isotropic_weight',
+                                   options.get('isotropic_weight', 10.)))
+    except (TypeError, ValueError, OverflowError) as error:
+        raise ValueError('refine_isotropic_weight must be finite and nonnegative') from error
+    if not math.isfinite(weight) or weight < 0:
+        raise ValueError('refine_isotropic_weight must be finite and nonnegative')
 
 
 def validate_config(config):
@@ -44,6 +68,7 @@ def validate_config(config):
                 or config.get('visualization', {}).get('final_refine')):
             raise ValueError('use mapping.flow4d.refine_iterations and saved reconstruction artifacts')
         options = mapping.get('flow4d', {})
+        validate_flow4d_refinement(options)
         stride=options.get('observation_stride',0)
         if int(stride)!=stride or int(stride)<0:
             raise ValueError('observation_stride must be a nonnegative integer')

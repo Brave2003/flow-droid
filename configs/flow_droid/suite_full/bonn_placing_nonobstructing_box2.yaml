@@ -1,6 +1,1 @@
-inherit_from: ./configs/flow_droid/suite_full/base.yaml
-dataset: bonn_dynamic
-scene: bonn_placing_nonobstructing_box2
-data:
-  input_folder: /mnt/data/dataset_archive/zhaoyong/BONN/rgbd_bonn_placing_nonobstructing_box2
-
+inherit_from: ./configs/flow_droid/suite_full/resolved/bonn_placing_nonobstructing_box2.yaml

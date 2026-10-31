@@ -121,5 +121,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main.current = {"gpu1-A": "bonn_person_tracking", "gpu1-B": "bonn_person_tracking2", "gpu3-A": "freiburg3_walking_rpy", "gpu3-B": "freiburg3_sitting_rpy"}
-    main()
+    raise SystemExit('Historical queue retired: run.py now performs automatic final_refine. See README_EXECUTION.md.')

@@ -1,6 +1,7 @@
 """Adapter for the existing DROID tracker pipe and the shared Flow4D backend."""
 from pathlib import Path
 import copy
+import json
 import time
 
 import torch
@@ -32,6 +33,7 @@ class Flow4DMapper:
         self.observation_stride=int(self.backend.options.get('observation_stride',0))
         self.pose_feedback = bool(self.backend.options.get('pose_feedback', False))
         self.defer_refinement = bool(self.backend.options.get('defer_refinement', False))
+        self._final_refine_status = 'pending'
         self.extra_observations={}
         self.observation_journal=None
         if self.observation_stride:
@@ -234,11 +236,6 @@ class Flow4DMapper:
                     self.backend.save('before_refine.pt')
                     self.backend.save()
                     self.backend.evaluate('before_refine',ground_truth=self.reader.poses)
-                    if self.backend.refine_iterations > 0 and not self.defer_refinement:
-                        self.backend.color_refinement(dynamic_network='offset')
-                        self.backend.save()
-                        self.backend.evaluate('after_refine',ground_truth=self.reader.poses)
-                    self.backend.save()
                     return
 
     def save_all_kf_figs(self, *args, **kwargs):
@@ -246,15 +243,57 @@ class Flow4DMapper:
         return
 
     def final_refine(self, iters=None):
-        """Finish a deferred refinement after optional final frontend BA."""
-        if self.defer_refinement:
+        """Run the final stage once, on the online backend and its Adam state."""
+        from .u2d_runtime import validate_flow4d_refinement
+        from src.utils.common import setup_seed
+
+        backend = self.backend
+        status = getattr(self, '_final_refine_status', 'pending')
+        if status == 'complete':
+            return
+        if status in ('running', 'failed'):
+            raise RuntimeError(f'final_refine is {status}; start a fresh run instead of repeating optimization')
+        if backend.refinement_completed:
+            raise RuntimeError('refinement already optimized but final-stage completion is unverified')
+        iterations = backend.refine_iterations if iters is None else iters
+        seed = backend.options.get('refine_seed', self.config['setup_seed'])
+        validate_flow4d_refinement({**backend.options,
+                                   'refine_iterations': iterations, 'refine_seed': seed})
+        if not int(iterations):
+            return
+        if not backend.viewpoints:
+            raise ValueError('final refinement requires saved training views')
+
+        online_options = copy.deepcopy(backend.options)
+        if self.config.get('tracking', {}).get('backend', {}).get('final_ba', False):
             self.sync_after_frontend_ba()
-        if iters is not None:
-            self.backend.refine_iterations = int(iters)
-        if self.backend.refine_iterations > 0:
-            self.backend.color_refinement(dynamic_network='offset')
-        self.backend.save()
-        self.backend.evaluate('after_refine',ground_truth=self.reader.poses)
+        backend.refine_iterations = int(iterations)
+        backend.isotropic_weight = float(backend.options.get(
+            'refine_isotropic_weight', backend.isotropic_weight))
+        backend.options.update(refine_iterations=backend.refine_iterations,
+                               isotropic_weight=backend.isotropic_weight,
+                               refine_seed=int(seed))
+        setup_seed(int(seed))
+        started = time.perf_counter()
+        self._final_refine_status = 'running'
+        try:
+            backend.color_refinement(dynamic_network='offset')
+            backend.save()
+            backend.evaluate('after_refine', ground_truth=self.reader.poses)
+            manifest = dict(status='complete', mode='automatic final_refine, same online backend',
+                            iterations=backend.refine_iterations, seed=int(seed),
+                            training_frame_ids=list(backend.viewpoints),
+                            online_options=online_options, effective_options=backend.options,
+                            source_commit=backend.source_commit, source_hashes=backend.source_hashes,
+                            ground_truth_usage='evaluation only',
+                            seconds=time.perf_counter() - started)
+            temporary = backend.output / 'final_refine_manifest.json.tmp'
+            temporary.write_text(json.dumps(manifest, indent=2, allow_nan=False) + '\n')
+            temporary.replace(backend.output / 'final_refine_manifest.json')
+        except BaseException:
+            self._final_refine_status = 'failed'
+            raise
+        self._final_refine_status = 'complete'
 
     def close_visualization(self, *args, **kwargs):
         return

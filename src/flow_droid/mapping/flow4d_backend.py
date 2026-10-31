@@ -89,6 +89,8 @@ class FlowCamera(SimpleNamespace):
 
 class Flow4DBackend(ReferenceMapping):
     def __init__(self, options, device, output, *, nframes, flow_estimator=None):
+        from .u2d_runtime import validate_flow4d_refinement
+        validate_flow4d_refinement(options)
         self.options = dict(options)
         self.nonrigid_evidence = bool(options.get('nonrigid_evidence', False))
         self.surface_birth = bool(options.get('surface_birth',False))

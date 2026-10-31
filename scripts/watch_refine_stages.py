@@ -54,4 +54,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit('Historical watcher retired: run.py now performs automatic final_refine. See README_EXECUTION.md.')

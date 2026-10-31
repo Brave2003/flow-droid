@@ -38,7 +38,7 @@ if __name__ == '__main__':
     from src.flow_droid.mapping.u2d_runtime import validate_config
     validate_config(cfg)
     setup_seed(cfg['setup_seed'])
-    if cfg['fast_mode']:
+    if cfg['fast_mode'] and cfg['mapping'].get('backend') != 'flow4d':
         # Force the final refine iterations to be 3000 if in fast mode
         cfg['mapping']['final_refine_iters'] = 3000
 

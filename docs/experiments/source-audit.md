@@ -133,3 +133,24 @@ one-way frontend-to-map pose consumption until an exact full439 no-BA twin
 isolates the final-BA effect. Strict trajectory comparisons use the retained
 source/frontend poses with SE(3) alignment and no scale fitting; legacy
 `metrics_kf_traj.txt` output is diagnostic only.
+
+## 2026-10-31: unified final-refinement lifecycle
+
+The actual dirty October 30 suite source is preserved as `7f7572f`, including
+the previously untracked runtime imports, configs and historical tools.
+`execution-baseline-20261030.md` and its inventories separate that source
+snapshot from the different source hashes recorded by historical checkpoints.
+
+The lifecycle integration calls `Flow4DMapper.final_refine()` once from
+termination on the same online backend and Adam state. Phase-specific final
+isotropy and RNG settings retain the 4500/iso0 recipe while preserving online
+isotropy 1. It does not change the original reference loss, renderer, GMM,
+frontend producer or local BA. The old external queue/generator entry points
+are retired. Verification and CUDA limitations are recorded in
+`automatic-final-refine-20261031.md`.
+
+Separately, the optional GUI import now occurs only in the GUI-enabled
+branch. Previously importing `SLAM` with CUDA hidden imported the OpenGL
+sorter, which immediately raised `ImportError`; moving this import permits
+real CPU termination/entrypoint checks without changing rendering or SLAM
+algorithms. No dependency installation or shared-environment change was made.

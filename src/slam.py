@@ -18,7 +18,6 @@ from src.tracker import Tracker
 from src.mapper import Mapper
 from src.backend import Backend
 from src.utils.datasets import RGB_NoPose
-from src.gui import gui_utils, slam_gui
 from thirdparty.gaussian_splatting.scene.gaussian_model import GaussianModel
 from torch.utils.tensorboard import SummaryWriter
 from src.utils.sys_timer import timer
@@ -215,7 +214,9 @@ class SLAM:
                 viz_cfg.get("final_refine", False)
             )
             try:
-                if (
+                if self.cfg['mapping'].get('backend') == 'flow4d':
+                    self.mapper.final_refine()
+                elif (
                     self.cfg["tracking"]["backend"]["final_ba"]
                     or refinement_requested
                     or getattr(self.mapper, "defer_refinement", False)
@@ -350,6 +351,7 @@ class SLAM:
             p.start()
 
         if self.cfg['gui']:
+            from src.gui import gui_utils, slam_gui
             time.sleep(5)
             pipeline_params = munchify(self.cfg["mapping"]["pipeline_params"])
             bg_color = [0, 0, 0]

@@ -76,4 +76,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit('Historical generator retired: use the versioned suite_full configs. See README_EXECUTION.md.')

@@ -33,8 +33,7 @@ class FusedReliabilityTests(unittest.TestCase):
         result = common_nontraining(439, [[0, 1], [1, 3], [5], [8]])
         self.assertEqual(len(result), 434)
         self.assertNotIn(3, result)
-        with self.assertRaises(ValueError):
-            common_nontraining(438, [[]])
+        self.assertEqual(common_nontraining(438, [[]]), list(range(438)))
         with self.assertRaises(ValueError):
             common_nontraining(439, [[439]])
 

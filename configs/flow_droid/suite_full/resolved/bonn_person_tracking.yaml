@@ -18,7 +18,7 @@ cam:
   png_depth_scale: 5000
 data:
   input_folder: /mnt/data/dataset_archive/zhaoyong/BONN/rgbd_bonn_person_tracking
-  output: Outputs/suite_full_gpu1
+  output: ./Outputs/suite_final_refine
   root_folder: ./datasets/Bonn
 dataset: bonn_dynamic
 debug: false
@@ -54,7 +54,6 @@ mapping:
   deform_gaussians: true
   enable: true
   eval_before_final_ba: true
-  final_refine_iters: 3000
   flow4d:
     dense_flow_every: 4
     device: cuda:0
@@ -74,7 +73,10 @@ mapping:
     profile_work: true
     raft_weights: ./pretrained/raft-things.pth
     rectify_depth: true
-    refine_iterations: 0
+    refine_iterations: 4500
+    refine_isotropic_weight: 0.0
+    refine_exposure: false
+    temporal_model: gmm
     refine_view_limit: 0
     sampling_seed: 43
     save_images: false
