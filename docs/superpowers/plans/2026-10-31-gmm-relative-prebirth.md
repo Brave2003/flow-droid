@@ -50,12 +50,12 @@ New option: `mapping.flow4d.prebirth_pose_relative_prior_weight`, finite nonnega
 
 ## Task 2: implement the optional relative term
 
-Files: `src/flow_droid/mapping/prebirth_pose.py`, `src/flow_droid/mapping/flow4d_backend.py`, `tests/test_prebirth_relative_prior.py`, and three new configs under `configs/flow_droid/gmm_relative_pose_20261031/`.
+Files: `src/flow_droid/mapping/prebirth_pose.py`, `src/flow_droid/mapping/flow4d_backend.py`, `src/flow_droid/mapping/u2d_runtime.py` for early configuration validation, `tests/test_prebirth_relative_prior.py`, and three new configs under `configs/flow_droid/gmm_relative_pose_20261031/`.
 
-- [ ] Write CPU tests first for the prediction/composition, gauge invariance, finite-difference gradients, zero-weight equivalence, invalid weights and map/source/previous-camera invariance.
-- [ ] Add the minimal relative residual, causal backend prediction and journal fields. Preserve all existing boundaries.
-- [ ] Add explicit GMM pose0, legacy pose15 and relative pose15 configs. They inherit the same Sync2 suite config, final4500/iso0 and source policy; only the two named pose options differ.
-- [ ] Have the other Terra agent review the diff and run full CPU validation before sealing source.
+- [x] Write CPU tests first for the prediction/composition, gauge invariance, finite-difference gradients, zero-weight equivalence, invalid weights and map/source/previous-camera invariance.
+- [x] Add the minimal relative residual, causal backend prediction and journal fields. Preserve all existing boundaries.
+- [x] Add explicit GMM pose0, legacy pose15 and relative pose15 configs. They inherit the same Sync2 suite config, final4500/iso0 and source policy; only the two named pose options differ.
+- [x] Have the other Terra agent review the diff and run full CPU validation before sealing source. The CPU suite ran 295 tests, with 39 CUDA-dependent skips; native CUDA verification remains part of Task 3.
 
 ## Task 3: causal matched CUDA experiment
 

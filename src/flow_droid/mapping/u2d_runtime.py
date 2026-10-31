@@ -5,6 +5,8 @@ import math
 
 def validate_flow4d_refinement(options):
     """Reject invalid final-stage settings before creating CUDA workers."""
+    from .prebirth_pose import validate_relative_prior_weight
+    validate_relative_prior_weight(options.get('prebirth_pose_relative_prior_weight', 0.))
     for name, default in (('refine_iterations', 0), ('refine_view_limit', 0),
                           ('refine_seed', 43), ('prebirth_pose_iterations', 0)):
         raw = options.get(name, default)

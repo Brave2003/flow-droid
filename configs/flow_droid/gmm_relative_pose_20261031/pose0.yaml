@@ -1,0 +1,11 @@
+inherit_from: ./configs/flow_droid/suite_full/resolved/bonn_synchronous2.yaml
+save_gt_poses: false
+mapping:
+  flow4d:
+    temporal_model: gmm
+    fourier_profile: legacy
+    prebirth_pose_iterations: 0
+    prebirth_pose_relative_prior_weight: 0
+    pose_window: 0
+    pose_feedback: false
+    defer_refinement: false

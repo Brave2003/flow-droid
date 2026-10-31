@@ -5,12 +5,17 @@ exposure, past camera, birth, densification or tracker state is optimized here.
 """
 from contextlib import contextmanager
 import math
+import numbers
 import time
 
 import torch
 import torch.nn.functional as F
 
 from src.utils.pose_utils import SE3_exp
+
+
+RELATIVE_TRANSLATION_SIGMA_M = .005
+RELATIVE_ROTATION_SIGMA_RAD = .005
 
 
 SETTINGS = dict(min_support_pixels=256, opacity_threshold=.9,
@@ -32,6 +37,32 @@ def validate_prebirth_iterations(value):
     if isinstance(value, bool) or count != value or count < 0:
         raise ValueError('prebirth_pose_iterations must be a nonnegative integer')
     return count
+
+
+def validate_relative_prior_weight(value):
+    if isinstance(value, bool) or not isinstance(value, numbers.Real):
+        raise ValueError('relative prior weight must be a finite nonnegative number')
+    weight = float(value)
+    if not math.isfinite(weight) or weight < 0:
+        raise ValueError('relative prior weight must be a finite nonnegative number')
+    return weight
+
+
+def relative_pose_prediction(current_source, previous_source, previous_active):
+    """Transport the preceding active correction using only source motion."""
+    return (current_source.detach() @ torch.linalg.inv(previous_source.detach())
+            @ previous_active.detach()).detach()
+
+
+def relative_pose_prior(camera, prediction):
+    """Relative SE(3) residual at the candidate left camera increment."""
+    increment = SE3_exp(torch.cat((camera.cam_trans_delta, camera.cam_rot_delta)))
+    candidate = increment @ camera.w2c.detach()
+    error = candidate @ torch.linalg.inv(prediction.detach())
+    identity = torch.eye(3, dtype=error.dtype, device=error.device)
+    translation = (error[:3, 3] / RELATIVE_TRANSLATION_SIGMA_M).square().sum()
+    rotation = (error[:3, :3] - identity).square().sum() / (2 * RELATIVE_ROTATION_SIGMA_RAD ** 2)
+    return .5 * (translation + rotation)
 
 
 @contextmanager
@@ -100,9 +131,13 @@ def commit_camera_increment(camera, source):
 
 
 def refine_prebirth_pose(camera, gaussians, render_fn, *, iterations,
-                         rotation_lr=.003, translation_lr=.001, skip_reason=None):
+                         rotation_lr=.003, translation_lr=.001, skip_reason=None,
+                         relative_prior_weight=0., relative_prediction=None):
     """Optimize the new camera only, before its map node or Gaussians exist."""
     iterations = validate_prebirth_iterations(iterations)
+    relative_prior_weight = validate_relative_prior_weight(relative_prior_weight)
+    if relative_prior_weight and relative_prediction is None and iterations and skip_reason is None:
+        raise ValueError('relative prior requires a previous-node prediction')
     device = camera.R.device
     if device.type == 'cuda':
         torch.cuda.synchronize(device)
@@ -114,10 +149,17 @@ def refine_prebirth_pose(camera, gaussians, render_fn, *, iterations,
                   static_observation_pixels=int(camera.motion_mask.sum()),
                   updates=0, rejected_updates=0, render_calls=0,
                   objective_initial=None, objective_best=None, objective_last=None,
+                  rgbd_initial=None, rgbd_best=None, rgbd_last=None,
+                  relative_prior_initial=None, relative_prior_best=None, relative_prior_last=None,
+                  relative_prior_prediction=(relative_prediction.detach().cpu().tolist()
+                                             if relative_prior_weight and relative_prediction is not None else None),
                   max_translation_gradient=0., max_rotation_gradient=0.,
                   pose_provenance='new_mapping_node_only_source_droid_trajectory_independent',
                   settings=dict(SETTINGS, iterations=iterations, rotation_lr=rotation_lr,
-                                translation_lr=translation_lr),
+                                translation_lr=translation_lr, relative_prior_weight=relative_prior_weight,
+                                relative_translation_sigma_m=RELATIVE_TRANSLATION_SIGMA_M,
+                                relative_rotation_sigma_rad=RELATIVE_ROTATION_SIGMA_RAD,
+                                relative_prior_terms='weighted'),
                   source_w2c_before=source.cpu().tolist(),
                   active_w2c_before=initial_pose.cpu().tolist())
     parameters = (camera.cam_rot_delta, camera.cam_trans_delta)
@@ -131,11 +173,19 @@ def refine_prebirth_pose(camera, gaussians, render_fn, *, iterations,
         if effective < SETTINGS['min_support_pixels']:
             result['fallback'] = 'lost_static_support'
             return None
-        loss = rgbd_objective(camera, package, support)
-        if loss is None or not math.isfinite(float(loss.detach())):
+        rgbd = rgbd_objective(camera, package, support)
+        if rgbd is None or not math.isfinite(float(rgbd.detach())):
             result['fallback'] = 'nonfinite_camera_objective'
             return None
-        return loss
+        relative = (relative_prior_weight * relative_pose_prior(camera, relative_prediction)
+                    if relative_prior_weight else None)
+        loss = rgbd + relative if relative is not None else rgbd
+        if not math.isfinite(float(loss.detach())):
+            result['fallback'] = 'nonfinite_camera_objective'
+            return None
+        result['rgbd_last'] = float(rgbd.detach())
+        result['relative_prior_last'] = float(relative.detach()) if relative is not None else 0.
+        return loss, rgbd, relative
 
     try:
         if not iterations:
@@ -157,30 +207,42 @@ def refine_prebirth_pose(camera, gaussians, render_fn, *, iterations,
                 if result['support_pixels'] < SETTINGS['min_support_pixels']:
                     result['fallback'] = 'insufficient_static_support'
                     return result
-                initial_loss = evaluate(initial)
-                if initial_loss is None:
+                initial_values = evaluate(initial)
+                if initial_values is None:
                     return result
+                initial_loss, _, _ = initial_values
                 best_loss = float(initial_loss)
                 result['objective_initial'] = best_loss
                 result['objective_last'] = best_loss
+                result['rgbd_initial'] = result['rgbd_best'] = result['rgbd_last']
+                result['relative_prior_initial'] = result['relative_prior_best'] = result['relative_prior_last']
             for _ in range(iterations):
                 optimizer.zero_grad(set_to_none=True)
                 package = render_fn(camera)
                 result['render_calls'] += 1
-                loss = evaluate(package)
-                if loss is None:
+                values = evaluate(package)
+                if values is None:
                     break
+                loss, rgbd, relative = values
                 objective = float(loss.detach())
                 result['objective_last'] = objective
                 if objective < best_loss:
                     best, best_loss = camera.w2c.detach().clone(), objective
-                if not loss.requires_grad:
+                    result['rgbd_best'] = result['rgbd_last']
+                    result['relative_prior_best'] = result['relative_prior_last']
+                if not rgbd.requires_grad:
                     result['fallback'] = 'missing_camera_gradient'
                     break
-                gradients = torch.autograd.grad(loss, parameters, allow_unused=True)
+                gradients = torch.autograd.grad(rgbd, parameters, allow_unused=True)
                 if any(g is None for g in gradients):
                     result['fallback'] = 'missing_camera_gradient'
                     break
+                if relative is not None:
+                    prior_gradients = torch.autograd.grad(relative, parameters, allow_unused=True)
+                    if any(g is None for g in prior_gradients):
+                        result['fallback'] = 'missing_camera_gradient'
+                        break
+                    gradients = tuple(g + p for g, p in zip(gradients, prior_gradients))
                 if any(not bool(torch.isfinite(g).all()) for g in gradients):
                     result['fallback'] = 'nonfinite_camera_gradient'
                     break
@@ -197,12 +259,14 @@ def refine_prebirth_pose(camera, gaussians, render_fn, *, iterations,
             with torch.no_grad():
                 final = render_fn(camera)
                 result['render_calls'] += 1
-                final_loss = evaluate(final)
-                if final_loss is not None:
-                    objective = float(final_loss)
+                final_values = evaluate(final)
+                if final_values is not None:
+                    objective = float(final_values[0])
                     result['objective_last'] = objective
                     if objective < best_loss:
                         best, best_loss = camera.w2c.detach().clone(), objective
+                        result['rgbd_best'] = result['rgbd_last']
+                        result['relative_prior_best'] = result['relative_prior_last']
         if result['fallback'] is None:
             result['status'] = 'optimized' if best_loss < result['objective_initial'] else 'unchanged'
         return result

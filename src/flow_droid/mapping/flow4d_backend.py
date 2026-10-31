@@ -29,7 +29,8 @@ from .nonrigid_evidence import (initialize_camera_evidence, update_camera_uncert
 from .efficiency import TensorLRU, WorkStats, sparse_projection_loss, ContributionFilter
 from .map_geometry import (SparseGeometry, redundant_pixels, pixel_scales,
                            surface_birth_parameters, validate_surface_thickness)
-from .prebirth_pose import refine_prebirth_pose, validate_prebirth_iterations
+from .prebirth_pose import (refine_prebirth_pose, validate_prebirth_iterations,
+                            validate_relative_prior_weight, relative_pose_prediction)
 
 
 def static_motion_mask(uncertainty, shape, threshold=.7):
@@ -106,6 +107,7 @@ class Flow4DBackend(ReferenceMapping):
         if self.pose_window < 0:
             raise ValueError('pose_window must be nonnegative')
         self.prebirth_pose_iterations = validate_prebirth_iterations(options.get('prebirth_pose_iterations',0))
+        validate_relative_prior_weight(options.get('prebirth_pose_relative_prior_weight',0.))
         self.refinement_completed = False
         self.isotropic_weight = float(options.get('isotropic_weight',10.))
         if not np.isfinite(float(options.get('online_dssim_weight',0.))) or not 0 <= float(options.get('online_dssim_weight',0.)) <= 1:
@@ -255,13 +257,24 @@ class Flow4DBackend(ReferenceMapping):
         """Run before registering the incoming node or creating its offsets."""
         static = ~self.gaussians.dygs
         skip_reason = 'first_node_anchor' if first else ('no_static_map' if not bool(static.any()) else None)
+        weight = validate_relative_prior_weight(self.options.get('prebirth_pose_relative_prior_weight',0.))
+        prediction, previous_frame = None, None
+        if weight and self.options.get('prebirth_pose_iterations',0) and skip_reason is None:
+            previous_frames = [frame for frame in self.viewpoints if frame < camera.uid]
+            if not previous_frames:
+                skip_reason = 'no_previous_node'
+            else:
+                previous_frame = max(previous_frames)
+                previous = self.viewpoints[previous_frame]
+                prediction = relative_pose_prediction(camera.source_w2c, previous.source_w2c, previous.w2c)
         result = refine_prebirth_pose(camera, self.gaussians,
             lambda view: render(view,self.gaussians,self.pipeline_params,self.background,mask=static),
             iterations=self.options.get('prebirth_pose_iterations',0),
             rotation_lr=float(self.config['Training']['lr']['cam_rot_delta']),
             translation_lr=float(self.config['Training']['lr']['cam_trans_delta']),
-            skip_reason=skip_reason)
-        result.update(frame_id=int(camera.uid), static_map_gaussians=int(static.sum()),
+            skip_reason=skip_reason, relative_prior_weight=weight, relative_prediction=prediction)
+        result.update(relative_prior_reference_frame=previous_frame,
+                      frame_id=int(camera.uid), static_map_gaussians=int(static.sum()),
                       map_nodes_before=len(self.viewpoints),
                       dynamic_map_gaussians=int(self.gaussians.dygs.sum()))
         with (self.output/'prebirth_pose.jsonl').open('a') as handle:
