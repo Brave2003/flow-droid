@@ -1,0 +1,4 @@
+inherit_from: ./configs/flow_droid/gmm_relative_pose_20261031/pose0.yaml
+mapping:
+  flow4d:
+    screen_radius_pruning: true

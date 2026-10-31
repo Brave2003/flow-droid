@@ -85,6 +85,7 @@ class GaussianModel:
         self.rotation_activation = torch.nn.functional.normalize
 
         self.config = config
+        self.pruning_events = []
         self.use_gmm = config['model_params'].get('use_gmm', False)
         self.use_gmm_rot = config['model_params'].get('use_gmm_rot', False)
         self.fourier = None
@@ -1852,13 +1853,32 @@ class GaussianModel:
             prune_mask = (self.get_opacity < min(0.4, min_opacity)).squeeze()
         else:
             prune_mask = (self.get_opacity < min_opacity).squeeze()
+        opacity_mask = prune_mask
+        screen_mask = torch.zeros_like(prune_mask)
+        world_mask = torch.zeros_like(prune_mask)
+        screen_enabled = self.config['model_params'].get('screen_radius_pruning', True)
         if max_screen_size:
-            big_points_vs = self.max_radii2D > max_screen_size
-            big_points_ws = self.get_scaling.max(dim=1).values > 0.1 * extent
+            screen_mask = self.max_radii2D > max_screen_size
+            world_mask = self.get_scaling.max(dim=1).values > 0.1 * extent
+            active_screen = screen_mask if screen_enabled else torch.zeros_like(screen_mask)
 
             prune_mask = torch.logical_or(
-                torch.logical_or(prune_mask, big_points_vs), big_points_ws
+                torch.logical_or(prune_mask, active_screen), world_mask
             )
+
+        screen_only = screen_mask & ~opacity_mask & ~world_mask
+        screen_removed = screen_only if screen_enabled else torch.zeros_like(screen_only)
+        # Counts are per call after clone/split, not distinct lifetime points.
+        # Screen-only excludes points also removed by opacity or world scale.
+        labels = ('screen_candidates', 'screen_only_candidates', 'screen_only_removed',
+                  'opacity_candidates', 'world_candidates', 'union_removed')
+        masks = (screen_mask, screen_only, screen_removed, opacity_mask, world_mask, prune_mask)
+        counts = torch.stack([count for mask in masks for count in
+                              ((mask & ~self.dygs).sum(), (mask & self.dygs).sum())]).cpu().tolist()
+        event = {name: {'static': int(counts[2*i]), 'dynamic': int(counts[2*i+1])}
+                 for i, name in enumerate(labels)}
+        event.update(screen_radius_pruning=screen_enabled, max_screen_size=max_screen_size)
+        self.pruning_events.append(event)
 
         prune_dygs_mask = torch.gather(prune_mask, 0, torch.nonzero(self.dygs, as_tuple=False).squeeze(1))
 

@@ -137,7 +137,8 @@ class Flow4DBackend(ReferenceMapping):
             raise ValueError('temporal_model must be gmm or fourier')
         self.config['model_params'].update(temporal_model=options.get('temporal_model','gmm'),
                                           fourier_order=int(options.get('fourier_order',2)),
-                                          fourier_opacity_bias=float(options.get('fourier_opacity_bias',8.)))
+                                          fourier_opacity_bias=float(options.get('fourier_opacity_bias',8.)),
+                                          screen_radius_pruning=options.get('screen_radius_pruning',True))
         train = self.config['Training']
         apply_fourier_profile(options, self.config)
         train.update(monocular=False, pose_window=self.pose_window)
@@ -490,8 +491,10 @@ class Flow4DBackend(ReferenceMapping):
                           static_count=int((~self.gaussians.dygs).sum()),dynamic_count=int(self.gaussians.dygs.sum()),
                           window_frames=self.current_window,depth_source='measured_rgbd',
                           prebirth_pose=prebirth,
+                          pruning_events=getattr(self.gaussians,'pruning_events',[]),
                           seconds=time.perf_counter()-started,
                           last_objective=getattr(self,'last_loss',None))
+            self.gaussians.pruning_events = []
             if self.surface_birth:
                 result['birth_geometry'] = self._last_birth_geometry
             if self.work_stats:

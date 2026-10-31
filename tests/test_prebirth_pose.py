@@ -254,7 +254,8 @@ class PrebirthPoseTests(unittest.TestCase):
         backend.device, backend.options = torch.device('cpu'), {'prebirth_pose_iterations': 15}
         backend.work_stats = None
         backend.viewpoints = {0: camera(0)}
-        backend.gaussians = SimpleNamespace(get_xyz=torch.ones(1, 3), dygs=torch.tensor([False]))
+        backend.gaussians = SimpleNamespace(get_xyz=torch.ones(1, 3), dygs=torch.tensor([False]),
+                                            pruning_events=[{'union_removed': {'static': 1, 'dynamic': 0}}])
         backend.pose_window, backend.persistent_exposure = 0, False
         backend.surface_birth = False
         backend.mapping_itr_num = 1
@@ -275,6 +276,9 @@ class PrebirthPoseTests(unittest.TestCase):
             backend.output = Path(directory)
             with patch('torch.cuda.device', return_value=nullcontext()):
                 result = backend.step(1, view, view.original_image, torch.ones(20, 20), torch.zeros(20, 20))
+            row = json.loads((backend.output / 'mapping.jsonl').read_text())
+        self.assertEqual(row['pruning_events'], [{'union_removed': {'static': 1, 'dynamic': 0}}])
+        self.assertEqual(backend.gaussians.pruning_events, [])
         self.assertEqual(events[0], 'prebirth')
         self.assertEqual([row[0] for row in events[1:]], ['motion', 'birth', 'jointmap'])
         self.assertTrue(all(abs(row[1] - .01) < 1e-6 for row in events[1:]))
