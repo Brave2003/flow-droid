@@ -106,6 +106,9 @@ CPU 验证及尚未执行的 CUDA 检查见
 [集成验证记录](docs/experiments/automatic-final-refine-20261031.md)。
 此次整理不代表定位精度已有提升，也不代表 Fig. 1 的动态高斯残影已修复。
 
+最终统一代码的 CPU、原生 CUDA、显存释放和真实 evo 调用验证见
+[最终验证记录](docs/experiments/unified-final-verification-20261031.md)。
+
 ## 当前四组对照
 
 ```bash
