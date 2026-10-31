@@ -3,6 +3,9 @@ save_gt_poses: false
 mapping:
   flow4d:
     temporal_model: fourier
+    fourier_profile: faithful
+    fourier_order: 4
+    fourier_opacity_bias: 2.0
     prebirth_pose_iterations: 0
     pose_window: 0
     pose_feedback: false

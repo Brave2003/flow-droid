@@ -57,10 +57,8 @@ mapping:
     refine_isotropic_weight: 0.0
     refine_view_limit: 0
     refine_exposure: false
-    temporal_model: fourier
-    fourier_profile: faithful
-    fourier_order: 4
-    fourier_opacity_bias: 2.0
+    temporal_model: gmm
+    fourier_profile: legacy
     prebirth_pose_iterations: 0
 ```
 
@@ -73,8 +71,10 @@ mapping:
 `refine_view_limit: 0` 表示每步从全部已入图节点随机抽最多 10 个，
 包括非关键帧节点；下一步重新从完整池抽取。相机和 Gaussian 拓扑
 保持固定，优化 Gaussian 参数和动态 offsets。深度损失继续使用
-accumulated depth。GMM 是昨天的历史时间模型；当前默认移植
-efficient-4DGS-SLAM 的 Fourier opacity + rotation，K=4。
+accumulated depth。当前默认使用 GMM opacity + rotation。移植的
+efficient-4DGS-SLAM Fourier opacity + rotation 保留为可选对照；faithful
+配置使用 K=4、opacity bias 2.0。配置中保留的 Fourier 参数仅在选择
+Fourier 时间模型时生效。
 
 `prebirth_pose_iterations: 15` 启用实验性的插点前相机校正。每个新节点
 先使用当时已有静态地图拟合当前 RGB-D，再插点并进行原有建图。
@@ -127,9 +127,9 @@ Sync2 全序列 GMM/Fourier × pose 0/15 四组及全帧评估。
 训练源码固定为 `3f8799f`。Sync2 单种子实验中，GMM 的全图 PSNR
 从关闭 prebirth 时的 28.412dB 降至开启后的 26.838dB；Fourier
 从 27.962dB 降至 27.578dB。两种时间模型的 active-node ATE 均变差，
-右侧动态伪影仍存在。因此 prebirth 保持默认关闭；Fourier 默认值遵循
-用户指定的来源和 K4，不代表已经测得质量增益。历史 15 个论文场景
-属于旧 GMM 实验，不能标成新 Fourier 结果。
+右侧动态伪影仍存在。因此 prebirth 保持默认关闭，时间模型默认使用
+GMM；Fourier faithful K4 保留为可选实验对照。历史 15 个论文场景
+属于旧 GMM 实验，不代表本次默认切换后的新运行结果。
 
 新控制器按实际空闲显存选择 GPU2/3；训练至少留 18000MiB，评估和
 梯度检查至少 9500MiB，每卡最多两个自有任务。GPU3 的训练要求

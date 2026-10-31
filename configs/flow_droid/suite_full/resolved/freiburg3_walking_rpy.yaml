@@ -76,8 +76,8 @@ mapping:
     refine_iterations: 4500
     refine_isotropic_weight: 0.0
     refine_exposure: false
-    temporal_model: fourier
-    fourier_profile: faithful
+    temporal_model: gmm
+    fourier_profile: legacy
     fourier_order: 4
     fourier_opacity_bias: 2.0
     prebirth_pose_iterations: 0
