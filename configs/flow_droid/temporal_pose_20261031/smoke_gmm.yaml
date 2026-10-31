@@ -1,5 +1,5 @@
 inherit_from: ./configs/flow_droid/temporal_pose_20261031/gmm_pose0.yaml
-max_frames: 64
+max_frames: 160
 mapping:
   flow4d:
     refine_iterations: 20

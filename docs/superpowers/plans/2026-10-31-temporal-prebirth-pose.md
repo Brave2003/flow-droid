@@ -12,7 +12,7 @@ branch `work/suite-baseline-20261030`, based on the recovered Oct30 runtime.
    budget 15, no map-to-tracker feedback or joint pose-window changes.
 3. Preserve screen-radius history through clone/split until pruning consumes
    it. Verify true topology and Adam alignment on CPU.
-4. Seal a single clean source commit. Two 64-frame CUDA smokes must complete
+4. Seal a single clean source commit. Two 160-frame CUDA smokes must complete
    automatic final_refine20; camera translation AND rotation gradients must
    be nonzero with a supported improving pose update, and RGB-D rendering must
    produce finite nonzero Fourier opacity AND rotation gradients.

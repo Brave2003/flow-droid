@@ -202,7 +202,7 @@ def main():
             raise RuntimeError('native smoke did not complete automatic refinement')
         import torch
         saved = torch.load(run / 'flow4d/flow4d_map.pt', map_location='cpu')
-        if not saved['refinement_completed'] or saved['nframes'] != 64:
+        if not saved['refinement_completed'] or saved['nframes'] != 160:
             raise RuntimeError('native smoke checkpoint stage/frame count mismatch')
         for tensor in [*saved['state'].values(), *saved['offsets'], *(saved.get('temporal_state') or {}).values()]:
             if tensor.is_floating_point() and not torch.isfinite(tensor).all():

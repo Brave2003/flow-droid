@@ -65,7 +65,7 @@ final_refine4500/iso0, all saved nodes, at most10 random views/step.
 
 GPU2 and GPU3 are authorized for at most two experiment jobs each. External
 users' processes are untouched; insufficient memory queues the next job.
-There are two 64-frame smokes (final20), followed by native Fourier-gradient
+There are two 160-frame smokes (final20), followed by native Fourier-gradient
 verification, before any full run. A failed smoke blocks full execution.
 Controller owns only its process groups and retains failure evidence.
 
@@ -91,3 +91,17 @@ return codes, wall time and sampled NVML process-group peak memory under
 `Outputs/temporal_pose_matrix_20261031/`. Sampled NVML is distinguished from
 any per-process PyTorch allocation statistic. This document will be appended
 with actual results; no improvement claim is made before measurement.
+
+## First smoke attempt: insufficient warmup prefix
+
+`4831c43`, output `Outputs/temporal_pose_matrix_20261031`, both64-frame
+smokes failed before any map node was inserted. Historical Sync2 first12
+keyframes are [0,9,18,27,36,45,54,63,72,81,90,99], and the first delayed
+map event became available at frame144. Thus64 frames never initialized
+the original frontend; this was a smoke selection error, not a Fourier or
+pose-optimizer result. Both process groups were cleaned and the full matrix
+was blocked. Logs/checkpoints/failed state are retained without overwriting.
+
+The second attempt uses160 frames, keeping all frontend settings intact.
+All full arms still use358 frames and the same original comparison budgets.
+Fresh output: `Outputs/temporal_pose_matrix_20261031_r2`.

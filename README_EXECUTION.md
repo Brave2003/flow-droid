@@ -110,10 +110,10 @@ CPU 验证及尚未执行的 CUDA 检查见
 
 ```bash
 python -B scripts/run_temporal_pose_matrix.py \
-  --output-root Outputs/temporal_pose_matrix_20261031 --run
+  --output-root Outputs/temporal_pose_matrix_20261031_r2 --run
 ```
 
-不加 `--run` 仅打印计划。控制器先执行两个 64 帧短验，验证原生
+不加 `--run` 仅打印计划。控制器先执行两个 160 帧短验，验证原生
 相机梯度、实际位姿更新、Fourier 渲染梯度和自动精修，再执行
 Sync2 全序列 GMM/Fourier × pose 0/15 四组及全帧评估。
 源码、配置、权重来源、随机种子、每组命令、耗时和显存见输出记录。
