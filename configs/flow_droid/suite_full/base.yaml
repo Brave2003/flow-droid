@@ -1,0 +1,17 @@
+inherit_from: ./configs/flow_droid/fused_reliability_control.yaml
+max_frames: -1
+stride: 1
+fast_mode: false
+data:
+  root_folder: /mnt/data/dataset_archive/zhaoyong/BONN
+  output: ./Outputs/suite_full
+mapping:
+  final_refine_iters: 4500
+  flow4d:
+    observation_stride: 2
+    refine_iterations: 4500
+    isotropic_weight: 0.0
+    sparse_flow: true
+    memory_efficient: true
+    image_cache_mb: 0
+    flow_cache_mb: 0

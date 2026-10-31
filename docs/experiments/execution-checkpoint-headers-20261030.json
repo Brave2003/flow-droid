@@ -1,0 +1,893 @@
+{
+  "schema": "suite-checkpoint-source-header-audit.v1",
+  "date_utc": "2026-10-31",
+  "scope": "Exactly the 11 completed scene rows in suite_appearance_progress_20261030.json, online-before and refined-final; 22 headers.",
+  "method": "Read only the first 65536 bytes of each torch ZIP data.pkl; whitelist primitive pickle opcodes until the first background tensor key. No pickle object execution, torch.load, tensor loading, runtime imports, dataset reader, or GPU.",
+  "progress_source": {
+    "path": "Outputs/suite_appearance_progress_20261030.json",
+    "sha256": "a3ed4519a01d4c87d76cca801307771248428fe57ab2f998ddd21ed809d2a1a7"
+  },
+  "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+  "limitations": [
+    "Recorded checkpoint SHA256 values are copied from existing progress/refinement artifacts; entire .pt files were not rehashed in this audit.",
+    "source_commit and source_hashes describe checkpoint-captured provenance; a commit alone does not identify dirty working-tree content.",
+    "A relative checkpoint_save_dir does not independently establish process OS cwd. Absolute nested paths and launcher records provide separate execution-path evidence.",
+    "No claim about all historical Fourier experiments, failed/replaced runs, the separate historical_balloon row, or unfinished sequence_resume outputs is made.",
+    "All 22 audited checkpoints explicitly record GMM; the existence or hash of temporal.py does not imply Fourier was selected."
+  ],
+  "summary": {
+    "scene_count": 11,
+    "header_count": 22,
+    "temporal_model_counts": {
+      "gmm": 22
+    },
+    "source_commit_counts": {
+      "9a5040f69dcc2f7da866d777f8724ca4ff884e8c": 21,
+      "28b9777d9f6b593242708f548c84e48982a2998a": 1
+    },
+    "stage_counts": {
+      "online_before_refine": 11,
+      "refined_final": 11
+    }
+  },
+  "rows": [
+    {
+      "scene": "placing_box2",
+      "stage": "online_before_refine",
+      "path": "Outputs/suite_appearance_direct_gpu1_next_box2_retry1/bonn_placing_nonobstructing_box2/flow4d/before_refine.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_appearance_direct_gpu1_next_box2_retry1/bonn_placing_nonobstructing_box2/flow4d/before_refine.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "da4792189dc955f0add9c7568fef96a004aee7f4f5158a785732c9adfc5de35d"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_appearance_direct_gpu1_next_box2_retry1/bonn_placing_nonobstructing_box2/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "9c243f16801c039ef05604c2d743c790c55b64a7193442a9df42afe273a6877d",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "before_refine.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8530,
+        "prefix_sha256": "f8e5dab2519a7260296dd59e88a58356ade7937dd718bfe9ebe7a58ad8f03b46"
+      }
+    },
+    {
+      "scene": "placing_box2",
+      "stage": "refined_final",
+      "path": "Outputs/suite_appearance_direct_gpu1_next_box2_retry1/bonn_placing_nonobstructing_box2/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_appearance_direct_gpu1_next_box2_retry1/bonn_placing_nonobstructing_box2/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "da4792189dc955f0add9c7568fef96a004aee7f4f5158a785732c9adfc5de35d"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_appearance_direct_gpu1_next_box2_retry1/bonn_placing_nonobstructing_box2/refine_4500_iso0/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "3a27d2d4a1d5c242a0d32f2c7ab8e6db0e2c91a13aa2fa0de09b46bb982f7696",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "flow4d_map.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8574,
+        "prefix_sha256": "e45212f605b4b07a871847c0812fadb0067b70f1c1fd44b0086b589a36c84fb8"
+      }
+    },
+    {
+      "scene": "person_tracking",
+      "stage": "online_before_refine",
+      "path": "Outputs/suite_full_gpu1/bonn_person_tracking/flow4d/before_refine.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_full_gpu1/bonn_person_tracking/flow4d/before_refine.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "da4792189dc955f0add9c7568fef96a004aee7f4f5158a785732c9adfc5de35d"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_full_gpu1/bonn_person_tracking/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "abc886365582fee9970e3c1ec01ae34f37b5449eb8b3e2c962d6df799d2c9e8d",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "before_refine.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8488,
+        "prefix_sha256": "e6d205d3181a6e92f1ef1b6983dd24e50b27998968295c71583e45ecc1c5cbf5"
+      }
+    },
+    {
+      "scene": "person_tracking",
+      "stage": "refined_final",
+      "path": "Outputs/suite_full_gpu1/bonn_person_tracking/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_full_gpu1/bonn_person_tracking/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "da4792189dc955f0add9c7568fef96a004aee7f4f5158a785732c9adfc5de35d"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "/home/zhaoyong/code/Flow-Droid/DROID-W/C:workspacefilestmpflow-droid-fused-reliability-20261029/Outputs/suite_full_gpu1/bonn_person_tracking/refine_4500_iso0/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "c28aab87c0e2c6878ca1258f8037d219513fe8c3e7c8651df8bd195d99e510b2",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "flow4d_map.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8628,
+        "prefix_sha256": "1d36ff9ecf93bdcd46582b973b0228d1efc1082163e0b66f13ded7cd9212aa26"
+      }
+    },
+    {
+      "scene": "person_tracking2",
+      "stage": "online_before_refine",
+      "path": "Outputs/suite_full_gpu1/bonn_person_tracking2/flow4d/before_refine.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_full_gpu1/bonn_person_tracking2/flow4d/before_refine.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "da4792189dc955f0add9c7568fef96a004aee7f4f5158a785732c9adfc5de35d"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_full_gpu1/bonn_person_tracking2/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "0548fcfbcf8100dbedfb3f632c538c626342d1165780d86cb933626aecbe52d3",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "before_refine.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8489,
+        "prefix_sha256": "48f8061e1d2f39a8b34e2d6903c238d66d6804bdfd03796494c6ec5972a56c8d"
+      }
+    },
+    {
+      "scene": "person_tracking2",
+      "stage": "refined_final",
+      "path": "Outputs/suite_full_gpu1/bonn_person_tracking2/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_full_gpu1/bonn_person_tracking2/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "da4792189dc955f0add9c7568fef96a004aee7f4f5158a785732c9adfc5de35d"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "/home/zhaoyong/code/Flow-Droid/DROID-W/C:workspacefilestmpflow-droid-fused-reliability-20261029/Outputs/suite_full_gpu1/bonn_person_tracking2/refine_4500_iso0/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "c24cce04469bd935c74e21d860f619fa663c9e997a51a3f7990031236b7fe7d3",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "flow4d_map.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8629,
+        "prefix_sha256": "563ad34da27e8cde4c5886d3ac404fc37c7e72cac5f59371ab972aec5328dd50"
+      }
+    },
+    {
+      "scene": "balloon2",
+      "stage": "online_before_refine",
+      "path": "Outputs/suite_appearance_direct/bonn_balloon2/flow4d/before_refine.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_appearance_direct/bonn_balloon2/flow4d/before_refine.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "da4792189dc955f0add9c7568fef96a004aee7f4f5158a785732c9adfc5de35d"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_appearance_direct/bonn_balloon2/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "d50a2a163fc22c6d0cbac59d807abf6278fb2a4e6c70ba45ae3eccf212ae4b5d",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "before_refine.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8489,
+        "prefix_sha256": "8f247eec62782adcfcc00d5a5ee2527288a61b06a538afe6790e68dc9a1c6f84"
+      }
+    },
+    {
+      "scene": "balloon2",
+      "stage": "refined_final",
+      "path": "Outputs/suite_appearance_direct/bonn_balloon2/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_appearance_direct/bonn_balloon2/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "da4792189dc955f0add9c7568fef96a004aee7f4f5158a785732c9adfc5de35d"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_appearance_direct/bonn_balloon2/refine_4500_iso0/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "2824ca940d5194bfec05816dd0251a9d1850c66c41346e8d48c4f0c0d1ac33c5",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "flow4d_map.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8533,
+        "prefix_sha256": "2f497a467a9d5068e037f549b04182bdb4d006ba39fae773c60564d1fb845917"
+      }
+    },
+    {
+      "scene": "placing_box",
+      "stage": "online_before_refine",
+      "path": "Outputs/suite_appearance_direct/bonn_placing_nonobstructing_box/flow4d/before_refine.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_appearance_direct/bonn_placing_nonobstructing_box/flow4d/before_refine.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "da4792189dc955f0add9c7568fef96a004aee7f4f5158a785732c9adfc5de35d"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_appearance_direct/bonn_placing_nonobstructing_box/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "9764fb901bd200114d46ca8db825c02bf24d4d3e84883049d280884769f4f739",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "before_refine.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8507,
+        "prefix_sha256": "a44e5f85fc0578bdb2fcc1647eec225de6c509eb442f67ce37eb2b494dd6e2a6"
+      }
+    },
+    {
+      "scene": "placing_box",
+      "stage": "refined_final",
+      "path": "Outputs/suite_appearance_direct/bonn_placing_nonobstructing_box/refine_4500/flow4d/flow4d_map.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_appearance_direct/bonn_placing_nonobstructing_box/refine_4500/flow4d/flow4d_map.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "da4792189dc955f0add9c7568fef96a004aee7f4f5158a785732c9adfc5de35d"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_appearance_direct/bonn_placing_nonobstructing_box/refine_4500/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "39f7200a05ba96ac73137ff91c18691150e50fd254c0545c50a85c3e53eec136",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "flow4d_map.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8546,
+        "prefix_sha256": "4199b0b1be4874f3a6de8b381b081718d802b5d65fa78de5689af166d9eaf855"
+      }
+    },
+    {
+      "scene": "synchronous",
+      "stage": "online_before_refine",
+      "path": "Outputs/suite_appearance_direct/bonn_synchronous_retry1/bonn_synchronous/flow4d/before_refine.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_appearance_direct/bonn_synchronous_retry1/bonn_synchronous/flow4d/before_refine.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "da4792189dc955f0add9c7568fef96a004aee7f4f5158a785732c9adfc5de35d"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_appearance_direct/bonn_synchronous_retry1/bonn_synchronous/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "a586cb60f17b2b331968c85438205e0af040c05616d34f1c65ff70eb2385e345",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "before_refine.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8516,
+        "prefix_sha256": "b01f390035d5966321e8e30b9776ed6a68ebee99c7a084852b001e5ab7f08a84"
+      }
+    },
+    {
+      "scene": "synchronous",
+      "stage": "refined_final",
+      "path": "Outputs/suite_appearance_direct/bonn_synchronous_retry1/bonn_synchronous/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_appearance_direct/bonn_synchronous_retry1/bonn_synchronous/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "source_commit": "28b9777d9f6b593242708f548c84e48982a2998a",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "2d87229db5635e04cbfd9e61486c44529d0ca664342612bb0b21d42406c2915c"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "1a98e2a045b2a92ec8486afba2dbbdc21cd0fd3471da40cc4a1e3d4a5f9324a9"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_appearance_direct/bonn_synchronous_retry1/bonn_synchronous/refine_4500_iso0/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "14eaddf95b982582f3e87c0066ecb4e80be727995f00d77aa1b4093443e4ff0a",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "flow4d_map.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8300,
+        "prefix_sha256": "d63085bb4146b35babcdf824dd5c67a491d91a6cfbf2645cea29bad38a61e421"
+      }
+    },
+    {
+      "scene": "walking_static",
+      "stage": "online_before_refine",
+      "path": "Outputs/suite_full_gpu3_appearance/freiburg3_walking_static/flow4d/before_refine.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_full_gpu3_appearance/freiburg3_walking_static/flow4d/before_refine.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "da4792189dc955f0add9c7568fef96a004aee7f4f5158a785732c9adfc5de35d"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_full_gpu3_appearance/freiburg3_walking_static/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "f63c6bd3820c88b85571e20d9aed5772c8155c40fa6a1cae40edeb944dad0c3f",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "before_refine.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8503,
+        "prefix_sha256": "9b6e7cd57bebb8cba5cc8881f2ecd62fd92190a995173ac8cf21551667ca795d"
+      }
+    },
+    {
+      "scene": "walking_static",
+      "stage": "refined_final",
+      "path": "Outputs/suite_full_gpu3_appearance/freiburg3_walking_static/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_full_gpu3_appearance/freiburg3_walking_static/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "da4792189dc955f0add9c7568fef96a004aee7f4f5158a785732c9adfc5de35d"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_full_gpu3_appearance/freiburg3_walking_static/refine_4500_iso0/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "85e21ebc76a98a28dc1da0b0722955cb1493452b25632c572f468cd7057e1948",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "flow4d_map.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8547,
+        "prefix_sha256": "e023e57f9db786cbccdbf956134d70086a83d7f2cee128783c68edbbddadb0d0"
+      }
+    },
+    {
+      "scene": "placing_box3",
+      "stage": "online_before_refine",
+      "path": "Outputs/suite_appearance_direct_gpu1_next_box3_retry1/bonn_placing_nonobstructing_box3/flow4d/before_refine.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_appearance_direct_gpu1_next_box3_retry1/bonn_placing_nonobstructing_box3/flow4d/before_refine.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "59795cf59f3c9906d31b18e4de65e0ce544cab15b767a78d737335880dc2ff05"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_appearance_direct_gpu1_next_box3_retry1/bonn_placing_nonobstructing_box3/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "6fe3f81e01ef4b615c254adcc8b0b281a02df41efb1526eaa3a7a1afce668b82",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "before_refine.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8530,
+        "prefix_sha256": "0eb4516cb21fc9b44576e1550f033cf0ae4fe11baacae72c18a8f11ec0b1be19"
+      }
+    },
+    {
+      "scene": "placing_box3",
+      "stage": "refined_final",
+      "path": "Outputs/suite_appearance_direct_gpu1_next_box3_retry1/bonn_placing_nonobstructing_box3/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_appearance_direct_gpu1_next_box3_retry1/bonn_placing_nonobstructing_box3/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "59795cf59f3c9906d31b18e4de65e0ce544cab15b767a78d737335880dc2ff05"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_appearance_direct_gpu1_next_box3_retry1/bonn_placing_nonobstructing_box3/refine_4500_iso0/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "5f9182cfaac6ca425d39deb2e23796456d0ad60cc61cc8958331b25ec959edf4",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "flow4d_map.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8574,
+        "prefix_sha256": "7d68bbd418f11f3ea695bd8efee57ae145b4454339f70c368fc83a666794acf8"
+      }
+    },
+    {
+      "scene": "synchronous2",
+      "stage": "online_before_refine",
+      "path": "Outputs/suite_appearance_direct_gpu1_next_synchronous2/bonn_synchronous2/flow4d/before_refine.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_appearance_direct_gpu1_next_synchronous2/bonn_synchronous2/flow4d/before_refine.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "59795cf59f3c9906d31b18e4de65e0ce544cab15b767a78d737335880dc2ff05"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_appearance_direct_gpu1_next_synchronous2/bonn_synchronous2/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "92ae866a6384539cbf1671f3c4f440476b41ea5523b422996cf2e49b85865787",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "before_refine.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8516,
+        "prefix_sha256": "d67ca2012cba3959c11c12eba8709ac8d60e878874180b0d0a8ea6d4d4cc1fed"
+      }
+    },
+    {
+      "scene": "synchronous2",
+      "stage": "refined_final",
+      "path": "Outputs/suite_appearance_direct_gpu1_next_synchronous2/bonn_synchronous2/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_appearance_direct_gpu1_next_synchronous2/bonn_synchronous2/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "59795cf59f3c9906d31b18e4de65e0ce544cab15b767a78d737335880dc2ff05"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_appearance_direct_gpu1_next_synchronous2/bonn_synchronous2/refine_4500_iso0/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "711cef278b63ea2348cf2a20764a2e0c4a17951fbae53bf91ecb5c2fbd57fcf8",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "flow4d_map.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8560,
+        "prefix_sha256": "bc3c2f645e0997a2d46c2d3d76b8ad25887c70916f43f724cdcfffe974df004e"
+      }
+    },
+    {
+      "scene": "sitting_rpy",
+      "stage": "online_before_refine",
+      "path": "Outputs/suite_full_gpu3_appearance/freiburg3_sitting_rpy/flow4d/before_refine.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_full_gpu3_appearance/freiburg3_sitting_rpy/flow4d/before_refine.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "da4792189dc955f0add9c7568fef96a004aee7f4f5158a785732c9adfc5de35d"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_full_gpu3_appearance/freiburg3_sitting_rpy/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "56995b6381db62338cbbc4fd3c17f698b8158aae3c0ac392479399cb5844886a",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "before_refine.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8500,
+        "prefix_sha256": "dcb5e7a7342dcc98663020f91b9057eda741001d9773a7d93d66a65f0dadd7ea"
+      }
+    },
+    {
+      "scene": "sitting_rpy",
+      "stage": "refined_final",
+      "path": "Outputs/suite_full_gpu3_appearance/freiburg3_sitting_rpy/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_full_gpu3_appearance/freiburg3_sitting_rpy/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "59795cf59f3c9906d31b18e4de65e0ce544cab15b767a78d737335880dc2ff05"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_full_gpu3_appearance/freiburg3_sitting_rpy/refine_4500_iso0/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "56f845e998f4cd16dbd24bc049d3496c6f8a661f22560a4681a8f24f57138bea",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "flow4d_map.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8544,
+        "prefix_sha256": "23ff60598896d081f4342ebb60ad1a8e1de3b83b02b36cd2029f76551c40f9bb"
+      }
+    },
+    {
+      "scene": "sitting_static",
+      "stage": "online_before_refine",
+      "path": "Outputs/suite_full_gpu3_appearance_allocator_diag/freiburg3_sitting_static/flow4d/before_refine.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_full_gpu3_appearance_allocator_diag/freiburg3_sitting_static/flow4d/before_refine.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "59795cf59f3c9906d31b18e4de65e0ce544cab15b767a78d737335880dc2ff05"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_full_gpu3_appearance_allocator_diag/freiburg3_sitting_static/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "450a41702ff4ad21257a520f6eb46a9964baecf67f3409732f4a3224acf93a68",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "before_refine.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8518,
+        "prefix_sha256": "308efc928d67b87cb813aa435b5b8ac63f4f82c7cd10ec4c8a2e3263a9bdd7da"
+      }
+    },
+    {
+      "scene": "sitting_static",
+      "stage": "refined_final",
+      "path": "Outputs/suite_full_gpu3_appearance_allocator_diag/freiburg3_sitting_static/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "resolved_path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/suite_full_gpu3_appearance_allocator_diag/freiburg3_sitting_static/refine_4500_iso0/flow4d/flow4d_map.pt",
+      "source_commit": "9a5040f69dcc2f7da866d777f8724ca4ff884e8c",
+      "source_hashes": {
+        "backend": {
+          "path": "src/flow_droid/mapping/flow4d_backend.py",
+          "sha256": "428f83767883c49b26e3005f46e5f23233f5de9d1cdefd2e67abcd97589d0330"
+        },
+        "mapping": {
+          "path": "src/flow_droid/mapping/reference/mapping.py",
+          "sha256": "59795cf59f3c9906d31b18e4de65e0ce544cab15b767a78d737335880dc2ff05"
+        },
+        "gaussian": {
+          "path": "src/flow_droid/mapping/reference/gaussian_model.py",
+          "sha256": "8b4b44cd253d02a39810c238f5172eed1b19ad3fea882e8cfb42aaa3fd862bbe"
+        },
+        "temporal": {
+          "path": "src/flow_droid/mapping/temporal.py",
+          "sha256": "a4b681459d95419a17062b3ec5a8b26e9aa3c74ad9a6e57b3de49e4d8a97c4ee"
+        }
+      },
+      "temporal_model": "gmm",
+      "use_gmm": true,
+      "use_gmm_rot": true,
+      "options_temporal_model_present": false,
+      "options_temporal_model": null,
+      "checkpoint_save_dir": "Outputs/suite_full_gpu3_appearance_allocator_diag/freiburg3_sitting_static/refine_4500_iso0/flow4d",
+      "checkpoint_sha256_recorded_by_prior_artifact": "2b08559ff7a317469049e91589a27292c20d6850108796c0faf3d9ed60e33949",
+      "whole_checkpoint_sha256_recomputed_in_this_audit": false,
+      "header_evidence": {
+        "entry": "flow4d_map.pt/data.pkl",
+        "bytes_read": 65536,
+        "metadata_end_offset": 8562,
+        "prefix_sha256": "5a3f6d4613fe8572d2d3c2bb1a9d997279b2e42a78df2ac4e808be9a63383248"
+      }
+    }
+  ]
+}

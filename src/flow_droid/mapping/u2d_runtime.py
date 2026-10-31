@@ -7,19 +7,21 @@ def validate_config(config):
     tracking = config.get('tracking', {})
     depth_prior = tracking.get('depth_prior', 'learned')
     depth_filter = tracking.get('sensor_depth_filter','none')
-    if depth_filter not in ('none','edges') or (depth_filter != 'none' and depth_prior != 'sensor'):
-        raise ValueError('sensor_depth_filter must be none, or edges with sensor input')
+    if depth_filter not in ('none','edges') or (depth_filter != 'none' and depth_prior not in ('sensor','hybrid')):
+        raise ValueError('sensor_depth_filter must be none, or edges with sensor/hybrid input')
     if tracking.get('causal_tracking',False):
         if mapping.get('enable') and mapping.get('backend') != 'flow4d':
             raise ValueError('causal tracking supports tracker-only or shared Flow4D mapping')
         if tracking.get('uncertainty_params',{}).get('enable_bidirectional_uncer',False):
             raise ValueError('causal tracking currently uses source-view uncertainty only')
-        if (tracking.get('frontend',{}).get('enable_loop') or tracking.get('frontend',{}).get('enable_online_ba')
-                or tracking.get('backend',{}).get('final_ba')):
+        flow4d_options = mapping.get('flow4d', {})
+        if ((tracking.get('frontend',{}).get('enable_loop') or tracking.get('frontend',{}).get('enable_online_ba')
+                or tracking.get('backend',{}).get('final_ba'))
+                and not flow4d_options.get('allow_ba', False)):
             raise ValueError('causal comparisons require loop/global BA disabled')
-    if depth_prior not in ('learned','sensor'):
-        raise ValueError('tracking.depth_prior must be learned or sensor')
-    if depth_prior == 'sensor':
+    if depth_prior not in ('learned','sensor','hybrid'):
+        raise ValueError('tracking.depth_prior must be learned, sensor, or hybrid')
+    if depth_prior in ('sensor','hybrid'):
         if not tracking.get('backend', {}).get('metric_depth_reg', False):
             raise ValueError('sensor prior requires metric_depth_reg in existing BA')
         if mapping.get('enable') and mapping.get('backend') != 'flow4d':
@@ -33,8 +35,10 @@ def validate_config(config):
             raise ValueError('Flow4D requires original DROID-W uncertainty/affine')
         if u.get('source', 'original') != 'original':
             raise ValueError('frontend uncertainty must remain original')
-        if (tracking.get('frontend', {}).get('enable_loop') or tracking.get('frontend', {}).get('enable_online_ba')
-                or tracking.get('backend', {}).get('final_ba')):
+        options = mapping.get('flow4d', {})
+        if ((tracking.get('frontend', {}).get('enable_loop') or tracking.get('frontend', {}).get('enable_online_ba')
+                or tracking.get('backend', {}).get('final_ba'))
+                and not options.get('allow_ba', False)):
             raise ValueError('reference comparisons require loop/global BA disabled')
         if (config.get('gui') or config.get('visualization', {}).get('enable')
                 or config.get('visualization', {}).get('final_refine')):
@@ -43,6 +47,9 @@ def validate_config(config):
         stride=options.get('observation_stride',0)
         if int(stride)!=stride or int(stride)<0:
             raise ValueError('observation_stride must be a nonnegative integer')
+        pose_window=options.get('pose_window',0)
+        if int(pose_window)!=pose_window or int(pose_window)<0:
+            raise ValueError('pose_window must be a nonnegative integer')
         if min(int(options.get('init_iterations',1050)),int(options.get('iterations',50))) < 1:
             raise ValueError('positive Flow4D budgets required')
         if not Path(options.get('raft_weights','pretrained/raft-things.pth')).is_file():
@@ -96,7 +103,7 @@ def wait_for_children(children):
 def validate_output(config, output):
     if (config.get('mapping', {}).get('u2d', {}).get('enable', False)
             or config.get('mapping', {}).get('backend') == 'flow4d'
-            or config.get('tracking', {}).get('depth_prior') == 'sensor'
+            or config.get('tracking', {}).get('depth_prior') in ('sensor', 'hybrid')
             or config.get('tracking', {}).get('causal_tracking',False)):
         path = Path(output)
         if path.exists() and any(path.iterdir()):

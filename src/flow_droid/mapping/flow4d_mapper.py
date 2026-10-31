@@ -30,6 +30,8 @@ class Flow4DMapper:
         self.cameras = {}
         self.projection = projection_for_dataset(self.reader).to(self.device)
         self.observation_stride=int(self.backend.options.get('observation_stride',0))
+        self.pose_feedback = bool(self.backend.options.get('pose_feedback', False))
+        self.defer_refinement = bool(self.backend.options.get('defer_refinement', False))
         self.extra_observations={}
         self.observation_journal=None
         if self.observation_stride:
@@ -42,7 +44,7 @@ class Flow4DMapper:
         for old_index,old_frame in zip(self.video_idxs,self.frame_idxs):
             revised = (SE3(snapshot.poses[old_index]).matrix() if snapshot is not None else
                        torch.linalg.inv(self.video.get_pose(old_index,self.device)).detach())
-            self.backend.revise_pose(old_frame,revised)
+            self.backend.revise_source_pose(old_frame,revised)
             if snapshot is not None:
                 u=snapshot.uncertainties[old_index]
             else:
@@ -72,6 +74,50 @@ class Flow4DMapper:
         self.cameras[video_idx] = camera
         self.frame_idxs.append(frame)
         self.video_idxs.append(video_idx)
+
+    def _pose_feedback(self):
+        if not self.pose_feedback:
+            return None
+        from lietorch import SE3
+        selected = self.backend.current_window or self.frame_idxs[-3:]
+        frame_to_video = dict(zip(self.frame_idxs, self.video_idxs))
+        result = []
+        for frame in selected:
+            if frame not in self.backend.viewpoints or frame not in frame_to_video:
+                continue
+            camera = self.backend.viewpoints[frame]
+            active = camera.w2c.detach().to(self.device)
+            camera.source_w2c = active.clone()
+            result.append((int(frame_to_video[frame]), SE3(active).data.detach().cpu()))
+        return result
+
+    def sync_after_frontend_ba(self):
+        """Apply post-tracker global BA poses before map refinement."""
+        for video_idx, frame in zip(self.video_idxs, self.frame_idxs):
+            revised = torch.linalg.inv(self.video.get_pose(video_idx, self.device)).detach()
+            self.backend.revise_source_pose(frame, revised)
+        if not self.extra_observations:
+            return
+        from .delayed import revised_observation_pose
+        from .observations import warp_uncertainty
+        with self.video.get_lock():
+            poses = self.video.poses[:self.video.counter.value].detach().to(self.device).clone()
+            uncertainties = self.video.uncertainties[:self.video.counter.value].detach().to(self.device).clone()
+        for frame, item in self.extra_observations.items():
+            left, right = item['left'], item['right']
+            pose = revised_observation_pose(
+                item['base_c2w'], item['original_left'], item['original_right'],
+                poses[left], poses[right], item['weight'])
+            self.backend.revise_source_pose(frame, torch.linalg.inv(pose))
+            uncertainty = warp_uncertainty(
+                uncertainties[left], item['flow'].to(self.device))
+            if getattr(self.backend, 'nonrigid_evidence', False):
+                self.backend.update_evidence_uncertainty(frame, uncertainty, int(right))
+            else:
+                camera = self.backend.viewpoints[frame]
+                camera.motion_mask = static_motion_mask(
+                    uncertainty, camera.depth.shape,
+                    float(self.backend.options.get('u_threshold', .7)))
 
     def _map_node(self, frame, pose, uncertainty, snapshot, *, kind, **fields):
         record=dict(kind=kind,**fields)
@@ -123,6 +169,8 @@ class Flow4DMapper:
                     raise ValueError('invalid intermediate mapping pose/references')
                 _,past,_,_=self.reader[lo]
                 flow=self.backend.flow(rgb.squeeze(0),past.squeeze(0))
+                if self.backend.work_stats:
+                    self.backend.work_stats.counts['delayed_observation_flow_calls'] += 1
                 uncertainty=warp_uncertainty(snapshot.uncertainties[left],flow)
                 seconds=time.perf_counter()-started
             except BaseException as exc:
@@ -142,7 +190,7 @@ class Flow4DMapper:
             left,right=item['left'],item['right']
             pose=revised_observation_pose(item['base_c2w'],item['original_left'],item['original_right'],
                 snapshot.poses[left],snapshot.poses[right],item['weight'])
-            self.backend.revise_pose(frame,torch.linalg.inv(pose))
+            self.backend.revise_source_pose(frame,torch.linalg.inv(pose))
             uncertainty=warp_uncertainty(snapshot.uncertainties[left],item['flow'].to(self.device))
             if getattr(self.backend, 'nonrigid_evidence', False):
                 self.backend.update_evidence_uncertainty(frame, uncertainty, snapshot.available_frame)
@@ -173,8 +221,10 @@ class Flow4DMapper:
                     indices=sorted(set(ready+self.video_idxs[-1:]))
                     available=len(self.reader)-1 if end else int(message['timestamp'])
                     snapshot=capture_snapshot(self.video,indices,available,self.device)
-                if not end:self.pipe.send('continue')
+                if not end and not self.pose_feedback:self.pipe.send('continue')
                 for index in ready:self._map(index,snapshot)
+                if not end and self.pose_feedback:
+                    self.pipe.send({'type':'continue','pose_feedback':self._pose_feedback()})
                 if end:
                     if self.observation_journal is not None:
                         self.observation_journal.selection(len(self.reader),set(self.frame_idxs),set(self.extra_observations))
@@ -184,7 +234,7 @@ class Flow4DMapper:
                     self.backend.save('before_refine.pt')
                     self.backend.save()
                     self.backend.evaluate('before_refine',ground_truth=self.reader.poses)
-                    if self.backend.refine_iterations > 0:
+                    if self.backend.refine_iterations > 0 and not self.defer_refinement:
                         self.backend.color_refinement(dynamic_network='offset')
                         self.backend.save()
                         self.backend.evaluate('after_refine',ground_truth=self.reader.poses)
@@ -194,6 +244,17 @@ class Flow4DMapper:
     def save_all_kf_figs(self, *args, **kwargs):
         # Already exported before/after refinement inside the same mapping process.
         return
+
+    def final_refine(self, iters=None):
+        """Finish a deferred refinement after optional final frontend BA."""
+        if self.defer_refinement:
+            self.sync_after_frontend_ba()
+        if iters is not None:
+            self.backend.refine_iterations = int(iters)
+        if self.backend.refine_iterations > 0:
+            self.backend.color_refinement(dynamic_network='offset')
+        self.backend.save()
+        self.backend.evaluate('after_refine',ground_truth=self.reader.poses)
 
     def close_visualization(self, *args, **kwargs):
         return

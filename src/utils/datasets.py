@@ -111,7 +111,7 @@ class BaseDataset(Dataset):
 
         self.distortion = np.array(
             cfg['cam']['distortion']) if 'distortion' in cfg['cam'] else None
-        self.rectify_depth_for_sensor = cfg.get('tracking', {}).get('depth_prior', 'learned') == 'sensor'
+        self.rectify_depth_for_sensor = cfg.get('tracking', {}).get('depth_prior', 'learned') in ('sensor', 'hybrid')
 
         self.input_folder = cfg['data']['input_folder']
         if "ROOT_FOLDER_PLACEHOLDER" in self.input_folder:
@@ -350,7 +350,7 @@ class TUM_RGBD(BaseDataset):
     def parse_list(self, filepath, skiprows=0):
         """ read list data """
         data = np.loadtxt(filepath, delimiter=' ',
-                          dtype=np.unicode_, skiprows=skiprows)
+                          dtype=np.str_, skiprows=skiprows)
         return data
 
     def associate_frames(self, tstamp_image, tstamp_depth, tstamp_pose, max_dt=0.08):

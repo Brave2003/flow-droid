@@ -1,0 +1,6 @@
+inherit_from: ./configs/flow_droid/suite_full/base.yaml
+dataset: bonn_dynamic
+scene: bonn_person_tracking2
+data:
+  input_folder: /mnt/data/dataset_archive/zhaoyong/BONN/rgbd_bonn_person_tracking2
+

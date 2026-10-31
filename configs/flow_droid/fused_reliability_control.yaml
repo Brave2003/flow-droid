@@ -1,0 +1,32 @@
+inherit_from: ./configs/flow_droid/nonkeyframe_control.yaml
+max_frames: 439
+device: cuda:0
+tracking:
+  depth_prior: hybrid
+  sensor_depth_filter: edges
+mapping:
+  flow4d:
+    device: cuda:0
+    nonrigid_evidence: False
+    dynamic_view_priority: False
+    profile_work: True
+    save_images: False
+    sampling_seed: 43
+    view_limit: 3
+    history_views: 1
+    observation_stride: 3
+    init_iterations: 1050
+    iterations: 50
+    refine_iterations: 1500
+    refine_view_limit: 0
+    isotropic_weight: 1.0
+    sparse_flow: True
+    dense_flow_every: 4
+    sparse_flow_points: 2048
+    memory_efficient: True
+    image_cache_mb: 0
+    flow_cache_mb: 0
+    online_dssim_weight: 0
+    surface_birth: False
+data:
+  output: ./Outputs/fused_reliability_control

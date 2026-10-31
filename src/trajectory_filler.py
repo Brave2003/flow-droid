@@ -131,7 +131,7 @@ class PoseTrajectoryFiller:
         count = self.video.counter.value
         first,second = past_references(self.video.timestamp[:count],frame)
         references = [int(self.video.timestamp[index]) for index in (first,second)]
-        sources = (first,second) if self.cfg['tracking'].get('depth_prior') == 'sensor' else ()
+        sources = (first,second) if self.cfg['tracking'].get('depth_prior') in ('sensor', 'hybrid') else ()
         with temporary_video_slot(self.video,source_indices=sources):
             if sources:
                 measured = self.video.mono_disps[list(sources)]

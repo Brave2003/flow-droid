@@ -1,0 +1,8 @@
+inherit_from: ./configs/flow_droid/fused_reliability_pose_window3.yaml
+mapping:
+  flow4d:
+    init_iterations: 2
+    iterations: 2
+    refine_iterations: 0
+data:
+  output: ./Outputs/fused_reliability_pose_window3_smoke

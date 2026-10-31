@@ -74,6 +74,18 @@ class FlowCamera(SimpleNamespace):
             self.backend.flow_gpu_cache.put(gpu_key,result)
         return result
 
+    @torch.no_grad()
+    def update_RT(self, rotation, translation):
+        self.R = rotation.to(device=self.backend.device)
+        self.T = translation.to(device=self.backend.device)
+        world_view = torch.eye(4, device=self.backend.device, dtype=self.R.dtype)
+        world_view[:3, :3] = self.R
+        world_view[:3, 3] = self.T
+        self.world_view_transform = world_view.T.contiguous()
+        self.full_proj_transform = self.world_view_transform @ self.projection_matrix
+        self.camera_center = torch.linalg.inv(self.world_view_transform)[3, :3]
+        self.w2c = world_view.clone()
+
 
 class Flow4DBackend(ReferenceMapping):
     def __init__(self, options, device, output, *, nframes, flow_estimator=None):
@@ -85,6 +97,9 @@ class Flow4DBackend(ReferenceMapping):
             raise ValueError('surface_birth and birth_pixel_scale require separate ablations')
         self.persistent_exposure = bool(options.get('persistent_exposure',False))
         self.refine_exposure = bool(options.get('refine_exposure',False))
+        self.pose_window = int(options.get('pose_window',0))
+        if self.pose_window < 0:
+            raise ValueError('pose_window must be nonnegative')
         self.refinement_completed = False
         self.isotropic_weight = float(options.get('isotropic_weight',10.))
         if not np.isfinite(float(options.get('online_dssim_weight',0.))) or not 0 <= float(options.get('online_dssim_weight',0.)) <= 1:
@@ -116,7 +131,7 @@ class Flow4DBackend(ReferenceMapping):
                                           fourier_order=int(options.get('fourier_order',2)),
                                           fourier_opacity_bias=float(options.get('fourier_opacity_bias',8.)))
         train = self.config['Training']
-        train.update(monocular=False, pose_window=0)
+        train.update(monocular=False, pose_window=self.pose_window)
         train['init_itr_num'] = int(options.get('init_iterations', 1050))
         train['mapping_itr_num'] = int(options.get('iterations', 50))
         for name in ('gaussian_update_every','gaussian_update_offset','init_gaussian_update','mask_loss','flow_loss','geometry_depth','online_dssim_weight'):
@@ -142,6 +157,7 @@ class Flow4DBackend(ReferenceMapping):
         paths = list((root/'src/flow_droid/mapping/reference').glob('*.py'))
         paths += [root/'src/flow_droid/mapping/reference/bonn.yaml']
         paths += [Path(__file__).parent/'photometric.py']
+        paths += [Path(__file__).parent/'dynamic_view_allocation.py']
         paths += [Path(__file__).parent/'checkpoint.py']
         paths += [Path(__file__).parent/'efficiency.py',Path(__file__).parent/'temporal.py']
         paths += [Path(__file__).parent/'map_geometry.py']
@@ -151,6 +167,7 @@ class Flow4DBackend(ReferenceMapping):
         paths += list((root/'src/flow_droid/evaluation').glob('*.py'))
         paths += [root/'src/tracker.py',root/'src/motion_filter.py',root/'src/utils/datasets.py',
                   root/'src/trajectory_filler.py',root/'src/factor_graph.py',
+                  root/'src/utils/mono_priors/metric_depth_estimators.py',
                   root/'src/flow_droid/tracking/depth_prior.py',root/'src/flow_droid/tracking/causal_pose.py',
                   root/'src/flow_droid/observability/trajectory.py']
         paths += [Path(__file__),root/'src/flow_droid/mapping/flow4d_mapper.py',root/'src/slam.py',
@@ -200,8 +217,10 @@ class Flow4DBackend(ReferenceMapping):
         values.update(uid=int(frame),fid=int(frame),time=float(frame)/self.gaussians.nframes,
                       original_image=rgb.detach().cpu().clone(),
                       depth=depth.detach().cpu().numpy().copy(),backend=self)
-        values['cam_rot_delta'] = torch.zeros(3,device=self.device)
-        values['cam_trans_delta'] = torch.zeros(3,device=self.device)
+        values['cam_rot_delta'] = (torch.nn.Parameter(torch.zeros(3,device=self.device))
+                                   if self.pose_window else torch.zeros(3,device=self.device))
+        values['cam_trans_delta'] = (torch.nn.Parameter(torch.zeros(3,device=self.device))
+                                     if self.pose_window else torch.zeros(3,device=self.device))
         values['exposure_a'] = torch.nn.Parameter(torch.zeros(1,device=self.device))
         values['exposure_b'] = torch.nn.Parameter(torch.zeros(1,device=self.device))
         values['motion_mask'] = static_motion_mask(uncertainty.to(self.device),depth.shape,
@@ -209,6 +228,7 @@ class Flow4DBackend(ReferenceMapping):
         if self.nonrigid_evidence:
             values['evidence_available_frame'] = getattr(viewpoint, 'evidence_available_frame', frame)
         values['w2c'] = tcw(viewpoint,self.device).detach().clone()
+        values['source_w2c'] = values['w2c'].clone()
         intrinsic = torch.eye(3,device=self.device)
         intrinsic[0,0],intrinsic[1,1] = values['fx'],values['fy']
         intrinsic[0,2],intrinsic[1,2] = values['cx'],values['cy']
@@ -389,12 +409,34 @@ class Flow4DBackend(ReferenceMapping):
             if self.persistent_exposure:
                 self.exposure_state.add(frame,camera)
                 self.keyframe_optimizers = self.exposure_state.optimizer
+                if self.pose_window:
+                    pose_views = [self.viewpoints[key] for key in self.current_window[:self.pose_window]]
+                    pose_views = [view for view in pose_views if view.uid != min(self.viewpoints)]
+                    existing = {id(parameter) for group in self.keyframe_optimizers.param_groups
+                                for parameter in group['params']}
+                    pose_rot = [view.cam_rot_delta for view in pose_views if id(view.cam_rot_delta) not in existing]
+                    pose_trans = [view.cam_trans_delta for view in pose_views if id(view.cam_trans_delta) not in existing]
+                    if pose_rot:
+                        self.keyframe_optimizers.add_param_group(
+                            {'params':pose_rot, 'lr':float(self.config['Training']['lr']['cam_rot_delta'])})
+                    if pose_trans:
+                        self.keyframe_optimizers.add_param_group(
+                            {'params':pose_trans, 'lr':float(self.config['Training']['lr']['cam_trans_delta'])})
                 if self.keyframe_scheduler is None:
                     self.keyframe_scheduler = torch.optim.lr_scheduler.ConstantLR(self.keyframe_optimizers,factor=1.)
             else:
                 exposures = [p for key in self.current_window if key!=min(self.viewpoints)
                              for p in (self.viewpoints[key].exposure_a,self.viewpoints[key].exposure_b)]
-                self.keyframe_optimizers = torch.optim.Adam([{'params':exposures,'lr':.01}])
+                pose_views = [self.viewpoints[key] for key in self.current_window[:self.pose_window]]
+                pose_views = [view for view in pose_views if view.uid != min(self.viewpoints)]
+                pose_rot = [view.cam_rot_delta for view in pose_views]
+                pose_trans = [view.cam_trans_delta for view in pose_views]
+                groups = [{'params':exposures,'lr':.01}]
+                if pose_rot:
+                    groups.append({'params':pose_rot,'lr':float(self.config['Training']['lr']['cam_rot_delta'])})
+                if pose_trans:
+                    groups.append({'params':pose_trans,'lr':float(self.config['Training']['lr']['cam_trans_delta'])})
+                self.keyframe_optimizers = torch.optim.Adam(groups)
                 self.keyframe_scheduler = torch.optim.lr_scheduler.ConstantLR(self.keyframe_optimizers,factor=1.)
             with self.work_stats.phase('optimization') if self.work_stats else nullcontext():
                 if first:
@@ -582,6 +624,21 @@ class Flow4DBackend(ReferenceMapping):
         camera.full_proj_transform = camera.world_view_transform @ camera.projection_matrix
         camera.camera_center = torch.linalg.inv(new_tcw)[:3,3]
         camera.w2c = new_tcw.clone()
+
+    @torch.no_grad()
+    def revise_source_pose(self, frame, new_source_tcw):
+        """Apply a new tracker pose while preserving the active map correction."""
+        if frame not in self.viewpoints:
+            return
+        camera = self.viewpoints[frame]
+        new_source_tcw = new_source_tcw.detach().to(self.device)
+        old_source_tcw = getattr(camera, 'source_w2c', tcw(camera, self.device)).detach()
+        if torch.allclose(old_source_tcw, new_source_tcw, atol=1e-7, rtol=0):
+            return
+        old_active_tcw = tcw(camera, self.device)
+        correction = old_active_tcw @ torch.linalg.inv(old_source_tcw)
+        self.revise_pose(frame, correction @ new_source_tcw)
+        camera.source_w2c = new_source_tcw.clone()
 
     def render(self, frame, mode='joint'):
         if mode not in ('static','dynamic','joint'):

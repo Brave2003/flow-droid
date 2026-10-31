@@ -32,11 +32,11 @@ class MotionFilter:
         self.uncertainty_aware = cfg['tracking']["uncertainty_params"]['activate']
         self.save_dir = cfg['data']['output'] + '/' + cfg['scene']
         depth_prior = cfg['tracking'].get('depth_prior', 'learned')
-        if depth_prior not in ('learned', 'sensor'):
-            raise ValueError('tracking.depth_prior must be learned or sensor')
-        if depth_prior == 'sensor' and cfg['mapping']['enable'] and cfg['mapping'].get('backend') != 'flow4d':
+        if depth_prior not in ('learned', 'sensor', 'hybrid'):
+            raise ValueError('tracking.depth_prior must be learned, sensor, or hybrid')
+        if depth_prior in ('sensor', 'hybrid') and cfg['mapping']['enable'] and cfg['mapping'].get('backend') != 'flow4d':
             raise ValueError('sensor prior currently supports tracker-only or shared Flow4D mapping')
-        self.metric_depth_estimator = get_metric_depth_estimator(cfg) if depth_prior == 'learned' else None
+        self.metric_depth_estimator = get_metric_depth_estimator(cfg) if depth_prior in ('learned', 'hybrid') else None
         if cfg['mapping']["uncertainty_params"]['activate']:
             # If mapping needs dino features, we still need feature extractor
             self.feat_extractor = get_feature_extractor(cfg)
@@ -122,15 +122,30 @@ class MotionFilter:
         return force_to_add_keyframe
 
     def depth_prior(self, tstamp, image, sensor_depth, *, intrinsics=None):
-        if self.cfg['tracking'].get('depth_prior', 'learned') == 'sensor':
+        depth_prior = self.cfg['tracking'].get('depth_prior', 'learned')
+        if depth_prior in ('sensor', 'hybrid'):
             from src.flow_droid.tracking.depth_prior import sensor_depth_prior
-            depth = sensor_depth_prior(sensor_depth,image.shape[-2:],self.device)
-            before = int((depth>0).sum())
+            sensor = sensor_depth_prior(sensor_depth,image.shape[-2:],self.device)
+            before = int((sensor>0).sum())
             if self.cfg['tracking'].get('sensor_depth_filter','none') == 'edges':
                 from src.flow_droid.tracking.depth_prior import reliable_depth_prior
-                depth = reliable_depth_prior(depth)
+                sensor = reliable_depth_prior(sensor)
+            depth = sensor
+            if depth_prior == 'hybrid':
+                input_fx = None if intrinsics is None else intrinsics[0]
+                learned = predict_metric_depth(self.metric_depth_estimator,tstamp,image,self.cfg,self.device,
+                                    save_depth=False,input_fx=input_fx)
+                if learned.shape != sensor.shape:
+                    raise ValueError('learned and sensor depth must have matching shapes')
+                learned = learned.to(device=sensor.device, dtype=sensor.dtype)
+                learned_valid = torch.isfinite(learned) & (learned > 0)
+                depth = torch.where(sensor > 0, sensor, torch.where(learned_valid, learned, torch.zeros_like(sensor)))
             self.last_prior_stats = {'frame_id':int(tstamp),'valid_input_pixels':before,
                                      'valid_prior_pixels':int((depth>0).sum())}
+            if depth_prior == 'hybrid':
+                self.last_prior_stats.update(reliable_sensor_pixels=int((sensor>0).sum()),
+                    learned_fallback_pixels=int(((sensor<=0)&learned_valid).sum()),
+                    invalid_learned_pixels=int(((sensor<=0)&~learned_valid).sum()))
             if self.cfg.get('mono_prior',{}).get('save_depth',False) or self.cfg.get('mapping',{}).get('enable',False):
                 from pathlib import Path
                 from src.utils.mono_priors.metric_depth_estimators import _save_depth_map

@@ -1,0 +1,7 @@
+inherit_from: ./configs/flow_droid/fused_reliability_control.yaml
+mapping:
+  flow4d:
+    sparse_flow: False
+    refine_iterations: 0
+data:
+  output: ./Outputs/ablation_dense_flow

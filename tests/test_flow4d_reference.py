@@ -356,3 +356,60 @@ class ReferenceBackendTests(unittest.TestCase):
                 self.assertEqual(len(offset), int(backend.gaussians.dygs.sum()))
             backend.save()
             self.assertTrue((backend.output/'flow4d_map.pt').is_file())
+
+    def test_pose_window_opt_in_updates_render_pose_and_optimizer_groups(self):
+        from pathlib import Path
+        from src.flow_droid.mapping.flow4d_backend import Flow4DBackend
+        from test_u2d_rendering import camera
+        with tempfile.TemporaryDirectory() as directory:
+            backend = Flow4DBackend(dict(init_iterations=2, iterations=2, pose_window=3,
+                                        pcd_downsample_init=1, pcd_downsample=1,
+                                        save_images=False), 'cuda', Path(directory), nframes=30,
+                                   flow_estimator=lambda a,b: torch.zeros_like(a[:2]))
+            depth = torch.ones(16,16,device='cuda')
+            uncertainty = torch.ones(16,16,device='cuda')*.1
+            rgb = torch.ones(3,16,16,device='cuda')*.5
+            first = camera()
+            backend.step(0, first, rgb, depth, uncertainty)
+            second = camera()
+            with torch.no_grad():
+                second.T[0] = .2
+                w2c = torch.eye(4,device='cuda')
+                w2c[:3,:3], w2c[:3,3] = second.R, second.T
+                second.world_view_transform = w2c.T.contiguous()
+                second.full_proj_transform = second.world_view_transform @ second.projection_matrix
+                second.camera_center = torch.linalg.inv(second.world_view_transform)[3,:3]
+            original_translation = second.T.detach().clone()
+            backend.step(1, second, rgb*.8, depth, uncertainty)
+            optimized = backend.viewpoints[1]
+            self.assertTrue(optimized.cam_rot_delta.requires_grad)
+            self.assertTrue(optimized.cam_trans_delta.requires_grad)
+            self.assertEqual({round(group['lr'],3) for group in backend.keyframe_optimizers.param_groups},
+                             {0.001,0.003,0.01})
+            self.assertGreater(float((optimized.T-original_translation).abs().max()),1e-7)
+            torch.testing.assert_close(optimized.w2c[:3,:3], optimized.R)
+            torch.testing.assert_close(optimized.w2c[:3,3], optimized.T)
+
+    def test_source_pose_revision_preserves_active_map_correction(self):
+        from src.flow_droid.mapping.flow4d_backend import Flow4DBackend
+        from test_u2d_rendering import camera
+        with tempfile.TemporaryDirectory() as directory:
+            backend = Flow4DBackend(dict(init_iterations=1, iterations=1,
+                                         pcd_downsample_init=1, save_images=False),
+                                    'cuda', directory, nframes=30,
+                                    flow_estimator=lambda a,b: torch.zeros_like(a[:2]))
+            depth = torch.ones(16,16,device='cuda')
+            rgb = torch.ones(3,16,16,device='cuda')*.5
+            uncertainty = torch.ones(16,16,device='cuda')*.1
+            backend.step(0, camera(), rgb, depth, uncertainty)
+            view = backend.viewpoints[0]
+            source = view.source_w2c.clone()
+            active = source.clone()
+            active[0,3] += .1
+            backend.revise_pose(0, active)
+            revised_source = source.clone()
+            revised_source[1,3] += .2
+            backend.revise_source_pose(0, revised_source)
+            expected = active @ torch.linalg.inv(source) @ revised_source
+            torch.testing.assert_close(view.w2c, expected, atol=1e-5, rtol=0)
+            torch.testing.assert_close(view.source_w2c, revised_source, atol=1e-5, rtol=0)

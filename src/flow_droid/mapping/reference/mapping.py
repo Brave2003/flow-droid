@@ -3,6 +3,7 @@
 See SOURCE.md for the pinned source and the explicit integration patches.
 """
 import os
+import math
 import time
 import random
 import torch
@@ -16,6 +17,9 @@ from .renderer import render, render_flow
 from .mapping_loss import get_loss_mapping, geometry_depth
 from .loss_utils import l1_loss, ssim, gradient_loss_flow
 from ..efficiency import rotating_views, budget_exhausted
+from ..dynamic_view_allocation import (CausalPriority, choose_window_indices,
+                                       direction_stats, pair_score)
+from src.utils.pose_utils import update_pose
 
 
 def Log(message, tag=None):
@@ -99,6 +103,28 @@ class ReferenceMapping:
             raise ValueError('visibility pruning requires full-window observations')
         mapping_started=time.perf_counter()
         dense_dynamic_completed=False
+        priority = CausalPriority() if options.get('dynamic_view_priority', False) else None
+        predecessors = {uid: self.find_closest_keyframe(uid) for uid in current_window} if priority else {}
+        priority_inputs = {}
+
+        def priority_depth(camera, shape, device, dtype):
+            key = ('depth', camera.uid, tuple(shape), device)
+            if key not in priority_inputs:
+                value = torch.from_numpy(camera.depth).to(device, dtype=dtype)
+                if tuple(value.shape) != tuple(shape):
+                    value = F.interpolate(value[None, None], shape, mode='nearest')[0, 0]
+                priority_inputs[key] = value
+            return priority_inputs[key]
+
+        def priority_mask(camera, shape, device):
+            key = ('mask', camera.uid, tuple(shape), device)
+            if key not in priority_inputs:
+                value = (~camera.motion_mask).to(device)
+                if tuple(value.shape) != tuple(shape):
+                    value = F.interpolate(value[None, None].float(), shape,
+                                          mode='nearest')[0, 0].bool()
+                priority_inputs[key] = value
+            return priority_inputs[key]
         #
         key_opt = list(current_window)  # selected once by the integration adapter
 
@@ -154,7 +180,19 @@ class ReferenceMapping:
                 dynamic = False
                 flow_weights = self.config["Training"]["flow_loss_fine"] if "flow_loss_fine" in self.config["Training"] else self.config["Training"]["flow_loss"]
 
-            selected_views=rotating_views(list(range(len(current_window))),i,view_limit)
+            baseline_views = rotating_views(list(range(len(current_window))),i,view_limit)
+            priority_started = time.perf_counter() if priority is not None else 0
+            selected_views = choose_window_indices(
+                priority, i, current_window, baseline_views, predecessors,
+                getattr(self, 'flow_cache', {}),
+            )
+            if priority is not None and self.work_stats and 34 <= i <= 49:
+                self.work_stats.counts['dynamic_priority_attempts'] += 1
+                self.work_stats.counts['dynamic_priority_replacements'] += int(selected_views != baseline_views)
+                if i == 34:
+                    self.work_stats.counts['dynamic_priority_supported_views'] += sum(
+                        math.isfinite(value) for value in priority.scores.values())
+                self.work_stats.counts['dynamic_priority_selection_seconds'] += time.perf_counter() - priority_started
             for cam_idx in selected_views:
                 viewpoint = self.viewpoint_stack[cam_idx]
                 keyframes_opt.append(viewpoint)
@@ -383,6 +421,32 @@ class ReferenceMapping:
                         render_pkg_back = render_flow(pc=self.gaussians, viewpoint_camera1=self.viewpoints[closest_keyframe], viewpoint_camera2=viewpoint, d_xyz1=d_xyz2, d_xyz2=dxyz, d_rotation1=d_value2["d_rotation"], d_scaling1=d_value2["d_scaling"], scale_const=None,
                                                       ds=self.flow_ds)
                         coor2to1_motion = render_pkg_back["render"][:2].permute(1, 2, 0)
+                        if priority is not None and self.flow_ds == 1 and 25 <= i <= 33:
+                            priority_started = time.perf_counter()
+                            shape = coor1to2_motion.shape[:2]
+                            current_depth = priority_depth(
+                                viewpoint, shape, coor1to2_motion.device,
+                                coor1to2_motion.dtype)
+                            previous_view = self.viewpoints[closest_keyframe]
+                            previous_depth = priority_depth(
+                                previous_view, shape, coor1to2_motion.device,
+                                coor1to2_motion.dtype)
+                            current_dynamic = priority_mask(
+                                viewpoint, shape, coor1to2_motion.device)
+                            previous_dynamic = priority_mask(
+                                previous_view, shape, coor1to2_motion.device)
+                            forward_stats = direction_stats(
+                                coor1to2_motion, flow_back, flow,
+                                current_depth, previous_depth, current_dynamic)
+                            backward_stats = direction_stats(
+                                coor2to1_motion, flow, flow_back,
+                                previous_depth, current_depth, previous_dynamic)
+                            score = pair_score(forward_stats, backward_stats)
+                            priority.observe(i, viewpoint.uid, score)
+                            if self.work_stats:
+                                self.work_stats.counts['dynamic_priority_views'] += 1
+                                self.work_stats.counts[f'dynamic_priority_views_iter_{i}'] += 1
+                                self.work_stats.counts['dynamic_priority_scoring_enqueue_seconds'] += time.perf_counter() - priority_started
                         # using motion_mask
                         dynamic_mask = (~self.viewpoints[closest_keyframe].motion_mask).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
 
@@ -725,7 +789,7 @@ class ReferenceMapping:
             if getattr(self,'refine_exposure',False):
                 self.keyframe_optimizers.zero_grad(set_to_none=True)
             loss = 0
-            viewpoint_idx_stack = list(self.viewpoints.keys())
+            viewpoint_idx_stack = list(getattr(self, 'refinement_view_ids', self.viewpoints.keys()))
             viewpoint_list = []
             view_limit=int(getattr(self,'options',{}).get('refine_view_limit',0))
             if view_limit:
@@ -1238,6 +1302,9 @@ class ReferenceMapping:
         Apply flow offset to the gaussians based on the flow between the current viewpoint and the closest keyframe.
         """
         carnonical_xyz = self.gaussians.get_xyz.clone()[self.gaussians.dygs]
+        if carnonical_xyz.shape[0] == 0:
+            self.gaussians.update_delta_xyz(viewpoint.uid, closest_viewpoint.uid)
+            return
         xyz_at_t1 = carnonical_xyz.detach()  # Detach coordinates of Gaussians here
 
         d_xyz1 = self.gaussians.get_delta_xyz(self.gaussians.kf_list.index(closest_viewpoint.uid))
@@ -1258,7 +1325,11 @@ class ReferenceMapping:
 
         # Gather
         flow_flat = flow.reshape(-1, 2)          # [H*W, 2]
-        lin_idx, idx_valid = self.get_uv_coordinates(uvz, H, W)  # [K]
+        coordinates = self.get_uv_coordinates(uvz, H, W)
+        if coordinates is None:
+            self.gaussians.update_delta_xyz(viewpoint.uid, closest_viewpoint.uid)
+            return
+        lin_idx, idx_valid = coordinates  # [K]
 
 
         enlarged_closest_motion_mask, fillin_closest_mask = self.enlarge_false(closest_viewpoint.motion_mask, pixels=5, outside_is_false=True)
@@ -1275,9 +1346,13 @@ class ReferenceMapping:
                                 )
             uvz_depth = torch.gather(torch.from_numpy(closest_depth_map_filled.reshape(-1)).to(device), 0, lin_idx)  # [K]
             diff = torch.abs(uvz_depth - z[idx_valid])
-            depth_mask = (diff < 0.3).squeeze(-1)  # [K]
+            depth_mask = (diff < 0.3).reshape(-1)  # [K]
             idx_valid = idx_valid[depth_mask]
             lin_idx = lin_idx[depth_mask]
+
+        if idx_valid.numel() == 0:
+            self.gaussians.update_delta_xyz(viewpoint.uid, closest_viewpoint.uid)
+            return
 
         lin_idx = lin_idx.view(-1)
         idx_2d = lin_idx.unsqueeze(1).expand(-1, 2)  # [K,2]

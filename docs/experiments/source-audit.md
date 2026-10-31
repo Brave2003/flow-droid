@@ -117,3 +117,19 @@ Historical extra cameras use absolute endpoint corrections; new journal code
 belongs in observability. This is separate from source arithmetic compatibility
 and keeps the original Flow4D optimizer/representation. Runtime provenance now
 also hashes observation/snapshot/journal helpers. See `delayed-online-2026-10-28.md`.
+
+## 2026-10-29: metric-depth provenance and opt-in pose studies
+
+The corrected Metric3D focal/depth-prior implementation is part of the input
+contract for the fused reliability experiments. Runtime checkpoint provenance
+therefore hashes `src/utils/mono_priors/metric_depth_estimators.py` alongside
+the mapper, tracking and observation helpers. This records the source used to
+produce a checkpoint; it does not relabel an older checkpoint or promote the
+correction independently of the matched full439 evidence.
+
+Map-camera pose windows, deferred refinement, map-to-frontend feedback and
+final/global BA are opt-in experiment mechanisms. The project default remains
+one-way frontend-to-map pose consumption until an exact full439 no-BA twin
+isolates the final-BA effect. Strict trajectory comparisons use the retained
+source/frontend poses with SE(3) alignment and no scale fitting; legacy
+`metrics_kf_traj.txt` output is diagnostic only.

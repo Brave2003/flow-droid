@@ -1,0 +1,9 @@
+inherit_from: ./configs/flow_droid/fused_reliability_control.yaml
+mapping:
+  flow4d:
+    observation_stride: 2
+    init_iterations: 1050
+    iterations: 50
+    refine_iterations: 0
+data:
+  output: ./Outputs/ablation_stride2_budget

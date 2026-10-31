@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 import torch
 import numpy as np
 import time
@@ -22,6 +23,7 @@ from thirdparty.gaussian_splatting.scene.gaussian_model import GaussianModel
 from torch.utils.tensorboard import SummaryWriter
 from src.utils.sys_timer import timer
 import ctypes
+import traceback
 
 class SLAM:
     def __init__(self, cfg, stream: BaseDataset):
@@ -103,7 +105,12 @@ class SLAM:
         while self.all_trigered < self.num_running_thread:
             pass
         self.printer.pbar_ready()
-        self.tracker.run(self.stream)
+        try:
+            self.tracker.run(self.stream)
+        except BaseException:
+            Path(self.save_dir).mkdir(parents=True, exist_ok=True)
+            Path(self.save_dir, "tracking_child_error.txt").write_text(traceback.format_exc())
+            raise
         self.printer.print("Tracking Done!", FontColor.TRACKER)
 
         if not self.cfg["mapping"]["enable"]:
@@ -122,7 +129,12 @@ class SLAM:
 
         while self.all_trigered < self.num_running_thread:
             pass
-        self.mapper.run()
+        try:
+            self.mapper.run()
+        except BaseException:
+            Path(self.save_dir).mkdir(parents=True, exist_ok=True)
+            Path(self.save_dir, "mapping_child_error.txt").write_text(traceback.format_exc())
+            raise
         self.printer.print("Mapping Done!", FontColor.MAPPER)
 
         if self.cfg["mapping"]["enable"]:
@@ -133,7 +145,10 @@ class SLAM:
         self.printer.print("Final Global BA Triggered!", FontColor.TRACKER)
 
         metric_depth_reg_activated = self.video.metric_depth_reg
-        if metric_depth_reg_activated:
+        keep_metric_depth_reg = bool(
+            self.cfg['tracking']['backend'].get('final_ba_keep_metric_depth_reg', False)
+        )
+        if metric_depth_reg_activated and not keep_metric_depth_reg:
             self.video.metric_depth_reg = False
 
         self.ba = Backend(self.droid_net, self.video, self.cfg)
@@ -143,7 +158,7 @@ class SLAM:
         self.ba.dense_ba(12, enable_udba=self.cfg['tracking']['frontend']['enable_opt_dyn_mask'], save_edges_weights=False)
         self.printer.print("Final Global BA Done!", FontColor.TRACKER)
 
-        if metric_depth_reg_activated:
+        if metric_depth_reg_activated and not keep_metric_depth_reg:
             self.video.metric_depth_reg = True
 
     def terminate(self):
@@ -203,6 +218,7 @@ class SLAM:
                 if (
                     self.cfg["tracking"]["backend"]["final_ba"]
                     or refinement_requested
+                    or getattr(self.mapper, "defer_refinement", False)
                 ):
                     refine_iters = (
                         int(viz_cfg.get("final_refine_iters"))

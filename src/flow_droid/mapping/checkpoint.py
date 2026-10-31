@@ -62,6 +62,11 @@ def load_map(checkpoint, output, device, *, trainable=False, overrides=None, flo
         for frame,fields in saved['cameras'].items():
             values = {name:(value.to(backend.device) if torch.is_tensor(value) and name!='original_image' else value)
                       for name,value in fields.items()}
+            if 'source_w2c' not in values:
+                values['source_w2c'] = values['w2c'].clone()
+            for name in ('cam_rot_delta','cam_trans_delta'):
+                if name in values:
+                    values[name] = values[name].detach().clone().zero_()
             for name in ('exposure_a','exposure_b'):
                 values[name] = torch.nn.Parameter(values[name],requires_grad=trainable)
             backend.viewpoints[int(frame)] = FlowCamera(**values,backend=backend)

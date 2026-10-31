@@ -59,6 +59,22 @@ class Tracker:
             torch.cuda.synchronize(self.device)
         self.pipe.send(message)
 
+    def _mapping_reply(self):
+        reply = self.pipe.recv()
+        if not isinstance(reply, dict):
+            return
+        feedback = reply.get('pose_feedback') or ()
+        if not feedback:
+            return
+        with self.video.get_lock():
+            for index, pose in feedback:
+                index = int(index)
+                if index < 0 or index >= self.video.counter.value:
+                    continue
+                self.video.poses[index] = pose.to(self.video.device)
+                self.video.npc_dirty[index] = True
+                self.video.dirty[index] = True
+
     def _run(self, stream:BaseDataset):
         '''
         Trigger the tracking process.
@@ -137,7 +153,7 @@ class Tracker:
                                         "timestamp":timestamp, "just_initialized": True, 
                                         "end":False})
                         wait_started = time.perf_counter()
-                        self.pipe.recv()
+                        self._mapping_reply()
                         mapping_wait += time.perf_counter()-wait_started
                 else:
                     if self.enable_online_ba and curr_kf_idx >= prev_ba_idx + self.ba_freq:
@@ -158,7 +174,7 @@ class Tracker:
                                         "timestamp":timestamp, "just_initialized": False, 
                                         "end":False})
                         wait_started = time.perf_counter()
-                        self.pipe.recv()
+                        self._mapping_reply()
                         mapping_wait += time.perf_counter()-wait_started
 
             prev_kf_idx = curr_kf_idx

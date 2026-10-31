@@ -12,15 +12,18 @@ class CoverageEvaluationTests(unittest.TestCase):
         depth = torch.tensor([[1., 2., 0., float('nan')], [.01, float('inf'), 3., 4.]])
         opacity = torch.tensor([[0., .5, 1., 1.], [1., 1., .75, .25]])
         count, mean, fraction = depth_coverage(depth, opacity)
-        self.assertEqual(count, 4)
-        self.assertAlmostEqual(mean, .375)
-        self.assertAlmostEqual(fraction, .5)
+        self.assertEqual(count, 5)
+        self.assertAlmostEqual(mean, .5)
+        self.assertAlmostEqual(fraction, .6)
 
     def test_coverage_with_no_valid_depth_is_explicitly_missing(self):
         from src.flow_droid.evaluation.reconstruction import depth_coverage
         depth = torch.tensor([[0., .01, float('nan'), float('inf')]])
         opacity = torch.tensor([[.1, .2, .3, .4]])
-        self.assertEqual(depth_coverage(depth, opacity), (0, None, None))
+        count, mean, fraction = depth_coverage(depth, opacity)
+        self.assertEqual(count, 1)
+        self.assertAlmostEqual(mean, .2)
+        self.assertEqual(fraction, 0.)
 
 
 class TemporalEvaluationTests(unittest.TestCase):

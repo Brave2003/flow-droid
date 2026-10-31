@@ -1,0 +1,9 @@
+inherit_from: ./configs/flow_droid/fused_reliability_control.yaml
+tracking:
+  depth_prior: learned
+  sensor_depth_filter: none
+mapping:
+  flow4d:
+    refine_iterations: 0
+data:
+  output: ./Outputs/ablation_learned_prior

@@ -22,3 +22,11 @@ temp/
 *.log
 
 Outputs/
+
+# Local execution worktrees also use symlinks with these names.
+/Outputs
+/datasets
+/pretrained
+/mydatabase.db
+/paper/
+/review_artifacts/

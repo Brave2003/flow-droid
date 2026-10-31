@@ -40,7 +40,7 @@ def temporal_weights(frame, keyframes):
 
 
 def depth_coverage(depth, opacity):
-    valid = torch.isfinite(depth)&(depth>.01)
+    valid = torch.isfinite(depth)&(depth>0)
     count = int(valid.sum())
     if not count:
         return 0,None,None
@@ -87,7 +87,7 @@ def evaluate_heldout(backend, reader, pose_ids, poses, output, *, save_images=Fa
             raw = package['render'].clamp(0,1)
             image = observed_image(package['render'],camera,refined=backend.refinement_completed,
                                    refine_exposure=backend.refine_exposure).clamp(0,1)
-            valid = torch.isfinite(depth)&(depth>.01)
+            valid = torch.isfinite(depth)&(depth>0)
             mask = (rgb>0)&valid[None]
             expected = package['depth'][0]/package['opacity'][0].clamp_min(1e-6)
             valid_count,mean_opacity,opacity_fraction = depth_coverage(depth,package['opacity'][0])
