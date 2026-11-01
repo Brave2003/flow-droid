@@ -220,3 +220,28 @@ the ghost; new tests must distinguish new negative evidence from that failure.
 
 See `docs/superpowers/plans/2026-11-01-gmm-visibility-full.md` and its external
 immutable run evidence. No result is called a fix based on source PSNR alone.
+
+## 2026-11-01: four localization mechanisms, prospective matched matrix
+
+The user retired the fixed novel-view ghost investigation. Historical evidence
+above is preserved; no new ghost suppression or Gaussian deletion experiment is
+part of this matrix. GMM and restored Gaussian retention are held fixed.
+
+Algorithm switches are default-off and separate: measured RGB-D/RAFT bootstrap
+before first BA, independent geometric conflict calibration of BA input weights,
+static 3D mapper camera window, and static-motion keyframe/edge selection. The
+source U/affine/DINO objectives are unchanged. Mapper active cameras never feed
+back into the tracker. A separate final-map pose-only pass is labeled offline.
+
+Compatibility changes are bookkeeping only: snapshot helpers are bound to the
+actual snapshot object and measured-depth timestamp set; legacy CPU video mocks
+without cfg retain the disabled behavior; an initially empty Gaussian tensor is
+normalized to empty Nx3 for geometry fallback; CPU checkpoint readers pass str
+paths for the installed PyTorch mmap API. None replaces a renderer or package.
+
+The dedicated flow-droid environment, native module hashes and weight hashes
+are sealed before execution. GPU1/2/3 are permitted with two owned jobs maximum
+per card; GPU0 is excluded. Prospective design, 18 full fresh-online configs,
+strict full-frame/automatic final4500 validation and evaluation conventions are
+documented in docs/experiments/localization-four-20261101.md. No quality gain is
+inferred from CPU tests or short smoke sequences.

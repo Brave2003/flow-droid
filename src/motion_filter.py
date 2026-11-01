@@ -6,6 +6,8 @@ from src.modules.droid_net import CorrBlock
 from src.utils.mono_priors.metric_depth_estimators import get_metric_depth_estimator, predict_metric_depth
 from src.utils.datasets import load_metric_depth, load_img_feature
 from src.utils.mono_priors.img_feature_extractors import predict_img_features, get_feature_extractor
+from src.flow_droid.tracking.localization_runtime import (
+    information_candidate, information_enabled, store_sensor_depth)
 
 class MotionFilter:
     """ This class is used to filter incoming frames and extract features 
@@ -61,6 +63,8 @@ class MotionFilter:
         ht = image.shape[-2] // self.video.down_scale
         wd = image.shape[-1] // self.video.down_scale
 
+        store_sensor_depth(self.video, tstamp, sensor_depth, image.shape[-2:])
+
         # normalize images
         inputs = image[None, :, :].to(self.device)
         inputs = inputs.sub_(self.MEAN).div_(self.STDV)
@@ -101,7 +105,12 @@ class MotionFilter:
 
 
             # check motion magnitue / add new frame to video
-            if delta.norm(dim=-1).mean().item() > self.thresh or force_to_add_keyframe:
+            legacy_motion = delta.norm(dim=-1).mean().item()
+            add_keyframe = legacy_motion > self.thresh or force_to_add_keyframe
+            if information_enabled(self.cfg):
+                add_keyframe = information_candidate(self.video, tstamp, image[0],
+                    legacy_motion, self.thresh, bool(force_to_add_keyframe))
+            if add_keyframe:
                 self.count = 0
                 net, inp = self.__context_encoder(inputs[:,[0]])
                 self.net, self.inp, self.fmap = net, inp, gmap

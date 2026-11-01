@@ -9,6 +9,7 @@ from src.utils.Printer import Printer,FontColor
 from src.utils.datasets import RGB_NoPose
 from src.utils.eval_traj import kf_traj_eval, full_traj_eval
 from src.utils.sys_timer import timer
+from src.flow_droid.tracking.localization_runtime import flush_localization_events
 import os
 import time
 from torch.utils.tensorboard import SummaryWriter
@@ -192,6 +193,7 @@ class Tracker:
                     time.perf_counter()-step_started-mapping_wait,
                     mapping_wait_seconds=mapping_wait,keyframe_count=self.video.counter.value,
                     last_depth_prior=getattr(self.motion_filter,'last_prior_stats',None))
+            flush_localization_events(self.video)
             self.printer.update_pbar()
 
         self._send_mapping({"is_keyframe":True, "video_idx":None,

@@ -453,7 +453,15 @@ class FactorGraph:
                 es.append((j,i))
                 d[(i-t0)*(t-t1) + (j-t1)] = np.inf
 
-        ix = torch.argsort(d)
+        ranking_distance = d
+        options = self.video.cfg.get('tracking', {}).get('localization_experiments', {})
+        if options.get('information_keyframes', False):
+            from src.flow_droid.tracking.information_keyframes import edge_information_scores
+            ranking_distance = edge_information_scores(d,
+                self.video.timestamp[ii.to(self.video.device)].detach().cpu(),
+                self.video.timestamp[jj.to(self.video.device)].detach().cpu(),
+                getattr(self.video, 'localization_static_masks', {}))
+        ix = torch.argsort(ranking_distance)
         for k in ix:
             if d[k].item() > thresh:
                 continue

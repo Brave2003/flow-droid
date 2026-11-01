@@ -31,6 +31,7 @@ from .map_geometry import (SparseGeometry, redundant_pixels, pixel_scales,
                            surface_birth_parameters, validate_surface_thickness)
 from .prebirth_pose import (refine_prebirth_pose, validate_prebirth_iterations,
                             validate_relative_prior_weight, relative_pose_prediction)
+from .geometric_pose_window import validate_geometric_window
 
 
 def static_motion_mask(uncertainty, shape, threshold=.7):
@@ -118,6 +119,10 @@ class Flow4DBackend(ReferenceMapping):
             raise ValueError('pose_window must be nonnegative')
         self.prebirth_pose_iterations = validate_prebirth_iterations(options.get('prebirth_pose_iterations',0))
         validate_relative_prior_weight(options.get('prebirth_pose_relative_prior_weight',0.))
+        self.geometric_pose_window = validate_geometric_window(options.get('geometric_pose_window',0))
+        if self.geometric_pose_window and (self.pose_window or self.prebirth_pose_iterations
+                                          or options.get('pose_feedback',False)):
+            raise ValueError('geometric_pose_window requires pose_window/prebirth/pose_feedback disabled')
         self.refinement_completed = False
         self.isotropic_weight = float(options.get('isotropic_weight',10.))
         if not np.isfinite(float(options.get('online_dssim_weight',0.))) or not 0 <= float(options.get('online_dssim_weight',0.)) <= 1:
@@ -295,6 +300,50 @@ class Flow4DBackend(ReferenceMapping):
             handle.write(json.dumps(result,allow_nan=False)+'\n')
         return result
 
+    def refine_geometric_cameras(self, cameras, *, scope='online_node', fixed_uids=(), anchor_uid=None):
+        """Pose-only static geometry; also callable on offline input cameras.
+
+        Active old cameras are updated directly against the fixed map. Calling
+        revise_pose here would move birth-anchor geometry and defeat that fit.
+        """
+        from .geometric_pose_window import (SETTINGS, observation_from_camera,
+                                            static_map_points, optimize_geometric_window)
+        started = time.perf_counter()
+        cameras = list(cameras)
+        points = static_map_points(self.gaussians, max_points=SETTINGS['max_map_points'])
+        extracted_map = time.perf_counter()
+        observations = [observation_from_camera(view, max_points=SETTINGS['max_observation_points'])
+                        for view in cameras]
+        extracted_observations = time.perf_counter()
+        poses, report = optimize_geometric_window(observations, points,
+            anchor_uid=anchor_uid, fixed_uids=fixed_uids)
+        optimized = time.perf_counter()
+        if report['status'] == 'optimized':
+            for view in cameras:
+                if not report['per_camera'][str(view.uid)]['fixed']:
+                    pose = poses[view.uid].to(device=view.R.device, dtype=view.R.dtype)
+                    view.update_RT(pose[:3,:3].clone(), pose[:3,3].clone())
+        report.update(scope=scope, window_frame_ids=[int(view.uid) for view in cameras],
+            map_extract_seconds=extracted_map-started,
+            observation_extract_seconds=extracted_observations-extracted_map,
+            camera_commit_seconds=time.perf_counter()-optimized,
+            total_seconds=time.perf_counter()-started,
+            map_reference='existing detached static Gaussian centers, no future nodes online',
+            position_state='active mapper cameras; source/DROID unchanged')
+        return report
+
+    def _geometric_pose_window(self, camera, first):
+        previous = [self.viewpoints[key] for key in sorted(self.viewpoints) if key < camera.uid]
+        selected = previous[-(self.geometric_pose_window-1):]+[camera]
+        anchor = min([camera.uid, *self.viewpoints])
+        report = self.refine_geometric_cameras(selected, anchor_uid=anchor)
+        if first:
+            report['fallback'] = 'first_node_anchor'
+        report.update(frame_id=int(camera.uid), map_nodes_before=len(self.viewpoints))
+        with (self.output/'geometric_pose_window.jsonl').open('a') as handle:
+            handle.write(json.dumps(report, allow_nan=False)+'\n')
+        return report
+
     @torch.no_grad()
     def _new_node(self, camera):
         frame = camera.uid
@@ -459,6 +508,10 @@ class Flow4DBackend(ReferenceMapping):
             first = not self.viewpoints
             with self.work_stats.phase('prebirth_pose') if self.work_stats else nullcontext():
                 prebirth = self._prebirth_pose(camera,first)
+            geometry = None
+            if getattr(self, 'geometric_pose_window', 0):
+                with self.work_stats.phase('geometric_pose_window') if self.work_stats else nullcontext():
+                    geometry = self._geometric_pose_window(camera,first)
             with self.work_stats.phase('motion_initialization') if self.work_stats else nullcontext():
                 self._new_node(camera)
             self.viewpoints[frame] = camera
@@ -517,6 +570,8 @@ class Flow4DBackend(ReferenceMapping):
             self.gaussians.pruning_events = []
             if self.surface_birth:
                 result['birth_geometry'] = self._last_birth_geometry
+            if geometry is not None:
+                result['geometric_pose_window'] = geometry
             if self.work_stats:
                 result['work']=self.work_stats.finish()
                 result['memory']=self.memory_report()

@@ -36,20 +36,20 @@ existing Flow4D rasterizer and automatic final_refine.
 
 ## Tasks
 
-- [ ] 1. Pin clean baseline; run dedicated CPU suite and preserve its log.
-- [ ] 2. Implement/test robust RGB-D motion and BA evidence in tracking modules.
+- [x] 1. Pin clean baseline; run dedicated CPU suite and preserve its log.
+- [x] 2. Implement/test robust RGB-D motion and BA evidence in tracking modules.
   Inputs: CHW RGB, HW measured depth, fx/fy/cx/cy, dense forward/backward flow.
   Return SE3 source-to-target and reliable static confidence, plus support stats.
   Verify synthetic camera motion with moving foreground, inverse direction,
   missing depth, no support, coverage and disabled identity behavior.
-- [ ] 3. Implement/test bounded static geometric pose-window optimization and
+- [x] 3. Implement/test bounded static geometric pose-window optimization and
   backend hook; retain source/active separation, frozen map and first anchor.
   Verify synthetic multiview convergence, rejected invalid steps, unchanged map.
-- [ ] 4. Root integrates evidence before initial BA and into local BA weight
+- [x] 4. Root integrates evidence before initial BA and into local BA weight
   input; adds measured sensor depth ownership and timestamp-keyed cache.
-- [ ] 5. Root implements/tests information-based keyframe selection and retention
+- [x] 5. Root implements/tests information-based keyframe selection and retention
   with forced candidate fallback and connectivity protection.
-- [ ] 6. Build/test resumable18-arm controller, immutable per-run config/source
+- [x] 6. Build/test resumable18-arm controller, immutable per-run config/source
   seals, owned process groups, memory-aware GPU admission and result collection.
 - [ ] 7. Independent review, complete CPU suite, native integration smokes; seal
   the runtime source only after mechanism activation and pose gradients are shown.
@@ -63,3 +63,8 @@ existing Flow4D rasterizer and automatic final_refine.
 2026-11-01: user explicitly authorized all four approaches, GPU1/2/3 two slots
 each, final per-experiment summary after completion. Runtime branch created
 from8ed1dad in the existing isolated worktree; original branch remains pinned.
+
+Implementation and independent CPU review are complete. Native smoke and full
+quality results remain pending; final source sealing follows the native gate.
+Evidence is retained under review_artifacts/localization_four_20261101 and the
+external artifact root declared in docs/experiments/localization-four-20261101.md.

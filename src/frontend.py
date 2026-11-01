@@ -2,6 +2,7 @@ import torch
 from src.factor_graph import FactorGraph
 from src.backend import Backend as LoopClosing
 from torch.utils.tensorboard import SummaryWriter
+from src.flow_droid.tracking.localization_runtime import information_enabled
 
 class Frontend:
     # mainly inherited from GO-SLAM
@@ -75,8 +76,15 @@ class Frontend:
 
         # distance computation based on reproj(coords_i) - coords_i
         d = self.video.distance([self.t1-2], [self.t1-1], beta=self.beta, bidirectional=True)
+        drop_distance = d.item()
+        if information_enabled(self.cfg):
+            information = getattr(self.video, 'localization_candidate_information', {})
+            frame = int(self.video.timestamp[self.t1-1].item())
+            if (information.get('frame_id') == frame
+                    and information.get('source') == 'static_geometry'):
+                drop_distance = information['motion']
         # Ssee self.max_consecutive_drop_of_keyframes in initi for explanation of the following process
-        if (d.item() < self.keyframe_thresh) & (self.num_keyframes_dropped < self.max_consecutive_drop_of_keyframes) & (not force_to_add_keyframe):
+        if (drop_distance < self.keyframe_thresh) & (self.num_keyframes_dropped < self.max_consecutive_drop_of_keyframes) & (not force_to_add_keyframe):
             self.graph.rm_keyframe(self.t1 - 1)
             self.num_keyframes_dropped += 1
             with self.video.get_lock():
@@ -128,6 +136,12 @@ class Frontend:
         """ initialize the SLAM system, i.e. bootstrapping """
 
         self.t1 = self.video.counter.value      # 12*7+1=75
+
+        if self.cfg['tracking'].get('localization_experiments', {}).get('bootstrap', False):
+            from src.flow_droid.tracking.geometric_frontend import get_geometry_frontend
+            helper = get_geometry_frontend(self.video, self.cfg)
+            result = helper.bootstrap(self.t1)
+            helper.events.append(dict(result, method='bootstrap_summary'))
 
         self.graph.add_neighborhood_factors(0, self.t1, r=3)
 

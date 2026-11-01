@@ -1,0 +1,5 @@
+inherit_from: configs/flow_droid/localization_four_20261101/bonn_synchronous2__geometry_window.yaml
+max_frames: 160
+mapping:
+  flow4d:
+    refine_iterations: 20

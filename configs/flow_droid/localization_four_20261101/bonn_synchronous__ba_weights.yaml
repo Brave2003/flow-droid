@@ -1,0 +1,21 @@
+inherit_from: configs/flow_droid/suite_full/resolved/bonn_synchronous.yaml
+tracking:
+  causal_tracking: true
+  localization_experiments:
+    bootstrap: false
+    ba_weights: true
+    information_keyframes: false
+mapping:
+  flow4d:
+    geometric_pose_window: 0
+    pose_window: 0
+    prebirth_pose_iterations: 0
+    nonrigid_evidence: false
+    refine_opacity_only: false
+    screen_radius_pruning: false
+    temporal_model: gmm
+    init_iterations: 1050
+    iterations: 50
+    refine_iterations: 4500
+    refine_isotropic_weight: 0.0
+    sampling_seed: 43

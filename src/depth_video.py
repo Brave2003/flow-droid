@@ -337,6 +337,11 @@ class DepthVideo:
             if t1 is None:
                 t1 = max(ii.max().item(), jj.max().item()) + 1
 
+            if self.cfg['tracking'].get('localization_experiments', {}).get('ba_weights', False):
+                from src.flow_droid.tracking.geometric_frontend import get_geometry_frontend
+                weight = get_geometry_frontend(self, self.cfg).calibrate_weights(
+                    target, weight, ii, jj)
+
             target = target.view(-1, self.ht//self.down_scale, self.wd//self.down_scale, 2).permute(0,3,1,2).contiguous()
             weight = weight.view(-1, self.ht//self.down_scale, self.wd//self.down_scale, 2).permute(0,3,1,2).contiguous()
 
