@@ -81,3 +81,45 @@ def prepare_current_map(backend, threshold):
     pairs=select_pairs(evidence,threshold)
     if not pairs:raise ValueError('no two-view confirmed source ray evidence at requested threshold')
     return pairs,metadata
+
+
+class PairCycleSampler:
+    """Independently shuffled complete passes over fixed evidence pairs."""
+    def __init__(self, count, *, seed):
+        if type(count) is not int or count < 1:
+            raise ValueError('pair count must be positive')
+        self.count=count
+        self.rng=np.random.default_rng(seed)
+        self.order=np.empty(0,dtype=np.int64)
+        self.offset=0
+        self.epoch=-1
+        self.last_epochs=[]
+
+    def draw(self, count):
+        if type(count) is not int or count < 1:
+            raise ValueError('sample count must be positive')
+        result=[]; self.last_epochs=[]
+        while len(result)<count:
+            if self.offset==len(self.order):
+                self.order=self.rng.permutation(self.count);self.offset=0;self.epoch+=1
+            amount=min(count-len(result),self.count-self.offset)
+            result.extend(self.order[self.offset:self.offset+amount].tolist())
+            self.last_epochs.extend([self.epoch]*amount)
+            self.offset+=amount
+        return result
+
+
+def accumulate_pair_mean(pairs, weight, parameters, sample):
+    """Accumulate each independent native backward once, equal to mean loss."""
+    if not pairs:
+        raise ValueError('empty ray sample batch')
+    raw=[];norms=[]
+    for pair in pairs:
+        value=sample(pair)
+        grads=torch.autograd.grad(value*(weight/len(pairs)),parameters,allow_unused=True)
+        for parameter,grad in zip(parameters,grads):
+            if grad is not None:
+                parameter.grad=grad.detach() if parameter.grad is None else parameter.grad+grad.detach()
+        raw.append(value.detach())
+        norms.append(torch.stack([g.detach().norm() if g is not None else value.detach().new_zeros(()) for g in grads]))
+    return raw,norms

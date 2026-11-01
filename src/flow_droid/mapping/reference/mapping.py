@@ -943,18 +943,31 @@ class ReferenceMapping:
 
 
             if opacity_only and getattr(self, '_ray_pairs', None):
-                from ..opacity_ray_runtime import sample_auxiliary
-                index = int(self._ray_rng.integers(len(self._ray_pairs)))
-                pair = self._ray_pairs[index]
+                from ..opacity_ray_runtime import sample_auxiliary, accumulate_pair_mean
+                indices = self._ray_sampler.draw(self.options.get('refine_opacity_ray_samples', 1))
+                pairs = [self._ray_pairs[index] for index in indices]
+                names = ('_gmm_logits','_gmm_opacity_means','_gmm_opacity_scales','_gmm_amp')
+                parameters = [getattr(self.gaussians,name) for name in names]
                 positive = float(loss.detach())
-                auxiliary = sample_auxiliary(self, pair)
-                weighted = self.options['refine_opacity_ray_weight'] * auxiliary
+                weight = self.options['refine_opacity_ray_weight']
+                view_scale = min(10,len(self.viewpoints))/len(viewpoint_list) if view_limit else 1.
+                raw, grad_norms = accumulate_pair_mean(pairs, weight * view_scale, parameters,
+                                                       lambda pair: sample_auxiliary(self, pair))
+                auxiliary = torch.stack(raw).mean()
+                weighted = weight * auxiliary
                 loss += weighted
+                values = torch.stack(raw).cpu().tolist()
+                gradients = torch.stack(grad_norms).cpu().tolist()
+                samples = [{'pair_index':index,'epoch':epoch,'uid':pair['uid'],'row':pair['row'],
+                            'pixels':len(pair['pixels']),'raw_auxiliary':value,
+                            'weighted_gradient_group_norms':dict(zip(names,norm))}
+                           for index,epoch,pair,value,norm in zip(indices,self._ray_sampler.last_epochs,pairs,values,gradients)]
                 with (self.output/'opacity_ray_journal.jsonl').open('a') as journal:
-                    journal.write(json.dumps({'iteration':iteration,'uid':pair['uid'],'row':pair['row'],
-                                  'pixels':len(pair['pixels']), 'probability':1./len(self._ray_pairs),
+                    journal.write(json.dumps({'iteration':iteration,'samples':samples,
+                                  'marginal_probability_per_pair':1./len(self._ray_pairs), 'view_budget_scale':view_scale,
+                                  'sampling':'independent shuffled complete cycles',
                                   'objective':'mean over confirmed pairs', 'positive_before_ray':positive,
-                                  'raw_auxiliary':float(auxiliary.detach()),'weighted_auxiliary':float(weighted.detach())})+'\n')
+                                  'raw_auxiliary_mean':float(auxiliary), 'weighted_auxiliary':float(weighted)})+'\n')
             if view_limit:
                 loss*=min(10,len(self.viewpoints))/len(viewpoint_list)
             if self.dynamic_model=='offset' and self.gaussians.fourier is not None:

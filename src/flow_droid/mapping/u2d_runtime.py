@@ -14,6 +14,9 @@ def validate_opacity_ray_options(options):
         raise ValueError('invalid opacity ray options') from error
     if not math.isfinite(weight) or weight < 0 or not math.isfinite(threshold) or threshold < .01:
         raise ValueError('invalid opacity ray weight or threshold')
+    samples = options.get('refine_opacity_ray_samples', 1)
+    if type(samples) is not int or samples < 1:
+        raise ValueError('refine_opacity_ray_samples must be a positive integer')
     if weight and not enabled:
         raise ValueError('ray loss requires opacity-only refinement')
     if enabled and options.get('refine_exposure', False):

@@ -631,14 +631,14 @@ class Flow4DBackend(ReferenceMapping):
                 try:
                     weight = float(self.options.get('refine_opacity_ray_weight', 0.))
                     if opacity_only and weight:
-                        from .opacity_ray_runtime import load_pairs, prepare_current_map, sample_auxiliary
+                        from .opacity_ray_runtime import load_pairs, prepare_current_map, sample_auxiliary, PairCycleSampler
                         threshold = float(self.options.get('refine_opacity_ray_min_weight', .01))
                         path = self.options.get('refine_opacity_ray_evidence_path')
                         if path:
                             self._ray_pairs, metadata = load_pairs(self, path, threshold)
                         else:
                             self._ray_pairs, metadata = prepare_current_map(self, threshold)
-                        self._ray_rng = np.random.default_rng(int(self.options.get('refine_seed',43)))
+                        self._ray_sampler = PairCycleSampler(len(self._ray_pairs), seed=int(self.options.get('refine_seed',43)))
                         probe = sample_auxiliary(self, self._ray_pairs[0])
                         names = ('_gmm_logits','_gmm_opacity_means','_gmm_opacity_scales','_gmm_amp')
                         grads = torch.autograd.grad(probe, [getattr(self.gaussians,n) for n in names], allow_unused=True)
@@ -646,14 +646,14 @@ class Flow4DBackend(ReferenceMapping):
                                        'weighted_auxiliary':weight*float(probe.detach()),
                                        'opacity_gradient_norms':{n:(float(g.norm()) if g is not None else 0.) for n,g in zip(names,grads)},
                                        'uid':self._ray_pairs[0]['uid'],'row':self._ray_pairs[0]['row'],
-                                       'sample_count':len(self._ray_pairs),'sampling':'uniform mean over confirmed (uid,row) pairs',
+                                       'sample_count':len(self._ray_pairs),'sampling':'shuffled complete cycles, uniform marginal over confirmed (uid,row) pairs',
                                        'normalization':'mean over row-specific confirmed reliable pixels',
                                        'threshold':threshold,'coverage':metadata}
                         (self.output/'opacity_ray_calibration.json').write_text(json.dumps(calibration,indent=2,allow_nan=False)+'\n')
                     super().color_refinement(dynamic_network=dynamic_network)
                 finally:
                     self.__dict__.pop('_ray_pairs', None)
-                    self.__dict__.pop('_ray_rng', None)
+                    self.__dict__.pop('_ray_sampler', None)
             if self.work_stats:
                 (self.output/'refinement_work.json').write_text(json.dumps(
                     dict(work=self.work_stats.finish(),memory=self.memory_report()),indent=2))
