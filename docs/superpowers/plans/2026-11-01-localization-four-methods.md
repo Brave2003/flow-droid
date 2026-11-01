@@ -51,11 +51,11 @@ existing Flow4D rasterizer and automatic final_refine.
   with forced candidate fallback and connectivity protection.
 - [x] 6. Build/test resumable18-arm controller, immutable per-run config/source
   seals, owned process groups, memory-aware GPU admission and result collection.
-- [ ] 7. Independent review, complete CPU suite, native integration smokes; seal
+- [x] 7. Independent review, complete CPU suite, native integration smokes; seal
   the runtime source only after mechanism activation and pose gradients are shown.
-- [ ] 8. Execute all18 full runs, automatic4500 refine and all-frame evaluations;
+- [x] 8. Execute all18 full runs, automatic4500 refine and all-frame evaluations;
   use fresh retry directories for fixes, retain failures and actual exit codes.
-- [ ] 9. Verify every expected run/artifact/metric scope, make full result table
+- [x] 9. Verify every expected run/artifact/metric scope, make full result table
   and report methods' gains, regressions, timings and remaining limitations.
 
 ## Execution ledger
@@ -66,5 +66,17 @@ from8ed1dad in the existing isolated worktree; original branch remains pinned.
 
 Implementation and independent CPU review are complete. Native smoke and full
 quality results remain pending; final source sealing follows the native gate.
+
+2026-11-01 final ledger: all18 full online runs,36 all-frame renders and3
+future-map pose exports succeeded at sealed4689610. Six separately scoped
+active-camera render supplements also succeeded. All63 latest workers have
+real rc0 and exited process groups; nine historical interruptions remain in
+the immutable evidence. The independent18-run/75-scope pose audit and final
+configuration, iteration-journal and provenance checks passed. The native
+GT-v2 evaluation-only compatibility patch was integrated after all63 jobs;
+the complete CPU suite ran399 tests (360 passed,39 environment skips).
+See docs/experiments/localization-four-20261101.md for final tables, scope
+boundaries, artifact paths and candidate decisions. No method is promoted
+to the default on the basis of this single-seed three-scene comparison.
 Evidence is retained under review_artifacts/localization_four_20261101 and the
 external artifact root declared in docs/experiments/localization-four-20261101.md.

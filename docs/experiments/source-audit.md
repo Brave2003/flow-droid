@@ -255,3 +255,27 @@ timestamp-keyed evidence entries and logs actual cache/RAFT call counters. A
 remains bounded (about1.03GiB raw arrays/helper at384x512). The full formal
 matrix uses the subsequent sealed source for every arm. Historical short runs
 keep their original b1d55e3 seal and are excluded from full quality conclusions.
+
+
+## 2026-11-01 final: native evaluation GT-v2 compatibility
+
+All18 full runs and all63 native stages completed at sealed4689610 before
+this integration. The native matrix trajectory evaluator now applies the
+same evaluation-only GT SO3 SVD projection as the frozen external v2
+protocol, preserving translation exactly and rejecting reflections/gross
+non-orthogonality. Estimated poses still use strict validation. The helper
+lives under src/flow_droid/evaluation and adds no tracking or mapping state.
+Native provenance names actual helper/runner/evaluator hashes and
+`integrated_native`, rather than imitating historical external script pins.
+New trajectory reports atomically refuse overwrite; active input hashes
+and all actual frame IDs are validated. The complete CPU suite passed
+360 tests with39 environment skips (399 total). Three real geometry-run
+trajectory evaluations are retained separately for parity against old v2
+outputs; historical output files remain untouched.
+
+The patch only changes evaluation code and its four regression tests.
+The candidate helper's extra blank line at EOF was removed during actual
+integration. Algorithm/source hashes are checked against4689610 after
+integration, with this evaluation helper/script as the explicit exceptions.
+See docs/experiments/localization-four-20261101.md for all completed data,
+actual active-camera diagnostics, retained interruptions and limitations.

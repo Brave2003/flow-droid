@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import shutil
 import sys
@@ -14,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.flow_droid.evaluation.run_report import load_registered_tum
 from src.flow_droid.evaluation.trajectory import evaluate_poses, validate_poses, frame_ids
+from src.flow_droid.evaluation.gt_normalization import CONVENTION, normalize_gt, stamp_convention
 
 SCENES = {'bonn_synchronous':332, 'bonn_synchronous2':358, 'bonn_placing_nonobstructing_box2':677}
 ARMS = ('baseline','bootstrap','ba_weights','geometry_window','information_keyframes','bootstrap_ba_weights')
@@ -121,7 +123,7 @@ def pose_report(ids, poses, gt, timestamps, interval=1., tolerance=.03):
         errors=np.linalg.norm(scale*est@rotation.T+translation-ref,axis=1)
         report['sim3_diagnostic']={'status':'estimated','scale':scale,'ate_rmse_m':float(np.sqrt(np.mean(errors**2))),
                                    'interpretation':'diagnostic only; scale is fitted'}
-    report['ground_truth_convention']='Bonn dataset reader native corrected GT, normalized to first associated GT pose; not raw GT or a shared historical Flow4D convention'
+    report['ground_truth_convention']=CONVENTION
     lookup={int(i):p for i,p in zip(ids,poses)}
     pairs=time_pairs(timestamps,ids,interval,tolerance)
     trans=[]; rot=[]
@@ -164,44 +166,66 @@ def node_trajectories(checkpoint, gt, timestamps):
 
 
 def trajectory(run, output, active=None):
+    """Evaluate all trajectory scopes against numerically normalized reader GT."""
     from src import config
     from src.utils.datasets import get_dataset
-    cfg=config.load_config(str(run/'cfg.yaml')); cfg['save_gt_poses']=False
+    run=Path(run);output=Path(output);active=Path(active) if active else None
+    if output.exists():raise FileExistsError(f'refusing to overwrite trajectory result {output}')
+    cfg=config.load_config(str(run/'cfg.yaml'));cfg['save_gt_poses']=False
     reader=get_dataset(cfg,device='cpu',rectify_depth=True)
     expected=SCENES[cfg['scene']]
-    if len(reader)!=expected: raise ValueError('reader frame count differs from declared complete scene')
-    times=reader_timestamps(reader,cfg['data']['input_folder']); gt=validate_poses(reader.poses)
+    if len(reader)!=expected:raise ValueError('reader frame count differs from declared complete scene')
+    times=reader_timestamps(reader,cfg['data']['input_folder']);gt,gt_metadata=normalize_gt(reader.poses)
     ids,poses=load_registered_tum(run/'traj/est_poses_full.txt',index_column=True)
-    if sorted(ids.tolist())!=list(range(expected)): raise ValueError('source trajectory incomplete')
-    out={'protocol':'GT only used for evaluation; scale fixed to 1',
+    if sorted(ids.tolist())!=list(range(expected)):raise ValueError('source trajectory incomplete')
+    pins={'type':'integrated_native',
+          'adapter_sha256':sha(ROOT/'src/flow_droid/evaluation/gt_normalization.py'),
+          'wrapper_sha256':sha(ROOT/'scripts/run_localization_four_matrix.py'),
+          'evaluator_sha256':sha(Path(__file__))}
+    out={'protocol':'GT only used for evaluation; scale fixed to 1; uniform numerical GT SO(3) projection',
+         'ground_truth_convention':CONVENTION,'gt_normalization':gt_metadata,'adapter_pins':dict(pins),
          'rgb_timestamps_seconds':times,'reader_frames':expected,
          'source_filled_offline':pose_report(ids,poses,gt,times),
-         'source_sha256':sha(run/'traj/est_poses_full.txt'), 'groundtruth_input_sha256':sha(Path(cfg['data']['input_folder'])/'groundtruth.txt')}
+         'source_sha256':sha(run/'traj/est_poses_full.txt'),
+         'effective_config_sha256':sha(run/'cfg.yaml'),
+         'groundtruth_input_sha256':sha(Path(cfg['data']['input_folder'])/'groundtruth.txt')}
     checkpoint=load_checkpoint(run/'flow4d/flow4d_map.pt')
     out['mapper_nodes']=node_trajectories(checkpoint,gt,times)
     out['mapper_nodes']['checkpoint_sha256']=sha(run/'flow4d/flow4d_map.pt')
     causal=run/'causal_trajectory.jsonl'
-    if causal.is_file():
-        rows=[json.loads(s) for s in causal.read_text().splitlines()]
-        if [r['frame_id'] for r in rows]!=list(range(expected)): raise ValueError('causal journal frame coverage incomplete')
-        valid=[r for r in rows if r['status'] in ('tracked_local','tracked_keyframe')]
-        out['causal_coverage']={k:sum(r['status']==k for r in rows) for k in ('warmup','failed','tracked_local','tracked_keyframe')}
-        out['causal_coverage']['tracked']=len(valid)
-        out['causal_sha256']=sha(causal)
-        if len(valid)>=3:
-            out['causal_online']=pose_report([r['frame_id'] for r in valid],[r['c2w'] for r in valid],gt,times)
-    else: raise ValueError('causal journal missing')
+    if not causal.is_file():raise ValueError('causal journal missing')
+    rows=[json.loads(line) for line in causal.read_text().splitlines()]
+    if [r['frame_id'] for r in rows]!=list(range(expected)):raise ValueError('causal journal frame coverage incomplete')
+    allowed=('warmup','failed','tracked_local','tracked_keyframe')
+    if any(r['status'] not in allowed for r in rows):raise ValueError('unknown causal journal status')
+    valid=[r for r in rows if r['status'] in ('tracked_local','tracked_keyframe')]
+    out['causal_coverage']={key:sum(r['status']==key for r in rows) for key in allowed}
+    out['causal_coverage']['tracked']=len(valid);out['causal_sha256']=sha(causal)
+    if len(valid)>=3:out['causal_online']=pose_report([r['frame_id'] for r in valid],[r['c2w'] for r in valid],gt,times)
     if active:
-        m=json.loads((active/'manifest.json').read_text())
-        if m.get('status')!='complete' or m.get('frame_count')!=expected: raise ValueError('active full trajectory incomplete')
-        a_ids,a_poses=load_registered_tum(active/'traj/est_poses_full.txt',index_column=True)
-        if sorted(a_ids.tolist())!=list(range(expected)): raise ValueError('active trajectory frame coverage incomplete')
+        manifest=json.loads((active/'manifest.json').read_text())
+        if manifest.get('status')!='complete' or manifest.get('frame_count')!=expected:raise ValueError('active full trajectory incomplete')
+        if (manifest.get('input_checkpoint_sha256')!=out['mapper_nodes']['checkpoint_sha256']
+                or manifest.get('source_trajectory_sha256')!=out['source_sha256']
+                or manifest.get('source_config_sha256')!=out['effective_config_sha256']):
+            raise ValueError('active input checkpoint/source/config hash mismatch')
+        source=active/'traj/est_poses_full.txt';audit=active/'frame_audit.jsonl'
+        if manifest.get('trajectory_sha256')!=sha(source) or manifest.get('frame_audit_sha256')!=sha(audit):
+            raise ValueError('active trajectory or audit hash mismatch')
+        audit_rows=[json.loads(line) for line in audit.read_text().splitlines()]
+        if [r['frame_id'] for r in audit_rows]!=list(range(expected)):raise ValueError('active audit frame coverage incomplete')
+        a_ids,a_poses=load_registered_tum(source,index_column=True)
+        if sorted(a_ids.tolist())!=list(range(expected)):raise ValueError('active trajectory frame coverage incomplete')
         out['active_final_map_offline_pose_only']=pose_report(a_ids,a_poses,gt,times)
-        out['active_sha256']=sha(active/'traj/est_poses_full.txt')
-        out['active_manifest']=m
+        out['active_sha256']=sha(source);out['active_manifest']=manifest
+    stamp_convention(out)
     output.parent.mkdir(parents=True,exist_ok=True)
-    output.write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
-
+    tmp=output.with_name(output.name+f'.{os.getpid()}.tmp')
+    try:
+        with tmp.open('x') as f:f.write(json.dumps(out,indent=2,allow_nan=False)+'\n')
+        os.link(tmp,output)  # atomic no-overwrite in the same directory
+    finally:
+        if tmp.exists():tmp.unlink()
 
 def make_adapter(run, baseline, output):
     output.mkdir(parents=True,exist_ok=False); (output/'traj').mkdir()
@@ -224,7 +248,7 @@ def collect(root):
             scene_results[arm]={'own_source':own,'common_source':common}
         nt=common_nt(count,[scene_results[a]['own_source']['training_frame_ids'] for a in ARMS])
         if not nt: raise ValueError(f'{scene}: common NT is empty')
-        report[scene]={'ground_truth_convention':'Bonn reader native corrected GT, normalized to first associated GT pose; not shared raw GT',
+        report[scene]={'ground_truth_convention':CONVENTION,
                        'common_nontraining_frame_ids':nt,'arms':{}}
         for arm,results in scene_results.items():
             scopes={}
