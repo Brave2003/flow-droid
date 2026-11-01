@@ -47,6 +47,13 @@ class OpacityTailTests(unittest.TestCase):
         c.exposure_a.add_(1.);self.assertNotEqual(before, camera_snapshot(c))
         c.exposure_a.sub_(1.);c.depth[0,0]=0.;self.assertNotEqual(before,camera_snapshot(c))
 
+    def test_opacity_only_schedule_without_spatial_group_is_noop(self):
+        m=self.model()
+        with m.opacity_only_refinement():
+            rates=[g['lr'] for g in m.optimizer.param_groups]
+            self.assertIsNone(m.update_learning_rate(1))
+            self.assertEqual(rates,[g['lr'] for g in m.optimizer.param_groups])
+
     def test_fresh_adam_only_opacity_groups_and_exception_restores(self):
         m=self.model();old=m.optimizer; before=[p.detach().clone() for group in old.param_groups for p in group['params']]; params=[p for group in old.param_groups for p in group['params']]; flags=[p.requires_grad for p in params]
         with self.assertRaisesRegex(RuntimeError,'stop'):

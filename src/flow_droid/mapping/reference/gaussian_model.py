@@ -1089,7 +1089,8 @@ class GaussianModel:
 
 
     def update_learning_rate(self, iteration):
-        """Learning rate scheduling per step"""
+        """Schedule spatial groups when present; opacity-only Adam keeps its rates."""
+        lr = None
         for param_group in self.optimizer.param_groups:
             if param_group["name"] == "xyz":
                 lr = helper(
