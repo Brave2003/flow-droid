@@ -1,0 +1,5 @@
+inherit_from: ./configs/flow_droid/screen_pruning_20261031/candidate.yaml
+mapping:
+  flow4d:
+    nonrigid_evidence: true
+    bidirectional_score: false

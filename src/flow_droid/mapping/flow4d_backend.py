@@ -40,6 +40,13 @@ def static_motion_mask(uncertainty, shape, threshold=.7):
     return torch.isfinite(u) & (u <= threshold)
 
 
+def known_uncertainty_mask(uncertainty, shape):
+    u = uncertainty.detach().float().squeeze()
+    if tuple(u.shape) != tuple(shape):
+        u = F.interpolate(u[None, None], shape, mode='bilinear', align_corners=False)[0, 0]
+    return torch.isfinite(u)
+
+
 class FlowCamera(SimpleNamespace):
     def device_image(self):
         cache=self.backend.image_gpu_cache
@@ -97,6 +104,9 @@ class Flow4DBackend(ReferenceMapping):
         validate_fourier_profile(options)
         self.options = dict(options)
         self.nonrigid_evidence = bool(options.get('nonrigid_evidence', False))
+        self.bidirectional_score = bool(options.get('bidirectional_score', False))
+        if self.bidirectional_score and not self.nonrigid_evidence:
+            raise ValueError('bidirectional_score requires nonrigid_evidence')
         self.surface_birth = bool(options.get('surface_birth',False))
         self.surface_thickness_ratio = validate_surface_thickness(options.get('surface_thickness_ratio',.25))
         if self.surface_birth and options.get('birth_pixel_scale',False):
@@ -236,6 +246,8 @@ class Flow4DBackend(ReferenceMapping):
         values['exposure_b'] = torch.nn.Parameter(torch.zeros(1,device=self.device))
         values['motion_mask'] = static_motion_mask(uncertainty.to(self.device),depth.shape,
                                                   float(self.options.get('u_threshold',.7)))
+        if self.bidirectional_score:
+            values['u_known_mask'] = known_uncertainty_mask(uncertainty.to(self.device), depth.shape)
         if self.nonrigid_evidence:
             values['evidence_available_frame'] = getattr(viewpoint, 'evidence_available_frame', frame)
         values['w2c'] = tcw(viewpoint,self.device).detach().clone()
@@ -364,7 +376,8 @@ class Flow4DBackend(ReferenceMapping):
         pair = self.flow_cache.get((camera.uid, previous.uid))
         started = time.perf_counter()
         before = self.work_stats.counts.get('flow_network_calls', 0) if self.work_stats else 0
-        counts = refresh_camera_evidence(camera, previous, pair, available_frame)
+        counts = refresh_camera_evidence(camera, previous, pair, available_frame,
+                                         bidirectional_score=getattr(self, 'bidirectional_score', False))
         if self.device.type == 'cuda':
             torch.cuda.synchronize(self.device)
         after = self.work_stats.counts.get('flow_network_calls', 0) if self.work_stats else 0
@@ -382,11 +395,17 @@ class Flow4DBackend(ReferenceMapping):
 
     def update_evidence_uncertainty(self, frame, uncertainty, available_frame=None):
         camera = self.viewpoints[frame]
+        if self.bidirectional_score:
+            camera.u_known_mask = known_uncertainty_mask(uncertainty, camera.depth.shape)
         u = static_motion_mask(uncertainty, camera.depth.shape,
                                float(self.options.get('u_threshold', .7)))
         update_camera_uncertainty(camera, u, available_frame)
 
     def refresh_revised_evidence(self, available_frame):
+        # The new temporal history is a snapshot at birth. Replaying revised
+        # old observations would mix future pose information into that history.
+        if getattr(self, 'bidirectional_score', False):
+            return
         # All KF and delayed-observation poses have already been revised.
         for camera in self.viewpoints.values():
             anchor = camera.evidence_anchor
