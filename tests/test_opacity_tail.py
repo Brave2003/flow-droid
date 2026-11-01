@@ -38,6 +38,15 @@ class OpacityTailTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'topology'):
                 action()
 
+    def test_camera_snapshot_detects_exposure_and_depth_change(self):
+        from scripts.refine_opacity_tail import camera_snapshot
+        from types import SimpleNamespace
+        import numpy as np
+        c=SimpleNamespace(uid=1, exposure_a=torch.tensor([0.]), depth=np.ones((2,2),dtype=np.float32))
+        before=camera_snapshot(c)
+        c.exposure_a.add_(1.);self.assertNotEqual(before, camera_snapshot(c))
+        c.exposure_a.sub_(1.);c.depth[0,0]=0.;self.assertNotEqual(before,camera_snapshot(c))
+
     def test_fresh_adam_only_opacity_groups_and_exception_restores(self):
         m=self.model();old=m.optimizer; before=[p.detach().clone() for group in old.param_groups for p in group['params']]; params=[p for group in old.param_groups for p in group['params']]; flags=[p.requires_grad for p in params]
         with self.assertRaisesRegex(RuntimeError,'stop'):
