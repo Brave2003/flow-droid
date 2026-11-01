@@ -1,5 +1,6 @@
 """Lazy, measured-depth geometry for optional tracker initialization and BA weights."""
 from collections import OrderedDict
+import os
 import numpy as np
 import torch
 from scipy.spatial.transform import Rotation
@@ -10,7 +11,8 @@ class GeometryFrontend:
     def __init__(self, video, options, *, estimator=None):
         self.video=video;self.options=dict(options);self.estimator=estimator;self.cache=OrderedDict();self.events=[]
         self.enabled=any(bool(self.options.get(k,False)) for k in ('bootstrap','ba_weights','information_keyframes'))
-        self.conflict_factor=.25;self.cache_limit=128
+        self.conflict_factor=.25;self.cache_limit=512
+        self.cache_hits=0;self.cache_misses=0;self.raft_forward_count=0
 
     def _flow(self):
         if self.estimator is None:
@@ -21,14 +23,15 @@ class GeometryFrontend:
 
     def pair_evidence(self,image_a,image_b,depth_a,depth_b,intrinsics_full,key=None):
         if key is not None and tuple(key) in self.cache:
-            self.cache.move_to_end(tuple(key));return self.cache[tuple(key)]
+            self.cache_hits+=1;self.cache.move_to_end(tuple(key));return self.cache[tuple(key)]
+        self.cache_misses+=1
         h,w=image_a.shape[-2:];blank=torch.zeros((h,w),dtype=torch.bool)
         result={'transform':None,'static_reliability':blank,'conflict':blank.clone(),'support':blank.clone(),'rigid_flow':None,'summary':{'status':'unknown_missing_sensor_depth'}}
         if depth_a is not None and depth_b is not None and self.enabled:
             da=torch.as_tensor(depth_a);db=torch.as_tensor(depth_b)
             if da.shape!=(h,w) or db.shape!=(h,w):raise ValueError('sensor depth must match RGB image shape')
             if bool(torch.isfinite(da).logical_and(da>.01).any()) and bool(torch.isfinite(db).logical_and(db>.01).any()):
-                flow=self._flow();ab=flow(image_a,image_b);ba=flow(image_b,image_a)
+                flow=self._flow();self.raft_forward_count+=1;ab=flow(image_a,image_b);self.raft_forward_count+=1;ba=flow(image_b,image_a)
                 fit=estimate_rigid_transform(da,db,ab,ba,intrinsics_full);result.update(transform=fit['transform'],summary=fit['summary'])
                 if fit['transform'] is not None:result.update(geometry_evidence(da,db,ab,ba,intrinsics_full,fit['transform']))
         # Missing input may arrive later; never cache that temporary unknown.
@@ -68,7 +71,7 @@ class GeometryFrontend:
         for e,(a,b) in enumerate(zip(ii.tolist(),jj.tolist())):
             ev=self._pair_indices(int(a),int(b));mask=ev['conflict'][self.video.slice_h,self.video.slice_w].to(device=weight.device)
             if tuple(mask.shape)!=tuple(weight.shape[2:4]):raise ValueError('geometry sampling does not match BA grid')
-            calibrated[0,e]=torch.where(mask[...,None],weight[0,e]*self.conflict_factor,weight[0,e]);self.events.append({'method':'ba_weights','source_timestamp':int(self.video.timestamp[a].item()),'target_timestamp':int(self.video.timestamp[b].item()),'conflict_cells':int(mask.sum()),**ev['summary']})
+            calibrated[0,e]=torch.where(mask[...,None],weight[0,e]*self.conflict_factor,weight[0,e]);self.events.append({'method':'ba_weights','source_timestamp':int(self.video.timestamp[a].item()),'target_timestamp':int(self.video.timestamp[b].item()),'conflict_cells':int(mask.sum()),'cache_helper':f'{os.getpid()}:{id(self)}','cache_hits':self.cache_hits,'cache_misses':self.cache_misses,'raft_forward_count':self.raft_forward_count,**ev['summary']})
         return calibrated
 
 

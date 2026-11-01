@@ -245,3 +245,13 @@ per card; GPU0 is excluded. Prospective design, 18 full fresh-online configs,
 strict full-frame/automatic final4500 validation and evaluation conventions are
 documented in docs/experiments/localization-four-20261101.md. No quality gain is
 inferred from CPU tests or short smoke sequences.
+
+The first five native gates at b1d55e3 all completed with real rc0: three
+160-frame online/final20 arms, full-frame LPIPS evaluation and full-frame
+frozen-map camera optimization. BA evidence exposed repeated computation with
+the initial128-pair LRU. The subsequent performance-only patch retains512 CPU
+timestamp-keyed evidence entries and logs actual cache/RAFT call counters. A
+200-pair two-pass regression proves reuse without changing evidence; the cache
+remains bounded (about1.03GiB raw arrays/helper at384x512). The full formal
+matrix uses the subsequent sealed source for every arm. Historical short runs
+keep their original b1d55e3 seal and are excluded from full quality conclusions.
