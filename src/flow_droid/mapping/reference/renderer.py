@@ -77,6 +77,8 @@ def render(
     render_mask=False,
     uid=None,
     differentiable_opacity=False,
+    colors=None,
+    opacity_gradient_mask=None,
 ):
     """
     Render the scene.
@@ -133,6 +135,8 @@ def render(
     means2D = screenspace_points
 
     opacity = pc.get_temporal_opacity(viewpoint_camera.uid if uid is None else uid)
+    if opacity_gradient_mask is not None:
+        opacity = torch.where(opacity_gradient_mask.reshape(-1, 1), opacity, opacity.detach())
 
     time = torch.tensor(viewpoint_camera.time).to(means3D.device).repeat(means3D.shape[0],1)
 
@@ -158,7 +162,9 @@ def render(
     # from SHs in Python, do it. If not, then SH -> RGB conversion will be done by rasterizer.
     shs = None
     colors_precomp = None
-    if render_mask:
+    if colors is not None:
+        colors_precomp = colors
+    elif render_mask:
         shs = torch.ones_like(pc.get_features, device=pc.get_features.device, dtype=pc.get_features.dtype)
     else:
         if colors_precomp is None:

@@ -12,6 +12,35 @@ def _no_flow(*args, **kwargs):
     raise RuntimeError('flow inference is unavailable in an evaluation-only map')
 
 
+def validate_opacity_basis(saved):
+    """Reject partial or malformed independent temporal-opacity checkpoints."""
+    state = saved.get('state', {})
+    names = ('_gmm_opacity_means', '_gmm_opacity_scales')
+    if any(k in state for k in ('_opacity_gmm_means', '_opacity_gmm_scales')):
+        raise ValueError('legacy opacity basis requires explicit migration')
+    present = [name in state for name in names]
+    if not any(present):
+        if saved.get('schema') == 'flow4d-reference.opacity.v1':
+            raise ValueError('opacity schema requires independent basis')
+        return
+    if saved.get('schema') == 'flow4d-reference.v1':
+        raise ValueError('legacy schema cannot contain independent opacity basis')
+    if not all(present):
+        raise ValueError('independent opacity means and scales must occur together')
+    dynamic = state.get('dygs')
+    for name, shared in zip(names, ('_gmm_means', '_gmm_scales')):
+        value, reference = state[name], state.get(shared)
+        if (not torch.is_tensor(value) or not value.is_floating_point()
+                or not torch.is_tensor(reference) or value.shape != reference.shape
+                or value.ndim != 2 or not bool(torch.isfinite(value).all())
+                or not torch.is_tensor(dynamic) or dynamic.dtype != torch.bool
+                or dynamic.ndim != 1 or value.shape[0] != int(dynamic.sum())):
+            raise ValueError('invalid independent opacity basis')
+    groups = saved.get('optimizer', {}).get('param_groups')
+    if groups is not None and not {'gmm_opacity_means', 'gmm_opacity_scales'} <= {g.get('name') for g in groups}:
+        raise ValueError('independent opacity optimizer groups missing')
+
+
 def _validate_fourier_checkpoint(saved, options):
     """Reject incomplete temporal topology/configuration before CUDA allocation."""
     profile = validate_fourier_profile(options)
@@ -57,8 +86,10 @@ def _validate_fourier_checkpoint(saved, options):
 
 def load_map(checkpoint, output, device, *, trainable=False, overrides=None, flow_estimator=None):
     saved = torch.load(checkpoint,map_location='cpu')
-    if saved.get('schema')!='flow4d-reference.v1':
+    if saved.get('schema') not in ('flow4d-reference.v1', 'flow4d-reference.opacity.v1'):
         raise ValueError('unsupported saved-map schema')
+    if saved.get('schema') == 'flow4d-reference.opacity.v1' and trainable:
+        raise ValueError('opacity checkpoint is evaluation-only; fresh optimizer resume is not implemented')
     if 'refinement_completed' not in saved:
         raise ValueError('checkpoint lacks explicit photometric stage; use a stage-tagged archive')
     options = {**saved['options'],**(overrides or {})}
@@ -77,6 +108,7 @@ def load_map(checkpoint, output, device, *, trainable=False, overrides=None, flo
         raise ValueError('Fourier capacity changes require a fresh map')
     if options.get('temporal_model')=='fourier' and options.get('fourier_opacity_bias',8.)!=saved['options'].get('fourier_opacity_bias',8.):
         raise ValueError('Fourier birth bias changes require a fresh map')
+    validate_opacity_basis(saved)
     _validate_fourier_checkpoint(saved, options)
     if saved['refinement_completed'] and bool(options.get('refine_exposure',False)) != bool(saved['options'].get('refine_exposure',False)):
         raise ValueError('cannot change the image model of an already-refined checkpoint')

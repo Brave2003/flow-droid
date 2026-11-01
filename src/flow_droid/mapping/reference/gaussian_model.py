@@ -10,6 +10,7 @@
 #
 
 import os
+from contextlib import contextmanager
 
 import numpy as np
 import open3d as o3d
@@ -229,6 +230,46 @@ class GaussianModel:
             return self.fourier.rotation(self.get_rotation,self.dygs,t)
         return self.get_gmm_rotation(t) if self.use_gmm and self.use_gmm_rot else self.get_rotation
 
+    def enable_independent_opacity(self):
+        """Clone the time basis without changing the original opacity or rotation."""
+        if not self.use_gmm or self.fourier is not None or self.optimizer is None:
+            raise ValueError('independent opacity requires a trainable GMM model')
+        present = [hasattr(self, '_gmm_opacity_' + suffix) for suffix in ('means', 'scales')]
+        if any(present):
+            if not all(present):
+                raise ValueError('incomplete opacity basis')
+            return
+        for suffix in ('means', 'scales'):
+            parameter = nn.Parameter(getattr(self, '_gmm_' + suffix).detach().clone())
+            setattr(self, '_gmm_opacity_' + suffix, parameter)
+            source = next(g for g in self.optimizer.param_groups if g['name'] == 'gmm_' + suffix)
+            self.optimizer.add_param_group({'params': [parameter], 'lr': source['lr'],
+                                            'name': 'gmm_opacity_' + suffix})
+
+    @contextmanager
+    def opacity_only_refinement(self):
+        """Use fresh Adam on temporal opacity only; restore the original optimizer."""
+        self.enable_independent_opacity()
+        old_optimizer = self.optimizer
+        allowed = {'gmm_logits', 'gmm_amp', 'gmm_opacity_means', 'gmm_opacity_scales'}
+        saved = [(p, p.requires_grad) for group in old_optimizer.param_groups for p in group['params']]
+        selected = [{'params': group['params'], 'lr': group['lr'], 'name': group['name']}
+                    for group in old_optimizer.param_groups if group['name'] in allowed]
+        if {group['name'] for group in selected} != allowed:
+            raise ValueError('incomplete opacity optimizer groups')
+        try:
+            old_optimizer.zero_grad(set_to_none=True)
+            for group in old_optimizer.param_groups:
+                for parameter in group['params']:
+                    parameter.requires_grad_(group['name'] in allowed)
+            self.optimizer = torch.optim.Adam(selected, lr=0., eps=1e-15)
+            yield
+        finally:
+            self.optimizer.zero_grad(set_to_none=True)
+            self.optimizer = old_optimizer
+            for parameter, flag in saved:
+                parameter.requires_grad_(flag)
+
     def get_gmm_opacity(self, t):
         """
         t: (...,) real timestamps in [0, T]
@@ -242,8 +283,8 @@ class GaussianModel:
 
         # params
         w = F.softmax(self._gmm_logits, dim=1)         # (N,K)
-        mu = torch.sigmoid(self._gmm_means)            # (N,K)
-        sigma = F.softplus(self._gmm_scales) + 1e-4    # (N,K)
+        mu = torch.sigmoid(getattr(self, '_gmm_opacity_means', self._gmm_means))  # (N,K)
+        sigma = F.softplus(getattr(self, '_gmm_opacity_scales', self._gmm_scales)) + 1e-4  # (N,K)
         A = F.softplus(self._gmm_amp) + 1e-4           # (N,)
 
         # broadcasting: (1,1,...)
@@ -770,6 +811,8 @@ class GaussianModel:
     def extend_from_pcd(
         self, fused_point_cloud, features, scales, rots, opacities, kf_id, add_dygs, motion_pts_mask,
     ):
+        if hasattr(self, '_gmm_opacity_means'):
+            raise RuntimeError('topology changes are unsupported with independent opacity')
         new_xyz = nn.Parameter(fused_point_cloud.requires_grad_(True))
         new_features_dc = nn.Parameter(
             features[:, :, 0:1].transpose(1, 2).contiguous().requires_grad_(True)
@@ -982,6 +1025,10 @@ class GaussianModel:
             l.append({'params': [self._gmm_means], 'lr': 1e-3, "name": "gmm_means"})
             l.append({'params': [self._gmm_scales], 'lr': 1e-3, "name": "gmm_scales"})
             l.append({'params': [self._gmm_amp], 'lr': 1e-3, "name": "gmm_amp"})
+            for suffix in ('means', 'scales'):
+                name = 'gmm_opacity_' + suffix
+                if hasattr(self, '_' + name):
+                    l.append({'params': [getattr(self, '_' + name)], 'lr': 1e-3, 'name': name})
 
             l.append({'params': [self._tstart], 'lr': training_args.trbfs_lr, "name": "tstart"})
 
@@ -1315,6 +1362,8 @@ class GaussianModel:
         return optimizable_tensors
 
     def prune_points(self, mask, dygs_mask=None):
+        if hasattr(self, '_gmm_opacity_means'):
+            raise RuntimeError('topology changes are unsupported with independent opacity')
         valid_points_mask = ~mask
         if dygs_mask is not None:
             valid_dygs_mask = ~dygs_mask
@@ -1609,6 +1658,8 @@ class GaussianModel:
 
 
     def densify_and_split(self, grads, grad_threshold, scene_extent, N=2):
+        if hasattr(self, '_gmm_opacity_means'):
+            raise RuntimeError('topology changes are unsupported with independent opacity')
         n_init_points = self.get_xyz.shape[0]
         # Extract points that satisfy the gradient condition
         padded_grad = torch.zeros((n_init_points), device="cuda")
@@ -1746,6 +1797,8 @@ class GaussianModel:
         self.prune_points(prune_filter, prune_filter_dygs)
 
     def densify_and_clone(self, grads, grad_threshold, scene_extent):
+        if hasattr(self, '_gmm_opacity_means'):
+            raise RuntimeError('topology changes are unsupported with independent opacity')
         # Extract points that satisfy the gradient condition
         selected_pts_mask = torch.where(
             torch.norm(grads, dim=-1) >= grad_threshold, True, False
@@ -1843,6 +1896,8 @@ class GaussianModel:
 
 
     def densify_and_prune(self, max_grad, min_opacity, extent, max_screen_size):
+        if hasattr(self, '_gmm_opacity_means'):
+            raise RuntimeError('topology changes are unsupported with independent opacity')
         grads = self.xyz_gradient_accum / self.denom
         grads[grads.isnan()] = 0.0
 

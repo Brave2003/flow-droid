@@ -625,8 +625,35 @@ class Flow4DBackend(ReferenceMapping):
         with torch.cuda.device(self.device):
             if self.work_stats:
                 self.work_stats.counts.clear()
-            with self.work_stats.phase('refinement') if self.work_stats else nullcontext():
-                super().color_refinement(dynamic_network=dynamic_network)
+            opacity_only = self.options.get('refine_opacity_only', False)
+            phase = self.gaussians.opacity_only_refinement() if opacity_only else nullcontext()
+            with phase, self.work_stats.phase('refinement') if self.work_stats else nullcontext():
+                try:
+                    weight = float(self.options.get('refine_opacity_ray_weight', 0.))
+                    if opacity_only and weight:
+                        from .opacity_ray_runtime import load_pairs, prepare_current_map, sample_auxiliary
+                        threshold = float(self.options.get('refine_opacity_ray_min_weight', .01))
+                        path = self.options.get('refine_opacity_ray_evidence_path')
+                        if path:
+                            self._ray_pairs, metadata = load_pairs(self, path, threshold)
+                        else:
+                            self._ray_pairs, metadata = prepare_current_map(self, threshold)
+                        self._ray_rng = np.random.default_rng(int(self.options.get('refine_seed',43)))
+                        probe = sample_auxiliary(self, self._ray_pairs[0])
+                        names = ('_gmm_logits','_gmm_opacity_means','_gmm_opacity_scales','_gmm_amp')
+                        grads = torch.autograd.grad(probe, [getattr(self.gaussians,n) for n in names], allow_unused=True)
+                        calibration = {'raw_auxiliary':float(probe.detach()),
+                                       'weighted_auxiliary':weight*float(probe.detach()),
+                                       'opacity_gradient_norms':{n:(float(g.norm()) if g is not None else 0.) for n,g in zip(names,grads)},
+                                       'uid':self._ray_pairs[0]['uid'],'row':self._ray_pairs[0]['row'],
+                                       'sample_count':len(self._ray_pairs),'sampling':'uniform mean over confirmed (uid,row) pairs',
+                                       'normalization':'mean over row-specific confirmed reliable pixels',
+                                       'threshold':threshold,'coverage':metadata}
+                        (self.output/'opacity_ray_calibration.json').write_text(json.dumps(calibration,indent=2,allow_nan=False)+'\n')
+                    super().color_refinement(dynamic_network=dynamic_network)
+                finally:
+                    self.__dict__.pop('_ray_pairs', None)
+                    self.__dict__.pop('_ray_rng', None)
             if self.work_stats:
                 (self.output/'refinement_work.json').write_text(json.dumps(
                     dict(work=self.work_stats.finish(),memory=self.memory_report()),indent=2))
@@ -721,8 +748,9 @@ class Flow4DBackend(ReferenceMapping):
             raise RuntimeError('evaluation-only maps cannot save training checkpoints')
         names = ('_xyz','_features_dc','_features_rest','_scaling','_rotation','_opacity',
                  'dygs','unique_kfIDs','n_obs','_gmm_logits','_gmm_means','_gmm_scales',
+                 '_gmm_opacity_means','_gmm_opacity_scales',
                  '_gmm_amp','_tstart','_rot_logits','_rot_quat')
-        payload = {'schema':'flow4d-reference.v1','source':'Flow4DGS-SLAM@ecb4e94',
+        payload = {'schema':('flow4d-reference.opacity.v1' if hasattr(self.gaussians, '_gmm_opacity_means') else 'flow4d-reference.v1'),'source':'Flow4DGS-SLAM@ecb4e94',
                    'source_commit':self.source_commit,'source_hashes':self.source_hashes,
                    'raft_sha256':getattr(self.flow,'weight_sha256',None),
                    'config':self.config,'options':self.options,'nframes':self.gaussians.nframes,

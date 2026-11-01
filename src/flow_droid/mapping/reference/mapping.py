@@ -3,6 +3,7 @@
 See SOURCE.md for the pinned source and the explicit integration patches.
 """
 import os
+import json
 import math
 import time
 import random
@@ -789,7 +790,8 @@ class ReferenceMapping:
         Log("Starting color refinement")
 
 
-        flow_weights = self.config["Training"]["flow_loss"]
+        opacity_only = getattr(self, 'options', {}).get('refine_opacity_only', False)
+        flow_weights = 0. if opacity_only else self.config["Training"]["flow_loss"]
 
         iteration_total = self.refine_iterations
         for iteration in tqdm(range(1, iteration_total + 1)):
@@ -868,10 +870,10 @@ class ReferenceMapping:
 
                 l1_depth = torch.abs(depth * depth_pixel_mask - gt_depth * depth_pixel_mask)
                 loss += 0.1*l1_depth.mean()
-                if (getattr(self,'sparse_geometry',None) is not None or getattr(self,'deformation_prior',None) is not None):
+                if not opacity_only and (getattr(self,'sparse_geometry',None) is not None or getattr(self,'deformation_prior',None) is not None):
                     loss+=self.geometry_loss(viewpoint_cam,dxyz)
 
-                if 'mask_loss' in self.config['Training'] and self.config["Training"]["mask_loss"] > 0:
+                if not opacity_only and 'mask_loss' in self.config['Training'] and self.config["Training"]["mask_loss"] > 0:
                     use_mask_loss = True
                     render_pkg_dygs = render(
                         viewpoint_cam,
@@ -940,6 +942,19 @@ class ReferenceMapping:
 
 
 
+            if opacity_only and getattr(self, '_ray_pairs', None):
+                from ..opacity_ray_runtime import sample_auxiliary
+                index = int(self._ray_rng.integers(len(self._ray_pairs)))
+                pair = self._ray_pairs[index]
+                positive = float(loss.detach())
+                auxiliary = sample_auxiliary(self, pair)
+                weighted = self.options['refine_opacity_ray_weight'] * auxiliary
+                loss += weighted
+                with (self.output/'opacity_ray_journal.jsonl').open('a') as journal:
+                    journal.write(json.dumps({'iteration':iteration,'uid':pair['uid'],'row':pair['row'],
+                                  'pixels':len(pair['pixels']), 'probability':1./len(self._ray_pairs),
+                                  'objective':'mean over confirmed pairs', 'positive_before_ray':positive,
+                                  'raw_auxiliary':float(auxiliary.detach()),'weighted_auxiliary':float(weighted.detach())})+'\n')
             if view_limit:
                 loss*=min(10,len(self.viewpoints))/len(viewpoint_list)
             if self.dynamic_model=='offset' and self.gaussians.fourier is not None:
@@ -950,7 +965,8 @@ class ReferenceMapping:
             scaling = self.gaussians.get_scaling
             # print('scaling.shape:', scaling.shape)
             isotropic_loss = torch.abs(scaling - scaling.mean(dim=1).view(-1, 1))
-            loss += getattr(self,'isotropic_weight',10.) * isotropic_loss.mean()
+            if not opacity_only:
+                loss += getattr(self,'isotropic_weight',10.) * isotropic_loss.mean()
 
             # print('viewpoint_list:', viewpoint_list)
 

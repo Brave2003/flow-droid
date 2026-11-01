@@ -3,7 +3,25 @@ from pathlib import Path
 import math
 
 
+def validate_opacity_ray_options(options):
+    enabled = options.get('refine_opacity_only', False)
+    if not isinstance(enabled, bool):
+        raise ValueError('refine_opacity_only must be boolean')
+    try:
+        weight = float(options.get('refine_opacity_ray_weight', 0.))
+        threshold = float(options.get('refine_opacity_ray_min_weight', .01))
+    except (TypeError, ValueError, OverflowError) as error:
+        raise ValueError('invalid opacity ray options') from error
+    if not math.isfinite(weight) or weight < 0 or not math.isfinite(threshold) or threshold < .01:
+        raise ValueError('invalid opacity ray weight or threshold')
+    if weight and not enabled:
+        raise ValueError('ray loss requires opacity-only refinement')
+    if enabled and options.get('refine_exposure', False):
+        raise ValueError('opacity-only refinement freezes exposure')
+
+
 def validate_flow4d_refinement(options):
+    validate_opacity_ray_options(options)
     """Reject invalid final-stage settings before creating CUDA workers."""
     if type(options.get('screen_radius_pruning', True)) is not bool:
         raise ValueError('screen_radius_pruning must be a boolean')
