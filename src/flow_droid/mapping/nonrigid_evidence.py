@@ -142,6 +142,8 @@ def refresh_camera_evidence(camera, previous, flow_pair, available_frame, bidire
     camera.evidence_anchor_pose = tcw(previous, camera.u_static_mask.device).detach().clone()
     if flow_pair is None:
         camera.nonrigid_evidence = torch.zeros_like(camera.u_static_mask, dtype=torch.uint8)
+        camera.rigid_streak.zero_()
+        camera.motion_protected.zero_()
     else:
         forward, backward = (x.to(camera.u_static_mask.device) for x in flow_pair)
         current = torch.as_tensor(camera.depth, device=camera.u_static_mask.device).float()
@@ -164,6 +166,8 @@ def clear_camera_evidence(camera, available_frame):
     """Discard stale evidence when an anchor or cached pair is unavailable."""
     camera.evidence_flow_available = False
     camera.nonrigid_evidence = torch.zeros_like(camera.u_static_mask, dtype=torch.uint8)
+    camera.rigid_streak.zero_()
+    camera.motion_protected.zero_()
     camera.motion_mask = camera.u_static_mask.clone()
     camera.evidence_available_frame = int(available_frame) if available_frame is not None else None
     camera.evidence_current_pose = None

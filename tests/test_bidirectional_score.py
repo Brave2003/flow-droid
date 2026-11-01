@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import torch
 from src.flow_droid.mapping.nonrigid_evidence import (temporal_bidirectional_score,
     initialize_camera_evidence, refresh_camera_evidence, update_camera_uncertainty,
-    classify_nonrigid)
+    classify_nonrigid, clear_camera_evidence)
 
 
 class BidirectionalScoreTests(unittest.TestCase):
@@ -73,5 +73,25 @@ class BidirectionalScoreTests(unittest.TestCase):
         forward=torch.stack((yy-xx,4-xx-yy+4)).float()
         state=classify_nonrigid(d,d,forward,backward,current,previous)
         self.assertEqual(int(state[3,4]),1)
+
+    def test_missing_flow_breaks_history_before_next_observation(self):
+        def camera(uid):
+            c=SimpleNamespace(uid=uid,R=torch.eye(3),T=torch.zeros(3),fx=10.,fy=10.,cx=0.,cy=0.,depth=torch.ones(7,7).numpy())
+            initialize_camera_evidence(c,torch.zeros(7,7,dtype=torch.bool),uid)
+            c.u_known_mask=torch.ones(7,7,dtype=torch.bool)
+            return c
+        prev,missing,next_camera=camera(1),camera(2),camera(3)
+        prev.rigid_streak[:]=2;missing.rigid_streak[:]=2;missing.motion_protected[:]=True
+        flow=torch.zeros(2,7,7)
+        refresh_camera_evidence(missing,prev,None,2,bidirectional_score=True)
+        self.assertFalse(bool(missing.rigid_streak.any()))
+        self.assertFalse(bool(missing.motion_protected.any()))
+        refresh_camera_evidence(next_camera,missing,(flow,flow),3,bidirectional_score=True)
+        self.assertEqual(int(next_camera.rigid_streak[3,3]),1)
+        self.assertFalse(bool(next_camera.motion_mask[3,3]))
+        next_camera.rigid_streak[:]=2;next_camera.motion_protected[:]=True
+        clear_camera_evidence(next_camera,4)
+        self.assertFalse(bool(next_camera.rigid_streak.any()))
+        self.assertFalse(bool(next_camera.motion_protected.any()))
 
 if __name__=='__main__': unittest.main()
