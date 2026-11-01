@@ -274,7 +274,7 @@ class ReferenceMapping:
 
                 use_mask_loss = False
 
-                if hasattr(self,'sparse_geometry') and self.sparse_geometry is not None:
+                if (getattr(self,'sparse_geometry',None) is not None or getattr(self,'deformation_prior',None) is not None):
                     loss_mapping+=self.geometry_loss(viewpoint,dxyz)
                 if hasattr(self,'observe_contribution'):
                     self.observe_contribution(viewpoint,render_pkg,dxyz,i)
@@ -568,7 +568,7 @@ class ReferenceMapping:
                         mask = viewpoint.reproject_mask(self.dataset, self.viewpoints[0])
                 else:
                     mask = None
-                if hasattr(self,'sparse_geometry') and self.sparse_geometry is not None:
+                if (getattr(self,'sparse_geometry',None) is not None or getattr(self,'deformation_prior',None) is not None):
                     loss_mapping+=self.geometry_loss(viewpoint,dxyz)
                 if sparse_flow and flow_weights>0 and not static_stage and self.dynamic_model=='offset':
                     loss_mapping+=flow_weights*self.sparse_flow_loss(viewpoint)
@@ -868,7 +868,7 @@ class ReferenceMapping:
 
                 l1_depth = torch.abs(depth * depth_pixel_mask - gt_depth * depth_pixel_mask)
                 loss += 0.1*l1_depth.mean()
-                if hasattr(self,'sparse_geometry') and self.sparse_geometry is not None:
+                if (getattr(self,'sparse_geometry',None) is not None or getattr(self,'deformation_prior',None) is not None):
                     loss+=self.geometry_loss(viewpoint_cam,dxyz)
 
                 if 'mask_loss' in self.config['Training'] and self.config["Training"]["mask_loss"] > 0:

@@ -172,6 +172,7 @@ class Flow4DBackend(ReferenceMapping):
         self.image_gpu_cache=TensorLRU(image_bytes) if image_bytes>0 else None
         self.work_stats=WorkStats(self.device) if options.get('profile_work',False) else None
         self.sparse_geometry=SparseGeometry(self) if options.get('plane_weight',0) or options.get('rigidity_weight',0) else None
+        self.deformation_prior = None
         self.contribution=ContributionFilter() if options.get('contribution_gate',False) else None
         root = Path(__file__).resolve().parents[3]
         paths = list((root/'src/flow_droid/mapping/reference').glob('*.py'))
@@ -578,7 +579,10 @@ class Flow4DBackend(ReferenceMapping):
         return bool(self.options.get('sparse_flow',False)) and iteration%int(self.options.get('dense_flow_every',4))!=0
 
     def geometry_loss(self, camera, offset):
-        return self.sparse_geometry.loss(camera,offset) if self.sparse_geometry is not None else self.gaussians._xyz.sum()*0.
+        loss = self.sparse_geometry.loss(camera,offset) if self.sparse_geometry is not None else self.gaussians._xyz.sum()*0.
+        if getattr(self, 'deformation_prior', None) is not None:
+            loss = loss + self.deformation_prior.loss(self.gaussians, camera.uid, offset)
+        return loss
 
     def sparse_flow_loss(self, camera):
         gs=self.gaussians
