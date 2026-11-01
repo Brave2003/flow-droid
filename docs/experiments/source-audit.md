@@ -193,3 +193,30 @@ Dedicated-environment CPU suite after integration: 281 tests, OK, skipped39
 (native CUDA); `/tmp/flow-droid-unified-final-cpu-20261031.log`.
 No shared-environment package or renderer binary was replaced. This patch
 does not implement dynamic support lifecycle or final-refinement scale bounds.
+
+
+## 2026-11-01: GMM visibility experiments, isolated complete source
+
+The accepted restored source remains `270cccddc0311befaf0ddb86dbe473f1d390f438`.
+The complete development branch `work/visibility-gmm-full-20261101` combines the
+optional bidirectional mapping evidence (`73017ee`, missing-flow reset `58c9246`)
+and optional offline deformation prior (`59c5e21`). All new mechanisms are off by
+default. The frontend U model, BA policy and one-way pose interface are unchanged.
+This is an isolated worktree; the dirty main checkout and protected P0 are not reset.
+
+The three full fresh-online flow experiments run from their immutable complete
+`58c9246` tree, each 358 input frames followed automatically by 4500 final-refine
+steps. They are not relabeled with later integration commits. The dedicated
+flow-droid environment uses the original `a77f892a...` native rasterizer; no shared
+package or binary is replaced. GPU1/2/3 each run one fresh-online job. Source and
+native origins are audited in every child; pending/failed steps do not count as
+completed experiments.
+
+The independent opacity-only route is implemented and reviewed separately before
+integration here. Its new checkpoint must not be silently read with an older
+renderer that ignores independent opacity means/scales. The historical 5270319
+fragment experiment already ran a full 4500-step matched pair and did not remove
+the ghost; new tests must distinguish new negative evidence from that failure.
+
+See `docs/superpowers/plans/2026-11-01-gmm-visibility-full.md` and its external
+immutable run evidence. No result is called a fix based on source PSNR alone.
