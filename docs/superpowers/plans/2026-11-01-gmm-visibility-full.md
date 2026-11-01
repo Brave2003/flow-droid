@@ -42,3 +42,11 @@ P0为 screen_pruning_archive_20261031/candidate/flow4d/flow4d_map.pt，SHA256 76
 - 新opacity-only：/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/opacity_tail_20261101
 
 当前异步建图有延迟，birth事件按available_frame记录已可用信息，不能把node frame_id称为零延迟因果时间。旧高斯状态不做重分类。
+
+## 2026-11-01 完整验证完成记录
+
+统一运行时代码为本分支的92a19fa。三条P0 opacity-only主臂同树、同种子、各4500步，权重0/1/10；每个非零臂每步16对，共72000对采样，完整覆盖40594确认对、2250动态行。全部8051动态/25468静态高斯与冻结字段审计通过。三条flow主臂实际执行于58c9246，每条358输入+自动4500精修；相同光流实现已包含在92a统一树。
+
+六条主臂均真实rc0，全部358帧指标、完整PNG、原时间戳视频及共同NT162已核验完成。额外自动证据路径在GPU1重新计算196视角并执行1步，40594对/mask/权重与缓存一致；此项仅为集成核验，不计第七条4500实验。CPU总336项，其中297通过、39跳过。统一树的新机制组合尚未从头在线全量运行，不作组合效果声明。
+
+本轮验收结论为未通过重影修复：两档负监督仍保留210/280右侧人形伪影，并使源视角PSNR和深度变差；双向光流也未消除重影。新机制保持默认关闭，P0地图、论文和原a77 rasterizer保护哈希未变。不得将“完整测试完成”写成“重影修复完成”。详见 `docs/experiments/2026-11-01-gmm-visibility-full-results.md` 及外部 `visibility_gmm_full_20261101/full_results.am.md`。
