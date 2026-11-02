@@ -3,12 +3,14 @@
 import argparse
 import copy
 import fcntl
+import hashlib
 import importlib.metadata
 import importlib.util
 import json
 import math
 import os
 from pathlib import Path
+import subprocess
 import sys
 import time
 
@@ -29,6 +31,10 @@ can_admit = worker_tools.can_admit
 digest = worker_tools.digest
 write_json = worker_tools.write_json
 ALLOWED_ADDITIONS = {'scripts/run_flow4d_hybrid_matrix.py', 'scripts/evaluate_flow4d_hybrid_matrix.py'}
+COLLECTION_CONTROLLER = 'scripts/run_flow4d_hybrid_matrix.py'
+# One historical, collection-only exception; a new receipt cannot reseal a new batch.
+COLLECTION_ORIGINAL_SEAL_SHA256 = '5c61eb2a6210fb9c9f1fed7cbe0497fde7360e05c9b7f4be834542dfaf675b29'
+COLLECTION_ORIGINAL_CONTROLLER_SHA256 = '9bfbf4d765a73119152b243538634e78fc29b97f3a4c72bf9d9a7afe8ccb02d2'
 RENDER_MASKS = {'psnr_raw':'RGB positive and valid depth, per channel',
     'psnr_observed':'RGB positive and valid depth, per channel',
     'psnr_raw_full':'all RGB channels and pixels', 'psnr_observed_full':'all RGB channels and pixels',
@@ -221,11 +227,66 @@ def verify_inputs(inputs, full=False):
 
 def verify_formal_seal(seal):
     worker_tools.verify_seal(seal['runtime'])
+    verify_evaluation_dependencies(seal)
+
+
+def verify_evaluation_dependencies(seal):
     if evaluation_weight_seal() != seal['evaluation_weights']:
         raise RuntimeError('evaluation package/weights changed after seal')
     pin = seal['native_gates']
     if digest(pin['path']) != pin['sha256']:
         raise RuntimeError('native gate receipt changed after seal')
+
+
+def verify_collection_seal(root, seal, compatibility=None):
+    if compatibility is None:
+        verify_formal_seal(seal)
+        return dict(collection_head=seal['runtime']['head'])
+    path, expected_hash = compatibility
+    path, root = Path(path), Path(root)
+    if digest(path)!=expected_hash:
+        raise RuntimeError('collection compatibility receipt hash mismatch')
+    receipt = read_json(path)
+    original = seal['runtime']
+    if (receipt.get('schema')!='flow-droid.hybrid-collection-compatibility.v1'
+            or receipt.get('worktree')!=str(ROOT.resolve())
+            or receipt.get('artifact_root')!=str(root.resolve())
+            or receipt.get('original_head')!=original['head']
+            or receipt.get('source_seal_sha256')!=COLLECTION_ORIGINAL_SEAL_SHA256
+            or digest(root/'source_seal.json')!=COLLECTION_ORIGINAL_SEAL_SHA256
+            or read_json(root/'source_seal.json')!=seal
+            or receipt.get('original_controller_sha256')!=COLLECTION_ORIGINAL_CONTROLLER_SHA256
+            or original['files'].get(COLLECTION_CONTROLLER)!=COLLECTION_ORIGINAL_CONTROLLER_SHA256):
+        raise RuntimeError('collection compatibility does not match original sealed batch')
+    review = receipt['independent_review']
+    if digest(review['path'])!=review['sha256']:
+        raise RuntimeError('independent collection review changed')
+    commit = receipt['reviewed_commit']
+    if not isinstance(commit,str) or len(commit)!=40 or any(c not in '0123456789abcdef' for c in commit):
+        raise RuntimeError('invalid reviewed controller commit')
+    current = worker_tools.source_seal()  # Includes the unchanged global clean-worktree guard.
+    expected = copy.deepcopy(original)
+    expected['head'] = current['head']
+    expected['files'][COLLECTION_CONTROLLER] = receipt['reviewed_controller_sha256']
+    if current!=expected:
+        raise RuntimeError('collection runtime differs beyond reviewed controller')
+    try:
+        subprocess.check_call(['git','merge-base','--is-ancestor',commit,current['head']],
+                              cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        names = subprocess.check_output(['git','ls-tree','-r','-z','--name-only',commit],cwd=ROOT).decode().split('\0')
+        names = {n for n in names if n and (n.startswith(('src/','scripts/','configs/')) or n=='run.py')}
+        if names!=set(expected['files']):
+            raise RuntimeError('reviewed commit runtime file set differs from original seal')
+        for name in names:
+            data = subprocess.check_output(['git','show',f'{commit}:{name}'],cwd=ROOT)
+            if hashlib.sha256(data).hexdigest()!=expected['files'][name]:
+                raise RuntimeError(f'reviewed commit runtime bytes mismatch: {name}')
+    except subprocess.CalledProcessError as exc:
+        raise RuntimeError('reviewed controller commit is unavailable or not an ancestor of HEAD') from exc
+    verify_evaluation_dependencies(seal)
+    return dict(collection_head=current['head'],collection_compatibility=dict(
+        path=str(path.resolve()),sha256=expected_hash,reviewed_commit=commit,
+        independent_review=review))
 
 
 def live_owned(root):
@@ -381,6 +442,12 @@ def validate_adapter(adapter, run, arm, count):
     if ids.tolist()!=list(range(count)):
         raise ValueError('own offline fill IDs incomplete')
     poses, origins = evaluation.selected_cameras(source,selected,full,arm)
+    # Compare the render representation produced by make_adapter's TUM codec.
+    # Raw journal/source/fallback checks above retain their original tolerance.
+    import numpy as np
+    from scipy.spatial.transform import Rotation
+    poses = np.asarray(poses,dtype=float).copy()
+    poses[:,:3,:3] = Rotation.from_quat(Rotation.from_matrix(poses[:,:3,:3]).as_quat()).as_matrix()
     a_ids, actual = evaluation.load_registered_tum(adapter/'traj/est_poses_full.txt',index_column=True)
     if a_ids.tolist()!=list(range(count)) or not evaluation.same_pose(actual,poses):
         raise ValueError('mixed camera table does not match immutable online journals')
@@ -466,32 +533,46 @@ def status_for(root, scene, arm, stage):
     return attempt,status
 
 
-def require_complete_matrix(root):
+def require_complete_matrix(root, compatibility=None, created_links=None):
     root = Path(root)
     seal, inputs = read_json(root/'source_seal.json'),read_json(root/'input_seal.json')
-    verify_formal_seal(seal); verify_inputs(inputs,full=True)
+    verify_collection_seal(root,seal,compatibility); verify_inputs(inputs,full=True)
+    missing_links = []
     for scene, arm, stage in stage_specs():
         attempt,status = status_for(root,scene,arm,stage)
         if status!='complete':
             raise RuntimeError(f'{scene}/{arm}/{stage} is {status}, not complete')
         link = root/'evaluation'/scene/arm/('training' if stage=='train' else stage)
         target = attempt if stage=='train' else attempt/'output'
-        if not link.is_symlink() or link.resolve()!=target.resolve():
+        if compatibility is not None and not link.is_symlink() and not link.exists():
+            missing_links.append((target,link))
+        elif not link.is_symlink() or link.resolve()!=target.resolve():
             raise RuntimeError('completed output link does not match actual latest attempt')
     if any(live_owned(root).values()):
         raise RuntimeError('centrally owned descendants still live at collection')
+    # No derived link is added until every real stage and existing link passed.
+    for target,link in missing_links:
+        worker_tools.link_result(target,link)
+        if created_links is not None:
+            created_links.append(dict(path=str(link),target=str(target.resolve())))
     return seal,inputs
 
 
-def collect_complete(root):
-    seal,inputs = require_complete_matrix(root)
+def collect_complete(root, compatibility=None):
+    created_links = []
+    if compatibility is None:
+        seal,inputs = require_complete_matrix(root)
+    else:
+        seal,inputs = require_complete_matrix(root,compatibility,created_links)
     evaluation.collect(root)
-    verify_formal_seal(seal); verify_inputs(inputs,full=True)
+    collection = verify_collection_seal(root,seal,compatibility); verify_inputs(inputs,full=True)
+    if compatibility is not None:
+        collection['created_evaluation_links'] = created_links
     write_json(Path(root)/'completion_receipt.json',dict(status='complete',
         train_stages=12,render_stages=24,real_successful_exits=36,owned_live_groups=0,
         source_seal_sha256=digest(Path(root)/'source_seal.json'),
         input_seal_sha256=digest(Path(root)/'input_seal.json'),
-        summary_sha256=digest(Path(root)/'matrix_summary.json')))
+        summary_sha256=digest(Path(root)/'matrix_summary.json'),**collection))
 
 
 def stage_command(attempt, scene, arm, stage, train):
@@ -509,8 +590,11 @@ def stage_command(attempt, scene, arm, stage, train):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--run',action='store_true')
-    parser.add_argument('--collect',action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--run',action='store_true')
+    mode.add_argument('--collect',action='store_true')
+    parser.add_argument('--collection-compatibility',type=Path)
+    parser.add_argument('--collection-compatibility-sha256')
     parser.add_argument('--expected-head')
     parser.add_argument('--root',type=Path,default=DEFAULT_ROOT)
     parser.add_argument('--native-gates',type=Path)
@@ -519,6 +603,11 @@ def main():
     parser.add_argument('--eval-min-mib',type=int,default=6000)
     parser.add_argument('--poll-seconds',type=float,default=10)
     args = parser.parse_args()
+    compatibility = None
+    if args.collection_compatibility is not None or args.collection_compatibility_sha256 is not None:
+        if not args.collect or args.collection_compatibility is None or not args.collection_compatibility_sha256:
+            parser.error('collection compatibility requires --collect and both receipt path and SHA256 pin')
+        compatibility = (args.collection_compatibility,args.collection_compatibility_sha256)
     for scene in SCENES:
         for arm in ARMS:
             config_validation(scene,arm)
@@ -536,7 +625,7 @@ def main():
             fcntl.flock(lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError:
             raise RuntimeError('another hybrid controller owns this output root')
-        collect_complete(args.root)
+        collect_complete(args.root,compatibility)
         return
     if not args.expected_head:
         parser.error('--run requires --expected-head of reviewed committed clean source')
@@ -622,6 +711,8 @@ def main():
 
 if __name__ == '__main__':
     if len(sys.argv)>1 and sys.argv[1]=='--prepare-eval':
+        if any(arg.startswith('--collection-compatibility') for arg in sys.argv[2:]):
+            raise SystemExit('collection compatibility unavailable to --prepare-eval')
         run,adapter,arm,count,out = sys.argv[2:]
         evaluation.make_adapter(Path(run),Path(adapter),arm,int(count))
         os.execv(PYTHON,[PYTHON,'scripts/evaluate_full_sequence.py','--checkpoint',str(Path(run)/'flow4d/flow4d_map.pt'),

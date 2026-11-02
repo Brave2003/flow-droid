@@ -279,3 +279,21 @@ integration. Algorithm/source hashes are checked against4689610 after
 integration, with this evaluation helper/script as the explicit exceptions.
 See docs/experiments/localization-four-20261101.md for all completed data,
 actual active-camera diagnostics, retained interruptions and limitations.
+
+## 2026-11-02: hybrid render-camera validation compatibility
+
+The scoped Task3 fix changes only `scripts/run_flow4d_hybrid_matrix.py` at runtime.
+Expected render rotations now use the producer's scipy matrix/quaternion codec
+at the existing1e-7 tolerance; raw source/refined/fallback checks and actual
+trajectory metric calculations are unchanged. This resolves a confirmed exact
+serialization rejection with maximum4.268457e-7 native float32 rotation drift.
+
+An explicit SHA256-pinned, collection-only receipt permits exactly that one
+controller replacement for the original immutable365-file batch seal. Clean
+current/reviewed runtime trees, native/model/Python/evaluation/gate/input pins,
+all36 real stage exits, existing link identity and process closure remain
+required. Only missing derived evaluation links can be added after those checks;
+original seal and worker/journal provenance remain untouched. Actual collection
+HEAD, compatibility pin and newly created links are recorded separately in the
+completion receipt. See `flow4d-hybrid-tracking-20261102.md` for the receipt schema,
+command, CPU evidence and remaining parent-owned formal collection/review.

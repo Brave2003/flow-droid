@@ -159,3 +159,61 @@ concurrent worker wall are not exact allocation peaks or isolated throughput.
 The three single-seed scenes do not establish statistical significance or a
 universal improvement. Independent reproduction and final quality interpretation
 are still pending the parent-owned formal execution.
+
+## 2026-11-02 scoped camera-validation and collection compatibility
+
+Independent read-only reproduction found an exact adapter serialization that the
+original validator rejected: a valid float32 selected rotation differs from its
+matrix → quaternion → matrix render representation by up to4.268457e-7. The
+adapter bytes exactly match a fresh serialization of the immutable journals.
+`validate_adapter` now applies that same scipy codec to its expected render
+rotation before the existing1e-7 comparison. Translations, raw journal source/
+fallback identity, strict past horizons, IDs, origins, hashes and all trajectory
+metrics retain their existing validation and values. The adapter producer,
+renderer, evaluator, configuration, algorithms and `stage_command` are unchanged.
+
+After all36 real stages finish, the prior controller releases its lock and
+owned groups exit, the reviewed controller can collect this historical batch with an
+explicitly pinned external receipt:
+
+```bash
+python scripts/run_flow4d_hybrid_matrix.py --collect --root "$M" \
+  --collection-compatibility /absolute/path/collection_compatibility.json \
+  --collection-compatibility-sha256 <sha256-of-that-receipt>
+```
+
+The receipt schema is `flow-droid.hybrid-collection-compatibility.v1`, with fields
+`worktree`, `artifact_root`, `original_head`, `source_seal_sha256`,
+`original_controller_sha256`, `reviewed_controller_sha256`, `reviewed_commit` and
+`independent_review:{path,sha256}`. Paths bind the original absolute execution
+worktree and output root. The original source-seal and old-controller hashes are
+also fixed in code for this one historical exception. The receipt must be
+prepared and pinned externally after independent review; it is never rewritten
+by collection. Its reviewed commit must be an ancestor of the clean collection
+HEAD. The reviewed commit's entire runtime file set and bytes, and the current
+runtime seal, must equal the original365-file seal except the sole controller
+replacement. Later docs/tests commits can therefore change collection HEAD.
+Native libraries, Python, model weights, evaluation packages/weights, native gate
+receipt and input pins stay strict. An arbitrary replacement receipt cannot
+authorize another source/config/evaluator/renderer change or runtime addition.
+
+Compatibility is unavailable to launch, resume and `--prepare-eval`; collection
+without it keeps the original strict seal and link requirements. With it, only
+missing derived evaluation links can be added, pointing to their own validated
+latest complete attempts. Every stage, every existing link and all owned groups
+are checked before any link is created. Existing conflicting files or links
+still reject. The completion receipt retains the original source-seal hash and
+records actual `collection_head`, the pinned `collection_compatibility` and
+`created_evaluation_links` separately from original runtime provenance.
+
+Implementation and CPU evidence were produced only in the external complete
+clone at `$M/analysis/render_serialization/implementation/DROID-W`; the live
+sealed worktree was not edited. The scoped report and RED/GREEN/full-suite logs
+live in its parent implementation directory and link the original Task3 report.
+The focused suite has39 tests; the complete suite has474 tests with39 existing
+CUDA/native environment skips. A read-only call validates the original real
+332-frame map_refine adapter and confirms unchanged artifact hashes. Initial
+full-suite errors were confined to three existing default-profile tests because
+the fresh clone lacked ignored RAFT weights; copying the genuine pinned model
+files into the clone resolved that environmental issue. No GPU job, final formal
+collection, localization gain or reconstruction conclusion is claimed here.
