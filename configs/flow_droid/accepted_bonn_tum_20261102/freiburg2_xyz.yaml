@@ -1,0 +1,38 @@
+# Accepted bootstrap + BA; allocation-only buffer extension. Full native input.
+tracking:
+  causal_tracking: true
+  localization_experiments:
+    bootstrap: true
+    ba_weights: true
+    information_keyframes: false
+    flow_init: false
+  buffer: 1024
+mapping:
+  flow4d:
+    geometric_pose_window: 0
+    pose_window: 0
+    refine_opacity_only: false
+    causal_pose_iterations: 0
+inherit_from: configs/flow_droid/suite_full/resolved/freiburg3_sitting_rpy.yaml
+scene: freiburg2_xyz
+data:
+  input_folder: /mnt/data/dataset_archive/zhaoyong/TUM_RGBD/rgbd_dataset_freiburg2_xyz
+  output: ./Outputs/accepted_bonn_tum_all_20261102
+cam:
+  distortion:
+  - 0.2312
+  - -0.7849
+  - -0.0033
+  - -0.0001
+  - 0.9172
+  H: 480
+  W: 640
+  fx: 520.9
+  fy: 521.0
+  cx: 325.1
+  cy: 249.7
+  H_edge: 8
+  W_edge: 8
+  H_out: 384
+  W_out: 512
+  png_depth_scale: 5000.0

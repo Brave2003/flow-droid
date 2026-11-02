@@ -1,0 +1,20 @@
+# Accepted bootstrap + BA; allocation-only buffer extension. Full native input.
+tracking:
+  causal_tracking: true
+  localization_experiments:
+    bootstrap: true
+    ba_weights: true
+    information_keyframes: false
+    flow_init: false
+  buffer: 721
+mapping:
+  flow4d:
+    geometric_pose_window: 0
+    pose_window: 0
+    refine_opacity_only: false
+    causal_pose_iterations: 0
+inherit_from: configs/flow_droid/suite_full/resolved/freiburg3_sitting_static.yaml
+scene: freiburg3_sitting_static
+data:
+  input_folder: /mnt/data/dataset_archive/zhaoyong/BONN/rgbd_dataset_freiburg3_sitting_static
+  output: ./Outputs/accepted_bonn_tum_all_20261102

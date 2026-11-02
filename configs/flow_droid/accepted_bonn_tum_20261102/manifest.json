@@ -1,0 +1,158 @@
+{
+  "bonn_balloon": {
+    "count": 439,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/BONN/rgbd_bonn_balloon",
+    "baseline": "configs/flow_droid/suite_full/bonn_balloon.yaml",
+    "camera_override": {}
+  },
+  "bonn_balloon2": {
+    "count": 469,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/BONN/rgbd_bonn_balloon2",
+    "baseline": "configs/flow_droid/suite_full/resolved/bonn_balloon2.yaml",
+    "camera_override": {}
+  },
+  "bonn_person_tracking": {
+    "count": 580,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/BONN/rgbd_bonn_person_tracking",
+    "baseline": "configs/flow_droid/suite_full/resolved/bonn_person_tracking.yaml",
+    "camera_override": {}
+  },
+  "bonn_person_tracking2": {
+    "count": 567,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/BONN/rgbd_bonn_person_tracking2",
+    "baseline": "configs/flow_droid/suite_full/resolved/bonn_person_tracking2.yaml",
+    "camera_override": {}
+  },
+  "bonn_placing_nonobstructing_box": {
+    "count": 721,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/BONN/rgbd_bonn_placing_nonobstructing_box",
+    "baseline": "configs/flow_droid/suite_full/resolved/bonn_placing_nonobstructing_box.yaml",
+    "camera_override": {}
+  },
+  "bonn_placing_nonobstructing_box2": {
+    "count": 677,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/BONN/rgbd_bonn_placing_nonobstructing_box2",
+    "baseline": "configs/flow_droid/suite_full/resolved/bonn_placing_nonobstructing_box2.yaml",
+    "camera_override": {}
+  },
+  "bonn_placing_nonobstructing_box3": {
+    "count": 662,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/BONN/rgbd_bonn_placing_nonobstructing_box3",
+    "baseline": "configs/flow_droid/suite_full/resolved/bonn_placing_nonobstructing_box3.yaml",
+    "camera_override": {}
+  },
+  "bonn_synchronous": {
+    "count": 332,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/BONN/rgbd_bonn_synchronous",
+    "baseline": "configs/flow_droid/suite_full/resolved/bonn_synchronous.yaml",
+    "camera_override": {}
+  },
+  "bonn_synchronous2": {
+    "count": 358,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/BONN/rgbd_bonn_synchronous2",
+    "baseline": "configs/flow_droid/suite_full/resolved/bonn_synchronous2.yaml",
+    "camera_override": {}
+  },
+  "freiburg3_sitting_rpy": {
+    "count": 819,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/BONN/rgbd_dataset_freiburg3_sitting_rpy",
+    "baseline": "configs/flow_droid/suite_full/resolved/freiburg3_sitting_rpy.yaml",
+    "camera_override": {}
+  },
+  "freiburg3_sitting_static": {
+    "count": 705,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/BONN/rgbd_dataset_freiburg3_sitting_static",
+    "baseline": "configs/flow_droid/suite_full/resolved/freiburg3_sitting_static.yaml",
+    "camera_override": {}
+  },
+  "freiburg3_sitting_xyz": {
+    "count": 1260,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/BONN/rgbd_dataset_freiburg3_sitting_xyz",
+    "baseline": "configs/flow_droid/suite_full/resolved/freiburg3_sitting_xyz.yaml",
+    "camera_override": {}
+  },
+  "freiburg3_walking_rpy": {
+    "count": 908,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/BONN/rgbd_dataset_freiburg3_walking_rpy",
+    "baseline": "configs/flow_droid/suite_full/resolved/freiburg3_walking_rpy.yaml",
+    "camera_override": {}
+  },
+  "freiburg3_walking_static": {
+    "count": 742,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/BONN/rgbd_dataset_freiburg3_walking_static",
+    "baseline": "configs/flow_droid/suite_full/resolved/freiburg3_walking_static.yaml",
+    "camera_override": {}
+  },
+  "freiburg3_walking_xyz": {
+    "count": 858,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/BONN/rgbd_dataset_freiburg3_walking_xyz",
+    "baseline": "configs/flow_droid/suite_full/resolved/freiburg3_walking_xyz.yaml",
+    "camera_override": {}
+  },
+  "bonn_balloon_tracking": {
+    "count": 590,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/BONN_archive/rgbd_bonn_balloon_tracking",
+    "baseline": "configs/flow_droid/suite_full/resolved/bonn_person_tracking.yaml",
+    "camera_override": {}
+  },
+  "bonn_moving_nonobstructing_box2": {
+    "count": 937,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/BONN_archive/rgbd_bonn_moving_nonobstructing_box2",
+    "baseline": "configs/flow_droid/suite_full/resolved/bonn_person_tracking.yaml",
+    "camera_override": {}
+  },
+  "freiburg3_sitting_halfsphere": {
+    "count": 1107,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/BONN_archive/rgbd_dataset_freiburg3_sitting_halfsphere",
+    "baseline": "configs/flow_droid/suite_full/resolved/freiburg3_sitting_rpy.yaml",
+    "camera_override": {}
+  },
+  "freiburg3_walking_halfsphere": {
+    "count": 1065,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/BONN_archive/rgbd_dataset_freiburg3_walking_halfsphere",
+    "baseline": "configs/flow_droid/suite_full/resolved/freiburg3_sitting_rpy.yaml",
+    "camera_override": {}
+  },
+  "freiburg1_desk": {
+    "count": 597,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/TUM_RGBD/rgbd_dataset_freiburg1_desk",
+    "baseline": "configs/flow_droid/suite_full/resolved/freiburg3_sitting_rpy.yaml",
+    "camera_override": {
+      "fx": 517.3,
+      "fy": 516.5,
+      "cx": 318.6,
+      "cy": 255.3,
+      "distortion": [
+        0.2624,
+        -0.9531,
+        -0.0054,
+        0.0026,
+        1.1633
+      ]
+    }
+  },
+  "freiburg2_xyz": {
+    "count": 3669,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/TUM_RGBD/rgbd_dataset_freiburg2_xyz",
+    "baseline": "configs/flow_droid/suite_full/resolved/freiburg3_sitting_rpy.yaml",
+    "camera_override": {
+      "fx": 520.9,
+      "fy": 521.0,
+      "cx": 325.1,
+      "cy": 249.7,
+      "distortion": [
+        0.2312,
+        -0.7849,
+        -0.0033,
+        -0.0001,
+        0.9172
+      ]
+    }
+  },
+  "freiburg3_long_office_household": {
+    "count": 2585,
+    "input_path": "/mnt/data/dataset_archive/zhaoyong/TUM_RGBD/rgbd_dataset_freiburg3_long_office_household",
+    "baseline": "configs/flow_droid/suite_full/resolved/freiburg3_sitting_rpy.yaml",
+    "camera_override": {}
+  }
+}
