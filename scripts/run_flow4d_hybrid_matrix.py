@@ -32,9 +32,12 @@ digest = worker_tools.digest
 write_json = worker_tools.write_json
 ALLOWED_ADDITIONS = {'scripts/run_flow4d_hybrid_matrix.py', 'scripts/evaluate_flow4d_hybrid_matrix.py'}
 COLLECTION_CONTROLLER = 'scripts/run_flow4d_hybrid_matrix.py'
+COLLECTION_EVALUATOR = 'scripts/evaluate_flow4d_hybrid_matrix.py'
 # One historical, collection-only exception; a new receipt cannot reseal a new batch.
 COLLECTION_ORIGINAL_SEAL_SHA256 = '5c61eb2a6210fb9c9f1fed7cbe0497fde7360e05c9b7f4be834542dfaf675b29'
+COLLECTION_ORIGINAL_INPUT_SEAL_SHA256 = 'c9414b1db0abd65b1ba3680e2e091bdcf2e95210bee337afafd60664bc683611'
 COLLECTION_ORIGINAL_CONTROLLER_SHA256 = '9bfbf4d765a73119152b243538634e78fc29b97f3a4c72bf9d9a7afe8ccb02d2'
+COLLECTION_ORIGINAL_EVALUATOR_SHA256 = 'fd03a05854d251ac65054a4b1594d17a00b2dc5da008b52c73810ef652cc2aac'
 RENDER_MASKS = {'psnr_raw':'RGB positive and valid depth, per channel',
     'psnr_observed':'RGB positive and valid depth, per channel',
     'psnr_raw_full':'all RGB channels and pixels', 'psnr_observed_full':'all RGB channels and pixels',
@@ -255,8 +258,12 @@ def verify_collection_seal(root, seal, compatibility=None):
             or receipt.get('source_seal_sha256')!=COLLECTION_ORIGINAL_SEAL_SHA256
             or digest(root/'source_seal.json')!=COLLECTION_ORIGINAL_SEAL_SHA256
             or read_json(root/'source_seal.json')!=seal
+            or receipt.get('input_seal_sha256')!=COLLECTION_ORIGINAL_INPUT_SEAL_SHA256
+            or digest(root/'input_seal.json')!=COLLECTION_ORIGINAL_INPUT_SEAL_SHA256
             or receipt.get('original_controller_sha256')!=COLLECTION_ORIGINAL_CONTROLLER_SHA256
-            or original['files'].get(COLLECTION_CONTROLLER)!=COLLECTION_ORIGINAL_CONTROLLER_SHA256):
+            or original['files'].get(COLLECTION_CONTROLLER)!=COLLECTION_ORIGINAL_CONTROLLER_SHA256
+            or receipt.get('original_evaluator_sha256')!=COLLECTION_ORIGINAL_EVALUATOR_SHA256
+            or original['files'].get(COLLECTION_EVALUATOR)!=COLLECTION_ORIGINAL_EVALUATOR_SHA256):
         raise RuntimeError('collection compatibility does not match original sealed batch')
     review = receipt['independent_review']
     if digest(review['path'])!=review['sha256']:
@@ -268,8 +275,9 @@ def verify_collection_seal(root, seal, compatibility=None):
     expected = copy.deepcopy(original)
     expected['head'] = current['head']
     expected['files'][COLLECTION_CONTROLLER] = receipt['reviewed_controller_sha256']
+    expected['files'][COLLECTION_EVALUATOR] = receipt['reviewed_evaluator_sha256']
     if current!=expected:
-        raise RuntimeError('collection runtime differs beyond reviewed controller')
+        raise RuntimeError('collection runtime differs beyond reviewed harness files')
     try:
         subprocess.check_call(['git','merge-base','--is-ancestor',commit,current['head']],
                               cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
@@ -564,7 +572,7 @@ def collect_complete(root, compatibility=None):
         seal,inputs = require_complete_matrix(root)
     else:
         seal,inputs = require_complete_matrix(root,compatibility,created_links)
-    evaluation.collect(root)
+    evaluation.collect(root,compatibility=compatibility)
     collection = verify_collection_seal(root,seal,compatibility); verify_inputs(inputs,full=True)
     if compatibility is not None:
         collection['created_evaluation_links'] = created_links

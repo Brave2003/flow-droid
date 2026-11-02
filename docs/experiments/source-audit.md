@@ -297,3 +297,17 @@ original seal and worker/journal provenance remain untouched. Actual collection
 HEAD, compatibility pin and newly created links are recorded separately in the
 completion receipt. See `flow4d-hybrid-tracking-20261102.md` for the receipt schema,
 command, CPU evidence and remaining parent-owned formal collection/review.
+
+### 2026-11-02 scoped review round2
+
+The authorized runtime exception now includes minimal collection-entry argument
+glue in `scripts/evaluate_flow4d_hybrid_matrix.py`. The controller, actual evaluator
+entry and nested matrix validation explicitly carry the same pinned compatibility
+argument. Only these two hardcoded harness files can differ; all363 other sealed
+runtime files remain exact. Every other evaluator function, including adapter
+generation and metrics, remains AST-identical, and `evaluate_full_sequence.py`
+remains byte-identical. The historical input-seal SHA256 is fixed in code and
+required in the pinned receipt and actual bytes before and after collection.
+Refreshed receipts cannot accept empty, omitted or replaced input pins. Focused
+CPU validation passes41 tests, including actual collector re-entry and final
+input mutation checks. Round1 evidence is retained; no formal collection was run.

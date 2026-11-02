@@ -217,3 +217,38 @@ full-suite errors were confined to three existing default-profile tests because
 the fresh clone lacked ignored RAFT weights; copying the genuine pinned model
 files into the clone resolved that environmental issue. No GPU job, final formal
 collection, localization gain or reconstruction conclusion is claimed here.
+
+### Scoped review round2: collection entry and historical input pins
+
+The current receipt requirements supersede the earlier controller-only exception.
+Independent review found that the actual evaluator collection entry discarded the
+explicit compatibility argument and re-entered strict validation. The controller
+now passes that argument to `evaluation.collect`, which passes it to its nested
+`require_complete_matrix`. That entry signature and one forwarding call are the
+only evaluator changes; adapter generation and every metric/pose function remain
+AST-identical, and the native full-sequence renderer remains byte-identical.
+
+Exactly two hardcoded harness files can now differ from the original365 runtime
+files: `scripts/run_flow4d_hybrid_matrix.py` and
+`scripts/evaluate_flow4d_hybrid_matrix.py`. The receipt additionally requires
+`original_evaluator_sha256`, `reviewed_evaluator_sha256` and `input_seal_sha256`.
+The original evaluator hash is fixed in code as
+`fd03a05854d251ac65054a4b1594d17a00b2dc5da008b52c73810ef652cc2aac`.
+The original input-seal hash is also fixed in code as
+`c9414b1db0abd65b1ba3680e2e091bdcf2e95210bee337afafd60664bc683611`;
+it must match both the receipt and actual input-seal bytes before and after
+collection. Refreshed receipts cannot authorize replacement input seals with
+empty, omitted or updated pins. Full input file stat/hash checks remain enabled.
+Both reviewed harness blobs and all363 other original runtime files must match
+the reviewed ancestor commit and clean current tree. Existing link/process guards
+and original provenance remain unchanged.
+
+The41-test focused CPU suite passes, including actual evaluator collection calls
+through the strict and compatibility entries and rejection when the input seal
+changes during collection. The collector itself is not mocked in that regression;
+stage/process/trajectory/plot fixtures isolate the collection entry and produce
+actual temporary summary/CSV/completion outputs. The previous474-test full-suite
+result remains round1 evidence; it was not repeated for this minimal round2 glue.
+Versioned RED/GREEN and source-boundary evidence are appended to the same external
+scoped report. Independent scoped review and parent formal collection remain
+pending; no new formal accuracy or GPU result is asserted.

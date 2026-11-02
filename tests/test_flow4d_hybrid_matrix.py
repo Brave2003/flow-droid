@@ -629,15 +629,16 @@ class HybridMatrixTests(unittest.TestCase):
         self.addCleanup(patch.stop)
         return value
 
-    def compatibility_fixture(self, root, r):
+    def compatibility_fixture(self, root, r, change_evaluator=True):
         repo, matrix = root/'repo',root/'matrix'
         repo.mkdir(); matrix.mkdir()
         def git(*args):
             return subprocess.check_output(['git','-C',str(repo),*args],text=True).strip()
         git('init','-q'); git('config','user.email','fixture@example.invalid'); git('config','user.name','Fixture')
         controller = 'scripts/run_flow4d_hybrid_matrix.py'
+        evaluator = 'scripts/evaluate_flow4d_hybrid_matrix.py'
         (repo/'.gitignore').write_text('pretrained/\n')
-        for name in (controller,'src/tracker.py','configs/fixture.yaml','pretrained/droid.pth','pretrained/raft-things.pth'):
+        for name in (controller,evaluator,'src/tracker.py','configs/fixture.yaml','pretrained/droid.pth','pretrained/raft-things.pth'):
             p = repo/name; p.parent.mkdir(parents=True,exist_ok=True); p.write_text(name+' old\n')
         git('add','.'); git('commit','-qm','old source')
         native = root/'native.so'; native.write_bytes(b'original native')
@@ -650,11 +651,18 @@ class HybridMatrixTests(unittest.TestCase):
         seal = dict(runtime=runtime,evaluation_weights={'evaluation':'original'},
                     native_gates={'path':str(gates),'sha256':r.digest(gates)})
         seal_path = matrix/'source_seal.json'; seal_path.write_text(json.dumps(seal))
-        (matrix/'input_seal.json').write_text('{}')
+        raw = root/'input.raw'; raw.write_text('original input')
+        stat = raw.stat()
+        (matrix/'input_seal.json').write_text(json.dumps({'scene':{'files':{str(raw):dict(
+            size=stat.st_size,mtime_ns=stat.st_mtime_ns,sha256=r.digest(raw))}}}))
         self.enter_patch(mock.patch.object(r,'COLLECTION_ORIGINAL_SEAL_SHA256',r.digest(seal_path),create=True))
         self.enter_patch(mock.patch.object(r,'COLLECTION_ORIGINAL_CONTROLLER_SHA256',runtime['files'][controller],create=True))
+        self.enter_patch(mock.patch.object(r,'COLLECTION_ORIGINAL_EVALUATOR_SHA256',runtime['files'][evaluator],create=True))
+        self.enter_patch(mock.patch.object(r,'COLLECTION_ORIGINAL_INPUT_SEAL_SHA256',r.digest(matrix/'input_seal.json'),create=True))
         (repo/controller).write_text('reviewed controller\n')
-        git('add',controller); git('commit','-qm','reviewed fix')
+        if change_evaluator:
+            (repo/evaluator).write_text('reviewed evaluator collection entry\n')
+        git('add',controller,evaluator); git('commit','-qm','reviewed fix')
         reviewed_commit = git('rev-parse','HEAD')
         (repo/'review-notes.md').write_text('later docs only')
         git('add','.'); git('commit','-qm','documentation')
@@ -662,8 +670,11 @@ class HybridMatrixTests(unittest.TestCase):
         receipt = dict(schema='flow-droid.hybrid-collection-compatibility.v1',
             worktree=str(repo.resolve()),artifact_root=str(matrix.resolve()),
             original_head=runtime['head'],source_seal_sha256=r.digest(seal_path),
+            input_seal_sha256=r.digest(matrix/'input_seal.json'),
             original_controller_sha256=runtime['files'][controller],
+            original_evaluator_sha256=runtime['files'][evaluator],
             reviewed_controller_sha256=r.digest(repo/controller),reviewed_commit=reviewed_commit,
+            reviewed_evaluator_sha256=r.digest(repo/evaluator),
             independent_review={'path':str(review),'sha256':r.digest(review)})
         receipt_path = root/'compatibility.json'
         def save_receipt(value=receipt):
@@ -680,8 +691,9 @@ class HybridMatrixTests(unittest.TestCase):
             self.assertEqual(result['collection_head'],git('rev-parse','HEAD'))
             self.assertNotEqual(result['collection_head'],receipt['reviewed_commit'])
             with self.assertRaises(RuntimeError): r.verify_formal_seal(seal)
-            for key in ('original_head','source_seal_sha256','original_controller_sha256',
-                        'reviewed_controller_sha256','reviewed_commit','worktree','artifact_root'):
+            for key in ('original_head','source_seal_sha256','input_seal_sha256','original_controller_sha256',
+                        'original_evaluator_sha256','reviewed_controller_sha256','reviewed_evaluator_sha256',
+                        'reviewed_commit','worktree','artifact_root'):
                 changed = copy.deepcopy(receipt); changed[key] = 'wrong'
                 with self.subTest(key=key),self.assertRaises((RuntimeError,ValueError)):
                     r.verify_collection_seal(root,seal,save(changed))
@@ -692,13 +704,14 @@ class HybridMatrixTests(unittest.TestCase):
     def test_collection_compatibility_rejects_any_other_source_addition_or_dependency_change(self):
         r = self.controller()
         self.assertTrue(hasattr(r,'verify_collection_seal'),'collection needs exact old runtime set and bytes')
-        for change in ('source','addition','controller','native','weights','python','evaluation','gates','seal','receipt','dirty'):
+        for change in ('source','addition','controller','evaluator','native','weights','python','evaluation','gates','seal','receipt','dirty'):
             with self.subTest(change=change),tempfile.TemporaryDirectory() as tmp:
                 repo,root,seal,receipt,save,git = self.compatibility_fixture(Path(tmp),r)
                 compatibility = save()
-                if change in ('source','addition','controller','dirty'):
+                if change in ('source','addition','controller','evaluator','dirty'):
                     name = {'source':'src/tracker.py','addition':'scripts/new.py',
-                        'controller':'scripts/run_flow4d_hybrid_matrix.py','dirty':'notes.md'}[change]
+                        'controller':'scripts/run_flow4d_hybrid_matrix.py',
+                        'evaluator':'scripts/evaluate_flow4d_hybrid_matrix.py','dirty':'notes.md'}[change]
                     (repo/name).write_text('changed')
                     if change!='dirty': git('add','.'); git('commit','-qm','unreviewed change')
                 elif change in ('native','weights'):
@@ -712,13 +725,15 @@ class HybridMatrixTests(unittest.TestCase):
 
     def test_new_receipt_cannot_reseal_second_runtime_change_or_unreviewed_commit_history(self):
         r = self.controller()
-        for change in ('reseal','reviewed_source','reviewed_addition','unrelated_commit'):
+        for change in ('reseal','reviewed_source','reviewed_addition','reviewed_controller','reviewed_evaluator','unrelated_commit'):
             with self.subTest(change=change),tempfile.TemporaryDirectory() as tmp:
                 repo,root,seal,receipt,save,git = self.compatibility_fixture(Path(tmp),r)
                 if change=='unrelated_commit':
                     receipt['reviewed_commit'] = git('commit-tree','HEAD^{tree}','-m','unrelated root')
                 else:
-                    name = 'scripts/other.py' if change=='reviewed_addition' else 'src/tracker.py'
+                    name = {'reviewed_addition':'scripts/other.py',
+                        'reviewed_controller':'scripts/run_flow4d_hybrid_matrix.py',
+                        'reviewed_evaluator':'scripts/evaluate_flow4d_hybrid_matrix.py'}.get(change,'src/tracker.py')
                     (repo/name).write_text('second runtime change')
                     git('add','.'); git('commit','-qm','second runtime change')
                     receipt['reviewed_commit'] = git('rev-parse','HEAD')
@@ -728,9 +743,83 @@ class HybridMatrixTests(unittest.TestCase):
                         receipt['source_seal_sha256'] = r.digest(root/'source_seal.json')
                     else:
                         if change=='reviewed_addition': (repo/name).unlink()
-                        else: git('checkout',seal['runtime']['head'],'--',name)
+                        else: git('checkout',receipt['reviewed_commit']+'^','--',name)
+                        if change in ('reviewed_controller','reviewed_evaluator'):
+                            (repo/name).write_text('reviewed controller\n' if change=='reviewed_controller'
+                                                  else 'reviewed evaluator collection entry\n')
                         git('add','.'); git('commit','-qm','restore original runtime')
                 with self.assertRaises(RuntimeError): r.verify_collection_seal(root,seal,save())
+
+    def test_original_input_seal_cannot_be_replaced_even_with_refreshed_receipt(self):
+        r = self.controller()
+        for mutation in ('empty','omitted','updated'):
+            for refresh in (False,True):
+                with self.subTest(mutation=mutation,refresh=refresh),tempfile.TemporaryDirectory() as tmp:
+                    repo,root,seal,receipt,save,git = self.compatibility_fixture(Path(tmp),r,change_evaluator=False)
+                    r.verify_collection_seal(root,seal,save())
+                    path = root/'input_seal.json'
+                    inputs = r.read_json(path)
+                    if mutation=='empty': inputs = {}
+                    elif mutation=='omitted': inputs['scene']['files'] = {}
+                    else:
+                        name,pin = next(iter(inputs['scene']['files'].items()))
+                        Path(name).write_text('replacement input')
+                        stat = Path(name).stat()
+                        pin.update(size=stat.st_size,mtime_ns=stat.st_mtime_ns,sha256=r.digest(name))
+                    path.write_text(json.dumps(inputs))
+                    if refresh: receipt['input_seal_sha256'] = r.digest(path)
+                    with self.assertRaises(RuntimeError): r.verify_collection_seal(root,seal,save())
+
+    def test_real_evaluator_collect_reentry_preserves_strict_and_pinned_modes(self):
+        from scripts import run_flow4d_hybrid_matrix as r
+        for mode in ('strict','compatibility','input_changed_during_collection'):
+            with self.subTest(mode=mode),tempfile.TemporaryDirectory() as tmp:
+                repo,root,seal,receipt,save,git = self.compatibility_fixture(Path(tmp),r)
+                compatibility = None if mode=='strict' else save()
+                if compatibility is None:
+                    seal['runtime'] = r.worker_tools.source_seal()
+                    (root/'source_seal.json').write_text(json.dumps(seal))
+                for arm in r.ARMS:
+                    run = root/'runs'/arm
+                    run.mkdir(parents=True)
+                    source = rows(3)
+                    (run/'causal_trajectory.jsonl').write_text(''.join(json.dumps(row)+'\n' for row in source))
+                    (run/'causal_metadata.json').write_text('{"status":"complete"}')
+                    if arm in r.evaluation.REFINED_ARMS:
+                        (run/'refined_trajectory.jsonl').write_text(''.join(json.dumps(row)+'\n' for row in refined(source)))
+                        (run/'refined_metadata.json').write_text(json.dumps(dict(status='complete',total_records=3,
+                            expected_inputs=3,completion_scope='online_per_input_journal_only',ground_truth_used=False,
+                            counts={'warmup':1,'fallback':2})))
+                    base = root/'evaluation/scene'/arm
+                    (base/'training').mkdir(parents=True)
+                    (base/'training/training_evidence.json').write_text(json.dumps(dict(run=str(run),training_frame_ids=[0])))
+                    for scope in r.RENDER_SCOPES:
+                        (base/scope).mkdir()
+                        (base/scope/'metrics.json').write_text(json.dumps(dict(frames=[dict(frame_id=i,
+                            **{key:.5 for key in r.evaluation.METRICS}) for i in range(3)],metric_masks={},hashes={})))
+                tr = dict(scopes={scope:dict(matched=2,ate={'rmse_m':.1},rpe_fixed_time=dict(
+                    translation_rmse_m=.1,rotation_rmse_deg=.1,pairs=[[1,2]]))
+                    for scope in ('causal_source_common','selected_online_common')})
+                def trajectory(*args):
+                    if mode=='input_changed_during_collection': (root/'input_seal.json').write_text('{}')
+                    return tr
+                with mock.patch.object(r,'stage_specs',return_value=[]), \
+                     mock.patch.object(r,'live_owned',return_value={}), \
+                     mock.patch.object(r.evaluation,'SCENES',{'scene':3}), \
+                     mock.patch.object(r.evaluation,'trajectory',side_effect=trajectory), \
+                     mock.patch.object(r.evaluation,'plots'), \
+                     mock.patch.object(r,'verify_collection_seal',wraps=r.verify_collection_seal) as verification:
+                    if mode=='input_changed_during_collection':
+                        with self.assertRaises(RuntimeError): r.collect_complete(root,compatibility)
+                        self.assertFalse((root/'completion_receipt.json').exists())
+                    else:
+                        try:
+                            r.collect_complete(root,compatibility)
+                        except RuntimeError as exc:
+                            self.fail(f'real evaluator collect lost its validated mode {mode}: {exc}')
+                        self.assertEqual(r.read_json(root/'completion_receipt.json')['collection_head'],git('rev-parse','HEAD'))
+                        self.assertTrue((root/'reconstruction_metrics.csv').is_file())
+                    self.assertEqual([call.args[2] for call in verification.call_args_list],[compatibility]*3)
 
     def test_compatibility_cannot_be_used_for_launch_or_dryrun(self):
         for mode in ([],['--run'],['--run','--collect']):

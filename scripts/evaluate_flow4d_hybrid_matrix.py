@@ -288,11 +288,11 @@ def trajectory(run, count, arm, common_ids, common_online_nt):
               (['refined_trajectory.jsonl'] if selected is not None else [])})
 
 
-def collect(root):
+def collect(root, compatibility=None):
     """Strict collection; callers must verify real stage exits and seals first."""
     from scripts.run_flow4d_hybrid_matrix import require_complete_matrix
     root = Path(root)
-    require_complete_matrix(root)
+    require_complete_matrix(root,compatibility=compatibility)
     report, metric_rows, pose_rows = {}, [], []
     for scene, count in SCENES.items():
         paths = {a:root/'evaluation'/scene/a for a in ARMS}
