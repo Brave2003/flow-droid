@@ -75,11 +75,13 @@ class Tracker:
             except BaseException as error:
                 failed_frame = journal.pending
                 pending = None if self.flow_initializer is None else self.flow_initializer.pending
+                failure_details = {'error': str(error)}
                 if pending is not None and pending['frame_id'] == journal.pending:
                     report = pending['report']
                     report['final_pose_source'] = 'failed'
-                    journal.record(journal.pending,'failed',None,[],0.,
-                                   error=str(error),flow_initialization=report)
+                    failure_details['flow_initialization'] = report
+                if failed_frame is not None:
+                    journal.record(failed_frame,'failed',None,[],0.,**failure_details)
                 if (self.causal_pose_iterations and failed_frame is not None
                         and self._last_refinement_sent != failed_frame):
                     self._refine_source(failed_frame, 'failed', None, [], None, error=str(error))

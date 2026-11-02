@@ -494,6 +494,31 @@ class CausalSnapshotSynchronizationTests(unittest.TestCase):
 
 
 class CombinedFailureFinalizationTests(unittest.TestCase):
+    def test_map_only_source_failure_survives_secondary_refinement_delivery_failure(self):
+        from src.tracker import Tracker
+        tracker = Tracker.__new__(Tracker)
+        tracker.cfg, tracker.video = {'device': 'cpu'}, SimpleNamespace()
+        tracker.causal_filler, tracker.causal_pose_iterations = object(), 15
+        tracker._last_refinement_sent, tracker.flow_initializer = -1, None
+        def fail_source(stream):
+            tracker.pose_journal.begin_frame(0)
+            raise RuntimeError('original map-only source failure')
+        def fail_delivery(*args, **kwargs):
+            raise RuntimeError('secondary refinement delivery failure')
+        tracker._run, tracker._refine_source = fail_source, fail_delivery
+        with tempfile.TemporaryDirectory() as output:
+            tracker.output = output
+            with self.assertRaisesRegex(RuntimeError, 'secondary refinement delivery failure'):
+                tracker.run(None)
+            rows = [json.loads(row) for row in Path(output, 'causal_trajectory.jsonl').read_text().splitlines()]
+            metadata = json.loads(Path(output, 'causal_metadata.json').read_text())
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['status'], 'failed')
+        self.assertIsNone(rows[0]['c2w'])
+        self.assertEqual(rows[0]['error'], 'original map-only source failure')
+        self.assertNotIn('flow_initialization', rows[0])
+        self.assertEqual(metadata['status'], 'failed')
+
     def test_flow_failure_record_is_finalized_even_if_failed_refinement_delivery_breaks(self):
         from src.tracker import Tracker
         tracker = Tracker.__new__(Tracker)
