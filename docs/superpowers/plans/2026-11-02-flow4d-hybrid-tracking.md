@@ -1,5 +1,7 @@
 # Flow4D Hybrid Tracking Implementation Plan
 
+**Status:** All12 full training jobs,24 full native renders, primary collection and first independent V4 full audit passed. Final whole-branch review and final-HEAD collection/audit reconciliation remain pending. Artifact root: [localization_hybrid_tracking_20261102](/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/localization_hybrid_tracking_20261102).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox syntax for tracking.
 
 **Goal:** Implement and fully validate per-input flow initialization and past-map RGB-D camera refinement above the accepted bootstrap+BA combination.
@@ -52,11 +54,29 @@
 
 **Files:** Create `scripts/run_flow4d_hybrid_matrix.py`, `scripts/evaluate_flow4d_hybrid_matrix.py`, twelve scene-specific trial YAMLs under `configs/flow_droid/hybrid_tracking_20261102/`, focused harness tests and `docs/experiments/flow4d-hybrid-tracking-20261102.md`.
 
-**Interfaces:** Four arms `accepted`, `flow_init`, `map_refine`, `combined` on full Sync332, Sync2358 and Box2677. Reuse reliable process ownership/sealing/metrics primitives from existing matrix harness without rewriting old evidence or constants. Record every stage's real command/rc and own PGID.
+**Interfaces:** Four arms `accepted`, `flow_init`, `map_refine`, `combined` on full Sync332, Sync2358 and Box677. Reuse reliable process ownership/sealing/metrics primitives from existing matrix harness without rewriting old evidence or constants. Record every stage's real command/rc and own PGID.
 
 - [x] Write harness tests for exact arm flags/budgets, memory/two-task admission, failure completeness, refined coverage and common-support intersections.
 - [x] Create full config matrix and restart-aware controller with dry-run default, source/input/native/weight seals, fresh attempts, real worker exits and owned cleanup. Controller implementation and CPU validation complete; parent-owned formal launch must use a persistent tool session, never finite systemd admission.
-- [ ] Run full CPU suite and independent source review. Run native160/final20 gates for flow_init/map_refine/combined, verify actual activation, gradients and invariance, coverage/process closure. Fix defects before sealing formal source, retain all failed attempts.
-- [ ] Seal clean runtime and run all12 complete online+automatic4500 jobs. Admit a second task only if measured free memory covers the expected peak; pair training with evaluation if two training peaks do not fit. No edits to sealed runtime until all jobs exit.
-- [ ] Evaluate full source and online/refined trajectories separately. Run24 full renders: own_source and selected_online_mixed for ALL4 arms. Mixed controls use causal source on tracked frames; refined arms use selected refined output including source fallback; only untracked inputs use own offline fill. Save every pose origin and aggregate the same common NT IDs (complement of all4 training-node union). Keep mapper source/active node trajectories separate. Produce table, PNG/PDF, metrics CSV, latency/memory and activation/provenance receipts.
-- [ ] Independently reproduce all main metrics and validate all full stage exits. Run final source review, update current state/memory and report evidence, negative outcomes and limitations.
+- [x] Run full CPU suite and independent source review. Run native160/final20 gates for flow_init/map_refine/combined, verify actual activation, gradients and invariance, coverage/process closure. Fix defects before sealing formal source, retain all failed attempts.
+- [x] Seal clean runtime and run all12 complete online+automatic4500 jobs. Admit a second task only if measured free memory covers the expected peak; pair training with evaluation if two training peaks do not fit. No edits to sealed runtime until all jobs exit.
+- [x] Evaluate full source and online/refined trajectories separately. Run24 full renders: own_source and selected_online_mixed for ALL4 arms. Mixed controls use causal source on tracked frames; refined arms use selected refined output including source fallback; only untracked inputs use own offline fill. Save every pose origin and aggregate the same common NT IDs (complement of all4 training-node union). Keep mapper source/active node trajectories separate. Produce table, PNG/PDF, metrics CSV, latency/memory and activation/provenance receipts.
+- [x] Independently reproduce all main metrics and validate all full stage exits. Actual V4 full audit returned0, errors empty;84 trajectory/480 reconstruction CSV rows reproduced. Report full evidence, negative outcomes and limitations.
+- [ ] Complete final whole-branch source review, final-HEAD collection/audit reconciliation, current state/memory, bundle/SDD archive and final reporting.
+
+## Final acceptance receipts and remaining gates
+
+- [x] Native160/final20 activation/gradient/strict-past gates and frozen-map invariance retained.
+- [x] Formal3559 source/input/native/model seals retained; all12 train and24 render native workers actualrc0,0 live owned groups, original controller closed.
+- [x] Reviewed814 same-path two-file collection-only compatibility integrated after closure; explicit immutable receipt SHA e6fb77238c2212651ade85a4b7375e99506cc2b49fde3ff3b2aa32d6a808b200; primarycollect rc0.
+- [x] Full selected scene metrics/activation/work/Gaussian/resource outputs collected; common tracked262/259/618, actual1s pairs233/230/589, common four-arm NT145/162/299.
+- [x] Exact clean814 CPU suite476 discovered,437pass39existing skips,rc0.
+- [x] Original814 top-level/per-evaluation derived evidence snapshots preserved before later docs HEAD changes.
+- [x] Independently certify full metrics/provenance: retained failedV3 exact-manifest gate; V4 exact three-journal enumeration correction passed [independent scoped review](/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/localization_hybrid_tracking_20261102/analysis/independent_audit/audit_manifest_fix_v4/independent_review_v4.json) and38 synthetic tests, preserving scientific code/tolerances and exact set/path/hash checks. [Actual V4 full audit](/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/localization_hybrid_tracking_20261102/analysis/independent_audit/run_v4_20261102T095138_487225Z/audit.json) passed rc0 with340pins and no errors; [postflight](/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/localization_hybrid_tracking_20261102/analysis/independent_audit/execution_v4_20261102T095131_736840Z/verification.json) confirmed clean unchanged814 and no scientific disagreements.
+- [x] After the first independent pass and explicit authorization, integrate experiment/source-audit/plan documentation only; preserve raw and historical evidence. Current-state/memory/final archive updates remain part of final closure.
+- [ ] Root completes final V5 preparation and recollect/re-audit at actual final docs HEAD with same receipt into new evidence directories; final completion.collection_head must equal actual HEAD.
+- [ ] Whole-branch source reviewc31d413..final HEAD, final bundle+state/provenance consistency, SDD archive/hash verification and narrow cleanup, final Chinese HTML report with all11 rulings/costs.
+
+The experiment's outcome supports keeping accepted bootstrap+BA default. Flow-only is mixed by scene; map selection worsens own-source ATE in all3, with common-NT reconstruction losses in both families. GMM/retention remain unchanged. Proposed U repair/source-prior/geometry-confidence/local-BA-factor/query-insertion followups remain unimplemented and unrun.
+
+V4 audit SHA256: `be704e72427d9553bfd81dff52bba766f503784eb11725672ca0821d273652a4`; postflight SHA256: `ebbb9cc34bece4980740e3b4155cf573d503adfa5012411c95c7ccfd91b771f5`. Native GPU source remains3559; first collection/audit source814; subsequent docs-only HEAD retains the same365 runtime bytes.
