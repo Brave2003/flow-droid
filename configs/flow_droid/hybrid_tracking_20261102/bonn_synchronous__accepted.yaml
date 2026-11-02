@@ -1,0 +1,9 @@
+inherit_from: configs/flow_droid/accepted_20261102/bonn_synchronous.yaml
+tracking:
+  localization_experiments:
+    flow_init: false
+mapping:
+  flow4d:
+    causal_pose_iterations: 0
+data:
+  output: ./Outputs/localization_hybrid_tracking_20261102

@@ -51,6 +51,16 @@ remain negative evidence and no gain is presumed.
 - `refine_frame` messages own CPU C2W/source/uncertainty data and a frame ID.
   Warmup still receives a record with no invented tracked pose. Every input
   has one response/record. Typed ACKs never mutate shared DROID video.
+- Capture a non-KF's existing scratch uncertainty before temporary-slot
+  restoration and clone a current KF's uncertainty before ACK. This is the
+  causal solver's inherited uncertainty, not a newly optimized flow mask.
+  Missing/nonfinite masks stay unknown; never substitute all-static support.
+- Refined rows use `frame_id`, `source_status` (original causal status),
+  `status` (warmup/failed/fallback/refined), `source_c2w`, `c2w` (selected
+  result, source on fallback), `map_information_horizon`, `map_version`,
+  `available_frame_id`, and a nested `refinement` diagnostic dictionary.
+  `refined_metadata.json` records online journal completion independently of
+  final4500; a complete experiment still requires the final manifest and rc0.
 - Map information horizon includes training frames AND source-pose/mask
   revisions. It must be strictly before the current frame. Record horizon,
   map version, source/refined pose, accepted/fallback reason and timings.

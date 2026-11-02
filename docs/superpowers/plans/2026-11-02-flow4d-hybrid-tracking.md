@@ -32,10 +32,10 @@
 
 **Interfaces:** `FlowInitializer` owns immediately preceding input tensors and final tracked W2C. Its per-input proposal returns optional W2C plus JSON-safe attempt metadata. Proposal is applied before candidate append/local factors and as optional initial W2C before causal scratch factors. Observing the final pose advances previous-frame state. No prototype state in mapper snapshots.
 
-- [ ] Write failing CPU tests for actual composition with metric synthetic evidence, nonamplifying bounds, missing/degenerate depth fallback, every-input lifetime and scratch restoration/disabled parity. Record RED evidence.
-- [ ] Implement the minimal helper, reusing GeometryFrontend.pair_evidence with ordered input IDs and current measured sensor data. Follow exact bounds in spec; do not weaken existing RANSAC/support gates.
-- [ ] Wire one proposal per input to candidate and scratch paths; final source pose observes back into initializer. Log attempt, reference IDs, raw/applied motion, timing and cache/RAFT counters without tensors/NaN.
-- [ ] Run focused tests then complete CPU suite with CUDA hidden. Self-review and commit scoped files. Write report with actual test commands/results and limitations.
+- [x] Write failing CPU tests for actual composition with metric synthetic evidence, nonamplifying bounds, missing/degenerate depth fallback, every-input lifetime and scratch restoration/disabled parity. Record RED evidence.
+- [x] Implement the minimal helper, reusing GeometryFrontend.pair_evidence with ordered input IDs and current measured sensor data. Follow exact bounds in spec; do not weaken existing RANSAC/support gates.
+- [x] Wire one proposal per input to candidate and scratch paths; final source pose observes back into initializer. Log attempt, reference IDs, raw/applied motion, timing and cache/RAFT counters without tensors/NaN.
+- [x] Run focused tests then complete CPU suite with CUDA hidden. Self-review and commit scoped files. Write report with actual test commands/results and limitations.
 
 ### Task 2: Per-input causal static-map tracking
 
