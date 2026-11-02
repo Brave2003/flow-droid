@@ -88,10 +88,14 @@ Evaluate native reader GT under the existing uniform numerical SO3 protocol,
 SE3 scale1 ATE, true1s RPE and same tracked-frame intersections. Report
 original causal source, independent refined output, filled offline source and
 mapper source/active separately. Include fallback/coverage and added latency.
-Reconstruction uses own corresponding cameras and common nontraining IDs;
-when mixing refined tracked cameras with offline-filled warmup cameras for a
-full render, label this mixed render adapter explicitly. No future-filled
-pose is reported as an online observation. Report raw/expected depth, PSNR,
+Reconstruction uses 24 full renders: own_source and selected_online_mixed
+for ALL four arms on all three scenes, each with its own map. In the mixed
+family, tracked controls use their causal source and refined arms use the
+selected refined result, including source fallback. Only untracked inputs
+use that same run's offline-filled source. Retain explicit per-frame origins
+and label the mixed adapter. Common nontraining IDs are the complement of
+the union of all four maps' training IDs. No future-filled pose is reported
+as an online observation. Report raw/expected depth, PSNR,
 SSIM/LPIPS, dynamic/static counts, work, time and sampled owned NVML peaks.
 
 ## Non-goals
