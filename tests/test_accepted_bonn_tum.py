@@ -25,6 +25,103 @@ class AcceptedBatchTests(unittest.TestCase):
         return dict(frame_count=count, task_class='short' if count<=400 else 'long',
                     kind=kind, current_owned_mib=memory, budget_mib=budget, gpu_uuid='GPU-test')
 
+    def training_fixture(self, folder):
+        import numpy as np
+        import torch
+        import yaml
+        attempt=Path(folder)/'attempt-001';run=attempt/'run/bonn_synchronous'
+        (run/'flow4d').mkdir(parents=True);(run/'traj').mkdir()
+        cfg=self.r.config_validation('bonn_synchronous');cfg['data']['output']=str(attempt/'run')
+        (run/'cfg.yaml').write_text(yaml.safe_dump(cfg))
+        table=np.column_stack([np.arange(332),np.zeros((332,6)),np.ones(332)])
+        np.savetxt(run/'traj/est_poses_full.txt',table);np.savetxt(run/'gt_poses.txt',table)
+        source=[dict(frame_id=i,status='tracked_local',c2w=np.eye(4).tolist(),references=[],tracking_seconds=0.01) for i in range(332)]
+        (run/'causal_trajectory.jsonl').write_text(''.join(json.dumps(row)+'\n' for row in source))
+        runtime=dict(head='reviewed-head',files={'src/runtime.py':'reviewed-hash','src/other.py':'other-reviewed-hash'})
+        provenance=dict(source_commit='reviewed-head',source_hashes={'src/runtime.py':'reviewed-hash'})
+        self.r.write_json(run/'causal_metadata.json',dict(provenance,status='complete',ground_truth_used=False,counts={'tracked_local':332}))
+        final=copy.deepcopy(cfg['mapping']['flow4d']);final.update(isotropic_weight=0.,refine_seed=43,refine_iterations=4500)
+        manifest=dict(provenance,status='complete',mode='automatic final_refine, same online backend',iterations=4500,seed=43,
+            training_frame_ids=[0,1,2],online_options=copy.deepcopy(cfg['mapping']['flow4d']),effective_options=final)
+        self.r.write_json(run/'flow4d/final_refine_manifest.json',manifest)
+        (run/'flow4d/refinement.jsonl').write_text(''.join(json.dumps(dict(iteration=i,objective=1.,seconds=0.,gaussians=2,frame_ids=[0,1,2]))+'\n' for i in range(1,4501)))
+        (run/'flow4d/mapping.jsonl').write_text(json.dumps(dict(iterations=1050,born=2,static_count=1,dynamic_count=1,seconds=.01))+'\n')
+        (run/'localization_events.jsonl').write_text(json.dumps(dict(method='bootstrap_summary',enabled=True,updated=11,failed=0))+'\n')
+        self.r.write_json(run/'flow4d/refinement_work.json',{})
+        self.r.write_json(attempt/'worker_state.json',dict(status='complete',returncode=0))
+        checkpoint=dict(provenance,nframes=332,refinement_completed=True,kf_list=[0,1,2],global_iteration=4500,
+            state={'dygs':torch.tensor([True,False])},options=copy.deepcopy(final))
+        model=run/'flow4d/flow4d_map.pt';torch.save(checkpoint,model)
+        return attempt,model,checkpoint,manifest,cfg,runtime
+
+    def test_consistent_native_checkpoint_payload_is_accepted(self):
+        with tempfile.TemporaryDirectory() as td:
+            attempt,_,_,_,_,runtime=self.training_fixture(td)
+            evidence=self.r.record_training_evidence(attempt,'bonn_synchronous',runtime)
+            self.assertEqual(evidence['training_frame_ids'],[0,1,2])
+
+    def test_foreign_or_inconsistent_checkpoint_cannot_acquire_training_evidence(self):
+        import torch
+        mutations=[('source_commit','foreign-head'),('source_hashes',{'src/runtime.py':'foreign-hash'}),
+            ('source_hashes',{}),('source_hashes',{'src/other.py':'other-reviewed-hash'}),('source_commit',None),('options',{'temporal_model':'fourier','isotropic_weight':123.}),('options',None)]
+        for key,value in mutations:
+            with self.subTest(key=key,value=value), tempfile.TemporaryDirectory() as td:
+                attempt,model,payload,_,_,runtime=self.training_fixture(td)
+                payload[key]=value;payload['commit']='reviewed-head';torch.save(payload,model)
+                with self.assertRaises(ValueError):self.r.record_training_evidence(attempt,'bonn_synchronous',runtime)
+                self.assertFalse((attempt/'training_evidence.json').exists())
+
+    def test_checkpoint_and_manifest_cannot_agree_on_unaccepted_options(self):
+        import torch
+        with tempfile.TemporaryDirectory() as td:
+            attempt,model,payload,manifest,_,runtime=self.training_fixture(td)
+            payload['options']['temporal_model']='fourier';manifest['effective_options']['temporal_model']='fourier'
+            torch.save(payload,model);self.r.write_json(model.parent/'final_refine_manifest.json',manifest)
+            with self.assertRaises(ValueError):self.r.record_training_evidence(attempt,'bonn_synchronous',runtime)
+
+    def test_historical_peak_requires_same_scene_resource_stage_and_success(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);self.r.write_json(root/'source_seal.json',{})
+            cfg=self.r.config_validation('bonn_synchronous');resource=self.r.resource_record('bonn_synchronous',cfg)
+            def attempt(n,scene='bonn_synchronous',kind='train',res=resource,success=True):
+                p=root/f'jobs/{scene}/{kind}/attempt-{n:03d}';p.mkdir(parents=True)
+                self.r.write_json(p/'job.json',dict(scene=scene,kind=kind,stage='train' if kind=='train' else 'own_source',resource=res,frame_count=self.r.SCENES[scene]['count'],
+                    source_seal_sha256=self.r.digest(root/'source_seal.json')))
+                self.r.write_json(p/'worker_state.json',dict(kind=kind,peak_nvml_mib=23500,status='complete' if success else 'failed',returncode=0 if success else 23))
+                (p/'worker.rc').write_text('0' if success else '23')
+                return p
+            attempt(1,scene='freiburg2_xyz',res=self.r.resource_record('freiburg2_xyz',self.r.config_validation('freiburg2_xyz')))
+            attempt(2,success=False)
+            attempt(3,res=dict(resource,buffer=1024))
+            attempt(4,kind='eval')
+            self.assertEqual(self.r.stage_budget('bonn_synchronous','train',root),18000)
+            attempt(5)
+            self.assertEqual(self.r.stage_budget('bonn_synchronous','train',root),24524)
+
+    def test_physical_capacity_uses_driver_reserved_and_unknown_is_waiting(self):
+        with mock.patch.object(self.r.subprocess,'check_output',return_value='24564, 354\n'):
+            self.assertEqual(self.r.gpu_capacity(1),24210)
+        with mock.patch.object(self.r.subprocess,'check_output',return_value='24564, N/A\n'):
+            self.assertIsNone(self.r.gpu_capacity(1))
+        self.assertEqual(self.r.budget_feasibility(24524,{1:24210,2:24210,3:24210})['status'],'unreachable')
+        self.assertEqual(self.r.budget_feasibility(18000,{1:24210,2:24210,3:24210})['status'],'possible')
+        self.assertEqual(self.r.budget_feasibility(24524,{1:24210,2:None,3:24210})['status'],'unknown')
+        self.assertEqual(self.r.budget_feasibility(24210,{1:24210,2:24210,3:24210})['status'],'possible')
+
+    def test_controller_waits_for_unknown_capacity_and_pressure_then_finishes_feasible(self):
+        import io
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);scenes={s:self.r.SCENES[s] for s in ('bonn_synchronous','bonn_synchronous2')}
+            self.r.write_json(root/'input_seal.json',{s:{'frame_count':v['count']} for s,v in scenes.items()})
+            states={s:'pending' for s in scenes};started=[]
+            def status(root,scene,stage): return (None,states[scene] if stage=='train' else 'pending')
+            def start(base,job):started.append(job['scene']);states[job['scene']]='failed'
+            with mock.patch.object(self.r,'SCENES',scenes), mock.patch.object(self.r.sys,'argv',['runner','--run','--expected-head','reviewed','--root',str(root)]), mock.patch.object(self.r.worker_tools,'source_seal',return_value={'head':'reviewed'}), mock.patch.object(self.r,'verify_base_source'), mock.patch.object(self.r,'native_gates'), mock.patch.object(self.r.hybrid,'evaluation_weight_seal',return_value={}), mock.patch.object(self.r,'verify_formal_seal'), mock.patch.object(self.r,'verify_inputs'), mock.patch.object(self.r,'live_owned',return_value={1:[],2:[],3:[]}), mock.patch.object(self.r,'status_for',side_effect=status), mock.patch.object(self.r,'stage_budget',side_effect=lambda scene,kind,root:24524 if scene=='bonn_synchronous' else 18000), mock.patch.object(self.r,'gpu_capacity',side_effect=[None]*3+[24210]*9), mock.patch.object(self.r.worker_tools,'gpu_uuid',return_value='GPU-test'), mock.patch.object(self.r.worker_tools,'gpu_free',side_effect=[17000,17000,17000,24208]), mock.patch.object(self.r.worker_tools,'start_job',side_effect=start), mock.patch.object(self.r,'collect',return_value={'status':'incomplete'}), mock.patch.object(self.r.time,'sleep',side_effect=[None,None,None,AssertionError('impossible work must not wait forever')]) as sleep, mock.patch('sys.stdout',new_callable=io.StringIO):
+                with self.assertRaisesRegex(RuntimeError,'physical GPU capacity'):self.r.main()
+            self.assertEqual(started,['bonn_synchronous2'])
+            self.assertEqual(sleep.call_count,3)
+            self.assertEqual(self.r.read_json(root/'admission_status.json')['stages']['bonn_synchronous/train']['status'],'unreachable')
+
     def test_count_boundary_and_full_render_command(self):
         self.assertEqual([self.r.task_class(n) for n in (399,400,401)], ['short','short','long'])
         for bad in (0,-1,True,400.0,None):
@@ -148,6 +245,20 @@ class AcceptedBatchTests(unittest.TestCase):
                 with self.assertRaises(ValueError):self.r.require_own_run(root,'bonn_synchronous',root/'other')
             with mock.patch.object(self.r.worker_tools,'attempt_status',return_value='failed'):
                 with self.assertRaises(ValueError): self.r.require_own_run(root,'bonn_synchronous',p/'run/bonn_synchronous')
+
+    def test_unreachable_pending_stage_keeps_physical_reason_in_summary(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);self.r.write_json(root/'source_seal.json',{'runtime':{'head':'reviewed'}})
+            self.r.write_json(root/'input_seal.json',{})
+            decision=dict(self.r.budget_feasibility(24524,{1:24210,2:24210,3:24210}),frame_count=332,task_class='short')
+            self.r.write_json(root/'admission_status.json',dict(source_seal_sha256=self.r.digest(root/'source_seal.json'),stages={'scene/train':decision}))
+            with mock.patch.object(self.r,'SCENES',{'scene':{'count':332}}), mock.patch.object(self.r,'verify_formal_seal'), mock.patch.object(self.r,'verify_inputs'), mock.patch.object(self.r,'live_owned',return_value={1:[],2:[],3:[]}), mock.patch.object(self.r,'status_for',return_value=(None,'pending')):
+                receipt=self.r.collect(root,require_complete=False)
+            result=self.r.read_json(root/'summary.json')['sequences']['scene']
+            self.assertEqual(receipt['native_successful_stages'],0)
+            self.assertEqual(result['stages']['train']['status'],'pending')
+            self.assertEqual(result['stages']['train']['resource_admission']['budget_mib'],24524)
+            self.assertIn('driver-reserved',result['stages']['train']['reason'])
 
     def test_closed_worker_matches_original_supervisor_start_identity(self):
         launch=dict(supervisor_pid=123,supervisor_start='original-start',pgid=123,gpu=2)

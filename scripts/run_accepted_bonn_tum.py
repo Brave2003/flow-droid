@@ -362,6 +362,23 @@ def validate_final_manifest(manifest, nodes):
         raise ValueError('automatic final4500 seed/isotropy/nodes mismatch')
 
 
+def validate_checkpoint_payload(checkpoint, manifest, cfg, runtime):
+    if (checkpoint.get('source_commit') != runtime['head']
+            or not isinstance(checkpoint.get('source_hashes'),dict)
+            or not isinstance(checkpoint.get('options'),dict)):
+        raise ValueError('checkpoint source commit/hashes/effective options missing or foreign')
+    hybrid.validate_provenance(checkpoint,runtime)
+    if checkpoint['source_hashes'] != manifest.get('source_hashes'):
+        raise ValueError('checkpoint source hashes differ from native final manifest')
+    online = cfg['mapping']['flow4d']
+    final = copy.deepcopy(online)
+    final.update(refine_iterations=4500,refine_seed=43,
+                 isotropic_weight=float(online['refine_isotropic_weight']))
+    if (manifest.get('online_options') != online or manifest.get('effective_options') != final
+            or checkpoint['options'] != final):
+        raise ValueError('checkpoint/manifest options differ from accepted automatic final options')
+
+
 def pruning_evidence(mapping):
     events = [e for r in mapping for e in r.get('pruning_events',[])]
     def total(event, name):
@@ -402,6 +419,7 @@ def record_training_evidence(attempt, scene, runtime):
         raise ValueError('checkpoint full horizon/nodes/refinement mismatch')
     manifest = read_json(run/'flow4d/final_refine_manifest.json')
     validate_final_manifest(manifest,nodes)
+    validate_checkpoint_payload(checkpoint,manifest,cfg,runtime)
     mapping = evaluation.read_rows(run/'flow4d/mapping.jsonl')
     pruning = pruning_evidence(mapping)
     names = ['cfg.yaml','gt_poses.txt','traj/est_poses_full.txt','causal_trajectory.jsonl','causal_metadata.json',
@@ -512,6 +530,10 @@ def collect(root, require_complete=True):
     root = Path(root)
     VALIDATED.clear()
     seal, inputs = read_json(root/'source_seal.json'),read_json(root/'input_seal.json')
+    admission_path = root/'admission_status.json'
+    admissions = read_json(admission_path) if admission_path.is_file() else {}
+    if admissions and admissions.get('source_seal_sha256') != digest(root/'source_seal.json'):
+        raise RuntimeError('admission diagnostics belong to a different source seal')
     verify_formal_seal(seal)
     verify_inputs(inputs,full=True)
     if any(live_owned(root).values()):
@@ -523,6 +545,9 @@ def collect(root, require_complete=True):
         result = dict(frame_count=info['count'],task_class=task_class(info['count']),
             stages={s:dict(status=status,attempt=str(a) if a else None) for s,(a,status) in states.items()})
         for stage,(attempt,status) in states.items():
+            decision = admissions.get('stages',{}).get(f'{scene}/{stage}',{})
+            if status=='pending' and decision.get('status')=='unreachable':
+                result['stages'][stage].update(reason=decision['reason'],resource_admission=decision)
             if attempt:
                 state = read_json(attempt/'worker_state.json') if (attempt/'worker_state.json').exists() else {}
                 resources.append(dict(scene=scene,stage=stage,status=status,frame_count=info['count'],task_class=task_class(info['count']),
@@ -614,13 +639,51 @@ def collect(root, require_complete=True):
 
 
 def stage_budget(scene, kind, root):
-    budget = resource_record(scene,config_validation(scene))['train_budget_mib'] if kind=='train' else 6000
+    resource = resource_record(scene,config_validation(scene))
+    budget = resource['train_budget_mib'] if kind=='train' else 6000
+    seal_sha256 = digest(Path(root)/'source_seal.json')
     for path in (Path(root)/'jobs').rglob('worker_state.json'):
-        state = read_json(path)
+        if not (path.parent/'job.json').is_file():
+            continue
+        state, job = read_json(path),read_json(path.parent/'job.json')
+        if (job.get('scene') != scene or job.get('kind') != kind
+                or job.get('stage') != ('train' if kind=='train' else 'own_source')
+                or job.get('resource') != resource
+                or job.get('frame_count') != SCENES[scene]['count']
+                or job.get('source_seal_sha256') != seal_sha256
+                or worker_tools.attempt_status(path.parent) != 'complete'
+                or worker_tools.failure_evidence(path.parent)):
+            continue
         peak = state.get('peak_nvml_mib')
         if state.get('kind')==kind and isinstance(peak,(int,float)) and math.isfinite(peak) and peak>0:
             budget = max(budget,math.ceil(peak)+1024)
     return budget
+
+
+def gpu_capacity(gpu):
+    """Physical allocatable ceiling; current used/free memory cannot establish it."""
+    if gpu not in GPUS:
+        raise ValueError('physical GPU not permitted')
+    try:
+        row = subprocess.check_output(['nvidia-smi','-i',str(gpu),
+            '--query-gpu=memory.total,memory.reserved','--format=csv,noheader,nounits'],text=True)
+        total,reserved = [int(value.strip()) for value in row.strip().split(',')]
+        return total-reserved if 0<=reserved<total else None
+    except (OSError,subprocess.SubprocessError,ValueError):
+        return None
+
+
+def budget_feasibility(budget, capacities):
+    known = [capacities.get(g) for g in GPUS]
+    if any(isinstance(v,(int,float)) and math.isfinite(v) and v>=budget for v in known):
+        status = 'possible'
+    elif all(isinstance(v,(int,float)) and math.isfinite(v) and v>0 for v in known):
+        status = 'unreachable'
+    else:
+        status = 'unknown'
+    return dict(status=status,budget_mib=budget,physical_allocatable_mib=capacities,
+        reason='budget exceeds total minus driver-reserved memory on every allowed GPU' if status=='unreachable'
+        else 'physical capacity unknown; waiting' if status=='unknown' else 'current free-memory admission still required')
 
 
 def immutable_json(path, value):
@@ -699,11 +762,20 @@ def main():
                 if receipt['status']!='complete':
                     raise RuntimeError('batch ended with retained failures; explicit --retry-failed creates new attempts')
                 return
+            admissions, unreachable = {},0
+            capacities = {gpu:gpu_capacity(gpu) for gpu in GPUS} if tasks else {}
             for scene,stage,train in tasks:
                 kind = 'train' if stage=='train' else 'eval'
                 count = SCENES[scene]['count']
                 budget = stage_budget(scene,kind,args.root)
+                feasibility = budget_feasibility(budget,capacities)
+                admissions[f'{scene}/{stage}'] = dict(feasibility,frame_count=count,task_class=task_class(count))
+                if feasibility['status']=='unreachable':
+                    unreachable += 1
+                    continue
                 for gpu in GPUS:
+                    if capacities.get(gpu) is None or budget>capacities[gpu]:
+                        continue
                     # Re-read identities and free memory immediately before each admission.
                     owned = live_owned(args.root)
                     try:
@@ -730,6 +802,12 @@ def main():
                     worker_tools.start_job(base,job)
                     if old is not None: retried.add((scene,stage))
                     break
+            write_json(args.root/'admission_status.json',dict(updated_unix=time.time(),
+                source_seal_sha256=digest(args.root/'source_seal.json'),stages=admissions))
+            if tasks and unreachable==len(tasks) and not any(live_owned(args.root).values()):
+                receipt = collect(args.root,require_complete=False)
+                print(json.dumps(receipt,indent=2))
+                raise RuntimeError('remaining ready work exceeds physical GPU capacity; retained incomplete report')
             time.sleep(args.poll_seconds)
 
 
