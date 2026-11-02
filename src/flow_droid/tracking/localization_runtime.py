@@ -9,7 +9,7 @@ import torch.nn.functional as F
 def localization_enabled(cfg):
     options = cfg.get('tracking', {}).get('localization_experiments', {})
     return any(bool(options.get(key, False))
-               for key in ('bootstrap', 'ba_weights', 'information_keyframes'))
+               for key in ('bootstrap', 'ba_weights', 'information_keyframes', 'flow_init'))
 
 
 def information_enabled(cfg):

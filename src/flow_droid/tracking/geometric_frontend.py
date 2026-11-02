@@ -10,7 +10,7 @@ from .rigid_geometry import estimate_rigid_transform, geometry_evidence
 class GeometryFrontend:
     def __init__(self, video, options, *, estimator=None):
         self.video=video;self.options=dict(options);self.estimator=estimator;self.cache=OrderedDict();self.events=[]
-        self.enabled=any(bool(self.options.get(k,False)) for k in ('bootstrap','ba_weights','information_keyframes'))
+        self.enabled=any(bool(self.options.get(k,False)) for k in ('bootstrap','ba_weights','information_keyframes','flow_init'))
         self.conflict_factor=.25;self.cache_limit=512
         self.cache_hits=0;self.cache_misses=0;self.raft_forward_count=0
 

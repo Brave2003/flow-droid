@@ -24,6 +24,9 @@ class CausalPoseJournal:
         paths = ['src/tracker.py','src/trajectory_filler.py','src/motion_filter.py',
                  'src/depth_video.py','src/factor_graph.py','src/utils/datasets.py',
                  'src/flow_droid/tracking/causal_pose.py','src/flow_droid/tracking/depth_prior.py',
+                 'src/flow_droid/tracking/flow_initialization.py',
+                 'src/flow_droid/tracking/geometric_frontend.py','src/flow_droid/tracking/rigid_geometry.py',
+                 'src/flow_droid/tracking/localization_runtime.py','src/flow_droid/mapping/u2d_flow.py',
                  'src/flow_droid/observability/trajectory.py','src/flow_droid/evaluation/run_report.py',
                  'src/flow_droid/evaluation/trajectory.py']
         self.metadata = {'schema':'flow-droid.causal.v1','status':'running','config':config,

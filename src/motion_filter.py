@@ -56,7 +56,7 @@ class MotionFilter:
 
     @torch.amp.autocast('cuda',enabled=True)
     @torch.no_grad()
-    def track(self, tstamp, image, intrinsics=None, sensor_depth=None):
+    def track(self, tstamp, image, intrinsics=None, sensor_depth=None, *, flow_initializer=None):
         """ main update operation - run on every frame in video """
 
         Id = lietorch.SE3.Identity(1,).data.squeeze()
@@ -64,6 +64,16 @@ class MotionFilter:
         wd = image.shape[-1] // self.video.down_scale
 
         store_sensor_depth(self.video, tstamp, sensor_depth, image.shape[-2:])
+        initial_pose = None
+        if flow_initializer is not None:
+            self.flow_initial_w2c, self.flow_initialization_report = None, None
+            depths = getattr(self.video, 'localization_sensor_depths', {})
+            self.flow_initial_w2c, self.flow_initialization_report = flow_initializer.propose(
+                tstamp, image[0], depths.get(int(tstamp)), intrinsics)
+            if self.flow_initial_w2c is not None:
+                from src.flow_droid.tracking.flow_initialization import pose7_from_w2c
+                initial_pose = pose7_from_w2c(self.flow_initial_w2c,
+                    device=self.video.poses.device, dtype=self.video.poses.dtype)
 
         # normalize images
         inputs = image[None, :, :].to(self.device)
@@ -89,6 +99,8 @@ class MotionFilter:
                     # If mapping needs dino features, we predict here and store the value in local disk
                     _ = predict_img_features(self.feat_extractor,tstamp,image,self.cfg,self.device,save_feat=True)
             self.video.append(tstamp, image[0], Id, 1.0, mono_depth, intrinsics / float(self.video.down_scale), gmap, net[0,0], inp[0,0], dino_features)
+            if flow_initializer is not None:
+                self.flow_initialization_report.update(candidate_seed='identity_anchor', seed_used='identity_anchor')
         ### only add new frame if there is enough motion ###
         else:                
             # index correlation volume
@@ -123,7 +135,10 @@ class MotionFilter:
                         # if mapping needs dino features, we predict here and store the value in local disk
                         _ = predict_img_features(self.feat_extractor,tstamp,image,self.cfg,self.device,save_feat=True)
                 # add new frame to video, all params
-                self.video.append(tstamp, image[0], None, None, mono_depth, intrinsics / float(self.video.down_scale), gmap, net[0], inp[0], dino_features)     # video.counter += 1
+                self.video.append(tstamp, image[0], initial_pose, None, mono_depth, intrinsics / float(self.video.down_scale), gmap, net[0], inp[0], dino_features)     # video.counter += 1
+                if flow_initializer is not None:
+                    seed = 'flow_init' if initial_pose is not None else 'legacy'
+                    self.flow_initialization_report.update(candidate_seed=seed, seed_used=seed)
                 # gmap: torch.Size([1, 128, 45, 80]) net[0]: [128, 45, 80] inp: [1, 128, 45, 80], dino_features: [25, 45, 384]
             else:
                 self.count += 1

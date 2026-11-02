@@ -17,6 +17,9 @@ from torch.utils.tensorboard import SummaryWriter
 class Tracker:
     def __init__(self, slam, pipe:Connection, event_writer: SummaryWriter):
         self.cfg = slam.cfg
+        flow_init = self.cfg.get('tracking', {}).get('localization_experiments', {}).get('flow_init', False)
+        if flow_init and not self.cfg['tracking'].get('causal_tracking', False):
+            raise ValueError('flow initialization requires causal tracking for every-input final poses')
         self.device = self.cfg['device']
         self.net = slam.droid_net
         self.video = slam.video
@@ -41,6 +44,11 @@ class Tracker:
         self.prev_kf_counter = 0
         self.causal_filler = slam.traj_filler if self.cfg['tracking'].get('causal_tracking',False) else None
         self.pose_journal = None
+        self.flow_initializer = None
+        if flow_init:
+            from src.flow_droid.tracking.flow_initialization import FlowInitializer
+            from src.flow_droid.tracking.geometric_frontend import get_geometry_frontend
+            self.flow_initializer = FlowInitializer(get_geometry_frontend(self.video, self.cfg))
 
         # write the config to the event writer
         self.event_writer.add_text("config", str(self.cfg))
@@ -51,7 +59,19 @@ class Tracker:
         from src.flow_droid.observability.trajectory import CausalPoseJournal
         with CausalPoseJournal(self.output,self.cfg) as journal:
             self.pose_journal = journal
-            return self._run(stream)
+            try:
+                return self._run(stream)
+            except BaseException as error:
+                pending = None if self.flow_initializer is None else self.flow_initializer.pending
+                if pending is not None and pending['frame_id'] == journal.pending:
+                    report = pending['report']
+                    report['final_pose_source'] = 'failed'
+                    journal.record(journal.pending,'failed',None,[],0.,
+                                   error=str(error),flow_initialization=report)
+                raise
+            finally:
+                if self.flow_initializer is not None:
+                    flush_localization_events(self.video)
 
     def _send_mapping(self, message):
         options=self.cfg.get('mapping',{}).get('flow4d',{})
@@ -102,7 +122,8 @@ class Tracker:
 
                 ### check there is enough motion
                 with timer.section("Tracking"):
-                    force_to_add_keyframe = self.motion_filter.track(timestamp, image, intrinsic, sensor_depth=sensor_depth)
+                    flow_options = {'flow_initializer': self.flow_initializer} if self.flow_initializer is not None else {}
+                    force_to_add_keyframe = self.motion_filter.track(timestamp, image, intrinsic, sensor_depth=sensor_depth, **flow_options)
                     # local bundle adjustment
                     self.frontend(force_to_add_keyframe, self.event_writer)
 
@@ -181,18 +202,32 @@ class Tracker:
             prev_kf_idx = curr_kf_idx
             if self.pose_journal is not None:
                 references,pose,status = [],None,'warmup'
+                flow_details = {}
                 if self.frontend.is_initialized:
                     if int(self.video.timestamp[curr_kf_idx]) == timestamp:
                         pose,status = self.video.get_pose(curr_kf_idx,self.device),'tracked_keyframe'
                     else:
+                        seed_options = {}
+                        if self.flow_initializer is not None:
+                            seed = self.motion_filter.flow_initial_w2c
+                            seed_options['initial_w2c'] = seed
+                            seed_name = 'flow_init' if seed is not None else 'legacy'
+                            self.motion_filter.flow_initialization_report.update(
+                                scratch_seed=seed_name, seed_used=seed_name)
                         pose,references = self.causal_filler.estimate_causal(
-                            timestamp,image,intrinsic,self.motion_filter.current_features)
+                            timestamp,image,intrinsic,self.motion_filter.current_features,**seed_options)
                         status = 'tracked_local'
+                    if self.flow_initializer is not None:
+                        self.flow_initializer.observe(timestamp, torch.linalg.inv(pose), status)
                     pose = pose.detach().cpu().numpy()
+                elif self.flow_initializer is not None:
+                    self.flow_initializer.observe(timestamp, None, status)
+                if self.flow_initializer is not None:
+                    flow_details['flow_initialization'] = self.motion_filter.flow_initialization_report
                 self.pose_journal.record(timestamp,status,pose,references,
                     time.perf_counter()-step_started-mapping_wait,
                     mapping_wait_seconds=mapping_wait,keyframe_count=self.video.counter.value,
-                    last_depth_prior=getattr(self.motion_filter,'last_prior_stats',None))
+                    last_depth_prior=getattr(self.motion_filter,'last_prior_stats',None),**flow_details)
             flush_localization_events(self.video)
             self.printer.update_pbar()
 

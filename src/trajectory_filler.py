@@ -39,7 +39,7 @@ class PoseTrajectoryFiller:
         """ features for correlation volume """
         return self.fnet(image)
 
-    def __fill(self, timestamps, images, depths, intrinsics, dino_features, *, causal=False, fmap=None, upsample=True):
+    def __fill(self, timestamps, images, depths, intrinsics, dino_features, *, causal=False, fmap=None, upsample=True, initial_w2c=None):
         """ fill operator """
         tt = torch.tensor(timestamps, device=self.device)
         images = torch.stack(images, dim=0)
@@ -74,6 +74,12 @@ class PoseTrajectoryFiller:
         v = dP.log() / dt.unsqueeze(dim=-1)
         w = v * (tt - ts[t0]).unsqueeze(dim=-1)
         Gs = SE3.exp(w) * Ps[t0]
+        if causal and initial_w2c is not None:
+            from src.flow_droid.tracking.flow_initialization import pose7_from_w2c
+            if M != 1:
+                raise ValueError('causal flow initialization requires one current input')
+            seed = pose7_from_w2c(initial_w2c, device=Gs.data.device, dtype=Gs.data.dtype)
+            Gs = SE3(seed[None])
 
         # extract features (no need for context features)
         if fmap is None:
@@ -125,8 +131,8 @@ class PoseTrajectoryFiller:
         return pose,references
 
     @torch.no_grad()
-    def estimate_causal(self, frame, image, intrinsics, feature):
-        """Estimate one current pose from past keyframes; restore scratch state."""
+    def estimate_causal(self, frame, image, intrinsics, feature, *, initial_w2c=None):
+        """Estimate one current pose with an optional metric W2C seed; restore scratch state."""
         from src.flow_droid.tracking.causal_pose import past_references,temporary_video_slot
         count = self.video.counter.value
         first,second = past_references(self.video.timestamp[:count],frame)
@@ -139,7 +145,7 @@ class PoseTrajectoryFiller:
                 valid = torch.isfinite(measured)&(measured>0)
                 self.video.disps[list(sources)] = torch.where(valid,measured,estimated)
             estimate = self.__fill([frame],[image],None,[intrinsics],None,
-                                   causal=True,fmap=feature[None])
+                                   causal=True,fmap=feature[None],initial_w2c=initial_w2c)
             c2w = estimate[0].inv().matrix()[0].clone()
         return c2w,references
 
