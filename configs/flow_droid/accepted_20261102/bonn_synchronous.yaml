@@ -1,0 +1,4 @@
+# Selected by the user on 2026-11-02; inherit the tested arm without retuning.
+inherit_from: configs/flow_droid/localization_four_20261101/bonn_synchronous__bootstrap_ba_weights.yaml
+data:
+  output: ./Outputs/accepted_bootstrap_ba_20261102

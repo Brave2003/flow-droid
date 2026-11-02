@@ -1,14 +1,16 @@
 # 统一运行入口
 
-后续代码基于昨天实际运行的源码，开发分支为
-`work/suite-baseline-20261030`。原始源码快照为 `7f7572f`，其来源、
-补丁和各序列 checkpoint 版本见
-[源码核查记录](docs/experiments/execution-baseline-20261030.md)。
+2026-11-02 用户选定“初始化＋BA 降权”为后续主配置。完整代码分支为
+`work/localization-four-methods-20261101`，18 组完整实验的运行源码为
+`468961019634b969be1b5d1167d3b26ca5d4dea3`；评估兼容集成为 `7040d2c`。
+三个新入口直接继承已验证的 `bootstrap_ba_weights` 配置，仅修改输出目录。
+原对照配置和历史结果保持原样。来源、完整指标和评估范围见
+[定位完整实验记录](docs/experiments/localization-four-20261101.md)。
 
 当前工作树：
 
 ```text
-/home/zhaoyong/code/Flow-Droid/DROID-W/C:workspacefilestmpflow-droid-fused-reliability-20261029
+/home/zhaoyong/code/Flow-Droid/DROID-W/worktrees/visibility-gmm-full-v2-20261101
 ```
 
 ## 一次运行完成在线与最终精修
@@ -17,13 +19,13 @@
 
 ```bash
 python run.py \
-  --config configs/flow_droid/suite_full/bonn_synchronous2.yaml \
+  --config configs/flow_droid/accepted_20261102/bonn_synchronous2.yaml \
   --seed 43 \
   --output ./Outputs/unified_run
 ```
 
-当前允许 GPU 2、3 各最多两个实验任务。运行时通过
-`CUDA_VISIBLE_DEVICES` 指定允许使用的物理卡，配置中的 `cuda:0`
+同目录另有 `bonn_synchronous.yaml` 和 `bonn_placing_nonobstructing_box2.yaml`。
+运行时按当次资源授权通过 `CUDA_VISIBLE_DEVICES` 指定物理卡，配置中的 `cuda:0`
 指该进程可见的第一张卡。数据和权重沿用本机 `datasets`、`pretrained`
 链接，不随 Git 分支复制。
 
@@ -41,7 +43,15 @@ offsets 和 Adam 状态；不需要另开精修进程。只有完整保存、评
 manifest 发布成功后，最终精修阶段才标为完成。失败会传播到主进程；
 同一个失败实例不会静默返回成功或重新训练一遍。
 
-## 配置只保留一个 Flow4D 精修预算
+## 已选配置与唯一 Flow4D 精修预算
+
+主配置开启 `tracking.causal_tracking`、`localization_experiments.bootstrap`
+和 `localization_experiments.ba_weights`。初始化只在启动时执行；BA 降权
+持续作用于可靠刚体冲突区域，未知区域维持原权重。信息关键帧策略、
+mapper 几何窗口、旧 `pose_window` 和 `prebirth` 均关闭。
+
+后续关于 Flow4D 前端融合的源码分析见
+[结合方案](docs/experiments/flow4d-frontend-integration-20261102.md)。该方案尚未实现或运行。
 
 14 个序列的简短入口均继承同名 `suite_full/resolved/*.yaml`，两种路径
 加载同一份配置。`bonn_balloon.yaml` 使用共同 base。标准阶段设置为：
@@ -104,14 +114,15 @@ python scripts/evaluate_full_sequence.py \
 其原函数保留用于历史记录核查。`refine_flow4d.py` 仅保留为显式固定图
 消融工具。旧 paper 辅助脚本的 `/tmp` 依赖不参与正常运行入口。
 
-CPU 验证及尚未执行的 CUDA 检查见
+早期自动精修集成过程见
 [集成验证记录](docs/experiments/automatic-final-refine-20261031.md)。
-此次整理不代表定位精度已有提升，也不代表 Fig. 1 的动态高斯残影已修复。
+当前完整定位和重建验证见上面的 2026-11-01 实验记录；右侧新视角
+重影已按用户要求退出当前研究任务。
 
 最终统一代码的 CPU、原生 CUDA、显存释放和真实 evo 调用验证见
 [最终验证记录](docs/experiments/unified-final-verification-20261031.md)。
 
-## 当前四组对照
+## 历史 GMM/Fourier × prebirth 四组对照（2026-10-31）
 
 ```bash
 python -B scripts/run_temporal_pose_matrix.py \

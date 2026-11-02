@@ -141,3 +141,33 @@ Three old manual rc=-15 interruptions and six systemd service lifecycle interrup
 - `flow4d_reference_v2.json`:historical Flow4D reference under matched reader/timestamps; historical source/native/calibration execution is not fully sealed, so it is not a new controlled baseline run.
 
 Existing prospective protocol and historical records above are retained as evidence. The fixed novel-view ghost investigation stays retired.
+
+## User selection for subsequent work — 2026-11-02
+
+The user selected `bootstrap_ba_weights` as the main configuration. This is a
+workflow decision after the completed matrix, not a new experiment or a claim
+that the combination wins every metric. In particular, BA weights alone still
+has better common-online ATE on Sync. The selected combination's common-online
+ATE cm / own full valid PSNR dB is 45.6490 / 30.0678 (Sync), 0.5096 / 35.5493
+(Sync2), and 1.8900 / 32.2914 (Box2).
+
+`configs/flow_droid/accepted_20261102/<scene>.yaml` directly inherits the exact
+tested combination for the three completed scenes and changes only
+`data.output`. Control arms, experiment source seal and archived results are
+not modified. `README_EXECUTION.md` and the workspace activation script now
+point to this complete worktree. Online mapping still automatically invokes
+the same backend's final4500; GMM, retention and source/active ownership remain
+as tested. No new GPU run is part of the selection.
+
+The Flow4D frontend source comparison and unimplemented fusion options are in
+`flow4d-frontend-integration-20261102.md`. They are not enabled by the selected
+configuration.
+
+Selection validation: the workspace activation gate loaded all three new
+entries, validated them and compared their effective configurations to the
+tested arms. Excluding inheritance metadata and output directory, all matched
+exactly. `bash -n scripts/activate.sh`, normal/empty-CUDA `--show-env`, and the
+complete activation passed. The CPU suite ran399 tests in14.971s:360 passed,
+39 environment-dependent skips. Evidence is
+`/tmp/flow-droid-accepted-bootstrap-ba-20261102-activation.log`. No native
+algorithm, loss, optimizer or pretrained weight changed during selection.
