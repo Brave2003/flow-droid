@@ -131,7 +131,7 @@ class PoseTrajectoryFiller:
         return pose,references
 
     @torch.no_grad()
-    def estimate_causal(self, frame, image, intrinsics, feature, *, initial_w2c=None):
+    def estimate_causal(self, frame, image, intrinsics, feature, *, initial_w2c=None, return_uncertainty=False):
         """Estimate one current pose with an optional metric W2C seed; restore scratch state."""
         from src.flow_droid.tracking.causal_pose import past_references,temporary_video_slot
         count = self.video.counter.value
@@ -147,6 +147,11 @@ class PoseTrajectoryFiller:
             estimate = self.__fill([frame],[image],None,[intrinsics],None,
                                    causal=True,fmap=feature[None],initial_w2c=initial_w2c)
             c2w = estimate[0].inv().matrix()[0].clone()
+            if return_uncertainty:
+                uncertainty = (self.video.uncertainties[count].detach().cpu().clone()
+                               if hasattr(self.video, 'uncertainties') else None)
+        if return_uncertainty:
+            return c2w,references,uncertainty
         return c2w,references
 
     @torch.no_grad()

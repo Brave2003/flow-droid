@@ -34,6 +34,10 @@ class Flow4DMapper:
         self.pose_feedback = bool(self.backend.options.get('pose_feedback', False))
         self.defer_refinement = bool(self.backend.options.get('defer_refinement', False))
         self._final_refine_status = 'pending'
+        self.causal_tracking = None
+        if self.backend.options.get('causal_pose_iterations', 0):
+            from .causal_tracking import CausalMapTracking
+            self.causal_tracking = CausalMapTracking(self.save_dir, self.config)
         self.extra_observations={}
         self.observation_journal=None
         if self.observation_stride:
@@ -71,7 +75,7 @@ class Flow4DMapper:
         if getattr(self.backend, 'nonrigid_evidence', False):
             self.backend.refresh_revised_evidence(snapshot.available_frame if snapshot is not None else int(self.video.timestamp[video_idx]))
         frame = int(snapshot.timestamps[video_idx] if snapshot is not None else self.video.timestamp[video_idx])
-        if snapshot is not None and self.frame_idxs:
+        if snapshot is not None and self.frame_idxs and self.observation_stride:
             self._extra_nodes(self.video_idxs[-1],video_idx,snapshot)
         pose = (SE3(snapshot.poses[video_idx]).matrix() if snapshot is not None else
                 torch.linalg.inv(self.video.get_pose(video_idx,self.device)).detach())
@@ -144,6 +148,12 @@ class Flow4DMapper:
                             self.reader.fovx,self.reader.fovy,self.reader.H_out,self.reader.W_out,
                             device=self.device)
             camera.update_RT(pose[:3,:3],pose[:3,3])
+            causal = getattr(self, 'causal_tracking', None)
+            if causal is not None:
+                camera.source_w2c = pose.detach().clone()
+                camera.mapping_active_w2c = causal.active_for_insertion(frame, pose)
+                if frame in causal.causal_sources:
+                    camera.causal_source_w2c = causal.causal_sources[frame].to(pose).clone()
             if getattr(self.backend, 'nonrigid_evidence', False):
                 camera.evidence_available_frame = snapshot.available_frame if snapshot is not None else frame
             result = self.backend.step(frame,camera,rgb.squeeze(0),depth,uncertainty)
@@ -163,6 +173,17 @@ class Flow4DMapper:
             if torch.is_tensor(camera.grad_mask):
                 camera.grad_mask=camera.grad_mask.detach().cpu()
         return camera
+
+    def _refine_frame(self, request):
+        """Read calibrated RGB-D at this exact input; only its temporary camera is fitted."""
+        frame = request['frame_id']
+        pose = torch.linalg.inv(request['source_c2w'].to(self.device))
+        _, rgb, depth, _ = self.reader[frame]
+        camera = Camera(frame, rgb.squeeze(0).to(self.device), depth.cpu().numpy(), pose,
+            self.projection, self.reader.fx, self.reader.fy, self.reader.cx, self.reader.cy,
+            self.reader.fovx, self.reader.fovy, self.reader.H_out, self.reader.W_out, device=self.device)
+        camera.update_RT(pose[:3, :3], pose[:3, 3])
+        return self.backend.refine_causal_pose(frame, camera, rgb.squeeze(0), depth, request['uncertainty'])
 
     def _extra_nodes(self, left, right, snapshot):
         from src.trajectory_filler import PoseTrajectoryFiller
@@ -218,6 +239,7 @@ class Flow4DMapper:
             self._run()
         finally:
             if self.observation_journal is not None:self.observation_journal.close()
+            if self.causal_tracking is not None:self.causal_tracking.close()
 
     def _run(self):
         from .delayed import ready_keyframes,capture_snapshot
@@ -225,6 +247,12 @@ class Flow4DMapper:
         with torch.cuda.device(self.device):
             while True:
                 message = self.pipe.recv()
+                causal = getattr(self, 'causal_tracking', None)
+                if message.get('type') == 'refine_frame':
+                    if causal is None:
+                        raise ValueError('refine_frame requires causal_pose_iterations')
+                    self.pipe.send(causal.refine(message, self._refine_frame))
+                    continue
                 end=message['end']
                 if message['just_initialized']:
                     init_end=int(message['video_idx'])
@@ -232,18 +260,24 @@ class Flow4DMapper:
                     pending.append(int(message['video_idx']))
                 ready,pending,initialized=ready_keyframes(pending,init_end,initialized,end)
                 snapshot=None
-                if self.observation_stride and ready:
+                if (self.observation_stride or causal is not None) and ready:
                     indices=sorted(set(ready+self.video_idxs[-1:]))
                     available=len(self.reader)-1 if end else int(message['timestamp'])
                     snapshot=capture_snapshot(self.video,indices,available,self.device)
                 if not end and not self.pose_feedback:self.pipe.send('continue')
                 for index in ready:self._map(index,snapshot)
+                if causal is not None and ready:
+                    if self.device.type == 'cuda':torch.cuda.synchronize(self.device)
+                    causal.observe_mapping(list(self.backend.viewpoints), snapshot.available_frame,
+                        static_gaussians=int((~self.gaussians.dygs).sum()),
+                        dynamic_gaussians=int(self.gaussians.dygs.sum()))
                 snapshot = None
                 if ready:
                     self._release_unused_cuda_cache()
                 if not end and self.pose_feedback:
                     self.pipe.send({'type':'continue','pose_feedback':self._pose_feedback()})
                 if end:
+                    if causal is not None:causal.finish(len(self.reader))
                     if self.observation_journal is not None:
                         self.observation_journal.selection(len(self.reader),set(self.frame_idxs),set(self.extra_observations))
                         if self.frame_idxs and self.frame_idxs[-1]<len(self.reader)-1:

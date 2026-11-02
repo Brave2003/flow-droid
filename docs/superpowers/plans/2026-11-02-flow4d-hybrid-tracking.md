@@ -43,10 +43,10 @@
 
 **Interfaces:** `refine_frame` request contains immutable CPU pose/mask/frame data, handled before ordinary message indexing. ACK is typed `refine_frame_done`, with same frame ID and no pose_feedback field. Mapper tracks information horizon/version and writes `refined_trajectory.jsonl`/metadata. Refinement is before same-frame map revision/insertion. Transport saved left correction to delayed mapping source using existing source/active contract.
 
-- [ ] Write failing CPU tests for typed source/refine/map ordering, horizon violation, missing map/warmup fallback, map/optimizer invariance, one response per input, correction transport and disabled parity. Record RED evidence.
-- [ ] Implement bounded map-frozen RGB-D camera refinement using existing frozen-map/fixed-support helper, 15 formal iterations, no exposure optimization. Separate immutable causal source/refined from mutable mapper camera state.
-- [ ] Validate new options and incompatible combinations before launch. Keep source-only tracking journal/metrics independent; include per-input status, causal references, map horizon/version, latency and update evidence.
-- [ ] Run focused and complete CPU tests. Self-review and commit scoped files; report exact interfaces, tests, caveats and source hash scope.
+- [x] Write failing CPU tests for typed source/refine/map ordering, horizon violation, missing map/warmup fallback, map/optimizer invariance, one response per input, correction transport and disabled parity. Record RED evidence.
+- [x] Implement bounded map-frozen RGB-D camera refinement using existing frozen-map/fixed-support helper, 15 formal iterations, no exposure optimization. Separate immutable causal source/refined from mutable mapper camera state.
+- [x] Validate new options and incompatible combinations before launch. Keep source-only tracking journal/metrics independent; include per-input status, causal references, map horizon/version, latency and update evidence.
+- [x] Run focused and complete CPU tests. Self-review and commit scoped files; report exact interfaces, tests, caveats and source hash scope.
 
 ### Task 3: Native gates, full matrix and independent evaluation
 

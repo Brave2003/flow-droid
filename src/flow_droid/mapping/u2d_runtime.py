@@ -30,6 +30,13 @@ def validate_flow4d_refinement(options):
         raise ValueError('screen_radius_pruning must be a boolean')
     from .prebirth_pose import validate_relative_prior_weight
     validate_relative_prior_weight(options.get('prebirth_pose_relative_prior_weight', 0.))
+    causal = options.get('causal_pose_iterations', 0)
+    if type(causal) is not int or causal < 0:
+        raise ValueError('causal_pose_iterations must be a nonnegative integer')
+    if causal and any(options.get(name, 0) for name in
+                      ('prebirth_pose_iterations', 'geometric_pose_window', 'pose_window',
+                       'pose_feedback', 'prebirth_pose_relative_prior_weight')):
+        raise ValueError('causal_pose_iterations requires legacy camera fitters and pose_feedback disabled')
     for name, default in (('refine_iterations', 0), ('refine_view_limit', 0),
                           ('refine_seed', 43), ('prebirth_pose_iterations', 0)):
         raw = options.get(name, default)
@@ -54,6 +61,12 @@ def validate_flow4d_refinement(options):
 def validate_config(config):
     mapping = config.get('mapping', {})
     tracking = config.get('tracking', {})
+    causal_iterations = mapping.get('flow4d', {}).get('causal_pose_iterations', 0)
+    if type(causal_iterations) is not int or causal_iterations < 0:
+        raise ValueError('causal_pose_iterations must be a nonnegative integer')
+    if causal_iterations and (not tracking.get('causal_tracking', False)
+            or not mapping.get('enable') or mapping.get('backend') != 'flow4d'):
+        raise ValueError('causal_pose_iterations requires causal tracking and enabled Flow4D mapping')
     depth_prior = tracking.get('depth_prior', 'learned')
     depth_filter = tracking.get('sensor_depth_filter','none')
     if depth_filter not in ('none','edges') or (depth_filter != 'none' and depth_prior not in ('sensor','hybrid')):

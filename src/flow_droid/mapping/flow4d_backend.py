@@ -189,6 +189,8 @@ class Flow4DBackend(ReferenceMapping):
         paths += [Path(__file__).parent/'map_geometry.py']
         paths += [Path(__file__).parent/'nonrigid_evidence.py']
         paths += [Path(__file__).parent/'prebirth_pose.py']
+        paths += [Path(__file__).parent/'causal_tracking.py',
+                  root/'src/flow_droid/observability/refined.py']
         paths += [Path(__file__).parent/'delayed.py',Path(__file__).parent/'observations.py',
                   root/'src/flow_droid/observability/mapping.py']
         paths += list((root/'src/flow_droid/evaluation').glob('*.py'))
@@ -235,7 +237,7 @@ class Flow4DBackend(ReferenceMapping):
                 seed = int(options['sampling_seed'])
                 self.gaussians.sampling_rng = np.random.default_rng(seed)
 
-    def _camera(self, frame, viewpoint, rgb, depth, uncertainty):
+    def _camera(self, frame, viewpoint, rgb, depth, uncertainty, *, temporary=False):
         names = ('R','T','fx','fy','cx','cy','FoVx','FoVy','image_width','image_height',
                  'world_view_transform','full_proj_transform','projection_matrix','camera_center')
         values = {name:(getattr(viewpoint,name).detach().to(self.device).clone()
@@ -245,9 +247,9 @@ class Flow4DBackend(ReferenceMapping):
                       original_image=rgb.detach().cpu().clone(),
                       depth=depth.detach().cpu().numpy().copy(),backend=self)
         values['cam_rot_delta'] = (torch.nn.Parameter(torch.zeros(3,device=self.device),requires_grad=bool(self.pose_window))
-                                   if self.pose_window or self.prebirth_pose_iterations else torch.zeros(3,device=self.device))
+                                   if temporary or self.pose_window or self.prebirth_pose_iterations else torch.zeros(3,device=self.device))
         values['cam_trans_delta'] = (torch.nn.Parameter(torch.zeros(3,device=self.device),requires_grad=bool(self.pose_window))
-                                     if self.pose_window or self.prebirth_pose_iterations else torch.zeros(3,device=self.device))
+                                     if temporary or self.pose_window or self.prebirth_pose_iterations else torch.zeros(3,device=self.device))
         values['exposure_a'] = torch.nn.Parameter(torch.zeros(1,device=self.device))
         values['exposure_b'] = torch.nn.Parameter(torch.zeros(1,device=self.device))
         values['motion_mask'] = static_motion_mask(uncertainty.to(self.device),depth.shape,
@@ -257,20 +259,48 @@ class Flow4DBackend(ReferenceMapping):
         if self.nonrigid_evidence:
             values['evidence_available_frame'] = getattr(viewpoint, 'evidence_available_frame', frame)
         values['w2c'] = tcw(viewpoint,self.device).detach().clone()
-        values['source_w2c'] = values['w2c'].clone()
+        values['source_w2c'] = getattr(viewpoint, 'source_w2c', values['w2c']).detach().to(self.device).clone()
+        if hasattr(viewpoint, 'causal_source_w2c'):
+            values['causal_source_w2c'] = viewpoint.causal_source_w2c.detach().to(self.device).clone()
         intrinsic = torch.eye(3,device=self.device)
         intrinsic[0,0],intrinsic[1,1] = values['fx'],values['fy']
         intrinsic[0,2],intrinsic[1,2] = values['cx'],values['cy']
         values['intrinsic'] = intrinsic
-        h,w = depth.shape
-        yy,xx = torch.meshgrid(torch.arange(h,device=self.device)+.5,
-                              torch.arange(w,device=self.device)+.5,indexing='ij')
-        self.def_pix = torch.stack((xx,yy,torch.ones_like(xx)),-1).reshape(-1,3)
-        self.pix_ones = torch.ones(h*w,1,device=self.device)
+        if not temporary:
+            h,w = depth.shape
+            yy,xx = torch.meshgrid(torch.arange(h,device=self.device)+.5,
+                                  torch.arange(w,device=self.device)+.5,indexing='ij')
+            self.def_pix = torch.stack((xx,yy,torch.ones_like(xx)),-1).reshape(-1,3)
+            self.pix_ones = torch.ones(h*w,1,device=self.device)
         camera = FlowCamera(**values)
-        if self.nonrigid_evidence:
+        if not temporary and hasattr(viewpoint, 'mapping_active_w2c'):
+            active = viewpoint.mapping_active_w2c.to(self.device)
+            camera.update_RT(active[:3, :3], active[:3, 3])
+        if self.nonrigid_evidence and not temporary:
             initialize_camera_evidence(camera, camera.motion_mask, camera.evidence_available_frame)
         return camera
+
+    def refine_causal_pose(self, frame, viewpoint, rgb, depth, uncertainty):
+        """Query a temporary camera; never register a node or step map/exposure Adam."""
+        source = tcw(viewpoint, self.device).detach().clone()
+        optimizer = getattr(self.gaussians, 'optimizer', None)
+        if not isinstance(optimizer, torch.optim.Optimizer) or not optimizer.param_groups:
+            return source.cpu(), dict(status='fallback', fallback='unsupported_map_optimizer',
+                                      updates=0, render_calls=0, support_pixels=0)
+        depth = depth.detach().to(self.device).float()
+        depth = torch.where(torch.isfinite(depth) & (depth > .01), depth, 0.)
+        camera = self._camera(frame, viewpoint, rgb, depth, uncertainty, temporary=True)
+        static = ~self.gaussians.dygs
+        result = refine_prebirth_pose(camera, self.gaussians,
+            lambda view: render(view, self.gaussians, self.pipeline_params, self.background, mask=static),
+            iterations=self.options.get('causal_pose_iterations', 0),
+            rotation_lr=float(self.config['Training']['lr']['cam_rot_delta']),
+            translation_lr=float(self.config['Training']['lr']['cam_trans_delta']),
+            skip_reason='no_static_map' if not bool(static.any()) else None)
+        result['pose_provenance'] = 'per_input_immutable_causal_source_static_map'
+        result['exposure_optimized'] = False
+        selected = source if result['fallback'] is not None else camera.w2c
+        return selected.detach().cpu().clone(), result
 
     def _prebirth_pose(self, camera, first):
         """Run before registering the incoming node or creating its offsets."""

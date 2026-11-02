@@ -20,6 +20,17 @@ class Tracker:
         flow_init = self.cfg.get('tracking', {}).get('localization_experiments', {}).get('flow_init', False)
         if flow_init and not self.cfg['tracking'].get('causal_tracking', False):
             raise ValueError('flow initialization requires causal tracking for every-input final poses')
+        mapping = self.cfg.get('mapping', {})
+        self.causal_pose_iterations = mapping.get('flow4d', {}).get('causal_pose_iterations', 0)
+        if type(self.causal_pose_iterations) is not int or self.causal_pose_iterations < 0:
+            raise ValueError('causal_pose_iterations must be a nonnegative integer')
+        if self.causal_pose_iterations:
+            from src.flow_droid.mapping.u2d_runtime import validate_flow4d_refinement
+            validate_flow4d_refinement(mapping['flow4d'])
+            if (not self.cfg['tracking'].get('causal_tracking', False)
+                    or not mapping.get('enable') or mapping.get('backend') != 'flow4d'):
+                raise ValueError('causal pose refinement requires causal tracking and enabled Flow4D mapping')
+        self._last_refinement_sent = -1
         self.device = self.cfg['device']
         self.net = slam.droid_net
         self.video = slam.video
@@ -62,12 +73,16 @@ class Tracker:
             try:
                 return self._run(stream)
             except BaseException as error:
+                failed_frame = journal.pending
                 pending = None if self.flow_initializer is None else self.flow_initializer.pending
                 if pending is not None and pending['frame_id'] == journal.pending:
                     report = pending['report']
                     report['final_pose_source'] = 'failed'
                     journal.record(journal.pending,'failed',None,[],0.,
                                    error=str(error),flow_initialization=report)
+                if (self.causal_pose_iterations and failed_frame is not None
+                        and self._last_refinement_sent != failed_frame):
+                    self._refine_source(failed_frame, 'failed', None, [], None, error=str(error))
                 raise
             finally:
                 if self.flow_initializer is not None:
@@ -75,7 +90,8 @@ class Tracker:
 
     def _send_mapping(self, message):
         options=self.cfg.get('mapping',{}).get('flow4d',{})
-        if self.cfg.get('mapping',{}).get('backend')=='flow4d' and options.get('observation_stride',0):
+        if (self.cfg.get('mapping',{}).get('backend')=='flow4d'
+                and (options.get('observation_stride',0) or options.get('causal_pose_iterations',0))):
             # Mapper copies an owned snapshot while this process waits for ACK.
             torch.cuda.synchronize(self.device)
         self.pipe.send(message)
@@ -95,6 +111,14 @@ class Tracker:
                 self.video.poses[index] = pose.to(self.video.device)
                 self.video.npc_dirty[index] = True
                 self.video.dirty[index] = True
+
+    def _refine_source(self, frame, status, pose, references, uncertainty, **details):
+        from src.flow_droid.mapping.causal_tracking import refinement_request, validate_refinement_reply
+        request = refinement_request(frame, status, pose, references, uncertainty, **details)
+        self._last_refinement_sent = int(frame)
+        # This payload owns CPU copies. Never wait on the pipe while holding video's lock.
+        self.pipe.send(request)
+        return validate_refinement_reply(self.pipe.recv(), int(frame))
 
     def _run(self, stream:BaseDataset):
         '''
@@ -164,6 +188,7 @@ class Tracker:
                         img_full = stream.get_color_full_resol(i)
                         self.motion_filter.get_img_feature(timestamp,img_full,suffix='full')
             curr_kf_idx = self.video.counter.value - 1
+            mapping_message = None
             
             if curr_kf_idx != prev_kf_idx and self.frontend.is_initialized:
                 if self.video.counter.value == self.frontend.warmup:
@@ -171,12 +196,16 @@ class Tracker:
                     self.frontend.initialize_second_stage(self.event_writer)
                     ## We just finish the initialization
                     if self.cfg['mapping']['enable']:
-                        self._send_mapping({"is_keyframe":True, "video_idx":curr_kf_idx,
+                        message = {"is_keyframe":True, "video_idx":curr_kf_idx,
                                         "timestamp":timestamp, "just_initialized": True, 
-                                        "end":False})
-                        wait_started = time.perf_counter()
-                        self._mapping_reply()
-                        mapping_wait += time.perf_counter()-wait_started
+                                        "end":False}
+                        if self.causal_pose_iterations:
+                            mapping_message = message
+                        else:
+                            self._send_mapping(message)
+                            wait_started = time.perf_counter()
+                            self._mapping_reply()
+                            mapping_wait += time.perf_counter()-wait_started
                 else:
                     if self.enable_online_ba and curr_kf_idx >= prev_ba_idx + self.ba_freq:
                         with timer.section("Online BA"):
@@ -192,20 +221,29 @@ class Tracker:
                         prev_ba_idx = curr_kf_idx
                     # inform the mapper that the estimation of current pose and depth is finished
                     if self.cfg['mapping']['enable']:
-                        self._send_mapping({"is_keyframe":True, "video_idx":curr_kf_idx,
+                        message = {"is_keyframe":True, "video_idx":curr_kf_idx,
                                         "timestamp":timestamp, "just_initialized": False, 
-                                        "end":False})
-                        wait_started = time.perf_counter()
-                        self._mapping_reply()
-                        mapping_wait += time.perf_counter()-wait_started
+                                        "end":False}
+                        if self.causal_pose_iterations:
+                            mapping_message = message
+                        else:
+                            self._send_mapping(message)
+                            wait_started = time.perf_counter()
+                            self._mapping_reply()
+                            mapping_wait += time.perf_counter()-wait_started
 
             prev_kf_idx = curr_kf_idx
             if self.pose_journal is not None:
                 references,pose,status = [],None,'warmup'
+                uncertainty = None
                 flow_details = {}
                 if self.frontend.is_initialized:
                     if int(self.video.timestamp[curr_kf_idx]) == timestamp:
                         pose,status = self.video.get_pose(curr_kf_idx,self.device),'tracked_keyframe'
+                        if self.causal_pose_iterations:
+                            with self.video.get_lock():
+                                uncertainty = (self.video.uncertainties[curr_kf_idx].detach().cpu().clone()
+                                               if hasattr(self.video, 'uncertainties') else None)
                     else:
                         seed_options = {}
                         if self.flow_initializer is not None:
@@ -214,8 +252,14 @@ class Tracker:
                             seed_name = 'flow_init' if seed is not None else 'legacy'
                             self.motion_filter.flow_initialization_report.update(
                                 scratch_seed=seed_name, seed_used=seed_name)
-                        pose,references = self.causal_filler.estimate_causal(
+                        if self.causal_pose_iterations:
+                            seed_options['return_uncertainty'] = True
+                        estimate = self.causal_filler.estimate_causal(
                             timestamp,image,intrinsic,self.motion_filter.current_features,**seed_options)
+                        if self.causal_pose_iterations:
+                            pose,references,uncertainty = estimate
+                        else:
+                            pose,references = estimate
                         status = 'tracked_local'
                     if self.flow_initializer is not None:
                         self.flow_initializer.observe(timestamp, torch.linalg.inv(pose), status)
@@ -228,6 +272,11 @@ class Tracker:
                     time.perf_counter()-step_started-mapping_wait,
                     mapping_wait_seconds=mapping_wait,keyframe_count=self.video.counter.value,
                     last_depth_prior=getattr(self.motion_filter,'last_prior_stats',None),**flow_details)
+                if self.causal_pose_iterations:
+                    self._refine_source(timestamp, status, pose, references, uncertainty)
+            if mapping_message is not None:
+                self._send_mapping(mapping_message)
+                self._mapping_reply()
             flush_localization_events(self.video)
             self.printer.update_pbar()
 
