@@ -20,6 +20,39 @@ def camera(uid, uncertainty):
 
 
 class TemporalUnknownTests(unittest.TestCase):
+    def test_dense_flow_invalid_samples_cannot_poison_loss_or_gradients(self):
+        from src.flow_droid.mapping.nonrigid_evidence import motion_dynamic
+        from src.flow_droid.mapping.reference.loss_utils import prepare_dense_flow, l1_loss, gradient_loss_flow
+        u = torch.ones(3, 3)
+        u[0, 0] = float('nan')
+        view = camera(1, u)
+        mask = motion_dynamic(view).unsqueeze(-1).expand(-1, -1, 2)
+        flow = torch.arange(18, dtype=torch.float32).reshape(3, 3, 2) / 10
+        flow[0, 0, 0], flow[1, 1, 1] = float('nan'), float('inf')
+        safe_flow, valid_mask = prepare_dense_flow(flow, mask, enabled=True)
+        prediction = torch.ones(3, 3, 2, requires_grad=True)
+        loss = l1_loss(safe_flow * valid_mask, prediction * valid_mask)
+        loss = loss + gradient_loss_flow(safe_flow, prediction, mask=valid_mask)
+        loss.backward()
+        self.assertTrue(torch.isfinite(loss))
+        self.assertTrue(torch.isfinite(prediction.grad).all())
+        self.assertEqual(float(prediction.grad[0, 0].abs().sum()), 0.)
+        self.assertEqual(float(prediction.grad[1, 1].abs().sum()), 0.)
+        expected = mask.clone()
+        expected[1, 1] = False
+        self.assertTrue(torch.equal(valid_mask, expected))
+        self.assertTrue(torch.equal(safe_flow[expected], flow[expected]))
+        reference_flow = torch.nan_to_num(flow, nan=0., posinf=0., neginf=0.)
+        reference_prediction = torch.ones(3, 3, 2, requires_grad=True)
+        reference_loss = l1_loss(reference_flow * expected, reference_prediction * expected)
+        reference_loss += gradient_loss_flow(reference_flow, reference_prediction, mask=expected)
+        reference_loss.backward()
+        self.assertTrue(torch.equal(loss, reference_loss))
+        self.assertTrue(torch.equal(prediction.grad, reference_prediction.grad))
+        off_flow, off_mask = prepare_dense_flow(flow, mask, enabled=False)
+        self.assertIs(off_flow, flow)
+        self.assertIs(off_mask, mask)
+
     def test_unknown_u_and_absent_or_invalid_flow_produce_no_label(self):
         from src.flow_droid.mapping.nonrigid_evidence import motion_static, motion_dynamic
         u = torch.tensor([[float('nan'), float('inf'), 0.], [0., 1., 0.], [0., 0., 0.]])

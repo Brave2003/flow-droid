@@ -18,6 +18,14 @@ import torch.nn.functional as F
 from torch.autograd import Variable
 
 
+def prepare_dense_flow(flow, mask, *, enabled):
+    """Exclude invalid observed flow before L1 and spatial-gradient arithmetic."""
+    if not enabled:
+        return flow, mask
+    finite = torch.isfinite(flow).all(dim=-1, keepdim=True)
+    return torch.where(finite, flow, torch.zeros_like(flow)), mask & finite
+
+
 def l1_loss(network_output, gt, mask=None):
     if mask is not None:
         loss = torch.abs((network_output - gt))

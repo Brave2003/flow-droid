@@ -66,3 +66,20 @@ CPU run failed three causal-map tests because test-constructed backends lacked
 the new option field; the default-off fallback was corrected before the final
 run. GPU-dependent tests are skipped in the CPU runs; no native GPU gate or
 training was launched for this revision.
+
+## Review fix: invalid dense flow
+
+When temporal motion support is enabled, both components of a dense-flow
+observation must be finite. Invalid observations are zeroed before loss
+arithmetic and excluded from the L1 and spatial-gradient masks. This applies
+to both directions in online and final-refinement dense flow paths. The
+original flow tensor is retained for other consumers; the disabled policy
+returns the original flow and mask unchanged.
+
+```bash
+CUDA_VISIBLE_DEVICES='' /home/zhaoyong/miniconda3/envs/flow-droid/bin/python -m unittest tests.test_temporal_motion_unknown tests.test_nonrigid_evidence tests.test_u2d_workflow -v
+```
+
+Result: 32 tests passed, 4 CUDA tests skipped. The CPU regression exercises
+NaN and Inf, an unknown-U pixel, finite loss and gradients, and preservation
+of supported finite values. No GPU execution was performed.

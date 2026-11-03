@@ -17,7 +17,7 @@ from pytorch3d.ops import knn_points
 from .renderer import render, render_flow
 from .mapping_loss import get_loss_mapping, geometry_depth, motion_bce
 from ..nonrigid_evidence import motion_static, motion_dynamic, motion_known
-from .loss_utils import l1_loss, ssim, gradient_loss_flow
+from .loss_utils import l1_loss, ssim, gradient_loss_flow, prepare_dense_flow
 from ..efficiency import rotating_views, budget_exhausted
 from ..dynamic_view_allocation import (CausalPriority, choose_window_indices,
                                        direction_stats, pair_score)
@@ -404,13 +404,14 @@ class ReferenceMapping:
 
                         if self.flow_ds > 1:
                             dynamic_mask = F.interpolate(dynamic_mask.permute(2,0,1).unsqueeze(0).float(), scale_factor=1/self.flow_ds, mode='nearest').squeeze(0).permute(1,2,0).bool()
+                        supervised_flow, dynamic_mask = prepare_dense_flow(flow_back, dynamic_mask, enabled=getattr(self, 'temporal_motion_support', False))
                         if self.dynamic_model == 'mlp':
-                            loss_network += flow_weights*l1_loss(flow_back*dynamic_mask, coor1to2_motion*dynamic_mask)
+                            loss_network += flow_weights*l1_loss(supervised_flow*dynamic_mask, coor1to2_motion*dynamic_mask)
                         else:
-                            loss_mapping += flow_weights*l1_loss(flow_back*dynamic_mask, coor1to2_motion*dynamic_mask)
+                            loss_mapping += flow_weights*l1_loss(supervised_flow*dynamic_mask, coor1to2_motion*dynamic_mask)
 
                         if "flow_grad_loss" in self.config["Training"]:
-                            flow_grad_loss = gradient_loss_flow(flow_back, coor1to2_motion, mask=dynamic_mask)
+                            flow_grad_loss = gradient_loss_flow(supervised_flow, coor1to2_motion, mask=dynamic_mask)
                             flow_grad_weight = self.config["Training"]["flow_grad_loss"]
                             if self.dynamic_model == 'mlp':
                                 loss_network += flow_grad_weight*flow_grad_loss
@@ -455,13 +456,14 @@ class ReferenceMapping:
                             dynamic_mask = F.interpolate(dynamic_mask.permute(2,0,1).unsqueeze(0).float(), scale_factor=1/self.flow_ds, mode='nearest').squeeze(0).permute(1,2,0).bool()
 
 
+                        supervised_flow, dynamic_mask = prepare_dense_flow(flow, dynamic_mask, enabled=getattr(self, 'temporal_motion_support', False))
                         if self.dynamic_model == 'mlp':
-                            loss_network += flow_weights*l1_loss(flow*dynamic_mask, coor2to1_motion*dynamic_mask)
+                            loss_network += flow_weights*l1_loss(supervised_flow*dynamic_mask, coor2to1_motion*dynamic_mask)
                         else:
-                            loss_mapping += flow_weights*l1_loss(flow*dynamic_mask, coor2to1_motion*dynamic_mask)
+                            loss_mapping += flow_weights*l1_loss(supervised_flow*dynamic_mask, coor2to1_motion*dynamic_mask)
 
                         if "flow_grad_loss" in self.config["Training"]:
-                            flow_grad_loss = gradient_loss_flow(flow, coor2to1_motion, mask=dynamic_mask)
+                            flow_grad_loss = gradient_loss_flow(supervised_flow, coor2to1_motion, mask=dynamic_mask)
                             if self.dynamic_model == 'mlp':
                                 loss_network += flow_grad_weight*flow_grad_loss
                             else:
@@ -601,10 +603,11 @@ class ReferenceMapping:
                             dynamic_mask = motion_dynamic(viewpoint).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
                             if self.flow_ds > 1:
                                 dynamic_mask = F.interpolate(dynamic_mask.permute(2,0,1).unsqueeze(0).float(), scale_factor=1/self.flow_ds, mode='nearest').squeeze(0).permute(1,2,0).bool()
+                            supervised_flow, dynamic_mask = prepare_dense_flow(flow_back, dynamic_mask, enabled=getattr(self, 'temporal_motion_support', False))
                             if self.dynamic_model == 'mlp':
-                                loss_network += flow_weights*l1_loss(flow_back*dynamic_mask, coor1to2_motion*dynamic_mask)
+                                loss_network += flow_weights*l1_loss(supervised_flow*dynamic_mask, coor1to2_motion*dynamic_mask)
                             else:
-                                loss_mapping += flow_weights*l1_loss(flow_back*dynamic_mask, coor1to2_motion*dynamic_mask)
+                                loss_mapping += flow_weights*l1_loss(supervised_flow*dynamic_mask, coor1to2_motion*dynamic_mask)
 
                             ## forward flow
                             render_pkg_back = render_flow(pc=self.gaussians, viewpoint_camera1=self.viewpoints[closest_keyframe], viewpoint_camera2=viewpoint, d_xyz1=d_xyz2, d_xyz2=dxyz, d_rotation1=d_value2["d_rotation"], d_scaling1=d_value2["d_scaling"], scale_const=None,
@@ -614,10 +617,11 @@ class ReferenceMapping:
                             dynamic_mask = motion_dynamic(self.viewpoints[closest_keyframe]).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
                             if self.flow_ds > 1:
                                 dynamic_mask = F.interpolate(dynamic_mask.permute(2,0,1).unsqueeze(0).float(), scale_factor=1/self.flow_ds, mode='nearest').squeeze(0).permute(1,2,0).bool()
+                            supervised_flow, dynamic_mask = prepare_dense_flow(flow, dynamic_mask, enabled=getattr(self, 'temporal_motion_support', False))
                             if self.dynamic_model == 'mlp':
-                                loss_network += flow_weights*l1_loss(flow*dynamic_mask, coor2to1_motion*dynamic_mask)
+                                loss_network += flow_weights*l1_loss(supervised_flow*dynamic_mask, coor2to1_motion*dynamic_mask)
                             else:
-                                loss_mapping += flow_weights*l1_loss(flow*dynamic_mask, coor2to1_motion*dynamic_mask)
+                                loss_mapping += flow_weights*l1_loss(supervised_flow*dynamic_mask, coor2to1_motion*dynamic_mask)
 
 
                         loss_mapping += get_loss_mapping(
@@ -917,10 +921,11 @@ class ReferenceMapping:
 
                         # using motion_mask
                         dynamic_mask = motion_dynamic(viewpoint_cam).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
-                        loss += 0.5 * flow_weights*l1_loss(flow_back*dynamic_mask, coor1to2_motion*dynamic_mask)
+                        supervised_flow, dynamic_mask = prepare_dense_flow(flow_back, dynamic_mask, enabled=getattr(self, 'temporal_motion_support', False))
+                        loss += 0.5 * flow_weights*l1_loss(supervised_flow*dynamic_mask, coor1to2_motion*dynamic_mask)
 
                         if "flow_grad_loss" in self.config["Training"]:
-                            flow_grad_loss = gradient_loss_flow(flow_back, coor1to2_motion, mask=dynamic_mask)
+                            flow_grad_loss = gradient_loss_flow(supervised_flow, coor1to2_motion, mask=dynamic_mask)
                             flow_grad_weight = self.config["Training"]["flow_grad_loss"]
                             loss += 0.1 * flow_grad_weight*flow_grad_loss
 
@@ -933,10 +938,11 @@ class ReferenceMapping:
                         dynamic_mask = motion_dynamic(self.viewpoints[closest_keyframe]).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
 
 
-                        loss += 0.5 * flow_weights*l1_loss(flow*dynamic_mask, coor2to1_motion*dynamic_mask)
+                        supervised_flow, dynamic_mask = prepare_dense_flow(flow, dynamic_mask, enabled=getattr(self, 'temporal_motion_support', False))
+                        loss += 0.5 * flow_weights*l1_loss(supervised_flow*dynamic_mask, coor2to1_motion*dynamic_mask)
 
                         if "flow_grad_loss" in self.config["Training"]:
-                            flow_grad_loss = gradient_loss_flow(flow, coor2to1_motion, mask=dynamic_mask)
+                            flow_grad_loss = gradient_loss_flow(supervised_flow, coor2to1_motion, mask=dynamic_mask)
                             loss += 0.1 * flow_grad_weight*flow_grad_loss
 
 
