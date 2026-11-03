@@ -14,7 +14,7 @@ def observation_ids(count, keyframes, stride):
 
 
 @torch.no_grad()
-def warp_uncertainty(previous, current_to_previous):
+def warp_uncertainty(previous, current_to_previous, *, preserve_unknown=False):
     """Backward RGB flow samples the past U, with no new semantic predictor."""
     h,w=current_to_previous.shape[-2:]
     if current_to_previous.shape!=(2,h,w) or min(h,w)<2:
@@ -24,4 +24,9 @@ def warp_uncertainty(previous, current_to_previous):
     y,x=torch.meshgrid(torch.arange(h,device=u.device),torch.arange(w,device=u.device),indexing='ij')
     grid=torch.stack((2*(x+current_to_previous[0])/(w-1)-1,
                       2*(y+current_to_previous[1])/(h-1)-1),-1)
-    return F.grid_sample(u,grid[None],align_corners=True,padding_mode='border')[0,0]
+    result = F.grid_sample(u,grid[None],align_corners=True,padding_mode='border')[0,0]
+    if preserve_unknown:
+        valid = (torch.isfinite(current_to_previous).all(0) & (grid[..., 0] >= -1)
+                 & (grid[..., 0] <= 1) & (grid[..., 1] >= -1) & (grid[..., 1] <= 1))
+        result = result.masked_fill(~valid, float('nan'))
+    return result

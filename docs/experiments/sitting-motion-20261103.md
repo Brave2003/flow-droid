@@ -5,9 +5,10 @@ and the existing cached bidirectional RAFT flow. `nonrigid_evidence` and
 `temporal_motion_support` must both be true. Reliable nonrigid residuals
 create support; support propagates from a previous camera through a reliable
 current-to-previous correspondence. Unknown or invalid flow/depth cannot
-create or propagate support. Unknown flow falls back to the existing U mask;
-the binary baseline U mask itself is unchanged, including its treatment of
-non-finite U. Supported motion survives U revisions. Pose or cache changes
+create or propagate support. Unknown flow falls back to finite U; non-finite U with no independently
+supported motion remains unknown. The policy carries validity through birth,
+flow and alpha/motion supervision while keeping full RGB-D observations.
+Supported motion survives U revisions. Pose or cache changes
 rebuild evidence and dependent support in frame order at the current available
 frame. Evidence versions prevent reuse of stale ancestor support. This is a
 mapper-only experiment; no ground-truth pose or segmentation is used.
@@ -42,3 +43,26 @@ these files (SHA-256):
 
 Native paths are environment-installed artifacts in the parent repository,
 not compiled in this worktree. Recheck hashes immediately before any run.
+
+## Review fix and CPU verification
+
+The policy rejects `geometric_pose_window > 0` because mapper-side pose
+changes otherwise invalidate predecessor evidence before insertion. The
+policy is default-off; delayed U warping preserves unknown out-of-bounds and
+non-finite samples only when enabled. A reliable dynamic residual can label a
+pixel even when U is unknown; missing or invalid flow cannot. No flow cache or
+frontend uncertainty is modified.
+
+Verification with the dedicated interpreter and CUDA hidden:
+
+```bash
+CUDA_VISIBLE_DEVICES='' /home/zhaoyong/miniconda3/envs/flow-droid/bin/python -m unittest tests.test_temporal_motion_unknown tests.test_nonrigid_evidence tests.test_delayed_observations tests.test_u2d_workflow tests.test_flow4d_reference -v
+CUDA_VISIBLE_DEVICES='' /home/zhaoyong/miniconda3/envs/flow-droid/bin/python -m unittest discover -s tests -v
+```
+
+The focused command passed 55 tests with 16 CUDA skips; the full suite passed
+518 tests with 39 skips. An earlier full
+CPU run failed three causal-map tests because test-constructed backends lacked
+the new option field; the default-off fallback was corrected before the final
+run. GPU-dependent tests are skipped in the CPU runs; no native GPU gate or
+training was launched for this revision.

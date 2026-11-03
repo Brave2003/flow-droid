@@ -15,7 +15,8 @@ from tqdm import tqdm
 from scipy import ndimage as ndi
 from pytorch3d.ops import knn_points
 from .renderer import render, render_flow
-from .mapping_loss import get_loss_mapping, geometry_depth
+from .mapping_loss import get_loss_mapping, geometry_depth, motion_bce
+from ..nonrigid_evidence import motion_static, motion_dynamic, motion_known
 from .loss_utils import l1_loss, ssim, gradient_loss_flow
 from ..efficiency import rotating_views, budget_exhausted
 from ..dynamic_view_allocation import (CausalPriority, choose_window_indices,
@@ -120,7 +121,7 @@ class ReferenceMapping:
         def priority_mask(camera, shape, device):
             key = ('mask', camera.uid, tuple(shape), device)
             if key not in priority_inputs:
-                value = (~camera.motion_mask).to(device)
+                value = motion_dynamic(camera).to(device)
                 if tuple(value.shape) != tuple(shape):
                     value = F.interpolate(value[None, None].float(), shape,
                                           mode='nearest')[0, 0].bool()
@@ -297,8 +298,7 @@ class ReferenceMapping:
                         render_mask=True,
                     )
 
-                    mask_loss = F.binary_cross_entropy(render_pkg_dygs["render"][0:1, :, :],
-                                                       (~viewpoint.motion_mask.unsqueeze(0)).type(torch.float32))
+                    mask_loss = motion_bce(render_pkg_dygs["render"][0:1, :, :], viewpoint)
 
 
                     loss_mapping = loss_mapping + self.config["Training"]["mask_loss"] * mask_loss
@@ -400,7 +400,7 @@ class ReferenceMapping:
 
 
                         # using motion_mask
-                        dynamic_mask = (~viewpoint.motion_mask).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
+                        dynamic_mask = motion_dynamic(viewpoint).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
 
                         if self.flow_ds > 1:
                             dynamic_mask = F.interpolate(dynamic_mask.permute(2,0,1).unsqueeze(0).float(), scale_factor=1/self.flow_ds, mode='nearest').squeeze(0).permute(1,2,0).bool()
@@ -449,7 +449,7 @@ class ReferenceMapping:
                                 self.work_stats.counts[f'dynamic_priority_views_iter_{i}'] += 1
                                 self.work_stats.counts['dynamic_priority_scoring_enqueue_seconds'] += time.perf_counter() - priority_started
                         # using motion_mask
-                        dynamic_mask = (~self.viewpoints[closest_keyframe].motion_mask).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
+                        dynamic_mask = motion_dynamic(self.viewpoints[closest_keyframe]).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
 
                         if self.flow_ds > 1:
                             dynamic_mask = F.interpolate(dynamic_mask.permute(2,0,1).unsqueeze(0).float(), scale_factor=1/self.flow_ds, mode='nearest').squeeze(0).permute(1,2,0).bool()
@@ -598,7 +598,7 @@ class ReferenceMapping:
                                                       ds=self.flow_ds)
                             coor1to2_motion = render_pkg2["render"][:2].permute(1, 2, 0)
                             # using motion_mask
-                            dynamic_mask = (~viewpoint.motion_mask).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
+                            dynamic_mask = motion_dynamic(viewpoint).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
                             if self.flow_ds > 1:
                                 dynamic_mask = F.interpolate(dynamic_mask.permute(2,0,1).unsqueeze(0).float(), scale_factor=1/self.flow_ds, mode='nearest').squeeze(0).permute(1,2,0).bool()
                             if self.dynamic_model == 'mlp':
@@ -611,7 +611,7 @@ class ReferenceMapping:
                                                           ds=self.flow_ds)
                             coor2to1_motion = render_pkg_back["render"][:2].permute(1, 2, 0)
                             # using motion_mask
-                            dynamic_mask = (~self.viewpoints[closest_keyframe].motion_mask).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
+                            dynamic_mask = motion_dynamic(self.viewpoints[closest_keyframe]).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
                             if self.flow_ds > 1:
                                 dynamic_mask = F.interpolate(dynamic_mask.permute(2,0,1).unsqueeze(0).float(), scale_factor=1/self.flow_ds, mode='nearest').squeeze(0).permute(1,2,0).bool()
                             if self.dynamic_model == 'mlp':
@@ -862,11 +862,11 @@ class ReferenceMapping:
                         loss += 1e-4 * self.gaussians.deform.deform.arap_loss(t=viewpoint_cam.fid, delta_t=5*self.gaussians.time_interval, t_samp_num=8)  #1e-1 * self.gaussians.deform.deform.arap_loss(t=viewpoint_cam.fid, delta_t=20*self.gaussians.time_interval)
 
                 else:
-                    Ll1 = l1_loss(image, gt_image, mask=viewpoint_cam.motion_mask)
+                    Ll1 = l1_loss(image, gt_image, mask=motion_static(viewpoint_cam))
                     loss += (1.0 - self.opt_params.lambda_dssim) * (
                         Ll1
-                    ) + self.opt_params.lambda_dssim * (1.0 - ssim(image, gt_image, mask=viewpoint_cam.motion_mask))
-                    depth_pixel_mask = viewpoint_cam.motion_mask.view(*gt_depth.shape) * depth_pixel_mask
+                    ) + self.opt_params.lambda_dssim * (1.0 - ssim(image, gt_image, mask=motion_static(viewpoint_cam)))
+                    depth_pixel_mask = motion_static(viewpoint_cam).view(*gt_depth.shape) * depth_pixel_mask
 
                 l1_depth = torch.abs(depth * depth_pixel_mask - gt_depth * depth_pixel_mask)
                 loss += 0.1*l1_depth.mean()
@@ -890,9 +890,8 @@ class ReferenceMapping:
                         render_mask=True,
                     )
 
-                    mask_loss = F.binary_cross_entropy(render_pkg_dygs["render"][0:1, :, :],
-                                                       (~viewpoint_cam.motion_mask.unsqueeze(0)).type(torch.float32),
-                                                       weight=viewpoint_cam.motion_mask.unsqueeze(0).type(torch.float32)+1e-6)
+                    mask_loss = motion_bce(render_pkg_dygs["render"][0:1, :, :], viewpoint_cam,
+                                           weight=motion_static(viewpoint_cam).unsqueeze(0).type(torch.float32)+1e-6)
 
 
                     loss += 0.1 * self.config["Training"]["mask_loss"] * mask_loss
@@ -917,7 +916,7 @@ class ReferenceMapping:
 
 
                         # using motion_mask
-                        dynamic_mask = (~viewpoint_cam.motion_mask).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
+                        dynamic_mask = motion_dynamic(viewpoint_cam).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
                         loss += 0.5 * flow_weights*l1_loss(flow_back*dynamic_mask, coor1to2_motion*dynamic_mask)
 
                         if "flow_grad_loss" in self.config["Training"]:
@@ -931,7 +930,7 @@ class ReferenceMapping:
                                                       ds=self.flow_ds)
                         coor2to1_motion = render_pkg_back["render"][:2].permute(1, 2, 0)
                         # using motion_mask
-                        dynamic_mask = (~self.viewpoints[closest_keyframe].motion_mask).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
+                        dynamic_mask = motion_dynamic(self.viewpoints[closest_keyframe]).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
 
 
                         loss += 0.5 * flow_weights*l1_loss(flow*dynamic_mask, coor2to1_motion*dynamic_mask)
@@ -1114,7 +1113,7 @@ class ReferenceMapping:
         assert motion_mask.shape == (H, W) and flow.shape == (H, W, 2)
 
         # --- source pixels to warp ---
-        src_mask = (motion_mask == 0)
+        src_mask = motion_dynamic(viewpoint)
 
         if self.depth_check:
             dxyz = self.gaussians.get_delta_xyz(self.gaussians.kf_list.index(viewpoint.uid))
@@ -1172,7 +1171,7 @@ class ReferenceMapping:
             grid = torch.stack((x_norm, y_norm), dim=-1).unsqueeze(0)
 
             # Prepare motion_mask for sampling: [1, 1, H, W]
-            enlarged_closest_motion_mask, _ = self.enlarge_false(closest_viewpoint.motion_mask, pixels=5, outside_is_false=True)
+            enlarged_closest_motion_mask, _ = self.enlarge_false(~motion_dynamic(closest_viewpoint), pixels=5, outside_is_false=True)
 
             mask = enlarged_closest_motion_mask.unsqueeze(0).unsqueeze(0).to(dtype=dtype)
 
@@ -1183,8 +1182,14 @@ class ReferenceMapping:
             sampled_mask = sampled_mask.squeeze().to(torch.bool)
 
             out_mask = src_mask & ((~in_bounds) | sampled_mask)
+            if getattr(viewpoint, 'temporal_motion', False):
+                known = F.grid_sample(motion_known(closest_viewpoint)[None, None].float(), grid,
+                                      align_corners=True).squeeze() > .999
+                out_mask &= (~in_bounds) | known
         else:
             out_mask = src_mask & (~in_bounds)
+        if getattr(viewpoint, 'temporal_motion', False):
+            out_mask &= in_bounds & torch.isfinite(flow).all(-1) & (viewpoint.nonrigid_evidence != 0)
 
         # --- discrete warped mask ---
         xi = torch.round(xw).to(torch.int64)
@@ -1373,16 +1378,16 @@ class ReferenceMapping:
         lin_idx, idx_valid = coordinates  # [K]
 
 
-        enlarged_closest_motion_mask, fillin_closest_mask = self.enlarge_false(closest_viewpoint.motion_mask, pixels=5, outside_is_false=True)
+        enlarged_closest_motion_mask, fillin_closest_mask = self.enlarge_false(~motion_dynamic(closest_viewpoint), pixels=5, outside_is_false=True)
         _, fillin_mask = self.enlarge_false(torch.from_numpy(viewpoint.depth).to(device)==0, pixels=5, outside_is_false=True)
 
 
         if depth_consistent:
             closest_depth_map = closest_viewpoint.depth.copy()
             closest_depth_map_filled = self.fill_depth_holes_with_motion_nn_np(closest_depth_map, \
-                            ((~closest_viewpoint.motion_mask.cpu().numpy())*(closest_depth_map==0)) | \
+                            ((motion_dynamic(closest_viewpoint).cpu().numpy())*(closest_depth_map==0)) | \
                                 fillin_closest_mask.cpu().numpy(), \
-                                ~closest_viewpoint.motion_mask.cpu().numpy()
+                                motion_dynamic(closest_viewpoint).cpu().numpy()
                                 # closest_viewpoint.depth>0
                                 )
             uvz_depth = torch.gather(torch.from_numpy(closest_depth_map_filled.reshape(-1)).to(device), 0, lin_idx)  # [K]
@@ -1400,6 +1405,9 @@ class ReferenceMapping:
 
 
         flow_at_uv = torch.gather(flow_flat, 0, idx_2d) # [K,2]
+        if getattr(viewpoint, 'temporal_motion', False):
+            flow_valid = torch.isfinite(flow_at_uv).all(1)
+            flow_at_uv = torch.nan_to_num(flow_at_uv, nan=0., posinf=0., neginf=0.)
         gaussians_uvz_coor_at_cam2 = gaussians_uvz_coor_at_cam1.clone()
         gaussians_uvz_coor_at_cam2[idx_valid] += torch.cat([flow_at_uv, torch.zeros_like(flow_at_uv[:, :1], device=flow_at_uv.device)], dim=-1)
 
@@ -1412,9 +1420,9 @@ class ReferenceMapping:
 
         depth_map = viewpoint.depth.copy()
         depth_map_filled = self.fill_depth_holes_with_motion_nn_np(depth_map,
-                    ((~viewpoint.motion_mask.cpu().numpy())*(depth_map==0)) | \
+                    ((motion_dynamic(viewpoint).cpu().numpy())*(depth_map==0)) | \
                         fillin_mask.cpu().numpy(), \
-                    ~viewpoint.motion_mask.cpu().numpy()
+                    motion_dynamic(viewpoint).cpu().numpy()
                         # viewpoint.depth>0
                     )
 
@@ -1428,6 +1436,12 @@ class ReferenceMapping:
         valid_mask = valid_mask.to(device)
 
         sampled = torch.gather(valid_mask, 0, lin_idx2)
+        if getattr(viewpoint, 'temporal_motion', False):
+            source_uv = uvz[idx_valid, :2]
+            target_uv = gaussians_uvz_coor_at_cam2[idx_valid, :2]
+            sampled &= (flow_valid & (source_uv.abs() <= 1).all(1) & (target_uv.abs() <= 1).all(1)
+                        & motion_known(closest_viewpoint).reshape(-1)[lin_idx]
+                        & motion_known(viewpoint).reshape(-1)[lin_idx2])
         sampled_valid_idx = torch.nonzero(sampled, as_tuple=False).squeeze(1)
         idx2_valid = idx2_valid[sampled_valid_idx]
         deformed_gaussians_xyz = deformed_gaussians_xyz[lin_idx2][sampled_valid_idx]

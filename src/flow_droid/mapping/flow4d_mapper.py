@@ -125,7 +125,7 @@ class Flow4DMapper:
                 poses[left], poses[right], item['weight'])
             self.backend.revise_source_pose(frame, torch.linalg.inv(pose))
             uncertainty = warp_uncertainty(
-                uncertainties[left], item['flow'].to(self.device))
+                uncertainties[left], item['flow'].to(self.device), preserve_unknown=getattr(self.backend, 'temporal_motion_support', False))
             if getattr(self.backend, 'nonrigid_evidence', False):
                 self.backend.update_evidence_uncertainty(frame, uncertainty, int(right))
             else:
@@ -206,7 +206,7 @@ class Flow4DMapper:
                 flow=self.backend.flow(rgb.squeeze(0),past.squeeze(0))
                 if self.backend.work_stats:
                     self.backend.work_stats.counts['delayed_observation_flow_calls'] += 1
-                uncertainty=warp_uncertainty(snapshot.uncertainties[left],flow)
+                uncertainty=warp_uncertainty(snapshot.uncertainties[left],flow, preserve_unknown=getattr(self.backend, 'temporal_motion_support', False))
                 seconds=time.perf_counter()-started
             except BaseException as exc:
                 self.observation_journal.record(frame,'failed',references=[lo,hi],
@@ -227,7 +227,7 @@ class Flow4DMapper:
             pose=revised_observation_pose(item['base_c2w'],item['original_left'],item['original_right'],
                 snapshot.poses[left],snapshot.poses[right],item['weight'])
             self.backend.revise_source_pose(frame,torch.linalg.inv(pose))
-            uncertainty=warp_uncertainty(snapshot.uncertainties[left],item['flow'].to(self.device))
+            uncertainty=warp_uncertainty(snapshot.uncertainties[left],item['flow'].to(self.device), preserve_unknown=getattr(self.backend, 'temporal_motion_support', False))
             if getattr(self.backend, 'nonrigid_evidence', False):
                 self.backend.update_evidence_uncertainty(frame, uncertainty, snapshot.available_frame)
             else:

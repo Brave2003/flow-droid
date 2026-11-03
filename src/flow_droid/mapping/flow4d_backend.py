@@ -25,7 +25,7 @@ from .u2d_geometry import project, unproject, tcw, sample
 from .photometric import ExposureOptimizer, observed_image, masked_psnr
 from .temporal import validate_fourier_profile, apply_fourier_profile
 from .nonrigid_evidence import (initialize_camera_evidence, update_camera_uncertainty,
-                                 refresh_camera_evidence, clear_camera_evidence)
+                                 refresh_camera_evidence, clear_camera_evidence, motion_known, motion_static, motion_dynamic)
 from .efficiency import TensorLRU, WorkStats, sparse_projection_loss, ContributionFilter
 from .map_geometry import (SparseGeometry, redundant_pixels, pixel_scales,
                            surface_birth_parameters, validate_surface_thickness)
@@ -123,6 +123,8 @@ class Flow4DBackend(ReferenceMapping):
         self.prebirth_pose_iterations = validate_prebirth_iterations(options.get('prebirth_pose_iterations',0))
         validate_relative_prior_weight(options.get('prebirth_pose_relative_prior_weight',0.))
         self.geometric_pose_window = validate_geometric_window(options.get('geometric_pose_window',0))
+        if self.geometric_pose_window and self.temporal_motion_support:
+            raise ValueError('geometric_pose_window is incompatible with temporal_motion_support')
         if self.geometric_pose_window and (self.pose_window or self.prebirth_pose_iterations
                                           or options.get('pose_feedback',False)):
             raise ValueError('geometric_pose_window requires pose_window/prebirth/pose_feedback disabled')
@@ -257,7 +259,7 @@ class Flow4DBackend(ReferenceMapping):
         values['exposure_b'] = torch.nn.Parameter(torch.zeros(1,device=self.device))
         values['motion_mask'] = static_motion_mask(uncertainty.to(self.device),depth.shape,
                                                   float(self.options.get('u_threshold',.7)))
-        if self.bidirectional_score:
+        if self.bidirectional_score or getattr(self, 'temporal_motion_support', False):
             values['u_known_mask'] = known_uncertainty_mask(uncertainty.to(self.device), depth.shape)
         if self.nonrigid_evidence:
             values['evidence_available_frame'] = getattr(viewpoint, 'evidence_available_frame', frame)
@@ -281,6 +283,7 @@ class Flow4DBackend(ReferenceMapping):
             camera.update_RT(active[:3, :3], active[:3, 3])
         if self.nonrigid_evidence and not temporary:
             initialize_camera_evidence(camera, camera.motion_mask, camera.evidence_available_frame)
+            camera.temporal_motion = getattr(self, 'temporal_motion_support', False)
         return camera
 
     def refine_causal_pose(self, frame, viewpoint, rgb, depth, uncertainty):
@@ -413,9 +416,9 @@ class Flow4DBackend(ReferenceMapping):
                 if self.nonrigid_evidence:
                     self._refresh_nonrigid_evidence(camera, previous, camera.evidence_available_frame, 'birth')
                 new_mask = self.insertion_mask(camera,backward,previous)
-                depth = self.fill_depth_holes_with_motion_nn_np(depth,new_mask.cpu().numpy(),
-                                                               (~camera.motion_mask).cpu().numpy())
-                depth[(~camera.motion_mask).cpu().numpy() & (~new_mask).cpu().numpy()] = 0
+                dynamic_mask = motion_dynamic(camera).cpu().numpy()
+                depth = self.fill_depth_holes_with_motion_nn_np(depth,new_mask.cpu().numpy(), dynamic_mask)
+                depth[dynamic_mask & (~new_mask).cpu().numpy()] = 0
                 if self.options.get('selective_birth',False) and getattr(self,'_insertion_package',None) is not None:
                     package=self._insertion_package
                     redundant=redundant_pixels(torch.from_numpy(depth).to(self.device),package['depth'][0],
@@ -423,6 +426,8 @@ class Flow4DBackend(ReferenceMapping):
                     depth[redundant.cpu().numpy()]=0
                     if self.work_stats:self.work_stats.counts['suppressed_birth_pixels']+=int(redundant.sum())
                     self._insertion_package=None
+        if getattr(camera, 'temporal_motion', False):
+            depth[~motion_known(camera).cpu().numpy()] = 0
         if not np.any(np.isfinite(depth)&(depth>.01)):
             return 0
         # Original global point sampling, nearest-neighbor scales, SH, alpha=.5.
@@ -440,7 +445,7 @@ class Flow4DBackend(ReferenceMapping):
         uv = uv.round().long()
         inside = ((z>0)&(uv[:,0]>=0)&(uv[:,0]<camera.image_width)&(uv[:,1]>=0)&(uv[:,1]<camera.image_height))
         dynamic = torch.zeros(len(xyz),dtype=torch.bool,device=self.device)
-        dynamic[inside] = ~camera.motion_mask[uv[inside,1],uv[inside,0]] if first else values[5][inside]
+        dynamic[inside] = motion_dynamic(camera)[uv[inside,1],uv[inside,0]] if first else values[5][inside]
         if self.surface_birth:
             values = list(values)
             values[2],values[3],applied = surface_birth_parameters(
@@ -479,7 +484,10 @@ class Flow4DBackend(ReferenceMapping):
 
     def update_evidence_uncertainty(self, frame, uncertainty, available_frame=None):
         camera = self.viewpoints[frame]
-        if self.bidirectional_score:
+        if (getattr(camera, 'temporal_motion', False) and available_frame is not None
+                and camera.u_available_frame is not None and int(available_frame) < camera.u_available_frame):
+            raise ValueError('older uncertainty version')
+        if self.bidirectional_score or getattr(self, 'temporal_motion_support', False):
             camera.u_known_mask = known_uncertainty_mask(uncertainty, camera.depth.shape)
         u = static_motion_mask(uncertainty, camera.depth.shape,
                                float(self.options.get('u_threshold', .7)))
@@ -698,9 +706,10 @@ class Flow4DBackend(ReferenceMapping):
         terms=[];support=0
         for x,y,a,b,da,db,f,r in ((past,current,other,camera,*depths,forward,backward),
                                 (current,past,camera,other,depths[1],depths[0],backward,forward)):
-            loss,count=sparse_projection_loss(x,y,a,b,da,db,f,r,~a.motion_mask)
+            dynamic_mask = motion_dynamic(a)
+            loss,count=sparse_projection_loss(x,y,a,b,da,db,f,r,dynamic_mask)
             # Preserve source dense loss's full-image mask-area scaling.
-            terms.append(loss*(~a.motion_mask).float().mean())
+            terms.append(loss*dynamic_mask.float().mean())
             support+=count
         if self.work_stats:
             self.work_stats.counts['sparse_flow_pairs']+=1
@@ -893,19 +902,21 @@ class Flow4DBackend(ReferenceMapping):
                               depth_l1_raw=float((package['depth'][0][valid]-depth[valid]).abs().mean()) if bool(valid.any()) else None,
                               depth_l1_expected=float((expected[valid]-depth[valid]).abs().mean()) if bool(valid.any()) else None,
                               valid_depth_pixels=int(valid.sum()),
-                              dynamic_candidate_fraction=float((~camera.motion_mask).float().mean()))
+                              dynamic_candidate_fraction=float(motion_dynamic(camera).float().mean()))
+                if getattr(camera, 'temporal_motion', False):
+                    record['motion_unknown_fraction'] = float((~motion_known(camera)).float().mean())
                 error = (observed-rgb).square().sum(0)
                 invalid = ~valid
                 record.update(psnr_raw_full=masked_psnr(image,rgb),
                               psnr_observed_full=masked_psnr(observed,rgb),
                               psnr_observed_masked=masked_psnr(observed,rgb,mask),
                               ssim_observed=float(ssim(observed,rgb)),
-                              psnr_static_candidate_observed=masked_psnr(observed,rgb,mask&camera.motion_mask[None]),
-                              psnr_dynamic_candidate_observed=masked_psnr(observed,rgb,mask&~camera.motion_mask[None]),
+                              psnr_static_candidate_observed=masked_psnr(observed,rgb,mask&motion_static(camera)[None]),
+                              psnr_dynamic_candidate_observed=masked_psnr(observed,rgb,mask&motion_dynamic(camera)[None]),
                               psnr_invalid_depth_observed=masked_psnr(observed,rgb,invalid[None]),
                               invalid_depth_error_fraction=float(error[invalid].sum()/error.sum().clamp_min(1e-12)),
                               low_opacity_valid_fraction=float((package['opacity'][0][valid]<.9).float().mean()) if bool(valid.any()) else None)
-                for label,candidate in (('static',camera.motion_mask),('dynamic',~camera.motion_mask)):
+                for label,candidate in (('static',motion_static(camera)),('dynamic',motion_dynamic(camera))):
                     support = valid&candidate
                     record[f'depth_l1_expected_{label}_candidate'] = (
                         float((expected[support]-depth[support]).abs().mean()) if bool(support.any()) else None)
@@ -918,7 +929,7 @@ class Flow4DBackend(ReferenceMapping):
                         np.savez_compressed(folder/f'{frame:06d}_{mode}_depth.npz',
                                             accumulated=result['depth'].cpu().numpy(),
                                             opacity=result['opacity'].cpu().numpy())
-                    Image.fromarray(((~camera.motion_mask).cpu().numpy()*255).astype(np.uint8)).save(folder/f'{frame:06d}_motion.png')
+                    Image.fromarray((motion_dynamic(camera).cpu().numpy()*255).astype(np.uint8)).save(folder/f'{frame:06d}_motion.png')
                     Image.fromarray((observed.permute(1,2,0).cpu().numpy()*255).astype(np.uint8)).save(folder/f'{frame:06d}_observed.png')
                     Image.fromarray(((observed-rgb).abs().mean(0).cpu().numpy()*255).clip(0,255).astype(np.uint8)).save(folder/f'{frame:06d}_rgb_error.png')
         mean = {}

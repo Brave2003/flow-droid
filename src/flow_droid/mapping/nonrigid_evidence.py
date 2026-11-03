@@ -4,6 +4,20 @@ import torch
 from .u2d_geometry import project, sample, unproject
 
 
+def motion_known(camera):
+    if getattr(camera, 'temporal_motion', False):
+        return camera.u_known_mask | camera.motion_protected
+    return torch.ones_like(camera.motion_mask, dtype=torch.bool)
+
+
+def motion_static(camera):
+    return camera.motion_mask & motion_known(camera)
+
+
+def motion_dynamic(camera):
+    return ~camera.motion_mask & motion_known(camera)
+
+
 def effective_static(u_static, evidence):
     if u_static.shape != evidence.shape:
         raise ValueError('U mask and evidence dimensions must agree')
