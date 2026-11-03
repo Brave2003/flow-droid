@@ -106,6 +106,9 @@ class Flow4DBackend(ReferenceMapping):
         self.options = dict(options)
         self.nonrigid_evidence = bool(options.get('nonrigid_evidence', False))
         self.bidirectional_score = bool(options.get('bidirectional_score', False))
+        self.temporal_motion_support = bool(options.get('temporal_motion_support', False))
+        if self.temporal_motion_support and (not self.nonrigid_evidence or self.bidirectional_score):
+            raise ValueError('temporal_motion_support requires nonrigid_evidence and excludes bidirectional_score')
         if self.bidirectional_score and not self.nonrigid_evidence:
             raise ValueError('bidirectional_score requires nonrigid_evidence')
         self.surface_birth = bool(options.get('surface_birth',False))
@@ -457,7 +460,8 @@ class Flow4DBackend(ReferenceMapping):
         started = time.perf_counter()
         before = self.work_stats.counts.get('flow_network_calls', 0) if self.work_stats else 0
         counts = refresh_camera_evidence(camera, previous, pair, available_frame,
-                                         bidirectional_score=getattr(self, 'bidirectional_score', False))
+                                         bidirectional_score=getattr(self, 'bidirectional_score', False),
+                                         temporal_motion=getattr(self, 'temporal_motion_support', False))
         if self.device.type == 'cuda':
             torch.cuda.synchronize(self.device)
         after = self.work_stats.counts.get('flow_network_calls', 0) if self.work_stats else 0
@@ -487,7 +491,7 @@ class Flow4DBackend(ReferenceMapping):
         if getattr(self, 'bidirectional_score', False):
             return
         # All KF and delayed-observation poses have already been revised.
-        for camera in self.viewpoints.values():
+        for camera in sorted(self.viewpoints.values(), key=lambda c: c.uid):
             anchor = camera.evidence_anchor
             if anchor is None:
                 continue
@@ -506,6 +510,8 @@ class Flow4DBackend(ReferenceMapping):
             current_pose, anchor_pose = tcw(camera, self.device), tcw(previous, self.device)
             pair_present = (camera.uid, previous.uid) in self.flow_cache
             if (pair_present != camera.evidence_flow_available
+                    or (getattr(self, 'temporal_motion_support', False) and
+                        camera.evidence_anchor_version != previous.evidence_version)
                     or camera.evidence_current_pose is None or camera.evidence_anchor_pose is None
                     or not torch.equal(current_pose, camera.evidence_current_pose)
                     or not torch.equal(anchor_pose, camera.evidence_anchor_pose)):

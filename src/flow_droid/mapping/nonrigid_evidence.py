@@ -11,6 +11,21 @@ def effective_static(u_static, evidence):
 
 
 @torch.no_grad()
+def temporal_motion_support(evidence, previous_support, backward):
+    """Transport support current-to-previous, only through reliable matches."""
+    h, w = evidence.shape
+    if previous_support.shape != (h, w) or backward.shape != (2, h, w):
+        raise ValueError('temporal support shapes must agree')
+    yy, xx = torch.meshgrid(torch.arange(h, device=evidence.device),
+                            torch.arange(w, device=evidence.device), indexing='ij')
+    endpoint = torch.stack((xx, yy), -1).reshape(-1, 2).float() + backward.permute(1, 2, 0).reshape(-1, 2)
+    valid = (torch.isfinite(endpoint).all(-1) & (endpoint[:, 0] >= 0) &
+             (endpoint[:, 0] <= w - 1) & (endpoint[:, 1] >= 0) & (endpoint[:, 1] <= h - 1))
+    warped = sample(previous_support.float(), torch.nan_to_num(endpoint, nan=-100., posinf=-100., neginf=-100.))[:, 0]
+    return (evidence == 2) | ((evidence != 0) & valid.reshape(h, w) & (warped.reshape(h, w) > .999))
+
+
+@torch.no_grad()
 def temporal_bidirectional_score(u_static, evidence, previous_streak, previous_protected, backward, u_known=None):
     """Fuse causal history at actual current-to-previous flow endpoints.
 
@@ -116,26 +131,40 @@ def initialize_camera_evidence(camera, u_static, available_frame=None):
     camera.motion_mask = camera.u_static_mask.clone()
     camera.rigid_streak = torch.zeros_like(camera.u_static_mask, dtype=torch.uint8)
     camera.motion_protected = torch.zeros_like(camera.u_static_mask)
+    camera.temporal_motion = False
+    camera.evidence_version = 0
+    camera.evidence_anchor_version = None
 
 
 def update_camera_uncertainty(camera, u_static, available_frame=None):
+    if (getattr(camera, 'temporal_motion', False) and available_frame is not None
+            and camera.u_available_frame is not None and int(available_frame) < camera.u_available_frame):
+        raise ValueError('older uncertainty version')
     camera.u_available_frame = int(available_frame) if available_frame is not None else None
     camera.u_static_mask = u_static.detach().clone().bool()
     camera.motion_mask = effective_static(camera.u_static_mask, camera.nonrigid_evidence)
+    if getattr(camera, 'temporal_motion', False):
+        camera.motion_mask &= ~camera.motion_protected
     if getattr(camera, 'bidirectional_score', False):
         camera.motion_mask |= (camera.u_known_mask & ~camera.u_static_mask & (camera.nonrigid_evidence == 1)
                                & (camera.rigid_streak >= 3) & ~camera.motion_protected)
 
 
-def refresh_camera_evidence(camera, previous, flow_pair, available_frame, bidirectional_score=False):
+def refresh_camera_evidence(camera, previous, flow_pair, available_frame, bidirectional_score=False, temporal_motion=False):
     """Refresh from an already-computed pixel-flow pair; None means unknown."""
     from .u2d_geometry import tcw
     if int(previous.uid) >= int(camera.uid) or available_frame is None or int(available_frame) < int(camera.uid):
         raise ValueError('evidence anchor and observation must already be available')
+    if (temporal_motion and camera.evidence_available_frame is not None
+            and int(available_frame) < camera.evidence_available_frame):
+        raise ValueError('older evidence version')
     camera.evidence_anchor = int(previous.uid)
-    if bidirectional_score and getattr(previous, 'evidence_available_frame', None) is not None and previous.evidence_available_frame > int(available_frame):
+    if (bidirectional_score or temporal_motion) and getattr(previous, 'evidence_available_frame', None) is not None and previous.evidence_available_frame > int(available_frame):
         raise ValueError('previous evidence is not yet available')
     camera.bidirectional_score = bool(bidirectional_score)
+    camera.temporal_motion = bool(temporal_motion)
+    camera.evidence_version += 1
+    camera.evidence_anchor_version = getattr(previous, 'evidence_version', 0)
     camera.evidence_flow_available = flow_pair is not None
     camera.evidence_available_frame = int(available_frame) if available_frame is not None else None
     camera.evidence_current_pose = tcw(camera, camera.u_static_mask.device).detach().clone()
@@ -149,7 +178,10 @@ def refresh_camera_evidence(camera, previous, flow_pair, available_frame, bidire
         current = torch.as_tensor(camera.depth, device=camera.u_static_mask.device).float()
         prior = torch.as_tensor(previous.depth, device=camera.u_static_mask.device).float()
         camera.nonrigid_evidence = classify_nonrigid(current, prior, forward, backward, camera, previous)
-    if bidirectional_score and flow_pair is not None:
+    if temporal_motion and flow_pair is not None:
+        camera.motion_protected = temporal_motion_support(camera.nonrigid_evidence, previous.motion_protected, backward)
+        camera.motion_mask = camera.u_static_mask & ~camera.motion_protected
+    elif bidirectional_score and flow_pair is not None:
         camera.motion_mask, camera.rigid_streak, camera.motion_protected = temporal_bidirectional_score(
             camera.u_static_mask, camera.nonrigid_evidence, previous.rigid_streak,
             previous.motion_protected, backward, camera.u_known_mask)
@@ -165,6 +197,8 @@ def refresh_camera_evidence(camera, previous, flow_pair, available_frame, bidire
 def clear_camera_evidence(camera, available_frame):
     """Discard stale evidence when an anchor or cached pair is unavailable."""
     camera.evidence_flow_available = False
+    camera.evidence_version += 1
+    camera.evidence_anchor_version = None
     camera.nonrigid_evidence = torch.zeros_like(camera.u_static_mask, dtype=torch.uint8)
     camera.rigid_streak.zero_()
     camera.motion_protected.zero_()

@@ -97,6 +97,8 @@ def load_map(checkpoint, output, device, *, trainable=False, overrides=None, flo
         raise ValueError('evidence mask changes require a fresh map, not checkpoint relabelling')
     if options.get('bidirectional_score', False) != saved['options'].get('bidirectional_score', False):
         raise ValueError('evidence score changes require a fresh map, not checkpoint relabelling')
+    if options.get('temporal_motion_support', False) != saved['options'].get('temporal_motion_support', False):
+        raise ValueError('evidence support changes require a fresh map, not checkpoint relabelling')
     for name,default in (('surface_birth',False),('surface_thickness_ratio',.25)):
         if options.get(name,default) != saved['options'].get(name,default):
             raise ValueError('birth geometry changes require a fresh map, not checkpoint relabelling')

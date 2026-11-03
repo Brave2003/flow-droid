@@ -169,6 +169,99 @@ class NonrigidEvidenceTests(unittest.TestCase):
         self.assertEqual(effective_static(u, evidence).tolist(), [[True, True, False, False, False, False]])
         self.assertEqual(u.tolist(), [[True, True, True, False, False, False]])
 
+class TemporalMotionSupportTests(unittest.TestCase):
+    def test_support_warps_current_to_previous_only_on_reliable_pixels(self):
+        from src.flow_droid.mapping.nonrigid_evidence import temporal_motion_support
+        prior = torch.zeros(4, 5, dtype=torch.bool)
+        prior[1, 3] = True
+        backward = torch.zeros(2, 4, 5)
+        backward[0] = 1
+        evidence = torch.ones(4, 5, dtype=torch.uint8)
+        evidence[1, 1] = 0
+        evidence[2, 2] = 2
+        support = temporal_motion_support(evidence, prior, backward)
+        self.assertTrue(support[1, 2])
+        self.assertFalse(support[1, 3])
+        self.assertFalse(support[1, 1])
+        self.assertTrue(support[2, 2])
+        self.assertFalse(support[0, 4])
+
+    def test_refresh_u_revision_and_missing_flow(self):
+        cur, prev = camera(), camera()
+        cur.uid, prev.uid = 5, 2
+        cur.depth = torch.ones(7, 7).numpy()
+        prev.depth = (torch.ones(7, 7) * 1.1).numpy()
+        u = torch.ones(7, 7, dtype=torch.bool)
+        initialize_camera_evidence(prev, u, 2)
+        initialize_camera_evidence(cur, u, 5)
+        flow = torch.zeros(2, 7, 7)
+        refresh_camera_evidence(cur, prev, (flow, flow), 5, temporal_motion=True)
+        self.assertFalse(cur.motion_mask[3, 3])
+        update_camera_uncertainty(cur, u, 7)
+        self.assertFalse(cur.motion_mask[3, 3])
+        refresh_camera_evidence(cur, prev, None, 8, temporal_motion=True)
+        self.assertTrue(cur.motion_mask[3, 3])
+        self.assertEqual(cur.evidence_available_frame, 8)
+
+    def test_checkpoint_rejects_temporal_policy_change(self):
+        from src.flow_droid.mapping.checkpoint import load_map
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'model.pt'
+            torch.save({'schema': 'flow4d-reference.v1', 'refinement_completed': False,
+                        'options': {'nonrigid_evidence': True}}, source)
+            with self.assertRaisesRegex(ValueError, 'evidence'):
+                load_map(source, directory, 'cpu', overrides={'temporal_motion_support': True})
+
+    def test_pose_revision_rebuilds_dependent_support_and_roundtrips(self):
+        from src.flow_droid.mapping.flow4d_backend import Flow4DBackend
+        first, middle, last = camera(), camera(), camera()
+        for view, uid in ((first, 2), (middle, 5), (last, 8)):
+            view.uid, view.depth = uid, torch.ones(7, 7).numpy()
+            initialize_camera_evidence(view, torch.ones(7, 7, dtype=torch.bool), uid)
+        f, b = torch.zeros(2, 7, 7), torch.zeros(2, 7, 7)
+        f[0], b[0] = -2, 2
+        z = torch.zeros(2, 7, 7)
+        with tempfile.TemporaryDirectory() as directory:
+            class Fake:
+                _refresh_nonrigid_evidence = Flow4DBackend._refresh_nonrigid_evidence
+                refresh_revised_evidence = Flow4DBackend.refresh_revised_evidence
+                temporal_motion_support = True
+                device = torch.device('cpu')
+                work_stats = None
+                output = Path(directory)
+                viewpoints = {2: first, 5: middle, 8: last}
+                flow_cache = {(5, 2): (f, b), (8, 5): (z, z)}
+            backend = Fake()
+            backend._refresh_nonrigid_evidence(middle, first, 8, 'birth')
+            backend._refresh_nonrigid_evidence(last, middle, 8, 'birth')
+            self.assertFalse(last.motion_mask[3, 3])
+            path = Path(directory) / 'camera.pt'
+            torch.save(vars(last), path)
+            loaded = SimpleNamespace(**torch.load(path, weights_only=False))
+            update_camera_uncertainty(loaded, torch.ones(7, 7, dtype=torch.bool), 9)
+            self.assertFalse(loaded.motion_mask[3, 3])
+            first.T[0] = .2
+            backend.refresh_revised_evidence(10)
+            self.assertTrue(middle.motion_mask[3, 3])
+            self.assertTrue(last.motion_mask[3, 3])
+            self.assertEqual(last.evidence_anchor_version, middle.evidence_version)
+            self.assertEqual(last.evidence_available_frame, 10)
+
+    def test_temporal_support_rejects_older_evidence_and_u_versions(self):
+        cur, prev = camera(), camera()
+        cur.uid, prev.uid = 5, 2
+        cur.depth = prev.depth = torch.ones(7, 7).numpy()
+        u = torch.ones(7, 7, dtype=torch.bool)
+        initialize_camera_evidence(cur, u, 5)
+        initialize_camera_evidence(prev, u, 2)
+        flow = torch.zeros(2, 7, 7)
+        refresh_camera_evidence(cur, prev, (flow, flow), 10, temporal_motion=True)
+        with self.assertRaisesRegex(ValueError, 'older'):
+            refresh_camera_evidence(cur, prev, (flow, flow), 9, temporal_motion=True)
+        update_camera_uncertainty(cur, u, 12)
+        with self.assertRaisesRegex(ValueError, 'older'):
+            update_camera_uncertainty(cur, u, 11)
+
 
 if __name__ == '__main__':
     unittest.main()
