@@ -18,20 +18,15 @@ def admission(stage,required=None,sleep_seconds=30):
   if ok: return state
   time.sleep(sleep_seconds)
 m.admission=admission
-T=read(OLD/'tum/reuse_audit.json'); S=read(OLD/'tum/static_ledger.json')
 scenes={}
-for name, row in T.items():
- a=Path(row['train_attempt']); state=read(a/'worker_state.json'); scenes[name]={'attempt':str(a),'peak':state['peak_gpu_used_mib'],'count':row['frame_count'],'metric_hash':row['metrics_sha256'],'candidate_audit':str(OLD/'tum/reuse_audit.json')}
-for key,row in S.items():
- name=row['scene']; a=Path(row['train_attempt']); state=read(a/'worker_state.json'); scenes[name]={'attempt':str(a),'peak':state['peak_gpu_used_mib'],'count':row['frame_count'],'metric_hash':row['metrics_sha256'],'candidate_audit':str(OLD/'tum/static_ledger.json')}
 for p in sorted((OLD/'bonn/jobs').glob('*/attempt-001')):
  name=p.parent.name; rc=read(p/'train.rc.json'); peak=rc['peak_gpu_used_mib']
  pre=read(p/'preflight.json'); scenes[name]={'attempt':str(p),'peak':peak,'count':pre['frame_count'],'candidate_audit':str(p/'training_validation.json'),'bonn':True}
-# A pre-existing completed sitting_static B arm is intentionally not scheduled.
-assign={0:['freiburg3_sitting_rpy','bonn_person_tracking2','bonn_placing_nonobstructing_box3'],
-        1:['freiburg3_walking_xyz','freiburg3_sitting_xyz','bonn_person_tracking'],
+# The active study is restricted to BONN. Previously completed TUM data is retained.
+assign={0:['bonn_person_tracking2','bonn_placing_nonobstructing_box3'],
+        1:['bonn_person_tracking'],
         2:['bonn_balloon2','bonn_placing_nonobstructing_box2','bonn_balloon','bonn_placing_nonobstructing_box'],
-        3:['bonn_synchronous2','freiburg3_walking_rpy','freiburg3_walking_static','bonn_synchronous']}
+        3:['bonn_synchronous2','bonn_synchronous']}
 for name in assign[GPU]:
  root=ROOT/'jobs'/name; root.mkdir(parents=True,exist_ok=True)
  with (root/'owner.lock').open('w') as lock:

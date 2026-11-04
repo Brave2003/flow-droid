@@ -79,7 +79,7 @@ claim is supported by this record.
 
 ## Evidence-only study
 
-The `scripts/motion_evidence_queue.py` queues the missing evidence-only arms,
+The `scripts/motion_evidence_queue.py` queues the missing BONN evidence-only arms,
 using each successful full-package run's effective configuration with only
 temporal motion support disabled and an isolated output path. Existing
 completed arms are not repeated. Full-frame evaluation, return codes, source
@@ -91,3 +91,6 @@ permits only its pre-existing policy process. Each arm uses its own trajectory.
 the common nontraining frames after both arms complete. Availability of an
 accepted baseline and data provenance must be checked independently; do not
 treat B/C-only results as a three-arm comparison.
+The scope was restricted to BONN after launch. Two in-flight TUM arms were
+cancelled by request; their real cancellation receipts remain in the output
+directory. Unstarted TUM arms were blocked and existing results retained.
