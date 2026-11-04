@@ -1,3 +1,50 @@
+# Flow-Droid
+
+**Working paper title:** Flow-Droid: Motion-Support-Aware Dynamic Gaussian
+Reconstruction from RGB-D Video
+
+Flow-Droid is a research extension of DROID-W that combines its tracking
+front end with a Flow4D Gaussian mapping backend. The motion-support
+configuration uses nonrigid flow evidence and temporal retention of supported
+motion in dynamic scenes. The title is provisional; it does not denote a
+published paper or imply improved camera-pose accuracy.
+
+The upstream DROID-W authors, paper and citation are retained below.
+
+## Flow-Droid motion-support runs
+
+The motion-support configuration enables both options under
+`mapping.flow4d`:
+
+```yaml
+nonrigid_evidence: true
+temporal_motion_support: true
+```
+
+For example, use the supplied TUM configuration with a **new** output path:
+
+```bash
+python run.py \
+  --config configs/flow_droid/sitting_motion_20261103/freiburg3_sitting_rpy.yaml \
+  --seed 43 --output ./Outputs/sitting_rpy_motion
+```
+
+The supplied configurations contain machine-specific dataset paths: set
+`data.input_folder` for your machine before running. Install the required
+pretrained models, including the configured RAFT weights. See
+[the execution guide](README_EXECUTION.md) for the Flow4D pipeline, final
+refinement and full-sequence evaluator.
+
+The 5090 run covers nine BONN and six TUM RGB-D sequences; the full metrics,
+provenance and comparison limits are recorded in
+[the experiment record](docs/experiments/motion-support-5090-20261104.md).
+On the two BONN Sync sequences with available baselines, common nontraining
+valid PSNR decreased. Seven other BONN baseline comparisons and the TUM
+walking-static baseline comparison are unavailable; these results do not
+establish a universal improvement.
+
+## Upstream DROID-W
+
 <p align="center">
 
   <h1 align="center">DROID-W: DROID-SLAM in the Wild</h1>
@@ -105,7 +152,7 @@ bash scripts_downloading/download_bonn.sh
 ```
 You can run DROID-W via the following command:
 ```bash
-python run.py  ./configs/Dynamic/Bonn/{config_file}
+python run.py --config ./configs/Dynamic/Bonn/{config_file}
 ```
 We have prepared config files for the 8 sequences. Note that this dataset needs preprocessing the pose. We have implemented that in the dataloader. If you want to test with sequences other than the ones provided, don't forget to specify ```dataset: 'bonn_dynamic'``` in your config file. The easiest way is to inherit from ```bonn_dynamic.yaml```.
 
@@ -116,7 +163,7 @@ bash scripts_downloading/download_tum.sh
 ```
 The config files for 9 dynamic sequences of this dataset can be found under ```./configs/Dynamic/TUM_RGBD```. You can run DROID as the following:
 ```bash
-python run.py --config ./configs/Dynamic/Wild_SLAM_Mocap/{config_file} 
+python run.py --config ./configs/Dynamic/TUM_RGBD/{config_file}
 ```
 
 ### DyCheck Dataset
