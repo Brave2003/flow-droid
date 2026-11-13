@@ -56,6 +56,7 @@ def main():
     from src.flow_droid.mapping.flow4d_backend import Flow4DBackend
     from src.flow_droid.mapping.flow4d_mapper import projection_for_dataset
     from src.flow_droid.mapping.u2d_runtime import validate_config, validate_output
+    from src.flow_droid.mapping.mask_source import configure_mask_source
 
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config',default='configs/flow_droid/flow4d_backend.yaml')
@@ -68,6 +69,8 @@ def main():
                         help='Default: source run max_frames, otherwise complete dataset')
     parser.add_argument('--pose-provenance',default='unknown',
                         help='Source of the stored archive poses (default: unknown)')
+    parser.add_argument('--mask-source', choices=('u_support', 'yolo', 'none'))
+    parser.add_argument('--mask-cache', type=Path)
     args=parser.parse_args()
     if not args.pose_provenance.strip():
         parser.error('pose provenance must not be empty')
@@ -79,6 +82,14 @@ def main():
         parser.error('offline replay cannot add live observations: set observation_stride to 0 '
                      'and provide a prepared archive, or use the live path')
     options['refine_iterations']=args.refine_iterations
+    if args.mask_source is not None:
+        options['mask_source'] = args.mask_source
+        if args.mask_cache is not None:
+            options['mask_cache'] = str(args.mask_cache.resolve())
+        configure_mask_source(options)
+        if any(options.get(name, 0) for name in
+               ('pose_window', 'prebirth_pose_iterations', 'geometric_pose_window', 'pose_feedback')):
+            parser.error('mask-source comparison requires fixed poses and no pose feedback')
     if args.device:
         options['device']=args.device
     validate_config(cfg)
@@ -96,6 +107,16 @@ def main():
     reader=get_dataset(cfg,device=device,rectify_depth=options.get('rectify_depth'))
     video=np.load(args.video)
     replay_frame_ids(video,reader)
+    mask_manifest = None
+    if args.mask_source == 'yolo':
+        mask_manifest_path = Path(options['mask_cache']) / 'manifest.json'
+        mask_manifest = json.loads(mask_manifest_path.read_text())
+        if mask_manifest['frame_ids'] != replay_frame_ids(video, reader).tolist():
+            raise ValueError('YOLO cache observations differ from the shared replay archive')
+        for item in mask_manifest['masks']:
+            path = Path(item['path'])
+            if hashlib.sha256(path.read_bytes()).hexdigest() != item['sha256']:
+                raise ValueError(f'YOLO cache changed after preparation: {path}')
     replayed_frame_ids=[]
     started=time.perf_counter()
     backend=Flow4DBackend(options,device,output/'flow4d',nframes=len(reader))
@@ -131,6 +152,10 @@ def main():
               'ground_truth_usage':'dataset poses used for evaluation only; archive pose origin unknown',
               'tracking_claim':'input trajectory inherited; replay cannot demonstrate tracking improvement',
               'map_depth_source':'measured_rgbd'}
+    if args.mask_source is not None:
+        manifest['mask_source'] = args.mask_source
+        manifest['flow_validity_masking'] = options['flow_validity_masking']
+        manifest['mask_cache_manifest'] = mask_manifest
     manifest['depth_rectification']=bool(reader.rectify_depth_for_sensor)
     (output/'replay_manifest.json').write_text(json.dumps(manifest,indent=2))
     print(json.dumps(manifest,indent=2))

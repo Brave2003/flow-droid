@@ -404,7 +404,7 @@ class ReferenceMapping:
 
                         if self.flow_ds > 1:
                             dynamic_mask = F.interpolate(dynamic_mask.permute(2,0,1).unsqueeze(0).float(), scale_factor=1/self.flow_ds, mode='nearest').squeeze(0).permute(1,2,0).bool()
-                        supervised_flow, dynamic_mask = prepare_dense_flow(flow_back, dynamic_mask, enabled=getattr(self, 'temporal_motion_support', False))
+                        supervised_flow, dynamic_mask = prepare_dense_flow(flow_back, dynamic_mask, enabled=getattr(self, 'flow_validity_masking', getattr(self, 'temporal_motion_support', False)))
                         if self.dynamic_model == 'mlp':
                             loss_network += flow_weights*l1_loss(supervised_flow*dynamic_mask, coor1to2_motion*dynamic_mask)
                         else:
@@ -456,7 +456,7 @@ class ReferenceMapping:
                             dynamic_mask = F.interpolate(dynamic_mask.permute(2,0,1).unsqueeze(0).float(), scale_factor=1/self.flow_ds, mode='nearest').squeeze(0).permute(1,2,0).bool()
 
 
-                        supervised_flow, dynamic_mask = prepare_dense_flow(flow, dynamic_mask, enabled=getattr(self, 'temporal_motion_support', False))
+                        supervised_flow, dynamic_mask = prepare_dense_flow(flow, dynamic_mask, enabled=getattr(self, 'flow_validity_masking', getattr(self, 'temporal_motion_support', False)))
                         if self.dynamic_model == 'mlp':
                             loss_network += flow_weights*l1_loss(supervised_flow*dynamic_mask, coor2to1_motion*dynamic_mask)
                         else:
@@ -603,7 +603,7 @@ class ReferenceMapping:
                             dynamic_mask = motion_dynamic(viewpoint).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
                             if self.flow_ds > 1:
                                 dynamic_mask = F.interpolate(dynamic_mask.permute(2,0,1).unsqueeze(0).float(), scale_factor=1/self.flow_ds, mode='nearest').squeeze(0).permute(1,2,0).bool()
-                            supervised_flow, dynamic_mask = prepare_dense_flow(flow_back, dynamic_mask, enabled=getattr(self, 'temporal_motion_support', False))
+                            supervised_flow, dynamic_mask = prepare_dense_flow(flow_back, dynamic_mask, enabled=getattr(self, 'flow_validity_masking', getattr(self, 'temporal_motion_support', False)))
                             if self.dynamic_model == 'mlp':
                                 loss_network += flow_weights*l1_loss(supervised_flow*dynamic_mask, coor1to2_motion*dynamic_mask)
                             else:
@@ -617,7 +617,7 @@ class ReferenceMapping:
                             dynamic_mask = motion_dynamic(self.viewpoints[closest_keyframe]).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
                             if self.flow_ds > 1:
                                 dynamic_mask = F.interpolate(dynamic_mask.permute(2,0,1).unsqueeze(0).float(), scale_factor=1/self.flow_ds, mode='nearest').squeeze(0).permute(1,2,0).bool()
-                            supervised_flow, dynamic_mask = prepare_dense_flow(flow, dynamic_mask, enabled=getattr(self, 'temporal_motion_support', False))
+                            supervised_flow, dynamic_mask = prepare_dense_flow(flow, dynamic_mask, enabled=getattr(self, 'flow_validity_masking', getattr(self, 'temporal_motion_support', False)))
                             if self.dynamic_model == 'mlp':
                                 loss_network += flow_weights*l1_loss(supervised_flow*dynamic_mask, coor2to1_motion*dynamic_mask)
                             else:
@@ -921,7 +921,7 @@ class ReferenceMapping:
 
                         # using motion_mask
                         dynamic_mask = motion_dynamic(viewpoint_cam).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
-                        supervised_flow, dynamic_mask = prepare_dense_flow(flow_back, dynamic_mask, enabled=getattr(self, 'temporal_motion_support', False))
+                        supervised_flow, dynamic_mask = prepare_dense_flow(flow_back, dynamic_mask, enabled=getattr(self, 'flow_validity_masking', getattr(self, 'temporal_motion_support', False)))
                         loss += 0.5 * flow_weights*l1_loss(supervised_flow*dynamic_mask, coor1to2_motion*dynamic_mask)
 
                         if "flow_grad_loss" in self.config["Training"]:
@@ -938,7 +938,7 @@ class ReferenceMapping:
                         dynamic_mask = motion_dynamic(self.viewpoints[closest_keyframe]).unsqueeze(0).permute(1, 2, 0).repeat(1,1,2).detach()
 
 
-                        supervised_flow, dynamic_mask = prepare_dense_flow(flow, dynamic_mask, enabled=getattr(self, 'temporal_motion_support', False))
+                        supervised_flow, dynamic_mask = prepare_dense_flow(flow, dynamic_mask, enabled=getattr(self, 'flow_validity_masking', getattr(self, 'temporal_motion_support', False)))
                         loss += 0.5 * flow_weights*l1_loss(supervised_flow*dynamic_mask, coor2to1_motion*dynamic_mask)
 
                         if "flow_grad_loss" in self.config["Training"]:

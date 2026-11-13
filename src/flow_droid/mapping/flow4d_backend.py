@@ -32,6 +32,7 @@ from .map_geometry import (SparseGeometry, redundant_pixels, pixel_scales,
 from .prebirth_pose import (refine_prebirth_pose, validate_prebirth_iterations,
                             validate_relative_prior_weight, relative_pose_prediction)
 from .geometric_pose_window import validate_geometric_window
+from .mask_source import configure_mask_source, external_static_mask
 
 
 def static_motion_mask(uncertainty, shape, threshold=.7):
@@ -100,6 +101,8 @@ class FlowCamera(SimpleNamespace):
 
 class Flow4DBackend(ReferenceMapping):
     def __init__(self, options, device, output, *, nframes, flow_estimator=None):
+        options = dict(options)
+        configure_mask_source(options)
         from .u2d_runtime import validate_flow4d_refinement
         validate_flow4d_refinement(options)
         validate_fourier_profile(options)
@@ -107,6 +110,7 @@ class Flow4DBackend(ReferenceMapping):
         self.nonrigid_evidence = bool(options.get('nonrigid_evidence', False))
         self.bidirectional_score = bool(options.get('bidirectional_score', False))
         self.temporal_motion_support = bool(options.get('temporal_motion_support', False))
+        self.flow_validity_masking = bool(options.get('flow_validity_masking', self.temporal_motion_support))
         if self.temporal_motion_support and (not self.nonrigid_evidence or self.bidirectional_score):
             raise ValueError('temporal_motion_support requires nonrigid_evidence and excludes bidirectional_score')
         if self.bidirectional_score and not self.nonrigid_evidence:
@@ -193,6 +197,7 @@ class Flow4DBackend(ReferenceMapping):
         paths += [Path(__file__).parent/'efficiency.py',Path(__file__).parent/'temporal.py']
         paths += [Path(__file__).parent/'map_geometry.py']
         paths += [Path(__file__).parent/'nonrigid_evidence.py']
+        paths += [Path(__file__).parent/'mask_source.py']
         paths += [Path(__file__).parent/'prebirth_pose.py']
         paths += [Path(__file__).parent/'causal_tracking.py',
                   root/'src/flow_droid/observability/refined.py']
@@ -209,7 +214,9 @@ class Flow4DBackend(ReferenceMapping):
                   root/'src/flow_droid/mapping/u2d_geometry.py']
         self.source_hashes = {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest()
                               for p in paths if p.is_file()}
-        self.source_commit = subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
+        revision_file = root / 'SOURCE_REVISION'
+        self.source_commit = (revision_file.read_text().strip() if revision_file.is_file() else
+                              subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip())
         self.viewpoints = {}
         self.current_window = []
         self.iteration_count, self.last_sent = 0, 0
@@ -257,8 +264,15 @@ class Flow4DBackend(ReferenceMapping):
                                      if temporary or self.pose_window or self.prebirth_pose_iterations else torch.zeros(3,device=self.device))
         values['exposure_a'] = torch.nn.Parameter(torch.zeros(1,device=self.device))
         values['exposure_b'] = torch.nn.Parameter(torch.zeros(1,device=self.device))
-        values['motion_mask'] = static_motion_mask(uncertainty.to(self.device),depth.shape,
-                                                  float(self.options.get('u_threshold',.7)))
+        if temporary and self.options.get('mask_source') in ('yolo', 'none'):
+            values['motion_mask'] = torch.ones(depth.shape, dtype=torch.bool, device=self.device)
+        elif self.options.get('mask_source') in ('yolo', 'none'):
+            values['motion_mask'] = torch.from_numpy(external_static_mask(
+                self.options['mask_source'], frame, depth.shape,
+                self.options.get('mask_cache'))).to(self.device)
+        else:
+            values['motion_mask'] = static_motion_mask(uncertainty.to(self.device), depth.shape,
+                                                       float(self.options.get('u_threshold', .7)))
         if self.bidirectional_score or getattr(self, 'temporal_motion_support', False):
             values['u_known_mask'] = known_uncertainty_mask(uncertainty.to(self.device), depth.shape)
         if self.nonrigid_evidence:

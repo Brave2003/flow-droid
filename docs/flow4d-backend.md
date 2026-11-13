@@ -15,11 +15,21 @@ not the recommended reconstruction profile.
    calibrated camera. The single Flow4D map owns trainable canonical xyz,
    SH color, scale, opacity, dynamic flags, per-keyframe offsets and GMM.
 4. `motion_mask=True` means static, matching original Flow4D conventions.
-   U>.7 supplies dynamic candidates (`~motion_mask`), not semantic labels or
-   proven motion. No YOLO or per-Gaussian learned uncertainty is instantiated.
+   In the default profile U>.7 supplies dynamic candidates (`~motion_mask`),
+   not semantic labels or proven motion; no YOLO model or per-Gaussian learned
+   uncertainty is instantiated.
 5. Original initialization, window/historical RGB-D optimization, bidirectional
    rendered flow, silhouette loss, topology and refinement are used. Pose
    updates are disabled (`pose_window=0`); backend exposure remains optimized.
+
+For mask-source comparisons, `mapping.flow4d.mask_source` may be `none` or
+`yolo`. These policies affect mapping only and remain unchanged when stored
+camera poses or frontend uncertainty are revised. `none` assigns all pixels
+to the static mask; `yolo` reads a boolean `dynamic` array at the reader's
+resolution from `<mask_cache>/<frame_id>.npz`. Online tracking and intermediate
+observations can select different frame IDs from an earlier run, so the cache
+must cover every possible input frame. Missing or malformed masks fail rather
+than falling back to uncertainty. The default U/Motion Support path is unchanged.
 
 The original code and exact compatibility patches are documented in
 [`reference/SOURCE.md`](../src/flow_droid/mapping/reference/SOURCE.md).

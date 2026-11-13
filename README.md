@@ -1,230 +1,194 @@
 # Flow-Droid
 
-**Working paper title:** Flow-Droid: Motion-Support-Aware Dynamic Gaussian
-Reconstruction from RGB-D Video
+### Uncertainty-Aware Dynamic Gaussian Mapping with Motion Support
 
-Flow-Droid is a research extension of DROID-W that combines its tracking
-front end with a Flow4D Gaussian mapping backend. The motion-support
-configuration uses nonrigid flow evidence and temporal retention of supported
-motion in dynamic scenes. The title is provisional; it does not denote a
-published paper or imply improved camera-pose accuracy.
+**RGB-D reconstruction of static backgrounds and moving objects, without external semantic masks.**
 
-The upstream DROID-W authors, paper and citation are retained below.
+[Getting started](#getting-started) · [Run](#run) · [Results](#results) · [Evaluation](#evaluation) · [Acknowledgements](#acknowledgements)
 
-## Flow-Droid motion-support runs
+![Flow-Droid reconstruction comparisons](media/flow-droid-reconstruction.png)
 
-The motion-support configuration enables both options under
-`mapping.flow4d`:
+Reconstruction at selected training keyframes, with identical image crops across methods. The examples show foreground appearance, not held-out novel-view performance; each method uses its own estimated cameras.
 
-```yaml
-nonrigid_evidence: true
-temporal_motion_support: true
-```
+## Overview
 
-For example, use the supplied TUM configuration with a **new** output path:
+Flow-Droid combines uncertainty-aware tracking with a static–dynamic Gaussian map. Its **Motion Support** module uses measured depth and optical flow to detect reliable nonrigid evidence, carries that evidence across valid temporal correspondences, and fuses it with uncertainty to guide map assignments.
+
+- **Geometry-guided tracking:** anchored pose initialization and conflict-weighted local bundle adjustment supply camera poses and uncertainty.
+- **Uncertainty and Motion Support:** motion evidence can remove pixels from the static candidates; invalid evidence remains unknown rather than becoming an automatic dynamic label.
+- **Temporal coverage:** additional observations between tracking keyframes capture foreground changes that camera-based keyframe selection can miss.
+- **Dynamic Gaussian mapping:** static and time-varying Gaussians are fitted together, followed by refinement with camera poses fixed.
+
+The tracker and uncertainty estimator build on DROID-W; the temporal Gaussian representation and mapping losses build on Flow4DGS-SLAM. Our changes concern motion-supported observation assignment, temporal coverage, and their integration. The main method does not require YOLO masks, but it does use pretrained tracking, feature, and flow models. Processing is incremental, not real-time.
+
+## Getting started
+
+### Clone
 
 ```bash
-python run.py \
-  --config configs/flow_droid/sitting_motion_20261103/freiburg3_sitting_rpy.yaml \
-  --seed 43 --output ./Outputs/sitting_rpy_motion
+git clone --recursive https://github.com/Brave2003/flow-droid.git
+cd flow-droid
+git submodule update --init --recursive
+conda create -n flow-droid python=3.10
+conda activate flow-droid
 ```
 
-The supplied configurations contain machine-specific dataset paths: set
-`data.input_folder` for your machine before running. Install the required
-pretrained models, including the configured RAFT weights. See
-[the execution guide](README_EXECUTION.md) for the Flow4D pipeline, final
-refinement and full-sequence evaluator.
+### Dependencies
 
-The 5090 run covers nine BONN and six TUM RGB-D sequences; the full metrics,
-provenance and comparison limits are recorded in
-[the experiment record](docs/experiments/motion-support-5090-20261104.md).
-On the two BONN Sync sequences with available baselines, common nontraining
-valid PSNR decreased. Seven other BONN baseline comparisons and the TUM
-walking-static baseline comparison are unavailable; these results do not
-establish a universal improvement.
+Use Linux, an NVIDIA GPU, and a CUDA toolkit compatible with your PyTorch build. Install matching PyTorch/torchvision, `torch-scatter`, and `xformers` packages before building the local extensions. The [DROID-W installation guide](https://github.com/MoyangLi00/DROID-W#installation) describes the inherited CUDA 11.8 / PyTorch 2.1 stack for compatible GPUs; it is **not** a Blackwell installation recipe.
 
-## Upstream DROID-W
+**RTX 5090:** the experiments ran on this GPU, but this checkout is not a self-contained export of that machine's environment. In particular, `setup.py` still lists legacy CUDA architecture targets through `sm_86`. The old toolkit and target list must not be assumed to support a fresh 5090 build. A matching modern toolchain and compatible native extensions are required; no tested 5090 environment lockfile is included.
 
-<p align="center">
+With the compatible PyTorch/CUDA environment active:
 
-  <h1 align="center">DROID-W: DROID-SLAM in the Wild</h1>
-  <p align="center">
-    <a href="https://moyangli00.github.io/"><strong>Moyang Li*</strong></a>
-    .
-    <a href="https://zzh2000.github.io"><strong>Zihan Zhu*</strong></a>
-    .
-    <a href="https://people.inf.ethz.ch/pomarc/"><strong>Marc Pollefeys</strong></a>
-    .
-    <a href="https://cvg.ethz.ch/team/Dr-Daniel-Bela-Barath"><strong>Dániel Béla Baráth</strong></a>
-</p>
-<p align="center"> <strong>Computer Vision And Pattern Recognition (CVPR) 2026</strong></p>
-  <h3 align="center"><a href="https://arxiv.org/abs/2603.19076">Paper</a> | <a href="https://moyangli00.github.io/droid-w/">Project Page</a> | <a href="https://cvg-data.inf.ethz.ch/DROID-W">Dataset</a></h3>
-  <div align="center"></div>
-</p>
-<p align="center">
-    <img src="./media/teaser.png" alt="teaser_image" width="100%">
-</p>
-
-<p align="center">
-Given a casually captured in-the-wild video, DROID-W estimates accurate camera trajectory, scene structure and dynamic uncertainty.
-</p>
-<br>
-
-<br>
-<!-- TABLE OF CONTENTS -->
-<details open="open" style='padding: 10px; border-radius:5px 30px 30px 5px; border-style: solid; border-width: 1px;'>
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#installation">Installation</a>
-    </li>
-    <li>
-      <a href="#run">Run</a>
-    </li>
-    <li>
-      <a href="#evaluation">Evaluation</a>
-    </li>
-    <li>
-      <a href="#acknowledgement">Acknowledgement</a>
-    </li>
-    <li>
-      <a href="#citation">Citation</a>
-    </li>
-    <li>
-      <a href="#contact">Contact</a>
-    </li>
-  </ol>
-</details>
-
-
-## Installation
-
-1. First you have to make sure that you clone the repo with the `--recursive` flag.
-The simplest way to do so, is to use [anaconda](https://www.anaconda.com/). 
 ```bash
-git clone --recursive https://github.com/MoyangLi00/DROID-W.git
-cd DROID-W
-```
-
-2. Creating a new conda environment. 
-```bash
-conda create --name droid-w python=3.10
-conda activate droid-w
-```
-
-3. Install CUDA 11.8 and torch-related pacakges
-```bash
-pip install numpy==1.26.3
-conda install --channel "nvidia/label/cuda-11.8.0" cuda-toolkit
-pip install torch==2.1.0 torchvision==0.16.0 torchaudio==2.1.0 --index-url https://download.pytorch.org/whl/cu118
-pip install torch-scatter -f https://pytorch-geometric.com/whl/torch-2.1.0+cu118.html
-pip3 install -U xformers==0.0.22.post7+cu118 --index-url https://download.pytorch.org/whl/cu118
-```
-
-4. Install the remaining dependencies.
-```bash
+python -m pip install numpy==1.26.3 pyyaml colorama
+python -m pip install -r requirements.txt
 python -m pip install -e thirdparty/lietorch --no-build-isolation
 python -m pip install -e thirdparty/diff-gaussian-rasterization-w-pose --no-build-isolation
 python -m pip install -e thirdparty/simple-knn --no-build-isolation
+python -m pip install -e . --no-build-isolation
 ```
 
-5. Check installation.
+The mapping backend also requires [PyTorch3D](https://github.com/facebookresearch/pytorch3d/blob/main/INSTALL.md) for KNN. Install it against the same PyTorch/CUDA toolchain. Configurations that load Metric3D additionally need its compatible MMCV dependencies; see the upstream tracker guide. Do not replace the pose-aware rasterizer with an unrelated rasterizer package.
+
+Check the core native imports before launching a sequence:
+
 ```bash
-python -c "import torch; import lietorch; import simple_knn; import diff_gaussian_rasterization; print(torch.cuda.is_available())"
+python -c "import torch, droid_backends, lietorch, simple_knn, diff_gaussian_rasterization; from pytorch3d.ops import knn_points; print(torch.__version__, torch.version.cuda); print(torch.cuda.is_available())"
 ```
-6. Now install the droid backends and the other requirements
+
+### Pretrained models
+
+| Model | Location / configuration | Source |
+|---|---|---|
+| DROID tracking weights | `pretrained/droid.pth`; `tracking.pretrained` | [DROID-W download](https://drive.google.com/file/d/1PpqVt1H4maBa_GbPJp4NwxRsd9jk-elh/view) |
+| RAFT flow weights | `pretrained/raft-things.pth`; `mapping.flow4d.raft_weights` | [Flow4DGS-SLAM model instructions](https://github.com/wangys16/Flow4DGS-SLAM#2pretrained-models) |
+| Feature/depth models | Selected by `mono_prior` | [DROID-W](https://github.com/MoyangLi00/DROID-W) |
+
+Weights are not included in this repository. Prepare any model downloads required by the selected configuration before an offline run. YOLO weights are not required by the main uncertainty + Motion Support configuration.
+
+### Datasets
+
+Use the official [Bonn RGB-D Dynamic](https://www.ipb.uni-bonn.de/data/rgbd-dynamic-dataset/index.html) and [TUM RGB-D](https://cvg.cit.tum.de/data/datasets/rgbd-dataset) datasets. The manuscript evaluates nine Bonn and six TUM sequences.
+
+The inherited download scripts are available, but their sequence lists are not the manuscript's exact benchmark selection:
+
 ```bash
-python -m pip install -e . --no-build-isolation
-python -m pip install -r requirements.txt
+bash scripts_downloading/download_bonn.sh
+bash scripts_downloading/download_tum.sh
 ```
-7. Install MMCV (used by metric depth estimator)
-```bash
-pip install mmcv-full -f https://download.openmmlab.com/mmcv/dist/cu118/torch2.1.0/index.html
-```
-8. Download the pretained models [droid.pth](https://drive.google.com/file/d/1PpqVt1H4maBa_GbPJp4NwxRsd9jk-elh/view?usp=sharing), put it inside the `pretrained` folder.
+
+Dataset paths in the research configurations are machine-specific. Use a local override as shown below rather than reusing an archived output directory.
 
 ## Run
 
-### Bonn Dynamic Dataset
-Download the data as below and the data is saved into the `./Datasets/Bonn` folder. Note that the script only downloads the 8 sequences reported in the paper. To get other sequences, you can download from the [webiste of Bonn Dynamic Dataset](https://www.ipb.uni-bonn.de/data/rgbd-dynamic-dataset/index.html).
-```bash
-bash scripts_downloading/download_bonn.sh
-```
-You can run DROID-W via the following command:
-```bash
-python run.py --config ./configs/Dynamic/Bonn/{config_file}
-```
-We have prepared config files for the 8 sequences. Note that this dataset needs preprocessing the pose. We have implemented that in the dataloader. If you want to test with sequences other than the ones provided, don't forget to specify ```dataset: 'bonn_dynamic'``` in your config file. The easiest way is to inherit from ```bonn_dynamic.yaml```.
+Run all commands from the repository root. Create `configs/flow_droid/local_sitting_rpy.yaml` with:
 
-### TUM RGB-D (dynamic) Dataset
-Download the data (9 dynamic sequences) as below and the data is saved into the `./Datasets/TUM_RGBD` folder. 
-```bash
-bash scripts_downloading/download_tum.sh
-```
-The config files for 9 dynamic sequences of this dataset can be found under ```./configs/Dynamic/TUM_RGBD```. You can run DROID as the following:
-```bash
-python run.py --config ./configs/Dynamic/TUM_RGBD/{config_file}
+```yaml
+inherit_from: configs/flow_droid/sitting_motion_20261103/freiburg3_sitting_rpy.yaml
+data:
+  input_folder: ./datasets/TUM_RGBD/rgbd_dataset_freiburg3_sitting_rpy
+  output: ./Outputs/motion_support
+# Logical device after CUDA_VISIBLE_DEVICES is applied.
+device: cuda:0
+mapping:
+  flow4d:
+    device: cuda:0
 ```
 
-### DyCheck Dataset
-Download the [DyCheck](https://drive.google.com/drive/folders/1BHzjHo58nGAMvKMo_AS0_SwU2tJagXXx) dataset and put it in the `./datasets/DyCheck` folder.
-The config files for the 12 sequences of this dataset can be found under ```./configs/Dynamic/DyCheck```. You can run DROID-W as the following:
+Then launch with a fresh output path:
+
 ```bash
-python run.py --config ./configs/Dynamic/DyCheck/{config_file}
+CUDA_VISIBLE_DEVICES=0 python run.py \
+  --config configs/flow_droid/local_sitting_rpy.yaml \
+  --seed 43 --output ./Outputs/sitting_rpy_motion
 ```
 
-### DROID-W Dataset
-Download the data (7 dynamic sequences) as below and the data is saved into the `./Datasets/DROID-W` folder. 
-```bash
-bash scripts_downloading/download_droidw.sh
-```
-  The config files for 7 dynamic sequences of this dataset can be found under ```./configs/Dynamic/DROIDW```. You can run DROID-W as the following:
-```bash
-python run.py --config ./configs/Dynamic/DROIDW/{config_file} 
+The supplied parent configuration enables:
+
+```yaml
+mapping:
+  enable: true
+  backend: flow4d
+  flow4d:
+    nonrigid_evidence: true
+    temporal_motion_support: true
+    temporal_model: gmm
+    refine_iterations: 4500
 ```
 
-### YouTube Sequences
-Download the sequences (12 dynamic sequences) as below and the data is saved into the `./Datasets/YouTube` folder.
-```bash
-bash scripts_downloading/download_youtube.sh
-```
-  The config files for 12 dynamic sequences of this dataset can be found under ```./configs/Dynamic/YouTube```. You can run DROID-W as the following:
-```bash
-python run.py --config ./configs/Dynamic/YouTube/{config_file} 
-```
+`run.py` performs tracking, incremental mapping, and automatic final map refinement. A separate refinement process is not needed. The scene name is appended to `--output`; always use a new directory. The original `configs/Dynamic/` profiles are inherited tracker configurations, not substitutes for the Flow-Droid mapping profile.
 
+See [the execution guide](README_EXECUTION.md) for output files, all-frame evaluation, and configuration ownership.
+
+## Results
+
+Current manuscript reconstruction results, evaluated on all input frames including mapping views. PSNR uses valid measured-depth pixels and positive reference RGB channels; SSIM and LPIPS use full images. Each dataset mean weights its sequences equally.
+
+| Dataset | Sequences | PSNR ↑ | SSIM ↑ | LPIPS ↓ |
+|---|---:|---:|---:|---:|
+| Bonn | 9 | 33.09 | 0.925 | 0.111 |
+| TUM RGB-D | 6 | 30.23 | 0.895 | 0.096 |
+
+These are the manuscript's final system results, not the separate fixed-trajectory mask-source replay. Published cross-method comparisons use their stated source protocols. Historical U-only runs use their own estimated trajectories and are not a fixed-pose ablation. The method's main measured gains concern reconstruction, not improved camera localization.
+
+The [archived motion-support experiment record](docs/experiments/motion-support-5090-20261104.md) retains per-sequence provenance and older non-training-view comparisons. Its evaluation pools must not be interchanged with the all-frame values above. Large datasets, weights, and run artifacts are not distributed through Git.
 
 ## Evaluation
 
-### Camera poses
-The camera trajectories will be automatically evaluated after each run of DROID-W except for the DROID-W dataset. Evaluate the camera poses for the DROID-W dataset using the following command:
+Evaluate the saved final map on the full input sequence without further optimization:
+
 ```bash
-python scripts_eval/evaluate_droidw.py
+CUDA_VISIBLE_DEVICES=0 python scripts/evaluate_full_sequence.py \
+  --checkpoint Outputs/sitting_rpy_motion/freiburg3_sitting_rpy/flow4d/flow4d_map.pt \
+  --source-run Outputs/sitting_rpy_motion/freiburg3_sitting_rpy \
+  --output Outputs/sitting_rpy_motion/freiburg3_sitting_rpy/evaluation_full \
+  --device cuda:0 --pose-source source
 ```
 
-We provide a python script to summarize the RMSE of ATE:
-```bash
-python scripts_eval/summarize_rmse.py -b {path_to_output_dir}
-```
+Keep the source run's `cfg.yaml`, input data, and `traj/est_poses_full.txt`. Do not use a populated evaluation output directory. Distinguish all-frame reconstruction from non-training-frame evaluation, and fixed-scale SE(3) ATE from scale-aligned Sim(3) ATE.
 
-## Note
+## Repository guide
 
-We disable the Gaussian Splatting mapping module by default. If you want to enable it, please set `mapping.enable: True` in `configs/droid_w.yaml`.
+| Path | Purpose |
+|---|---|
+| `run.py` | Tracking and mapping entry point |
+| `configs/flow_droid/` | Flow-Droid configurations and research variants |
+| `src/flow_droid/` | Geometry, mapping, motion support, and evaluation |
+| `scripts/evaluate_full_sequence.py` | All-frame evaluation of saved maps |
+| `tests/` | Component and regression checks |
+| `docs/experiments/` | Experiment records and protocol details |
+| `thirdparty/` | Upstream native extensions and model dependencies |
 
-## Acknowledgement
-We adapted some codes from some awesome repositories including [DROID-SLAM](https://github.com/princeton-vl/DROID-SLAM), [WildGS-SLAM](https://github.com/GradientSpaces/WildGS-SLAM), [Metric3D V2](https://github.com/YvanYin/Metric3D), and [DUSt3R](https://github.com/naver/dust3r). Thanks for making codes publicly available. 
+Historical configurations and experiment scripts remain available for provenance. They are not all recommended defaults. Uncommitted local experiments are not part of a published revision.
+
+## Acknowledgements
+
+Flow-Droid builds on [DROID-W](https://github.com/MoyangLi00/DROID-W), [Flow4DGS-SLAM](https://github.com/wangys16/Flow4DGS-SLAM), and their dependencies, including DROID-SLAM, WildGS-SLAM, RAFT, and Gaussian splatting. We retain upstream copyright and license notices. Backend source provenance and compatibility changes are recorded in [SOURCE.md](src/flow_droid/mapping/reference/SOURCE.md).
+
+The repository retains its [Apache-2.0 license](LICENSE). Third-party components remain subject to their respective licenses; the root license does not replace them.
 
 ## Citation
 
-If you find our code or paper useful, please cite
+Flow-Droid's manuscript title is **Flow-Droid: Uncertainty-Aware Dynamic Gaussian Mapping with Motion Support**. This README does not claim a publication venue or DOI for it. For software attribution, link to this repository and record the commit used. Please also cite the underlying methods when using their contributions:
+
 ```bibtex
-@inproceedings{Li2026DROIDW,
-  author    = {Li, Moyang and Zhu, Zihan and Pollefeys, Marc and Barath, Daniel},
-  title     = {DROID-SLAM in the Wild},
-  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
-  year      = {2026}
+@inproceedings{li2026droidw,
+  title={DROID-SLAM in the Wild},
+  author={Li, Moyang and Zhu, Zihan and Pollefeys, Marc and Barath, Daniel},
+  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
+  year={2026}
+}
+
+@article{wang2026flow4dgs,
+  title={Flow4DGS-SLAM: Optical Flow-Guided 4D Gaussian Splatting SLAM},
+  author={Wang, Yunsong and Lee, Gim Hee},
+  journal={arXiv preprint arXiv:2604.22339},
+  year={2026}
 }
 ```
 
 ## Contact
-Contact [Moyang Li](mailto:limoyang2000@gmail.com) for questions, comments and reporting bugs.
+
+For Flow-Droid questions and reproducibility reports, use [this repository's issues](https://github.com/Brave2003/flow-droid/issues). Include the commit, configuration, GPU/CUDA/PyTorch versions, and relevant error log. Do not include private dataset paths or credentials.
