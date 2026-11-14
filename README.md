@@ -150,6 +150,13 @@ CUDA_VISIBLE_DEVICES=0 python scripts/evaluate_full_sequence.py \
 Keep the source run's `cfg.yaml`, input data, and `traj/est_poses_full.txt`. Do not use a populated evaluation output directory. Distinguish all-frame reconstruction from non-training-frame evaluation, and fixed-scale SE(3) ATE from scale-aligned Sim(3) ATE.
 
 ## Repository guide
+The repository maintains two branches:
+
+- [`main`](https://github.com/Brave2003/flow-droid/tree/main): final integrated Flow-Droid application, configuration profiles, native dependency pins, and regression tests.
+- [`experiments`](https://github.com/Brave2003/flow-droid/tree/experiments): the same application plus experiment launchers, evaluation/collection tools, and source-provenance records.
+
+Use `main` to run the method. Use `experiments` to inspect or rerun the recorded studies after setting up their documented local data, weights, and baseline dependencies. Datasets, model weights, and generated run outputs are not stored in either branch.
+
 
 | Path | Purpose |
 |---|---|
