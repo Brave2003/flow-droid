@@ -1,0 +1,972 @@
+{
+  "status": "complete",
+  "protocol": {
+    "trajectory": "all associated frames; final BA and non-keyframe filling",
+    "ate_se3": "meters preserved, rigid SE(3) alignment to shared local reference",
+    "official_sim3": "upstream first-frame-normalized reference, fitted scale",
+    "measurement_scope": "ATE only",
+    "time": "host wall times and potentially overlapping upstream stage timers; GPU can be shared"
+  },
+  "datasets": {
+    "bonn": {
+      "completed": 9,
+      "expected": 9,
+      "mean_ate_se3_cm": 10.032739859200088
+    },
+    "tum": {
+      "completed": 6,
+      "expected": 6,
+      "mean_ate_se3_cm": 4.877702316113338
+    }
+  },
+  "rows": [
+    {
+      "dataset": "bonn",
+      "sequence": "balloon",
+      "frame_count": 439,
+      "gpu": 2,
+      "ate_se3_cm": 8.88111173817063,
+      "official_ate_sim3_cm": 2.5033894434336066,
+      "official_sim3_scale": 1.300547740923174,
+      "wall_seconds": 66.19091290699726,
+      "phase_timers": [
+        {
+          "Name": "Metric Depth Estimation",
+          "Count": "79",
+          "Total Time": "11.221381",
+          "Average Time": "0.142043",
+          "FPS": "7.04"
+        },
+        {
+          "Name": "DINO Feature Extraction",
+          "Count": "79",
+          "Total Time": "1.334924",
+          "Average Time": "0.016898",
+          "FPS": "59.18"
+        },
+        {
+          "Name": "Tracking",
+          "Count": "439",
+          "Total Time": "30.248988",
+          "Average Time": "0.068904",
+          "FPS": "14.51"
+        },
+        {
+          "Name": "Final Global BA",
+          "Count": "1",
+          "Total Time": "3.797887",
+          "Average Time": "3.797887",
+          "FPS": "0.26"
+        },
+        {
+          "Name": "Full Trajectory Filling",
+          "Count": "1",
+          "Total Time": "10.927782",
+          "Average Time": "10.927782",
+          "FPS": "0.09"
+        },
+        {
+          "Name": "Full System",
+          "Count": "439",
+          "Total Time": "57.530962",
+          "Average Time": "0.131050",
+          "FPS": "7.63"
+        }
+      ],
+      "runtime_warnings": [
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.",
+        "warnings.warn(",
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown",
+        "warnings.warn('resource_tracker: There appear to be %d '"
+      ],
+      "job": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-balloon-f6147429af26",
+      "metrics_sha256": "7136a63f0cbb0292e6278d81b643a8b8e8dd36da73aca1dc9013a54259c96196",
+      "status_sha256": "e06dd0266ea0fc1890992f8520555cbbf328b98212ce7bc345c279b95324d3ab"
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "balloon2",
+      "frame_count": 469,
+      "gpu": 0,
+      "ate_se3_cm": 5.5038751138543685,
+      "official_ate_sim3_cm": 2.468849505723641,
+      "official_sim3_scale": 1.1933277478489634,
+      "wall_seconds": 72.92561880699941,
+      "phase_timers": [
+        {
+          "Name": "Metric Depth Estimation",
+          "Count": "94",
+          "Total Time": "13.284233",
+          "Average Time": "0.141322",
+          "FPS": "7.08"
+        },
+        {
+          "Name": "DINO Feature Extraction",
+          "Count": "94",
+          "Total Time": "1.566519",
+          "Average Time": "0.016665",
+          "FPS": "60.01"
+        },
+        {
+          "Name": "Tracking",
+          "Count": "469",
+          "Total Time": "36.896040",
+          "Average Time": "0.078670",
+          "FPS": "12.71"
+        },
+        {
+          "Name": "Final Global BA",
+          "Count": "1",
+          "Total Time": "3.751624",
+          "Average Time": "3.751624",
+          "FPS": "0.27"
+        },
+        {
+          "Name": "Full Trajectory Filling",
+          "Count": "1",
+          "Total Time": "10.575340",
+          "Average Time": "10.575340",
+          "FPS": "0.09"
+        },
+        {
+          "Name": "Full System",
+          "Count": "469",
+          "Total Time": "66.073757",
+          "Average Time": "0.140882",
+          "FPS": "7.10"
+        }
+      ],
+      "runtime_warnings": [
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.",
+        "warnings.warn(",
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown",
+        "warnings.warn('resource_tracker: There appear to be %d '"
+      ],
+      "job": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-balloon2-b58d91a4efbe",
+      "metrics_sha256": "9867e3bfef4f38f7a499ef5944439005d080dafe8f2787c3023a4bdc3c82ab74",
+      "status_sha256": "2a3b96fcaffc5d10a93d8101f8503188eb8d5fbdefaa0fbaf5427263fc3f766f"
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "person_tracking",
+      "frame_count": 580,
+      "gpu": 2,
+      "ate_se3_cm": 22.033095920288773,
+      "official_ate_sim3_cm": 3.38953682551332,
+      "official_sim3_scale": 1.4329029642430218,
+      "wall_seconds": 85.01148346198897,
+      "phase_timers": [
+        {
+          "Name": "Metric Depth Estimation",
+          "Count": "129",
+          "Total Time": "17.772874",
+          "Average Time": "0.137774",
+          "FPS": "7.26"
+        },
+        {
+          "Name": "DINO Feature Extraction",
+          "Count": "129",
+          "Total Time": "2.173660",
+          "Average Time": "0.016850",
+          "FPS": "59.35"
+        },
+        {
+          "Name": "Tracking",
+          "Count": "580",
+          "Total Time": "43.813448",
+          "Average Time": "0.075540",
+          "FPS": "13.24"
+        },
+        {
+          "Name": "Final Global BA",
+          "Count": "1",
+          "Total Time": "5.124580",
+          "Average Time": "5.124580",
+          "FPS": "0.20"
+        },
+        {
+          "Name": "Full Trajectory Filling",
+          "Count": "1",
+          "Total Time": "13.163708",
+          "Average Time": "13.163708",
+          "FPS": "0.08"
+        },
+        {
+          "Name": "Full System",
+          "Count": "580",
+          "Total Time": "82.048270",
+          "Average Time": "0.141463",
+          "FPS": "7.07"
+        }
+      ],
+      "runtime_warnings": [
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.",
+        "warnings.warn(",
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown",
+        "warnings.warn('resource_tracker: There appear to be %d '"
+      ],
+      "job": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-person_tracking-b4bbea4740d1",
+      "metrics_sha256": "699bd3a5ed7e3bcdaa8a53443680120df8e808710b370d9f0220c2960bfc63b8",
+      "status_sha256": "7590dceb4fb363cb1d562d32b4e8cb5fa7c29aa393c81e163a6196eb5f80ab84"
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "person_tracking2",
+      "frame_count": 567,
+      "gpu": 0,
+      "ate_se3_cm": 17.07349480765509,
+      "official_ate_sim3_cm": 2.9473839014601606,
+      "official_sim3_scale": 1.24362270368885,
+      "wall_seconds": 84.7028170870035,
+      "phase_timers": [
+        {
+          "Name": "Metric Depth Estimation",
+          "Count": "117",
+          "Total Time": "16.472776",
+          "Average Time": "0.140793",
+          "FPS": "7.10"
+        },
+        {
+          "Name": "DINO Feature Extraction",
+          "Count": "117",
+          "Total Time": "1.973076",
+          "Average Time": "0.016864",
+          "FPS": "59.30"
+        },
+        {
+          "Name": "Tracking",
+          "Count": "567",
+          "Total Time": "41.560016",
+          "Average Time": "0.073298",
+          "FPS": "13.64"
+        },
+        {
+          "Name": "Final Global BA",
+          "Count": "1",
+          "Total Time": "4.727123",
+          "Average Time": "4.727123",
+          "FPS": "0.21"
+        },
+        {
+          "Name": "Full Trajectory Filling",
+          "Count": "1",
+          "Total Time": "15.650216",
+          "Average Time": "15.650216",
+          "FPS": "0.06"
+        },
+        {
+          "Name": "Full System",
+          "Count": "567",
+          "Total Time": "80.383207",
+          "Average Time": "0.141769",
+          "FPS": "7.05"
+        }
+      ],
+      "runtime_warnings": [
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.",
+        "warnings.warn(",
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown",
+        "warnings.warn('resource_tracker: There appear to be %d '"
+      ],
+      "job": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-person_tracking2-5f067fe70ffc",
+      "metrics_sha256": "d0ba63474ffa4699b30589656e00768201825dd2e674638555403190e44b6305",
+      "status_sha256": "04509a24c623101db641f42f242172b5cce31a386d23d800978a059983a13e05"
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "placing_nonobstructing_box",
+      "frame_count": 721,
+      "gpu": 2,
+      "ate_se3_cm": 1.8976388378893823,
+      "official_ate_sim3_cm": 1.7365023366306909,
+      "official_sim3_scale": 0.9642424439824469,
+      "wall_seconds": 99.48173120900174,
+      "phase_timers": [
+        {
+          "Name": "Metric Depth Estimation",
+          "Count": "140",
+          "Total Time": "19.105058",
+          "Average Time": "0.136465",
+          "FPS": "7.33"
+        },
+        {
+          "Name": "DINO Feature Extraction",
+          "Count": "140",
+          "Total Time": "2.351869",
+          "Average Time": "0.016799",
+          "FPS": "59.53"
+        },
+        {
+          "Name": "Tracking",
+          "Count": "721",
+          "Total Time": "51.835160",
+          "Average Time": "0.071893",
+          "FPS": "13.91"
+        },
+        {
+          "Name": "Final Global BA",
+          "Count": "1",
+          "Total Time": "6.629892",
+          "Average Time": "6.629892",
+          "FPS": "0.15"
+        },
+        {
+          "Name": "Full Trajectory Filling",
+          "Count": "1",
+          "Total Time": "16.469427",
+          "Average Time": "16.469427",
+          "FPS": "0.06"
+        },
+        {
+          "Name": "Full System",
+          "Count": "721",
+          "Total Time": "96.391406",
+          "Average Time": "0.133691",
+          "FPS": "7.48"
+        }
+      ],
+      "runtime_warnings": [
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.",
+        "warnings.warn(",
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown",
+        "warnings.warn('resource_tracker: There appear to be %d '"
+      ],
+      "job": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-placing_nonobstructing_box-5a3c7b2f23c6",
+      "metrics_sha256": "9953c86ba4bd53945d703eebdefb538f67578b4c2a34c3d027fe0cf7046b4723",
+      "status_sha256": "c0ececa2d8044340bb4eb1dd4e84bb3f5c8057145677bde91337bd7a439192d0"
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "placing_nonobstructing_box2",
+      "frame_count": 677,
+      "gpu": 0,
+      "ate_se3_cm": 1.9938152652202736,
+      "official_ate_sim3_cm": 1.850534060718444,
+      "official_sim3_scale": 0.9663208767350513,
+      "wall_seconds": 95.86331158499524,
+      "phase_timers": [
+        {
+          "Name": "Metric Depth Estimation",
+          "Count": "121",
+          "Total Time": "16.756994",
+          "Average Time": "0.138488",
+          "FPS": "7.22"
+        },
+        {
+          "Name": "DINO Feature Extraction",
+          "Count": "121",
+          "Total Time": "2.047095",
+          "Average Time": "0.016918",
+          "FPS": "59.11"
+        },
+        {
+          "Name": "Tracking",
+          "Count": "677",
+          "Total Time": "48.161020",
+          "Average Time": "0.071139",
+          "FPS": "14.06"
+        },
+        {
+          "Name": "Final Global BA",
+          "Count": "1",
+          "Total Time": "6.232829",
+          "Average Time": "6.232829",
+          "FPS": "0.16"
+        },
+        {
+          "Name": "Full Trajectory Filling",
+          "Count": "1",
+          "Total Time": "16.315539",
+          "Average Time": "16.315539",
+          "FPS": "0.06"
+        },
+        {
+          "Name": "Full System",
+          "Count": "677",
+          "Total Time": "89.513477",
+          "Average Time": "0.132221",
+          "FPS": "7.56"
+        }
+      ],
+      "runtime_warnings": [
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.",
+        "warnings.warn(",
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown",
+        "warnings.warn('resource_tracker: There appear to be %d '"
+      ],
+      "job": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-placing_nonobstructing_box2-56eb69fcae11",
+      "metrics_sha256": "63ab352ac95e76fe725a3305ef04ec347411288076e125ddbe9b527905ee59be",
+      "status_sha256": "c4bd61ab2d2caf11a43b632fa78ee2a09cbe51ba0f1169be2ff3a7c6d860f638"
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "placing_nonobstructing_box3",
+      "frame_count": 662,
+      "gpu": 2,
+      "ate_se3_cm": 5.860430502349607,
+      "official_ate_sim3_cm": 2.00917299713456,
+      "official_sim3_scale": 1.2544876947316952,
+      "wall_seconds": 85.57993752999755,
+      "phase_timers": [
+        {
+          "Name": "Metric Depth Estimation",
+          "Count": "102",
+          "Total Time": "14.132237",
+          "Average Time": "0.138551",
+          "FPS": "7.22"
+        },
+        {
+          "Name": "DINO Feature Extraction",
+          "Count": "102",
+          "Total Time": "1.689416",
+          "Average Time": "0.016563",
+          "FPS": "60.38"
+        },
+        {
+          "Name": "Tracking",
+          "Count": "662",
+          "Total Time": "41.857016",
+          "Average Time": "0.063228",
+          "FPS": "15.82"
+        },
+        {
+          "Name": "Final Global BA",
+          "Count": "1",
+          "Total Time": "5.570639",
+          "Average Time": "5.570639",
+          "FPS": "0.18"
+        },
+        {
+          "Name": "Full Trajectory Filling",
+          "Count": "1",
+          "Total Time": "14.775262",
+          "Average Time": "14.775262",
+          "FPS": "0.07"
+        },
+        {
+          "Name": "Full System",
+          "Count": "662",
+          "Total Time": "78.024570",
+          "Average Time": "0.117862",
+          "FPS": "8.48"
+        }
+      ],
+      "runtime_warnings": [
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.",
+        "warnings.warn(",
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown",
+        "warnings.warn('resource_tracker: There appear to be %d '"
+      ],
+      "job": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-placing_nonobstructing_box3-675061f55f1c",
+      "metrics_sha256": "c491d3ca80428e6af125ac1f7f7d98e29f363e249e19f7d1ea830d9cdc0cce99",
+      "status_sha256": "bc3e6a4cbc1bd727e1c39e13bf5840244f7fc609e33a27518a670a356fb38978"
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "synchronous",
+      "frame_count": 332,
+      "gpu": 0,
+      "ate_se3_cm": 23.52067470961651,
+      "official_ate_sim3_cm": 0.8406081719520943,
+      "official_sim3_scale": 0.019724778113396155,
+      "wall_seconds": 49.823183352011256,
+      "phase_timers": [
+        {
+          "Name": "Metric Depth Estimation",
+          "Count": "51",
+          "Total Time": "7.219388",
+          "Average Time": "0.141557",
+          "FPS": "7.06"
+        },
+        {
+          "Name": "DINO Feature Extraction",
+          "Count": "51",
+          "Total Time": "0.850709",
+          "Average Time": "0.016681",
+          "FPS": "59.95"
+        },
+        {
+          "Name": "Tracking",
+          "Count": "332",
+          "Total Time": "20.206212",
+          "Average Time": "0.060862",
+          "FPS": "16.43"
+        },
+        {
+          "Name": "Final Global BA",
+          "Count": "1",
+          "Total Time": "2.731018",
+          "Average Time": "2.731018",
+          "FPS": "0.37"
+        },
+        {
+          "Name": "Full Trajectory Filling",
+          "Count": "1",
+          "Total Time": "7.517542",
+          "Average Time": "7.517542",
+          "FPS": "0.13"
+        },
+        {
+          "Name": "Full System",
+          "Count": "332",
+          "Total Time": "38.524868",
+          "Average Time": "0.116039",
+          "FPS": "8.62"
+        }
+      ],
+      "runtime_warnings": [
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.",
+        "warnings.warn(",
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown",
+        "warnings.warn('resource_tracker: There appear to be %d '"
+      ],
+      "job": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-synchronous-ad4ba6eb4868",
+      "metrics_sha256": "f994146e1a66fca1f12c0d8d021ef071e324c11dc9ec9b30bd576f5151509bd3",
+      "status_sha256": "374c55fdc9c5cc657f5547762ad81ae5aa5f364940be1a8f90ebb14515895eb9"
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "synchronous2",
+      "frame_count": 358,
+      "gpu": 0,
+      "ate_se3_cm": 3.53052183775616,
+      "official_ate_sim3_cm": 0.5967315218980032,
+      "official_sim3_scale": 0.48429267014127075,
+      "wall_seconds": 53.007136508997064,
+      "phase_timers": [
+        {
+          "Name": "Metric Depth Estimation",
+          "Count": "43",
+          "Total Time": "6.084422",
+          "Average Time": "0.141498",
+          "FPS": "7.07"
+        },
+        {
+          "Name": "DINO Feature Extraction",
+          "Count": "43",
+          "Total Time": "0.724630",
+          "Average Time": "0.016852",
+          "FPS": "59.34"
+        },
+        {
+          "Name": "Tracking",
+          "Count": "358",
+          "Total Time": "17.822358",
+          "Average Time": "0.049783",
+          "FPS": "20.09"
+        },
+        {
+          "Name": "Final Global BA",
+          "Count": "1",
+          "Total Time": "2.906408",
+          "Average Time": "2.906408",
+          "FPS": "0.34"
+        },
+        {
+          "Name": "Full Trajectory Filling",
+          "Count": "1",
+          "Total Time": "12.860504",
+          "Average Time": "12.860504",
+          "FPS": "0.08"
+        },
+        {
+          "Name": "Full System",
+          "Count": "358",
+          "Total Time": "40.398321",
+          "Average Time": "0.112844",
+          "FPS": "8.86"
+        }
+      ],
+      "runtime_warnings": [
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.",
+        "warnings.warn(",
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown",
+        "warnings.warn('resource_tracker: There appear to be %d '"
+      ],
+      "job": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-synchronous2-dcb038bd0c4f",
+      "metrics_sha256": "be024e298e555f7caabde10b45dc6cc6be241134d9cf0a354978447915009c65",
+      "status_sha256": "e4ed7e23cc40c372b3b45414d7f4962cf6665ffdfc3de6644b876697553f2c55"
+    },
+    {
+      "dataset": "tum",
+      "sequence": "sitting_static",
+      "frame_count": 705,
+      "gpu": 0,
+      "ate_se3_cm": 1.6434701430427296,
+      "official_ate_sim3_cm": 0.4778746417209211,
+      "official_sim3_scale": 1.7045800474036883,
+      "wall_seconds": 61.73140056600096,
+      "phase_timers": [
+        {
+          "Name": "Metric Depth Estimation",
+          "Count": "82",
+          "Total Time": "9.586333",
+          "Average Time": "0.116906",
+          "FPS": "8.55"
+        },
+        {
+          "Name": "DINO Feature Extraction",
+          "Count": "82",
+          "Total Time": "1.240775",
+          "Average Time": "0.015131",
+          "FPS": "66.09"
+        },
+        {
+          "Name": "Tracking",
+          "Count": "705",
+          "Total Time": "25.559302",
+          "Average Time": "0.036254",
+          "FPS": "27.58"
+        },
+        {
+          "Name": "Final Global BA",
+          "Count": "1",
+          "Total Time": "4.839346",
+          "Average Time": "4.839346",
+          "FPS": "0.21"
+        },
+        {
+          "Name": "Full Trajectory Filling",
+          "Count": "1",
+          "Total Time": "10.381035",
+          "Average Time": "10.381035",
+          "FPS": "0.10"
+        },
+        {
+          "Name": "Full System",
+          "Count": "705",
+          "Total Time": "51.606791",
+          "Average Time": "0.073201",
+          "FPS": "13.66"
+        }
+      ],
+      "runtime_warnings": [
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.",
+        "warnings.warn(",
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown",
+        "warnings.warn('resource_tracker: There appear to be %d '"
+      ],
+      "job": "/home/brave/code/baselines-reval/droid-w/jobs/tum-sitting_static-6aa1930c7958",
+      "metrics_sha256": "64874000e6db5c6f505852bb541b6440227fdf9999bf1059389d7200028c7baa",
+      "status_sha256": "dc82d57ef2e044448e9590ad98faa740089b7e9bcec0927c1f250addd50c0adf"
+    },
+    {
+      "dataset": "tum",
+      "sequence": "sitting_xyz",
+      "frame_count": 1260,
+      "gpu": 0,
+      "ate_se3_cm": 9.448960620982303,
+      "official_ate_sim3_cm": 0.804597828395902,
+      "official_sim3_scale": 1.4169421355026672,
+      "wall_seconds": 102.90722286899108,
+      "phase_timers": [
+        {
+          "Name": "Metric Depth Estimation",
+          "Count": "154",
+          "Total Time": "18.009326",
+          "Average Time": "0.116944",
+          "FPS": "8.55"
+        },
+        {
+          "Name": "DINO Feature Extraction",
+          "Count": "154",
+          "Total Time": "2.341942",
+          "Average Time": "0.015207",
+          "FPS": "65.76"
+        },
+        {
+          "Name": "Tracking",
+          "Count": "1260",
+          "Total Time": "48.499731",
+          "Average Time": "0.038492",
+          "FPS": "25.98"
+        },
+        {
+          "Name": "Final Global BA",
+          "Count": "1",
+          "Total Time": "9.207095",
+          "Average Time": "9.207095",
+          "FPS": "0.11"
+        },
+        {
+          "Name": "Full Trajectory Filling",
+          "Count": "1",
+          "Total Time": "17.866597",
+          "Average Time": "17.866597",
+          "FPS": "0.06"
+        },
+        {
+          "Name": "Full System",
+          "Count": "1260",
+          "Total Time": "95.924691",
+          "Average Time": "0.076131",
+          "FPS": "13.14"
+        }
+      ],
+      "runtime_warnings": [
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.",
+        "warnings.warn(",
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown",
+        "warnings.warn('resource_tracker: There appear to be %d '"
+      ],
+      "job": "/home/brave/code/baselines-reval/droid-w/jobs/tum-sitting_xyz-110f5715945f",
+      "metrics_sha256": "2252c2dea110fbe4e20f8d16760990a72bb5cbae3283a781e01999074690c173",
+      "status_sha256": "b87bbd2d2b776aeb443680d50c20dbee2e8959312523c26ca621962b5850ff33"
+    },
+    {
+      "dataset": "tum",
+      "sequence": "sitting_rpy",
+      "frame_count": 819,
+      "gpu": 0,
+      "ate_se3_cm": 2.3936291644867507,
+      "official_ate_sim3_cm": 2.11850311716366,
+      "official_sim3_scale": 1.2078268631876425,
+      "wall_seconds": 92.13931059300376,
+      "phase_timers": [
+        {
+          "Name": "Metric Depth Estimation",
+          "Count": "186",
+          "Total Time": "21.735948",
+          "Average Time": "0.116860",
+          "FPS": "8.56"
+        },
+        {
+          "Name": "DINO Feature Extraction",
+          "Count": "186",
+          "Total Time": "2.815976",
+          "Average Time": "0.015140",
+          "FPS": "66.05"
+        },
+        {
+          "Name": "Tracking",
+          "Count": "819",
+          "Total Time": "50.423079",
+          "Average Time": "0.061567",
+          "FPS": "16.24"
+        },
+        {
+          "Name": "Final Global BA",
+          "Count": "1",
+          "Total Time": "7.178313",
+          "Average Time": "7.178313",
+          "FPS": "0.14"
+        },
+        {
+          "Name": "Full Trajectory Filling",
+          "Count": "1",
+          "Total Time": "12.206012",
+          "Average Time": "12.206012",
+          "FPS": "0.08"
+        },
+        {
+          "Name": "Full System",
+          "Count": "819",
+          "Total Time": "94.359328",
+          "Average Time": "0.115213",
+          "FPS": "8.68"
+        }
+      ],
+      "runtime_warnings": [
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.",
+        "warnings.warn(",
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown",
+        "warnings.warn('resource_tracker: There appear to be %d '"
+      ],
+      "job": "/home/brave/code/baselines-reval/droid-w/jobs/tum-sitting_rpy-13fa71d18fde",
+      "metrics_sha256": "82253a4deb031c703518453e64825cf1d8a6ca193f724361cc3936eafaee53f0",
+      "status_sha256": "ce4788b8b8593ec397efdcd7652a6e10a8067acbf92c711905a26900b051ef86"
+    },
+    {
+      "dataset": "tum",
+      "sequence": "walking_static",
+      "frame_count": 742,
+      "gpu": 0,
+      "ate_se3_cm": 0.916768155866163,
+      "official_ate_sim3_cm": 0.47272713710712133,
+      "official_sim3_scale": 1.45212235494056,
+      "wall_seconds": 70.08295053800975,
+      "phase_timers": [
+        {
+          "Name": "Metric Depth Estimation",
+          "Count": "95",
+          "Total Time": "11.132550",
+          "Average Time": "0.117185",
+          "FPS": "8.53"
+        },
+        {
+          "Name": "DINO Feature Extraction",
+          "Count": "95",
+          "Total Time": "1.438236",
+          "Average Time": "0.015139",
+          "FPS": "66.05"
+        },
+        {
+          "Name": "Tracking",
+          "Count": "742",
+          "Total Time": "29.032388",
+          "Average Time": "0.039127",
+          "FPS": "25.56"
+        },
+        {
+          "Name": "Final Global BA",
+          "Count": "1",
+          "Total Time": "5.214723",
+          "Average Time": "5.214723",
+          "FPS": "0.19"
+        },
+        {
+          "Name": "Full Trajectory Filling",
+          "Count": "1",
+          "Total Time": "13.864128",
+          "Average Time": "13.864128",
+          "FPS": "0.07"
+        },
+        {
+          "Name": "Full System",
+          "Count": "742",
+          "Total Time": "60.682025",
+          "Average Time": "0.081782",
+          "FPS": "12.23"
+        }
+      ],
+      "runtime_warnings": [
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.",
+        "warnings.warn(",
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown",
+        "warnings.warn('resource_tracker: There appear to be %d '"
+      ],
+      "job": "/home/brave/code/baselines-reval/droid-w/jobs/tum-walking_static-a31f325e153b",
+      "metrics_sha256": "6bc1b81737279a48878dabda7db5ab947d1db7e78c8348ef5392ad0ffb0b8a7b",
+      "status_sha256": "e589a5350b3e6a14dd74eafad0da5d2113d46235cf3075e71fae8e936bb700de"
+    },
+    {
+      "dataset": "tum",
+      "sequence": "walking_xyz",
+      "frame_count": 858,
+      "gpu": 0,
+      "ate_se3_cm": 8.157293522246842,
+      "official_ate_sim3_cm": 1.2175422370028723,
+      "official_sim3_scale": 1.3670969143584377,
+      "wall_seconds": 83.9422535890044,
+      "phase_timers": [
+        {
+          "Name": "Metric Depth Estimation",
+          "Count": "145",
+          "Total Time": "16.922426",
+          "Average Time": "0.116706",
+          "FPS": "8.57"
+        },
+        {
+          "Name": "DINO Feature Extraction",
+          "Count": "145",
+          "Total Time": "2.200893",
+          "Average Time": "0.015179",
+          "FPS": "65.88"
+        },
+        {
+          "Name": "Tracking",
+          "Count": "858",
+          "Total Time": "41.914806",
+          "Average Time": "0.048852",
+          "FPS": "20.47"
+        },
+        {
+          "Name": "Final Global BA",
+          "Count": "1",
+          "Total Time": "6.559074",
+          "Average Time": "6.559074",
+          "FPS": "0.15"
+        },
+        {
+          "Name": "Full Trajectory Filling",
+          "Count": "1",
+          "Total Time": "12.701078",
+          "Average Time": "12.701078",
+          "FPS": "0.08"
+        },
+        {
+          "Name": "Full System",
+          "Count": "858",
+          "Total Time": "80.298278",
+          "Average Time": "0.093588",
+          "FPS": "10.69"
+        }
+      ],
+      "runtime_warnings": [
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.",
+        "warnings.warn(",
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown",
+        "warnings.warn('resource_tracker: There appear to be %d '"
+      ],
+      "job": "/home/brave/code/baselines-reval/droid-w/jobs/tum-walking_xyz-15fc80e07621",
+      "metrics_sha256": "9ebc5ad753c25e7f9858ac41ca0b94614427042b20a977509956a93c9116c5ea",
+      "status_sha256": "5b28c7402010cc405f11499bc5524fdc94a4c29281dffcf433af3a55edc2691e"
+    },
+    {
+      "dataset": "tum",
+      "sequence": "walking_rpy",
+      "frame_count": 908,
+      "gpu": 0,
+      "ate_se3_cm": 6.706092290055242,
+      "official_ate_sim3_cm": 3.042950919005955,
+      "official_sim3_scale": 1.4972012154618686,
+      "wall_seconds": 111.68703177200223,
+      "phase_timers": [
+        {
+          "Name": "Metric Depth Estimation",
+          "Count": "244",
+          "Total Time": "28.523431",
+          "Average Time": "0.116899",
+          "FPS": "8.55"
+        },
+        {
+          "Name": "DINO Feature Extraction",
+          "Count": "244",
+          "Total Time": "3.710933",
+          "Average Time": "0.015209",
+          "FPS": "65.75"
+        },
+        {
+          "Name": "Tracking",
+          "Count": "908",
+          "Total Time": "65.281574",
+          "Average Time": "0.071896",
+          "FPS": "13.91"
+        },
+        {
+          "Name": "Final Global BA",
+          "Count": "1",
+          "Total Time": "8.922315",
+          "Average Time": "8.922315",
+          "FPS": "0.11"
+        },
+        {
+          "Name": "Full Trajectory Filling",
+          "Count": "1",
+          "Total Time": "13.531721",
+          "Average Time": "13.531721",
+          "FPS": "0.07"
+        },
+        {
+          "Name": "Full System",
+          "Count": "908",
+          "Total Time": "119.969974",
+          "Average Time": "0.132126",
+          "FPS": "7.57"
+        }
+      ],
+      "runtime_warnings": [
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.",
+        "warnings.warn(",
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown",
+        "warnings.warn('resource_tracker: There appear to be %d '"
+      ],
+      "job": "/home/brave/code/baselines-reval/droid-w/jobs/tum-walking_rpy-c356a6edf771",
+      "metrics_sha256": "c2c711bee20ede13b89d4f5e88e1b6940063bc5762c271e92cd4441061f7377b",
+      "status_sha256": "9ebe3c839d368ae89ebae6c4f50a44c8a352f5c7982475e522b3c1c4b9887b52"
+    }
+  ],
+  "active": [],
+  "pending": [],
+  "failed_attempts": []
+}

@@ -1,0 +1,63 @@
+{
+  "purpose": "Iteration schedules for the 15-sequence runtime comparison; counts describe stages or update events, not a common total per sequence.",
+  "runtime_records": "baseline-eval/results-runtime-comparison-20261111.json",
+  "scope": "Nine BONN and six TUM completed runs per method, as listed in the runtime records.",
+  "methods": {
+    "monogs": {
+      "initial_map_iterations_per_initialization": 1050,
+      "mapping_iterations_per_keyframe_event": 10,
+      "background_mapping": "Additional data-dependent single-step mapping runs while the queue is empty; pruning passes perform forward/backward and return before the optimizer step.",
+      "final_refinement_iterations_per_sequence": 26000,
+      "evidence": [
+        "/home/brave/code/baselines-reval/monogs/code/configs/rgbd/tum/base_config.yaml",
+        "/home/brave/code/baselines-reval/monogs/code/utils/slam_backend.py",
+        "/home/brave/code/baselines-reval/bonn-candidates/monogs/code/utils/slam_backend.py",
+        "Each source_job/config.yaml inherits the base and does not override the iteration or single-thread fields; each source_job/train.log records 26000 refinement iterations and completion."
+      ],
+      "caution": "The configured mapping_itr_num of 150 is not used in these multi-threaded runs; 10 applies at keyframe events, not to the entire online mapping phase."
+    },
+    "4dgs": {
+      "initial_map_iterations_per_initialization": 1050,
+      "map_initialization_events_per_sequence": "one or two",
+      "deformation_initialization_iterations_per_sequence": 100,
+      "mapping_loop_iterations_per_keyframe_before_dynamic_start": 20,
+      "mapping_loop_iterations_per_keyframe_at_or_after_dynamic_start": 200,
+      "final_refinement_outer_iterations_per_sequence": 1500,
+      "views_per_final_refinement_iteration_in_these_runs": 10,
+      "evidence": [
+        "/home/brave/code/baselines-reval/4dgs/code/utils/slam_backend.py",
+        "/home/brave/code/baselines-reval/bonn-candidates/4dgs/code/utils/slam_backend.py",
+        "Each source_job/config.yaml records the 1050 initialization setting; each completed source_job training log records completion of 1500 final iterations."
+      ],
+      "caution": "The 20/200 values are loop iterations, not interchangeable Gaussian optimizer-step counts; the configured mapping_itr_num of 50 and opt_params.iterations of 30000 are not the executed bounds of these mapping and final-refinement loops. Six BONN sequences initialize the map twice."
+    },
+    "flow4dgs": {
+      "initial_map_iterations_per_initialization": 1050,
+      "mapping_iterations_per_keyframe_event": 50,
+      "final_refinement_outer_iterations_per_sequence": 1500,
+      "views_per_final_refinement_iteration_in_these_runs": 10,
+      "evidence": [
+        "/home/brave/code/baselines-reval/flow4dgs/recovery-raft-20261109/code/slam.py",
+        "/home/brave/code/baselines-reval/flow4dgs/recovery-raft-20261109/code/utils/slam_backend.py",
+        "/home/brave/code/baselines-reval/bonn-candidates/flow4dgs/code/utils/slam_backend.py",
+        "Each source_job invocation uses the default --iters 50; each completed source_job training log records completion of 1500 final iterations."
+      ],
+      "caution": "Mapping uses the --iters default, not opt_params.iterations; there is an additional one-pass prune operation without an optimizer step after each keyframe mapping event."
+    },
+    "flow-droid": {
+      "initial_map_iterations_per_initialization": 1050,
+      "mapping_iterations_per_mapping_node": 50,
+      "final_refinement_iterations_per_sequence": 4500,
+      "evidence": [
+        "baseline-eval/flowdroid-iterations-audit-20261111.json",
+        "Each source run cfg.yaml records the flow4d iteration settings; all 15 final_refine_manifest.json files report 4500 iterations and complete status."
+      ],
+      "caution": "Mapping events are mapping nodes, which may include selected intermediate observations, rather than necessarily keyframes."
+    }
+  },
+  "comparison_limitations": [
+    "The mapping numbers are per keyframe event or mapping node, not per input frame or total iteration counts; work and view counts per iteration differ across implementations.",
+    "Recorded times have method-specific boundaries and GPU sharing, can overlap tracking or include waiting, and are not an isolated speed comparison.",
+    "4DGS-SLAM uses the post-import child interval for run time, while the other methods use their recorded process intervals."
+  ]
+}

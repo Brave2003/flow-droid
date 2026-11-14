@@ -1,0 +1,303 @@
+{
+  "snapshot": "/home/brave/code/Flow-Droid-run-snapshots/brave/u-only-20261109",
+  "source_sha256": {
+    "src/flow_droid/mapping/mask_source.py": "bd6994d8e0e112717966fec34317e812d8cbf53ebe537ac71e7e25863be914b9",
+    "src/flow_droid/mapping/flow4d_backend.py": "a829c692c2fa2c21d59eca7a839bd287fbc313e75aa817cf999979fad9307107",
+    "scripts/replay_flow4d.py": "71097b60f1d2279b18ef16bf940c3ccf184bc6fd941587679c3d7d9c81382c7f"
+  },
+  "cpu_smoke": {
+    "forced_options": {
+      "mask_source": "u_only",
+      "nonrigid_evidence": false,
+      "temporal_motion_support": false,
+      "bidirectional_score": false,
+      "flow_validity_masking": true
+    },
+    "U": [
+      [
+        "0.2",
+        "0.9"
+      ],
+      [
+        "inf",
+        "0.7"
+      ]
+    ],
+    "actual_static_mask": [
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        true
+      ]
+    ],
+    "device": "cpu"
+  },
+  "sequences": [
+    {
+      "sequence": "sitting_static",
+      "arms": {
+        "u_only": {
+          "effective_config": {
+            "mask_source": "u_only",
+            "nonrigid_evidence": false,
+            "temporal_motion_support": false,
+            "bidirectional_score": false,
+            "flow_validity_masking": true,
+            "u_threshold": 0.7,
+            "mask_cache": "<absent>",
+            "observation_stride": 0
+          },
+          "manifest_mask_source": "u_only",
+          "manifest_script_sha256": "71097b60f1d2279b18ef16bf940c3ccf184bc6fd941587679c3d7d9c81382c7f",
+          "current_script_matches_manifest": true,
+          "pose_provenance": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_sitting_static/train/attempt-001/run/freiburg3_sitting_static/traj/est_poses_full.txt",
+          "video": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_sitting_static/prepare/shared/video.npz",
+          "evidence_logs": []
+        },
+        "support": {
+          "effective_config": {
+            "mask_source": "u_support",
+            "nonrigid_evidence": true,
+            "temporal_motion_support": true,
+            "bidirectional_score": false,
+            "flow_validity_masking": true,
+            "u_threshold": 0.7,
+            "mask_cache": "<absent>",
+            "observation_stride": 0
+          },
+          "manifest_mask_source": "u_support",
+          "manifest_script_sha256": "a9fd2dc92f2eb780bb093fdfec0fbbe841fd5a5d136f046443d5d25da5b9485b",
+          "current_script_matches_manifest": false,
+          "pose_provenance": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_sitting_static/train/attempt-001/run/freiburg3_sitting_static/traj/est_poses_full.txt",
+          "video": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_sitting_static/prepare/shared/video.npz",
+          "evidence_logs": [
+            "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_sitting_static/u_support/run/flow4d/evidence_events.jsonl"
+          ]
+        }
+      }
+    },
+    {
+      "sequence": "sitting_xyz",
+      "arms": {
+        "u_only": {
+          "effective_config": {
+            "mask_source": "u_only",
+            "nonrigid_evidence": false,
+            "temporal_motion_support": false,
+            "bidirectional_score": false,
+            "flow_validity_masking": true,
+            "u_threshold": 0.7,
+            "mask_cache": "<absent>",
+            "observation_stride": 0
+          },
+          "manifest_mask_source": "u_only",
+          "manifest_script_sha256": "71097b60f1d2279b18ef16bf940c3ccf184bc6fd941587679c3d7d9c81382c7f",
+          "current_script_matches_manifest": true,
+          "pose_provenance": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_xyz/train/attempt-001/run/freiburg3_sitting_xyz/traj/est_poses_full.txt",
+          "video": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_sitting_xyz/prepare/shared/video.npz",
+          "evidence_logs": []
+        },
+        "support": {
+          "effective_config": {
+            "mask_source": "u_support",
+            "nonrigid_evidence": true,
+            "temporal_motion_support": true,
+            "bidirectional_score": false,
+            "flow_validity_masking": true,
+            "u_threshold": 0.7,
+            "mask_cache": "<absent>",
+            "observation_stride": 0
+          },
+          "manifest_mask_source": "u_support",
+          "manifest_script_sha256": "a9fd2dc92f2eb780bb093fdfec0fbbe841fd5a5d136f046443d5d25da5b9485b",
+          "current_script_matches_manifest": false,
+          "pose_provenance": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_xyz/train/attempt-001/run/freiburg3_sitting_xyz/traj/est_poses_full.txt",
+          "video": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_sitting_xyz/prepare/shared/video.npz",
+          "evidence_logs": [
+            "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_sitting_xyz/u_support/run/flow4d/evidence_events.jsonl"
+          ]
+        }
+      }
+    },
+    {
+      "sequence": "sitting_rpy",
+      "arms": {
+        "u_only": {
+          "effective_config": {
+            "mask_source": "u_only",
+            "nonrigid_evidence": false,
+            "temporal_motion_support": false,
+            "bidirectional_score": false,
+            "flow_validity_masking": true,
+            "u_threshold": 0.7,
+            "mask_cache": "<absent>",
+            "observation_stride": 0
+          },
+          "manifest_mask_source": "u_only",
+          "manifest_script_sha256": "71097b60f1d2279b18ef16bf940c3ccf184bc6fd941587679c3d7d9c81382c7f",
+          "current_script_matches_manifest": true,
+          "pose_provenance": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_rpy/train/attempt-004/run/freiburg3_sitting_rpy/traj/est_poses_full.txt",
+          "video": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_sitting_rpy/prepare/shared/video.npz",
+          "evidence_logs": []
+        },
+        "support": {
+          "effective_config": {
+            "mask_source": "u_support",
+            "nonrigid_evidence": true,
+            "temporal_motion_support": true,
+            "bidirectional_score": false,
+            "flow_validity_masking": true,
+            "u_threshold": 0.7,
+            "mask_cache": "<absent>",
+            "observation_stride": 0
+          },
+          "manifest_mask_source": "u_support",
+          "manifest_script_sha256": "a9fd2dc92f2eb780bb093fdfec0fbbe841fd5a5d136f046443d5d25da5b9485b",
+          "current_script_matches_manifest": false,
+          "pose_provenance": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_rpy/train/attempt-004/run/freiburg3_sitting_rpy/traj/est_poses_full.txt",
+          "video": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_sitting_rpy/prepare/shared/video.npz",
+          "evidence_logs": [
+            "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_sitting_rpy/u_support/run/flow4d/evidence_events.jsonl"
+          ]
+        }
+      }
+    },
+    {
+      "sequence": "walking_static",
+      "arms": {
+        "u_only": {
+          "effective_config": {
+            "mask_source": "u_only",
+            "nonrigid_evidence": false,
+            "temporal_motion_support": false,
+            "bidirectional_score": false,
+            "flow_validity_masking": true,
+            "u_threshold": 0.7,
+            "mask_cache": "<absent>",
+            "observation_stride": 0
+          },
+          "manifest_mask_source": "u_only",
+          "manifest_script_sha256": "71097b60f1d2279b18ef16bf940c3ccf184bc6fd941587679c3d7d9c81382c7f",
+          "current_script_matches_manifest": true,
+          "pose_provenance": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_walking_static/train/attempt-001/run/freiburg3_walking_static/traj/est_poses_full.txt",
+          "video": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_walking_static/prepare/shared/video.npz",
+          "evidence_logs": []
+        },
+        "support": {
+          "effective_config": {
+            "mask_source": "u_support",
+            "nonrigid_evidence": true,
+            "temporal_motion_support": true,
+            "bidirectional_score": false,
+            "flow_validity_masking": true,
+            "u_threshold": 0.7,
+            "mask_cache": "<absent>",
+            "observation_stride": 0
+          },
+          "manifest_mask_source": "u_support",
+          "manifest_script_sha256": "a9fd2dc92f2eb780bb093fdfec0fbbe841fd5a5d136f046443d5d25da5b9485b",
+          "current_script_matches_manifest": false,
+          "pose_provenance": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_walking_static/train/attempt-001/run/freiburg3_walking_static/traj/est_poses_full.txt",
+          "video": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_walking_static/prepare/shared/video.npz",
+          "evidence_logs": [
+            "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_walking_static/u_support/run/flow4d/evidence_events.jsonl"
+          ]
+        }
+      }
+    },
+    {
+      "sequence": "walking_xyz",
+      "arms": {
+        "u_only": {
+          "effective_config": {
+            "mask_source": "u_only",
+            "nonrigid_evidence": false,
+            "temporal_motion_support": false,
+            "bidirectional_score": false,
+            "flow_validity_masking": true,
+            "u_threshold": 0.7,
+            "mask_cache": "<absent>",
+            "observation_stride": 0
+          },
+          "manifest_mask_source": "u_only",
+          "manifest_script_sha256": "71097b60f1d2279b18ef16bf940c3ccf184bc6fd941587679c3d7d9c81382c7f",
+          "current_script_matches_manifest": true,
+          "pose_provenance": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_xyz/train/attempt-001/run/freiburg3_walking_xyz/traj/est_poses_full.txt",
+          "video": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_walking_xyz/prepare/shared/video.npz",
+          "evidence_logs": []
+        },
+        "support": {
+          "effective_config": {
+            "mask_source": "u_support",
+            "nonrigid_evidence": true,
+            "temporal_motion_support": true,
+            "bidirectional_score": false,
+            "flow_validity_masking": true,
+            "u_threshold": 0.7,
+            "mask_cache": "<absent>",
+            "observation_stride": 0
+          },
+          "manifest_mask_source": "u_support",
+          "manifest_script_sha256": "a9fd2dc92f2eb780bb093fdfec0fbbe841fd5a5d136f046443d5d25da5b9485b",
+          "current_script_matches_manifest": false,
+          "pose_provenance": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_xyz/train/attempt-001/run/freiburg3_walking_xyz/traj/est_poses_full.txt",
+          "video": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_walking_xyz/prepare/shared/video.npz",
+          "evidence_logs": [
+            "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum-restart/freiburg3_walking_xyz/u_support/run/flow4d/evidence_events.jsonl"
+          ]
+        }
+      }
+    },
+    {
+      "sequence": "walking_rpy",
+      "arms": {
+        "u_only": {
+          "effective_config": {
+            "mask_source": "u_only",
+            "nonrigid_evidence": false,
+            "temporal_motion_support": false,
+            "bidirectional_score": false,
+            "flow_validity_masking": true,
+            "u_threshold": 0.7,
+            "mask_cache": "<absent>",
+            "observation_stride": 0
+          },
+          "manifest_mask_source": "u_only",
+          "manifest_script_sha256": "71097b60f1d2279b18ef16bf940c3ccf184bc6fd941587679c3d7d9c81382c7f",
+          "current_script_matches_manifest": true,
+          "pose_provenance": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_rpy/train/attempt-001/run/freiburg3_walking_rpy/traj/est_poses_full.txt",
+          "video": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_walking_rpy/prepare/shared/video.npz",
+          "evidence_logs": []
+        },
+        "support": {
+          "effective_config": {
+            "mask_source": "u_support",
+            "nonrigid_evidence": true,
+            "temporal_motion_support": true,
+            "bidirectional_score": false,
+            "flow_validity_masking": true,
+            "u_threshold": 0.7,
+            "mask_cache": "<absent>",
+            "observation_stride": 0
+          },
+          "manifest_mask_source": "u_support",
+          "manifest_script_sha256": "a9fd2dc92f2eb780bb093fdfec0fbbe841fd5a5d136f046443d5d25da5b9485b",
+          "current_script_matches_manifest": false,
+          "pose_provenance": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_rpy/train/attempt-001/run/freiburg3_walking_rpy/traj/est_poses_full.txt",
+          "video": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_walking_rpy/prepare/shared/video.npz",
+          "evidence_logs": [
+            "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_walking_rpy/u_support/run/flow4d/evidence_events.jsonl"
+          ]
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "No GPU replay or training was run. CPU smoke exercises actual archived configure_mask_source and static_motion_mask functions only.",
+    "Historical and fixed-input replay are different protocols; separate contributions of frozen poses, offline U and code changes cannot be estimated from these artifacts."
+  ],
+  "source_archive": "/home/brave/flow-droid-local/baseline-eval/results-fixed-mask-replay-complete.json"
+}

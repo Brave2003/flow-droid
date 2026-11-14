@@ -1,0 +1,41 @@
+{
+  "baseline": {
+    "python": "/home/brave/code/baselines-reval/monogs/env/bin/python",
+    "lpips_version": "0.1.4",
+    "files": {
+      "lpips_module": {
+        "path": "/home/brave/code/baselines-reval/monogs/env/lib/python3.10/site-packages/lpips/lpips.py",
+        "sha256": "780d09b907cb9b661e0ae28b2d163ddfba92f9e870d7feba34d4790cc6590658"
+      },
+      "calibration": {
+        "path": "/home/brave/code/baselines-reval/monogs/env/lib/python3.10/site-packages/lpips/weights/v0.1/alex.pth",
+        "sha256": "df73285e35b22355a2df87cdb6b70b343713b667eddbda73e1977e0c860835c0"
+      },
+      "alexnet_backbone": {
+        "path": "/home/brave/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth",
+        "sha256": "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02"
+      }
+    },
+    "scope": "current environment only; does not prove historical environment was unchanged"
+  },
+  "flow_droid": {
+    "python": "/home/brave/.local/share/flow-droid/env/bin/python",
+    "lpips_version": "0.1.4",
+    "files": {
+      "lpips_module": {
+        "path": "/home/brave/.local/share/flow-droid/env/lib/python3.10/site-packages/lpips/lpips.py",
+        "sha256": "780d09b907cb9b661e0ae28b2d163ddfba92f9e870d7feba34d4790cc6590658"
+      },
+      "calibration": {
+        "path": "/home/brave/.local/share/flow-droid/env/lib/python3.10/site-packages/lpips/weights/v0.1/alex.pth",
+        "sha256": "df73285e35b22355a2df87cdb6b70b343713b667eddbda73e1977e0c860835c0"
+      },
+      "alexnet_backbone": {
+        "path": "/home/brave/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth",
+        "sha256": "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02"
+      }
+    },
+    "scope": "current environment only; does not prove historical environment was unchanged"
+  },
+  "current_hashes_match": true
+}

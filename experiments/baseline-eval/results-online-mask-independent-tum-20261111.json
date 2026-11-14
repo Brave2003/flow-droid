@@ -1,0 +1,363 @@
+{
+  "status": "complete",
+  "updated_unix": 1794394953.7537854,
+  "completed": 12,
+  "expected": 12,
+  "dataset_means": {
+    "none": {
+      "psnr_valid": 21.52973238872262,
+      "psnr_full": 20.977965574455553,
+      "ssim": 0.7880078028486314,
+      "lpips": 0.2036526326405822,
+      "ate_common_cm": 1.8084467478538517
+    },
+    "yolo": {
+      "psnr_valid": 29.562925711499023,
+      "psnr_full": 27.60172442306855,
+      "ssim": 0.8849455459038689,
+      "lpips": 0.10681710926076926,
+      "ate_common_cm": 1.8072938627901325
+    }
+  },
+  "records": [
+    {
+      "scene": "freiburg3_sitting_static",
+      "arm": "none",
+      "state": "complete",
+      "frames": 705,
+      "gpu": 0,
+      "metrics": {
+        "psnr_valid": 25.080358756856715,
+        "psnr_full": 25.185377797336443,
+        "ssim": 0.8880422169435109,
+        "lpips": 0.0970496672476437,
+        "ate_common_cm": 0.5813988714256806
+      },
+      "timing": {
+        "mapping_wall_interval_seconds": 872.7831125259399,
+        "mapping_nodes": 391,
+        "final_refinement_seconds": 353.8141841700126,
+        "tracking_host_sum_seconds": 462.76523871315294,
+        "mapping_wait_host_sum_seconds": 384.14487329803524,
+        "training_process_seconds": 1302.7700130939484,
+        "all_frame_evaluation_seconds": 30.28797698020935,
+        "gpu_peak_sampled_train_mib": 17394,
+        "gpu_peak_sampled_evaluation_mib": 1095,
+        "note": "wall intervals may overlap and include waits; evaluation is separate"
+      },
+      "result": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/jobs/freiburg3_sitting_static/none/result.json",
+      "result_sha256": "6b5ade8f25598231fada0b00b237cdf702c6a227d27eae6044f9fde6de60677b"
+    },
+    {
+      "scene": "freiburg3_sitting_static",
+      "arm": "yolo",
+      "state": "complete",
+      "frames": 705,
+      "gpu": 0,
+      "metrics": {
+        "psnr_valid": 32.18602485927284,
+        "psnr_full": 30.300766851546918,
+        "ssim": 0.9353487245579983,
+        "lpips": 0.052561471851687906,
+        "ate_common_cm": 0.581418908967277
+      },
+      "timing": {
+        "mapping_wall_interval_seconds": 1291.3723418712616,
+        "mapping_nodes": 391,
+        "final_refinement_seconds": 614.5455778500182,
+        "tracking_host_sum_seconds": 542.2144583204645,
+        "mapping_wait_host_sum_seconds": 702.3018741428677,
+        "training_process_seconds": 1977.9749975204468,
+        "all_frame_evaluation_seconds": 30.257050037384033,
+        "gpu_peak_sampled_train_mib": 17435,
+        "gpu_peak_sampled_evaluation_mib": 1147,
+        "note": "wall intervals may overlap and include waits; evaluation is separate"
+      },
+      "result": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/jobs/freiburg3_sitting_static/yolo/result.json",
+      "result_sha256": "d19a87e5b85fb708a2ea4d740b5d6beb2fb326e6d767dcb3449581b19f89a98b"
+    },
+    {
+      "scene": "freiburg3_walking_static",
+      "arm": "none",
+      "state": "complete",
+      "frames": 742,
+      "gpu": 0,
+      "metrics": {
+        "psnr_valid": 18.66683805856422,
+        "psnr_full": 18.83126901616305,
+        "ssim": 0.7798501408967689,
+        "lpips": 0.21178509383349406,
+        "ate_common_cm": 0.5845703822742296
+      },
+      "timing": {
+        "mapping_wall_interval_seconds": 963.9344356060028,
+        "mapping_nodes": 411,
+        "final_refinement_seconds": 427.783828101994,
+        "tracking_host_sum_seconds": 597.3296232927532,
+        "mapping_wait_host_sum_seconds": 338.49856375393574,
+        "training_process_seconds": 1473.5732095241547,
+        "all_frame_evaluation_seconds": 30.28536319732666,
+        "gpu_peak_sampled_train_mib": 17168,
+        "gpu_peak_sampled_evaluation_mib": 1111,
+        "note": "wall intervals may overlap and include waits; evaluation is separate"
+      },
+      "result": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/jobs/freiburg3_walking_static/none/result.json",
+      "result_sha256": "9b98170bda9d2994efd421681f1d1576a30e5307fda784d5c1c597afb5af2860"
+    },
+    {
+      "scene": "freiburg3_walking_static",
+      "arm": "yolo",
+      "state": "complete",
+      "frames": 742,
+      "gpu": 0,
+      "metrics": {
+        "psnr_valid": 30.483061206951295,
+        "psnr_full": 28.69233974292272,
+        "ssim": 0.9128271040890737,
+        "lpips": 0.06839871637001031,
+        "ate_common_cm": 0.5845693127392452
+      },
+      "timing": {
+        "mapping_wall_interval_seconds": 1265.801067352295,
+        "mapping_nodes": 411,
+        "final_refinement_seconds": 596.1838442849985,
+        "tracking_host_sum_seconds": 533.1633028269571,
+        "mapping_wait_host_sum_seconds": 694.2180405890977,
+        "training_process_seconds": 1967.3245797157288,
+        "all_frame_evaluation_seconds": 60.59290432929993,
+        "gpu_peak_sampled_train_mib": 17142,
+        "gpu_peak_sampled_evaluation_mib": 1207,
+        "note": "wall intervals may overlap and include waits; evaluation is separate"
+      },
+      "result": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/jobs/freiburg3_walking_static/yolo/result.json",
+      "result_sha256": "d099be1435659607ae7d356dde29afa08b64b71cb88f6c05a7bf49ac7e34b16d"
+    },
+    {
+      "scene": "freiburg3_sitting_xyz",
+      "arm": "none",
+      "state": "complete",
+      "frames": 1260,
+      "gpu": 1,
+      "metrics": {
+        "psnr_valid": 24.886583143567282,
+        "psnr_full": 23.382270293765597,
+        "ssim": 0.842898410795227,
+        "lpips": 0.1337226525658653,
+        "ate_common_cm": 1.3025502106901592
+      },
+      "timing": {
+        "mapping_wall_interval_seconds": 1850.6341435909271,
+        "mapping_nodes": 696,
+        "final_refinement_seconds": 364.3345887030009,
+        "tracking_host_sum_seconds": 943.4211398551124,
+        "mapping_wait_host_sum_seconds": 879.5438881389273,
+        "training_process_seconds": 2320.8320577144623,
+        "all_frame_evaluation_seconds": 50.52118396759033,
+        "gpu_peak_sampled_train_mib": 20146,
+        "gpu_peak_sampled_evaluation_mib": 1560,
+        "note": "wall intervals may overlap and include waits; evaluation is separate"
+      },
+      "result": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/jobs/freiburg3_sitting_xyz/none/result.json",
+      "result_sha256": "0a66596f0fa4a360e8e0eacbb2ba718e4e50367fdc4f77d860671ae3f7e15897"
+    },
+    {
+      "scene": "freiburg3_sitting_xyz",
+      "arm": "yolo",
+      "state": "complete",
+      "frames": 1260,
+      "gpu": 1,
+      "metrics": {
+        "psnr_valid": 29.86022710648794,
+        "psnr_full": 27.036744752005927,
+        "ssim": 0.8898066004590383,
+        "lpips": 0.09431409756283439,
+        "ate_common_cm": 1.302687146584651
+      },
+      "timing": {
+        "mapping_wall_interval_seconds": 2494.7754969596863,
+        "mapping_nodes": 696,
+        "final_refinement_seconds": 658.6210125880025,
+        "tracking_host_sum_seconds": 929.6680542081886,
+        "mapping_wait_host_sum_seconds": 1512.2214689858956,
+        "training_process_seconds": 3299.6529619693756,
+        "all_frame_evaluation_seconds": 50.476529598236084,
+        "gpu_peak_sampled_train_mib": 20867,
+        "gpu_peak_sampled_evaluation_mib": 1725,
+        "note": "wall intervals may overlap and include waits; evaluation is separate"
+      },
+      "result": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/jobs/freiburg3_sitting_xyz/yolo/result.json",
+      "result_sha256": "979aae1905e9ce1492653a035d4b19d0ffdd3f591e1fd79007a2e631f94b5ffa"
+    },
+    {
+      "scene": "freiburg3_sitting_rpy",
+      "arm": "none",
+      "state": "complete",
+      "frames": 819,
+      "gpu": 2,
+      "metrics": {
+        "psnr_valid": 23.94807012322767,
+        "psnr_full": 22.546979080917488,
+        "ssim": 0.8012299838229122,
+        "lpips": 0.195694919507291,
+        "ate_common_cm": 2.550160368843274
+      },
+      "timing": {
+        "mapping_wall_interval_seconds": 1075.5492362976074,
+        "mapping_nodes": 470,
+        "final_refinement_seconds": 400.8192313759937,
+        "tracking_host_sum_seconds": 571.3560820190469,
+        "mapping_wait_host_sum_seconds": 482.60498652700335,
+        "training_process_seconds": 1585.4749805927277,
+        "all_frame_evaluation_seconds": 50.54749345779419,
+        "gpu_peak_sampled_train_mib": 19516,
+        "gpu_peak_sampled_evaluation_mib": 1082,
+        "note": "wall intervals may overlap and include waits; evaluation is separate"
+      },
+      "result": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/jobs/freiburg3_sitting_rpy/none/result.json",
+      "result_sha256": "cf16f959d8ad1aa34a50a9b16682849aad7462f65d9a66e36944b58fdb23f141"
+    },
+    {
+      "scene": "freiburg3_sitting_rpy",
+      "arm": "yolo",
+      "state": "complete",
+      "frames": 819,
+      "gpu": 2,
+      "metrics": {
+        "psnr_valid": 29.300615981384947,
+        "psnr_full": 26.919574954134205,
+        "ssim": 0.8675993138034993,
+        "lpips": 0.13782354822252696,
+        "ate_common_cm": 2.5502321749618497
+      },
+      "timing": {
+        "mapping_wall_interval_seconds": 1516.9059209823608,
+        "mapping_nodes": 470,
+        "final_refinement_seconds": 650.2978294230124,
+        "tracking_host_sum_seconds": 628.6186997411132,
+        "mapping_wait_host_sum_seconds": 851.0979496540094,
+        "training_process_seconds": 2270.41299533844,
+        "all_frame_evaluation_seconds": 50.457096338272095,
+        "gpu_peak_sampled_train_mib": 31260,
+        "gpu_peak_sampled_evaluation_mib": 1240,
+        "note": "wall intervals may overlap and include waits; evaluation is separate"
+      },
+      "result": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/jobs/freiburg3_sitting_rpy/yolo/result.json",
+      "result_sha256": "296f88eaccf1b61b76083ca49f17c44c5417ca62f03d2e189d6b6cd5ec47b8ab"
+    },
+    {
+      "scene": "freiburg3_walking_xyz",
+      "arm": "none",
+      "state": "complete",
+      "frames": 858,
+      "gpu": 2,
+      "metrics": {
+        "psnr_valid": 18.13485216371941,
+        "psnr_full": 17.792714491312875,
+        "ssim": 0.713792310797529,
+        "lpips": 0.27076124353877035,
+        "ate_common_cm": 1.6790525763403519
+      },
+      "timing": {
+        "mapping_wall_interval_seconds": 1171.9456436634064,
+        "mapping_nodes": 483,
+        "final_refinement_seconds": 352.2122772599978,
+        "tracking_host_sum_seconds": 700.7301849230134,
+        "mapping_wait_host_sum_seconds": 450.09461425681366,
+        "training_process_seconds": 1614.9047982692719,
+        "all_frame_evaluation_seconds": 40.37491273880005,
+        "gpu_peak_sampled_train_mib": 17757,
+        "gpu_peak_sampled_evaluation_mib": 1024,
+        "note": "wall intervals may overlap and include waits; evaluation is separate"
+      },
+      "result": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/jobs/freiburg3_walking_xyz/none/result.json",
+      "result_sha256": "8a55bd9f817109487192443489d6c6e7af26cce981af19a869080d209d8fa0c8"
+    },
+    {
+      "scene": "freiburg3_walking_xyz",
+      "arm": "yolo",
+      "state": "complete",
+      "frames": 858,
+      "gpu": 2,
+      "metrics": {
+        "psnr_valid": 28.01943587589931,
+        "psnr_full": 26.371847346112446,
+        "ssim": 0.8581535721714402,
+        "lpips": 0.12662853624906156,
+        "ate_common_cm": 1.679041727324386
+      },
+      "timing": {
+        "mapping_wall_interval_seconds": 1544.4373211860657,
+        "mapping_nodes": 483,
+        "final_refinement_seconds": 599.8144094370073,
+        "tracking_host_sum_seconds": 654.8657062370912,
+        "mapping_wait_host_sum_seconds": 850.054689478944,
+        "training_process_seconds": 2220.549022912979,
+        "all_frame_evaluation_seconds": 30.282093286514282,
+        "gpu_peak_sampled_train_mib": 20011,
+        "gpu_peak_sampled_evaluation_mib": 1236,
+        "note": "wall intervals may overlap and include waits; evaluation is separate"
+      },
+      "result": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/jobs/freiburg3_walking_xyz/yolo/result.json",
+      "result_sha256": "95557ad26a5f5cf6c39734d4f970739210f5e5e77f0005d962fc38b5d1272b59"
+    },
+    {
+      "scene": "freiburg3_walking_rpy",
+      "arm": "none",
+      "state": "complete",
+      "frames": 908,
+      "gpu": 2,
+      "metrics": {
+        "psnr_valid": 18.46169208640044,
+        "psnr_full": 18.12918276723786,
+        "ssim": 0.7022337538358399,
+        "lpips": 0.3129022191504287,
+        "ate_common_cm": 4.152948077549415
+      },
+      "timing": {
+        "mapping_wall_interval_seconds": 1204.018325328827,
+        "mapping_nodes": 511,
+        "final_refinement_seconds": 365.7608954940224,
+        "tracking_host_sum_seconds": 633.4877043137676,
+        "mapping_wait_host_sum_seconds": 546.1521124800202,
+        "training_process_seconds": 1645.794694185257,
+        "all_frame_evaluation_seconds": 30.28631615638733,
+        "gpu_peak_sampled_train_mib": 19397,
+        "gpu_peak_sampled_evaluation_mib": 1014,
+        "note": "wall intervals may overlap and include waits; evaluation is separate"
+      },
+      "result": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/jobs/freiburg3_walking_rpy/none/result.json",
+      "result_sha256": "765dd0d14eba45dc275f32d45ce06d5c8187a1ab6c9e3d300eb0da9352e93e14"
+    },
+    {
+      "scene": "freiburg3_walking_rpy",
+      "arm": "yolo",
+      "state": "complete",
+      "frames": 908,
+      "gpu": 2,
+      "metrics": {
+        "psnr_valid": 27.528189238997808,
+        "psnr_full": 26.28907289168908,
+        "ssim": 0.8459379603421635,
+        "lpips": 0.16117628530849445,
+        "ate_common_cm": 4.1458139061633865
+      },
+      "timing": {
+        "mapping_wall_interval_seconds": 1551.8875813484192,
+        "mapping_nodes": 511,
+        "final_refinement_seconds": 577.184761106997,
+        "tracking_host_sum_seconds": 626.1130373940978,
+        "mapping_wait_host_sum_seconds": 888.1000054469332,
+        "training_process_seconds": 2201.014006614685,
+        "all_frame_evaluation_seconds": 40.461323499679565,
+        "gpu_peak_sampled_train_mib": 20313,
+        "gpu_peak_sampled_evaluation_mib": 1348,
+        "note": "wall intervals may overlap and include waits; evaluation is separate"
+      },
+      "result": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/jobs/freiburg3_walking_rpy/yolo/result.json",
+      "result_sha256": "f722d5cdb6f353636b9f4de8999d10c01ac6326b12bf08d9f67a6abd49b02e77"
+    }
+  ],
+  "protocol": "six equally weighted TUM sequences per independent arm; valid/full PSNR, full-image SSIM/LPIPS and no-scale SE(3) ATE",
+  "warning": "Mapping masks do not replace tracker uncertainty. Historical U-only differs in source and evaluation settings.",
+  "active_worker_pids": []
+}

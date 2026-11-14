@@ -1,0 +1,110 @@
+{
+  "status": "incomplete",
+  "updated_unix": 1794384525.799969,
+  "completed": 1,
+  "expected": 12,
+  "dataset_means": {},
+  "records": [
+    {
+      "scene": "freiburg3_sitting_static",
+      "arm": "none",
+      "state": "complete",
+      "frames": 705,
+      "gpu": 0,
+      "metrics": {
+        "psnr_valid": 25.080358756856715,
+        "psnr_full": 25.185377797336443,
+        "ssim": 0.8880422169435109,
+        "lpips": 0.0970496672476437,
+        "ate_common_cm": 0.5813988714256806
+      },
+      "timing": {
+        "mapping_wall_interval_seconds": 872.7831125259399,
+        "mapping_nodes": 391,
+        "final_refinement_seconds": 353.8141841700126,
+        "tracking_host_sum_seconds": 462.76523871315294,
+        "mapping_wait_host_sum_seconds": 384.14487329803524,
+        "training_process_seconds": 1302.7700130939484,
+        "all_frame_evaluation_seconds": 30.28797698020935,
+        "gpu_peak_sampled_train_mib": 17394,
+        "gpu_peak_sampled_evaluation_mib": 1095,
+        "note": "wall intervals may overlap and include waits; evaluation is separate"
+      },
+      "result": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/jobs/freiburg3_sitting_static/none/result.json",
+      "result_sha256": "6b5ade8f25598231fada0b00b237cdf702c6a227d27eae6044f9fde6de60677b"
+    },
+    {
+      "scene": "freiburg3_sitting_static",
+      "arm": "yolo",
+      "state": "train",
+      "failure": null
+    },
+    {
+      "scene": "freiburg3_walking_static",
+      "arm": "none",
+      "state": "pending",
+      "failure": null
+    },
+    {
+      "scene": "freiburg3_walking_static",
+      "arm": "yolo",
+      "state": "pending",
+      "failure": null
+    },
+    {
+      "scene": "freiburg3_sitting_xyz",
+      "arm": "none",
+      "state": "train",
+      "failure": null
+    },
+    {
+      "scene": "freiburg3_sitting_xyz",
+      "arm": "yolo",
+      "state": "pending",
+      "failure": null
+    },
+    {
+      "scene": "freiburg3_sitting_rpy",
+      "arm": "none",
+      "state": "train",
+      "failure": null
+    },
+    {
+      "scene": "freiburg3_sitting_rpy",
+      "arm": "yolo",
+      "state": "pending",
+      "failure": null
+    },
+    {
+      "scene": "freiburg3_walking_xyz",
+      "arm": "none",
+      "state": "pending",
+      "failure": null
+    },
+    {
+      "scene": "freiburg3_walking_xyz",
+      "arm": "yolo",
+      "state": "pending",
+      "failure": null
+    },
+    {
+      "scene": "freiburg3_walking_rpy",
+      "arm": "none",
+      "state": "pending",
+      "failure": null
+    },
+    {
+      "scene": "freiburg3_walking_rpy",
+      "arm": "yolo",
+      "state": "pending",
+      "failure": null
+    }
+  ],
+  "protocol": "six equally weighted TUM sequences per independent arm; valid/full PSNR, full-image SSIM/LPIPS and no-scale SE(3) ATE",
+  "warning": "Mapping masks do not replace tracker uncertainty. Historical U-only differs in source and evaluation settings.",
+  "active_worker_pids": [
+    1674541,
+    1674542,
+    1740024
+  ]
+}

@@ -1,0 +1,716 @@
+{
+  "description": "Verified MonoGS and SplaTAM TUM and BONN 5090 evaluations; sequence-level metrics, stage timing and server provenance. TUM common-grid metrics post-resize native renders, not rerendered. Timings overlap and were measured under GPU contention.",
+  "source": "5090 /home/brave/code/baselines-reval",
+  "methods": [
+    "monogs",
+    "splatam"
+  ],
+  "records": [
+    {
+      "method": "monogs",
+      "dataset": "BONN",
+      "sequence": "synchronous",
+      "frames": 332,
+      "native_psnr_valid_db": 22.541765648326045,
+      "native_psnr_full_db": 21.335763048407692,
+      "grid_psnr_valid_db": 22.716274114134407,
+      "grid_psnr_full_db": 21.51447805995329,
+      "ate_cm": 77.4754933486804,
+      "tracking_s": 169.493776854,
+      "incremental_mapping_s": 195.234064214,
+      "final_refinement_s": 133.43026208,
+      "train_process_s": 414.916242879,
+      "end_to_end_s": 419.909656203,
+      "job": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous-benchmark-1b92126dcc4b42d2870f5ea6b1ca2930",
+      "grid_file": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous-benchmark-1b92126dcc4b42d2870f5ea6b1ca2930/common-grid-512.json",
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous-benchmark-1b92126dcc4b42d2870f5ea6b1ca2930/status.json",
+        "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous-benchmark-1b92126dcc4b42d2870f5ea6b1ca2930/train.log"
+      ]
+    },
+    {
+      "method": "monogs",
+      "dataset": "BONN",
+      "sequence": "synchronous2",
+      "frames": 358,
+      "native_psnr_valid_db": 20.304298204527324,
+      "native_psnr_full_db": 18.72385602839019,
+      "grid_psnr_valid_db": 20.609482154110097,
+      "grid_psnr_full_db": 18.907536126943462,
+      "ate_cm": 0.7887589683229317,
+      "tracking_s": 106.745962032,
+      "incremental_mapping_s": 68.230530733,
+      "final_refinement_s": 166.572749347,
+      "train_process_s": 442.027408993,
+      "end_to_end_s": 446.90638932,
+      "job": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous2-benchmark-a1eff7be20e24e55bbfb7d205167d8b0",
+      "grid_file": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous2-benchmark-a1eff7be20e24e55bbfb7d205167d8b0/common-grid-512.json",
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous2-benchmark-a1eff7be20e24e55bbfb7d205167d8b0/status.json",
+        "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous2-benchmark-a1eff7be20e24e55bbfb7d205167d8b0/train.log"
+      ]
+    },
+    {
+      "method": "monogs",
+      "dataset": "BONN",
+      "sequence": "balloon",
+      "frames": 439,
+      "native_psnr_valid_db": 15.693190052236304,
+      "native_psnr_full_db": 15.269149615273804,
+      "grid_psnr_valid_db": 15.781473211223688,
+      "grid_psnr_full_db": 15.365317947470205,
+      "ate_cm": 44.70597807476185,
+      "tracking_s": 227.543658733,
+      "incremental_mapping_s": 286.020178762,
+      "final_refinement_s": 162.236871096,
+      "train_process_s": 624.580957515,
+      "end_to_end_s": 631.954697871,
+      "job": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon-benchmark-188bcf9eaaf042739d66f92fff0b79f2",
+      "grid_file": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon-benchmark-188bcf9eaaf042739d66f92fff0b79f2/common-grid-512.json",
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon-benchmark-188bcf9eaaf042739d66f92fff0b79f2/status.json",
+        "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon-benchmark-188bcf9eaaf042739d66f92fff0b79f2/train.log"
+      ]
+    },
+    {
+      "method": "monogs",
+      "dataset": "BONN",
+      "sequence": "balloon2",
+      "frames": 469,
+      "native_psnr_valid_db": 18.231566606386654,
+      "native_psnr_full_db": 17.62504490704463,
+      "grid_psnr_valid_db": 18.3385496926924,
+      "grid_psnr_full_db": 17.740424688130595,
+      "ate_cm": 27.079982604267688,
+      "tracking_s": 250.136316273,
+      "incremental_mapping_s": 303.06606145,
+      "final_refinement_s": 153.998623221,
+      "train_process_s": 581.432828441,
+      "end_to_end_s": 587.920786755,
+      "job": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon2-benchmark-a5921521025a4e979ed693cbab8dc6c8",
+      "grid_file": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon2-benchmark-a5921521025a4e979ed693cbab8dc6c8/common-grid-512.json",
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon2-benchmark-a5921521025a4e979ed693cbab8dc6c8/status.json",
+        "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon2-benchmark-a5921521025a4e979ed693cbab8dc6c8/train.log"
+      ]
+    },
+    {
+      "method": "monogs",
+      "dataset": "BONN",
+      "sequence": "person_tracking",
+      "frames": 580,
+      "native_psnr_valid_db": 17.850144225039283,
+      "native_psnr_full_db": 17.282602293622634,
+      "grid_psnr_valid_db": 17.941216971922422,
+      "grid_psnr_full_db": 17.380051839901935,
+      "ate_cm": 54.42851796229793,
+      "tracking_s": 301.308138405,
+      "incremental_mapping_s": 388.829563668,
+      "final_refinement_s": 156.240448307,
+      "train_process_s": 668.106096149,
+      "end_to_end_s": 676.615823998,
+      "job": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking-benchmark-19a5c30c54af4613b189a5807f0ba61c",
+      "grid_file": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking-benchmark-19a5c30c54af4613b189a5807f0ba61c/common-grid-512.json",
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking-benchmark-19a5c30c54af4613b189a5807f0ba61c/status.json",
+        "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking-benchmark-19a5c30c54af4613b189a5807f0ba61c/train.log"
+      ]
+    },
+    {
+      "method": "monogs",
+      "dataset": "BONN",
+      "sequence": "person_tracking2",
+      "frames": 567,
+      "native_psnr_valid_db": 19.271778843667775,
+      "native_psnr_full_db": 18.48865213102086,
+      "grid_psnr_valid_db": 19.403799793431318,
+      "grid_psnr_full_db": 18.62898358686628,
+      "ate_cm": 75.35399750003037,
+      "tracking_s": 274.255562965,
+      "incremental_mapping_s": 420.948792194,
+      "final_refinement_s": 167.614030881,
+      "train_process_s": 768.379923341,
+      "end_to_end_s": 777.660164005,
+      "job": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking2-benchmark-49297449f7b94577828448acaded4c32",
+      "grid_file": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking2-benchmark-49297449f7b94577828448acaded4c32/common-grid-512.json",
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking2-benchmark-49297449f7b94577828448acaded4c32/status.json",
+        "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking2-benchmark-49297449f7b94577828448acaded4c32/train.log"
+      ]
+    },
+    {
+      "method": "monogs",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box",
+      "frames": 721,
+      "native_psnr_valid_db": 18.608465528263885,
+      "native_psnr_full_db": 18.007755139072053,
+      "grid_psnr_valid_db": 18.69258354790148,
+      "grid_psnr_full_db": 18.099584594600916,
+      "ate_cm": 23.38356729563569,
+      "tracking_s": 344.833752104,
+      "incremental_mapping_s": 456.667105864,
+      "final_refinement_s": 162.668532692,
+      "train_process_s": 796.422279724,
+      "end_to_end_s": 807.490013818,
+      "job": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box-benchmark-fe4a80d5efd7491e9deb00d34f6b57ed",
+      "grid_file": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box-benchmark-fe4a80d5efd7491e9deb00d34f6b57ed/common-grid-512.json",
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box-benchmark-fe4a80d5efd7491e9deb00d34f6b57ed/status.json",
+        "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box-benchmark-fe4a80d5efd7491e9deb00d34f6b57ed/train.log"
+      ]
+    },
+    {
+      "method": "monogs",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box2",
+      "frames": 677,
+      "native_psnr_valid_db": 19.769681506574933,
+      "native_psnr_full_db": 18.94199395215169,
+      "grid_psnr_valid_db": 19.892280534866327,
+      "grid_psnr_full_db": 19.054281722235615,
+      "ate_cm": 10.090157985483375,
+      "tracking_s": 247.600118457,
+      "incremental_mapping_s": 273.922551687,
+      "final_refinement_s": 96.684872859,
+      "train_process_s": 437.716232229,
+      "end_to_end_s": 447.626043261,
+      "job": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box2-benchmark-d0866648183d4050a4fcf7ff6ea4a65b",
+      "grid_file": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box2-benchmark-d0866648183d4050a4fcf7ff6ea4a65b/common-grid-512.json",
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box2-benchmark-d0866648183d4050a4fcf7ff6ea4a65b/status.json",
+        "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box2-benchmark-d0866648183d4050a4fcf7ff6ea4a65b/train.log"
+      ]
+    },
+    {
+      "method": "monogs",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box3",
+      "frames": 662,
+      "native_psnr_valid_db": 24.48465310840199,
+      "native_psnr_full_db": 22.525982396409514,
+      "grid_psnr_valid_db": 24.822604884662148,
+      "grid_psnr_full_db": 22.750540400424576,
+      "ate_cm": 2.9586421888535908,
+      "tracking_s": 233.747203063,
+      "incremental_mapping_s": 257.290459962,
+      "final_refinement_s": 96.297292236,
+      "train_process_s": 416.619652799,
+      "end_to_end_s": 426.407700151,
+      "job": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box3-benchmark-3bb2bf77c2d7411ba291a67a0d681bb4",
+      "grid_file": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box3-benchmark-3bb2bf77c2d7411ba291a67a0d681bb4/common-grid-512.json",
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box3-benchmark-3bb2bf77c2d7411ba291a67a0d681bb4/status.json",
+        "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box3-benchmark-3bb2bf77c2d7411ba291a67a0d681bb4/train.log"
+      ]
+    },
+    {
+      "method": "monogs",
+      "dataset": "TUM",
+      "sequence": "sitting_static",
+      "frames": 705,
+      "native_psnr_valid_db": 21.23338640404317,
+      "native_psnr_full_db": 20.98910116280385,
+      "grid_psnr_valid_db": 21.5904408116398,
+      "grid_psnr_full_db": 21.742790399952128,
+      "ate_cm": 0.7775451981041631,
+      "tracking_s": 553.521746955,
+      "incremental_mapping_s": 606.898014605,
+      "final_refinement_s": 100.772243448,
+      "train_process_s": 797.488208278,
+      "end_to_end_s": 802.696978835,
+      "job": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/sitting_static",
+      "grid_file": "/home/brave/code/baselines-reval/monogs/postprocess-grid-20261110/sitting_static-common-grid-512.json",
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/sitting_static/train.log"
+      ]
+    },
+    {
+      "method": "monogs",
+      "dataset": "TUM",
+      "sequence": "sitting_rpy",
+      "frames": 819,
+      "native_psnr_valid_db": 16.124285266586174,
+      "native_psnr_full_db": 14.685711768702559,
+      "grid_psnr_valid_db": 16.263758512964618,
+      "grid_psnr_full_db": 15.032643970117588,
+      "ate_cm": 7.014946213911174,
+      "tracking_s": 465.12047867,
+      "incremental_mapping_s": 497.246212205,
+      "final_refinement_s": 95.380005616,
+      "train_process_s": 645.28290754,
+      "end_to_end_s": 650.78665427,
+      "job": "/home/brave/code/baselines-reval/monogs/queues/tum6-retry-nofile-20261109/sitting_rpy",
+      "grid_file": "/home/brave/code/baselines-reval/monogs/postprocess-grid-20261110/sitting_rpy-common-grid-512.json",
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/monogs/queues/tum6-retry-nofile-20261109/sitting_rpy/train.log"
+      ]
+    },
+    {
+      "method": "monogs",
+      "dataset": "TUM",
+      "sequence": "sitting_xyz",
+      "frames": 1260,
+      "native_psnr_valid_db": 23.489902965781983,
+      "native_psnr_full_db": 21.864172643406942,
+      "grid_psnr_valid_db": 23.87182511157276,
+      "grid_psnr_full_db": 22.83832538985526,
+      "ate_cm": 2.680751717240374,
+      "tracking_s": 723.477092711,
+      "incremental_mapping_s": 790.317099713,
+      "final_refinement_s": 99.027132932,
+      "train_process_s": 993.672278653,
+      "end_to_end_s": 1002.980892196,
+      "job": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/sitting_xyz",
+      "grid_file": "/home/brave/code/baselines-reval/monogs/postprocess-grid-20261110/sitting_xyz-common-grid-512.json",
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/sitting_xyz/train.log"
+      ]
+    },
+    {
+      "method": "monogs",
+      "dataset": "TUM",
+      "sequence": "walking_static",
+      "frames": 742,
+      "native_psnr_valid_db": 16.312347622975608,
+      "native_psnr_full_db": 14.79186727624693,
+      "grid_psnr_valid_db": 16.4980125489879,
+      "grid_psnr_full_db": 15.499380390927955,
+      "ate_cm": 5.343304007274684,
+      "tracking_s": 315.036245944,
+      "incremental_mapping_s": 315.239939245,
+      "final_refinement_s": 94.623400083,
+      "train_process_s": 493.222084787,
+      "end_to_end_s": 498.577370822,
+      "job": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/walking_static",
+      "grid_file": "/home/brave/code/baselines-reval/monogs/postprocess-grid-20261110/walking_static-common-grid-512.json",
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/walking_static/train.log"
+      ]
+    },
+    {
+      "method": "monogs",
+      "dataset": "TUM",
+      "sequence": "walking_rpy",
+      "frames": 908,
+      "native_psnr_valid_db": 15.719643779408733,
+      "native_psnr_full_db": 14.80516535629661,
+      "grid_psnr_valid_db": 15.812545232318275,
+      "grid_psnr_full_db": 15.06468835010982,
+      "ate_cm": 30.893621246897123,
+      "tracking_s": 1365.259084639,
+      "incremental_mapping_s": 1470.719877363,
+      "final_refinement_s": 178.686562267,
+      "train_process_s": 1779.130495067,
+      "end_to_end_s": 1786.270054185,
+      "job": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/walking_rpy",
+      "grid_file": "/home/brave/code/baselines-reval/monogs/postprocess-grid-20261110/walking_rpy-common-grid-512.json",
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/walking_rpy/train.log"
+      ]
+    },
+    {
+      "method": "monogs",
+      "dataset": "TUM",
+      "sequence": "walking_xyz",
+      "frames": 858,
+      "native_psnr_valid_db": 14.912729736813944,
+      "native_psnr_full_db": 14.00360757305947,
+      "grid_psnr_valid_db": 15.0291608083555,
+      "grid_psnr_full_db": 14.304442503379608,
+      "ate_cm": 38.40158294657339,
+      "tracking_s": 511.110977381,
+      "incremental_mapping_s": 563.230542379,
+      "final_refinement_s": 97.218798711,
+      "train_process_s": 733.456092911,
+      "end_to_end_s": 739.598387907,
+      "job": "/home/brave/code/baselines-reval/monogs/runs/tum60-85158f25",
+      "grid_file": "/home/brave/code/baselines-reval/monogs/runs/tum60-85158f25/common-grid-512.json",
+      "status_warnings": [],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/monogs/runs/tum60-85158f25/train.log"
+      ]
+    },
+    {
+      "method": "splatam",
+      "dataset": "BONN",
+      "sequence": "balloon",
+      "frames": 439,
+      "native_psnr_valid_db": 18.90647235723558,
+      "native_psnr_full_db": 18.145531397117306,
+      "grid_psnr_valid_db": 18.99020325735731,
+      "grid_psnr_full_db": 18.2373062645547,
+      "ate_cm": 37.84584341248316,
+      "tracking_s": 2120.775134384,
+      "incremental_mapping_s": 334.909030555,
+      "final_refinement_s": null,
+      "train_process_s": 2493.420631245,
+      "end_to_end_s": 2499.018990089,
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/benchmarks/splatam-balloon-benchmark-b59b9f0f23734cf8b549ff01c40b212e",
+      "grid_file": "/home/brave/code/baselines-reval/bonn-parallel-20261109/benchmarks/splatam-balloon-benchmark-b59b9f0f23734cf8b549ff01c40b212e/common-grid-512.json",
+      "status_warnings": [],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/benchmarks/splatam-balloon-benchmark-b59b9f0f23734cf8b549ff01c40b212e/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/benchmarks/splatam-balloon-benchmark-b59b9f0f23734cf8b549ff01c40b212e/train.log"
+      ]
+    },
+    {
+      "method": "splatam",
+      "dataset": "BONN",
+      "sequence": "balloon2",
+      "frames": 469,
+      "native_psnr_valid_db": 17.120949001403424,
+      "native_psnr_full_db": 16.748049953638418,
+      "grid_psnr_valid_db": 17.17726582326574,
+      "grid_psnr_full_db": 16.823991743907172,
+      "ate_cm": 35.71537768223488,
+      "tracking_s": 4750.766218144,
+      "incremental_mapping_s": 721.32194321,
+      "final_refinement_s": null,
+      "train_process_s": 5515.73588542,
+      "end_to_end_s": 5522.620146529,
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-balloon2-benchmark-d9e3ae543f054859bad6c0fe19d41bd6",
+      "grid_file": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-balloon2-benchmark-d9e3ae543f054859bad6c0fe19d41bd6/common-grid-512.json",
+      "status_warnings": [],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-balloon2-benchmark-d9e3ae543f054859bad6c0fe19d41bd6/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-balloon2-benchmark-d9e3ae543f054859bad6c0fe19d41bd6/train.log"
+      ]
+    },
+    {
+      "method": "splatam",
+      "dataset": "BONN",
+      "sequence": "person_tracking",
+      "frames": 580,
+      "native_psnr_valid_db": 15.97543705536362,
+      "native_psnr_full_db": 15.604304206213952,
+      "grid_psnr_valid_db": 16.04494762150495,
+      "grid_psnr_full_db": 15.684194849624078,
+      "ate_cm": 93.05455250929356,
+      "tracking_s": 5782.097772442,
+      "incremental_mapping_s": 942.049589063,
+      "final_refinement_s": null,
+      "train_process_s": 6786.505607346,
+      "end_to_end_s": 6795.30234501,
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-person_tracking-benchmark-aa4c20c1ad854361b5f6349653b8d900",
+      "grid_file": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-person_tracking-benchmark-aa4c20c1ad854361b5f6349653b8d900/common-grid-512.json",
+      "status_warnings": [],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-person_tracking-benchmark-aa4c20c1ad854361b5f6349653b8d900/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-person_tracking-benchmark-aa4c20c1ad854361b5f6349653b8d900/train.log"
+      ]
+    },
+    {
+      "method": "splatam",
+      "dataset": "BONN",
+      "sequence": "person_tracking2",
+      "frames": 567,
+      "native_psnr_valid_db": 15.584513074771163,
+      "native_psnr_full_db": 14.721790659106468,
+      "grid_psnr_valid_db": 15.66155076717323,
+      "grid_psnr_full_db": 14.80029493402709,
+      "ate_cm": 82.77460629913278,
+      "tracking_s": 5618.841964717,
+      "incremental_mapping_s": 902.939066036,
+      "final_refinement_s": null,
+      "train_process_s": 6576.769451252,
+      "end_to_end_s": 6585.115965332,
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-person_tracking2-benchmark-0ee39ca35033412cb904446b62e03b4e",
+      "grid_file": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-person_tracking2-benchmark-0ee39ca35033412cb904446b62e03b4e/common-grid-512.json",
+      "status_warnings": [],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-person_tracking2-benchmark-0ee39ca35033412cb904446b62e03b4e/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-person_tracking2-benchmark-0ee39ca35033412cb904446b62e03b4e/train.log"
+      ]
+    },
+    {
+      "method": "splatam",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box",
+      "frames": 721,
+      "native_psnr_valid_db": 19.05892444474495,
+      "native_psnr_full_db": 18.323664394700813,
+      "grid_psnr_valid_db": 19.202442651594062,
+      "grid_psnr_full_db": 18.445724807209743,
+      "ate_cm": 21.38037876573593,
+      "tracking_s": 5193.180596214,
+      "incremental_mapping_s": 779.991625761,
+      "final_refinement_s": null,
+      "train_process_s": 6044.067031858,
+      "end_to_end_s": 6053.200878964,
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box-benchmark-6930d81435cb4767860f5f7aec0be7f2",
+      "grid_file": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box-benchmark-6930d81435cb4767860f5f7aec0be7f2/common-grid-512.json",
+      "status_warnings": [],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box-benchmark-6930d81435cb4767860f5f7aec0be7f2/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box-benchmark-6930d81435cb4767860f5f7aec0be7f2/train.log"
+      ]
+    },
+    {
+      "method": "splatam",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box2",
+      "frames": 677,
+      "native_psnr_valid_db": 21.000224321449913,
+      "native_psnr_full_db": 20.011260567315915,
+      "grid_psnr_valid_db": 21.127417060341664,
+      "grid_psnr_full_db": 20.13096734459519,
+      "ate_cm": 23.623963342402618,
+      "tracking_s": 3740.775217808,
+      "incremental_mapping_s": 583.066113201,
+      "final_refinement_s": null,
+      "train_process_s": 4388.762033279,
+      "end_to_end_s": 4397.487243278,
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box2-benchmark-e1e466f0d230495da6db6cb7b20f2b2c",
+      "grid_file": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box2-benchmark-e1e466f0d230495da6db6cb7b20f2b2c/common-grid-512.json",
+      "status_warnings": [],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box2-benchmark-e1e466f0d230495da6db6cb7b20f2b2c/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box2-benchmark-e1e466f0d230495da6db6cb7b20f2b2c/train.log"
+      ]
+    },
+    {
+      "method": "splatam",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box3",
+      "frames": 662,
+      "native_psnr_valid_db": 20.702125718985304,
+      "native_psnr_full_db": 19.792500689649128,
+      "grid_psnr_valid_db": 20.817400010732246,
+      "grid_psnr_full_db": 19.907226684037152,
+      "ate_cm": 18.4570399523216,
+      "tracking_s": 3534.39668026,
+      "incremental_mapping_s": 564.930179353,
+      "final_refinement_s": null,
+      "train_process_s": 4163.310325321,
+      "end_to_end_s": 4171.71124382,
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box3-benchmark-af5c2a50d17845799a56ca9f6f4bf660",
+      "grid_file": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box3-benchmark-af5c2a50d17845799a56ca9f6f4bf660/common-grid-512.json",
+      "status_warnings": [],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box3-benchmark-af5c2a50d17845799a56ca9f6f4bf660/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box3-benchmark-af5c2a50d17845799a56ca9f6f4bf660/train.log"
+      ]
+    },
+    {
+      "method": "splatam",
+      "dataset": "BONN",
+      "sequence": "synchronous",
+      "frames": 332,
+      "native_psnr_valid_db": 18.736334977597146,
+      "native_psnr_full_db": 17.832576341392446,
+      "grid_psnr_valid_db": 18.80543158400101,
+      "grid_psnr_full_db": 17.926289820559514,
+      "ate_cm": 71.56531037876965,
+      "tracking_s": 1774.054324451,
+      "incremental_mapping_s": 259.087467898,
+      "final_refinement_s": null,
+      "train_process_s": 2067.505475738,
+      "end_to_end_s": 2071.124368079,
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-synchronous-benchmark-35f45a83fb1d43e9987a4f4bd3996c7b",
+      "grid_file": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-synchronous-benchmark-35f45a83fb1d43e9987a4f4bd3996c7b/common-grid-512.json",
+      "status_warnings": [],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-synchronous-benchmark-35f45a83fb1d43e9987a4f4bd3996c7b/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-synchronous-benchmark-35f45a83fb1d43e9987a4f4bd3996c7b/train.log"
+      ]
+    },
+    {
+      "method": "splatam",
+      "dataset": "BONN",
+      "sequence": "synchronous2",
+      "frames": 358,
+      "native_psnr_valid_db": 18.75043872090962,
+      "native_psnr_full_db": 17.2044894821721,
+      "grid_psnr_valid_db": 18.980685210592775,
+      "grid_psnr_full_db": 17.38121989762318,
+      "ate_cm": 67.29107497356877,
+      "tracking_s": 927.538205261,
+      "incremental_mapping_s": 135.214331828,
+      "final_refinement_s": null,
+      "train_process_s": 1089.385208346,
+      "end_to_end_s": 1093.434256876,
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-synchronous2-benchmark-f2505b70039b4a9a9c6251cd01d478ab",
+      "grid_file": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-synchronous2-benchmark-f2505b70039b4a9a9c6251cd01d478ab/common-grid-512.json",
+      "status_warnings": [],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-synchronous2-benchmark-f2505b70039b4a9a9c6251cd01d478ab/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-synchronous2-benchmark-f2505b70039b4a9a9c6251cd01d478ab/train.log"
+      ]
+    },
+    {
+      "method": "splatam",
+      "dataset": "TUM",
+      "sequence": "walking_xyz",
+      "frames": 858,
+      "native_psnr_valid_db": 14.788938218261507,
+      "native_psnr_full_db": 13.598991088265478,
+      "grid_psnr_valid_db": 14.896664920055741,
+      "grid_psnr_full_db": 13.838077221667723,
+      "ate_cm": 140.69051530036685,
+      "tracking_s": 4020.462274465,
+      "incremental_mapping_s": 519.808660996,
+      "final_refinement_s": null,
+      "train_process_s": 4598.674657811,
+      "end_to_end_s": 4604.16212048,
+      "job": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/walking_xyz",
+      "grid_file": "/home/brave/code/baselines-reval/splatam/postprocess-grid-20261110/walking_xyz-common-grid-512.json",
+      "status_warnings": [],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/walking_xyz/train.log"
+      ]
+    },
+    {
+      "method": "splatam",
+      "dataset": "TUM",
+      "sequence": "walking_rpy",
+      "frames": 908,
+      "native_psnr_valid_db": 13.652921016109874,
+      "native_psnr_full_db": 12.801800855940305,
+      "grid_psnr_valid_db": 13.734729536251784,
+      "grid_psnr_full_db": 12.949631068918942,
+      "ate_cm": 66.17551065816629,
+      "tracking_s": 3547.045529832,
+      "incremental_mapping_s": 426.041654318,
+      "final_refinement_s": null,
+      "train_process_s": 4026.212099108,
+      "end_to_end_s": 4032.138060068,
+      "job": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/walking_rpy",
+      "grid_file": "/home/brave/code/baselines-reval/splatam/postprocess-grid-20261110/walking_rpy-common-grid-512.json",
+      "status_warnings": [],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/walking_rpy/train.log"
+      ]
+    },
+    {
+      "method": "splatam",
+      "dataset": "TUM",
+      "sequence": "sitting_xyz",
+      "frames": 1260,
+      "native_psnr_valid_db": 20.524226037645892,
+      "native_psnr_full_db": 17.055275467412624,
+      "grid_psnr_valid_db": 20.811251855909692,
+      "grid_psnr_full_db": 17.63041923317996,
+      "ate_cm": 2.1316486623806767,
+      "tracking_s": 15260.124695723,
+      "incremental_mapping_s": 2019.335729544,
+      "final_refinement_s": null,
+      "train_process_s": 17408.849807452,
+      "end_to_end_s": 17417.496043368,
+      "job": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/sitting_xyz",
+      "grid_file": "/home/brave/code/baselines-reval/splatam/postprocess-grid-20261110/sitting_xyz-common-grid-512.json",
+      "status_warnings": [],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/sitting_xyz/train.log"
+      ]
+    },
+    {
+      "method": "splatam",
+      "dataset": "TUM",
+      "sequence": "walking_static",
+      "frames": 742,
+      "native_psnr_valid_db": 17.493840517820818,
+      "native_psnr_full_db": 15.472068707215367,
+      "grid_psnr_valid_db": 17.721136576062797,
+      "grid_psnr_full_db": 15.983485276808644,
+      "ate_cm": 160.5969799257005,
+      "tracking_s": 1520.664397779,
+      "incremental_mapping_s": 215.020098657,
+      "final_refinement_s": null,
+      "train_process_s": 1776.732749916,
+      "end_to_end_s": 1781.346697232,
+      "job": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/walking_static",
+      "grid_file": "/home/brave/code/baselines-reval/splatam/postprocess-grid-20261110/walking_static-common-grid-512.json",
+      "status_warnings": [],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/walking_static/train.log"
+      ]
+    },
+    {
+      "method": "splatam",
+      "dataset": "TUM",
+      "sequence": "sitting_rpy",
+      "frames": 819,
+      "native_psnr_valid_db": 17.98996974504521,
+      "native_psnr_full_db": 16.22634543740553,
+      "grid_psnr_valid_db": 18.17232094530494,
+      "grid_psnr_full_db": 16.58924208566222,
+      "ate_cm": 11.167541317613336,
+      "tracking_s": 8924.420649135,
+      "incremental_mapping_s": 1099.288000003,
+      "final_refinement_s": null,
+      "train_process_s": 10103.085841804,
+      "end_to_end_s": 10109.530807768,
+      "job": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/sitting_rpy",
+      "grid_file": "/home/brave/code/baselines-reval/splatam/postprocess-grid-20261110/sitting_rpy-common-grid-512.json",
+      "status_warnings": [],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/sitting_rpy/train.log"
+      ]
+    },
+    {
+      "method": "splatam",
+      "dataset": "TUM",
+      "sequence": "sitting_static",
+      "frames": 705,
+      "native_psnr_valid_db": 22.518122891524012,
+      "native_psnr_full_db": 20.81176579941964,
+      "grid_psnr_valid_db": 22.867177558263677,
+      "grid_psnr_full_db": 21.694560458062266,
+      "ate_cm": 0.5620977035620432,
+      "tracking_s": 2604.327185266,
+      "incremental_mapping_s": 429.483152409,
+      "final_refinement_s": null,
+      "train_process_s": 3094.370687158,
+      "end_to_end_s": 3099.13559073,
+      "job": "/home/brave/code/baselines-reval/splatam/runs/tum60-85158f25",
+      "grid_file": "/home/brave/code/baselines-reval/splatam/runs/tum60-85158f25/common-grid-512.json",
+      "status_warnings": [],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/splatam/runs/tum60-85158f25/train.log"
+      ]
+    }
+  ]
+}

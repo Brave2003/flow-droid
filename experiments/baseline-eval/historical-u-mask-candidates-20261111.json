@@ -1,0 +1,155 @@
+{
+  "description": "Dynamic-candidate fraction from after-refinement diagnostics on matched mapping-observation IDs; these are uncertainty-derived candidates, not semantic ground truth. Compare historical online system and fixed-input U-only replay with different versions, trajectories, masks and evaluator. Ratios are descriptive and cannot isolate cause.",
+  "records": [
+    {
+      "scene": "freiburg3_sitting_static",
+      "matched_mapping_observations": 391,
+      "historic_fraction_mean": 0.0,
+      "historic_fraction_median": 0.0,
+      "replay_fraction_mean": 0.01218374664246169,
+      "replay_fraction_median": 0.008829752914607525,
+      "historic_zero_fraction_views": 391,
+      "replay_zero_fraction_views": 79,
+      "historic_gaussians": {
+        "static": 90351,
+        "dynamic": 1075
+      },
+      "replay_gaussians": {
+        "static": 45398,
+        "dynamic": 20592
+      },
+      "historic_source": {
+        "host": "lishui",
+        "path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/accepted_bonn_tum_all_20261102/jobs/freiburg3_sitting_static/train/attempt-001/run/freiburg3_sitting_static/flow4d/after_refine/metrics.json",
+        "sha256": "da4ed78f9699a4fe301b3b89d98dfe4b30032f7040ad2ff064449f1ec8781921",
+        "candidate_mask_protocol": "DROID uncertainty candidates, not semantic ground truth"
+      },
+      "replay_source": {
+        "host": "flow-brave-jump",
+        "path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-u-only-20261109/scientific/freiburg3_sitting_static/run/flow4d/after_refine/metrics.json",
+        "sha256": "896243bee76605ada6bf82f5aac34da6fb91dd1925951a42f12a9d89e385ab29",
+        "candidate_mask_protocol": "DROID uncertainty candidates, not semantic ground truth"
+      }
+    },
+    {
+      "scene": "freiburg3_sitting_rpy",
+      "matched_mapping_observations": 470,
+      "historic_fraction_mean": 0.037707574737872535,
+      "historic_fraction_median": 0.0,
+      "replay_fraction_mean": 0.07584549061944114,
+      "replay_fraction_median": 0.03662109561264515,
+      "historic_zero_fraction_views": 378,
+      "replay_zero_fraction_views": 97,
+      "historic_gaussians": {
+        "static": 155144,
+        "dynamic": 4154
+      },
+      "replay_gaussians": {
+        "static": 19264,
+        "dynamic": 97540
+      },
+      "historic_source": {
+        "host": "lishui",
+        "path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/accepted_bonn_tum_all_20261102/jobs/freiburg3_sitting_rpy/train/attempt-001/run/freiburg3_sitting_rpy/flow4d/after_refine/metrics.json",
+        "sha256": "836db8f0f172368e58be1daa57add40ecda62db8731e45e98e5c4c31dacb3aa7",
+        "candidate_mask_protocol": "DROID uncertainty candidates, not semantic ground truth"
+      },
+      "replay_source": {
+        "host": "flow-brave-jump",
+        "path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-u-only-20261109/scientific/freiburg3_sitting_rpy/run/flow4d/after_refine/metrics.json",
+        "sha256": "376b2a263e19dc64347f7a563c13cdbcca6a54f45358022550c0c236b4570303",
+        "candidate_mask_protocol": "DROID uncertainty candidates, not semantic ground truth"
+      }
+    },
+    {
+      "scene": "freiburg3_sitting_xyz",
+      "matched_mapping_observations": 696,
+      "historic_fraction_mean": 0.007910527711909782,
+      "historic_fraction_median": 0.0016657511587254703,
+      "replay_fraction_mean": 0.03007477455739247,
+      "replay_fraction_median": 0.0262120570987463,
+      "historic_zero_fraction_views": 330,
+      "replay_zero_fraction_views": 66,
+      "historic_gaussians": {
+        "static": 71125,
+        "dynamic": 17156
+      },
+      "replay_gaussians": {
+        "static": 39300,
+        "dynamic": 39613
+      },
+      "historic_source": {
+        "host": "lishui",
+        "path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/accepted_bonn_tum_all_20261102/jobs/freiburg3_sitting_xyz/train/attempt-001/run/freiburg3_sitting_xyz/flow4d/after_refine/metrics.json",
+        "sha256": "fd871d9e3bbe5419a427b26105b8399f3220cd630447190ed7f5bf99acc42a43",
+        "candidate_mask_protocol": "DROID uncertainty candidates, not semantic ground truth"
+      },
+      "replay_source": {
+        "host": "flow-brave-jump",
+        "path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-u-only-20261109/scientific/freiburg3_sitting_xyz/run/flow4d/after_refine/metrics.json",
+        "sha256": "e5cac69fce66cb6f803e374ac40aa35861580f647222eaf6b0130bc548ef60c2",
+        "candidate_mask_protocol": "DROID uncertainty candidates, not semantic ground truth"
+      }
+    },
+    {
+      "scene": "freiburg3_walking_rpy",
+      "matched_mapping_observations": 511,
+      "historic_fraction_mean": 0.28245461607604505,
+      "historic_fraction_median": 0.267303466796875,
+      "replay_fraction_mean": 0.31527455022230694,
+      "replay_fraction_median": 0.2971852719783783,
+      "historic_zero_fraction_views": 1,
+      "replay_zero_fraction_views": 0,
+      "historic_gaussians": {
+        "static": 43976,
+        "dynamic": 78799
+      },
+      "replay_gaussians": {
+        "static": 9793,
+        "dynamic": 132421
+      },
+      "historic_source": {
+        "host": "lishui",
+        "path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/accepted_bonn_tum_all_20261102/jobs/freiburg3_walking_rpy/train/attempt-001/run/freiburg3_walking_rpy/flow4d/after_refine/metrics.json",
+        "sha256": "8d4be3dc85abb6223c63dc7dc63f05078d6027f3fc3b9dd2577b635e8790b0f8",
+        "candidate_mask_protocol": "DROID uncertainty candidates, not semantic ground truth"
+      },
+      "replay_source": {
+        "host": "flow-brave-jump",
+        "path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-u-only-20261109/scientific/freiburg3_walking_rpy/run/flow4d/after_refine/metrics.json",
+        "sha256": "b8122e0befdabca4ed16dde7968ee4ad5a93ef00e2a2e1920524167f0941eef3",
+        "candidate_mask_protocol": "DROID uncertainty candidates, not semantic ground truth"
+      }
+    },
+    {
+      "scene": "freiburg3_walking_xyz",
+      "matched_mapping_observations": 483,
+      "historic_fraction_mean": 0.2808795956081053,
+      "historic_fraction_median": 0.3022664487361908,
+      "replay_fraction_mean": 0.3060318621407662,
+      "replay_fraction_median": 0.3216807246208191,
+      "historic_zero_fraction_views": 0,
+      "replay_zero_fraction_views": 0,
+      "historic_gaussians": {
+        "static": 26118,
+        "dynamic": 58513
+      },
+      "replay_gaussians": {
+        "static": 12634,
+        "dynamic": 72646
+      },
+      "historic_source": {
+        "host": "lishui",
+        "path": "/mnt/data/dataset_archive/zhaoyong/flow_droid_artifacts/DROID-W-Outputs/accepted_bonn_tum_all_20261102/jobs/freiburg3_walking_xyz/train/attempt-001/run/freiburg3_walking_xyz/flow4d/after_refine/metrics.json",
+        "sha256": "b146f0c4badcd16f815c43bc2963e18936865813005edc9d89ce80df5ebc7d79",
+        "candidate_mask_protocol": "DROID uncertainty candidates, not semantic ground truth"
+      },
+      "replay_source": {
+        "host": "flow-brave-jump",
+        "path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-u-only-20261109/scientific/freiburg3_walking_xyz/run/flow4d/after_refine/metrics.json",
+        "sha256": "51126484b3f0bb612bdb2265fa3748b1a018c723e6f8a9f595a20d810247b197",
+        "candidate_mask_protocol": "DROID uncertainty candidates, not semantic ground truth"
+      }
+    }
+  ]
+}

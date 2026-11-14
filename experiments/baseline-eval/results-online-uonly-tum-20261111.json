@@ -1,0 +1,461 @@
+{
+  "status": "complete",
+  "protocol": "same-source current U-only independent tracking and mapping; all input frames, same-source evaluation; ATE SE(3) to support-control per-frame GT; equal-sequence mean",
+  "limitations": [
+    "Full-system switch ablation, not mask-only: temporal_motion_support controls warped-U unknown preservation and dense-flow validity masking.",
+    "Timing stages overlap and include waits; sampled GPU memory is device-wide and no foreign GPU processes were found during sampled runs."
+  ],
+  "means": {
+    "psnr_raw": 27.641251897789786,
+    "psnr_raw_full": 26.429956566856863,
+    "ssim_observed": 0.8715644994989323,
+    "lpips_observed": 0.1196130999463983,
+    "ate_cm": 1.8078074726096791
+  },
+  "records": [
+    {
+      "result": {
+        "status": "complete",
+        "sequence": "sitting_rpy",
+        "frames": 819,
+        "all_frames": {
+          "psnr_raw": 25.496546215481228,
+          "psnr_observed": 25.496546215481228,
+          "psnr_raw_full": 23.73940203972934,
+          "psnr_observed_full": 23.73940203972934,
+          "ssim_raw": 0.8210943243005774,
+          "ssim_observed": 0.8210943243005774,
+          "depth_l1_raw": 0.1571415558989559,
+          "depth_l1_expected": 0.15890730215834684,
+          "opacity_mean_full": 0.9977799631445982,
+          "opacity_mean_valid_depth": 0.9989133022352599,
+          "opacity_ge_0_5": 0.999781054382068,
+          "lpips_raw": 0.1819436947322736,
+          "lpips_observed": 0.1819436947322736
+        },
+        "ate_common_cm": 2.550371999640801,
+        "ate_reference": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_rpy/train/attempt-004/run/freiburg3_sitting_rpy/gt_poses.txt",
+        "ate_reference_sha256": "47f5a321f321f202abe72f62094bdfa24e46e9d33b550697fb7be961e19b66d4",
+        "train": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_rpy/train/attempt-001",
+        "evaluation": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_rpy/own_source/attempt-001",
+        "train_seconds": 2414.1648716926575,
+        "evaluation_seconds": 30.29505944252014,
+        "trajectory_sha256": "8c5ae735451b357672993132cfe7b3229ce3178c7389db34435dd9701f03b529",
+        "metrics_sha256": "d6f4d561722733eb175a7350bbd1a8741d279a11da104b1b73c78a82562105e9",
+        "runtime_config_sha256": "7a64c7142d65cb16e771436222cee05635368193f6b204d7d0aa938c6a49d063",
+        "control_cfg_sha256": "48b789cce7b261582e8c3acb95865df09582f1e43b8dbafb50781787b68487e9",
+        "validation": {
+          "ids_shape": [
+            819,
+            8
+          ],
+          "gt_shape": [
+            819,
+            8
+          ],
+          "journal": 819,
+          "metadata": "complete",
+          "manifest": {
+            "status": "complete",
+            "iterations": 4500
+          }
+        },
+        "gpu": 2,
+        "finished_unix": 1794368402.521428,
+        "protocol": "independent online tracking, all-frame own-source evaluation; aligned SE(3) ATE"
+      },
+      "result_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_rpy/result.json",
+      "result_sha256": "e285d7de2d63461dd289d0d42bf99ea2a7fbb091f1c95f7a91b1070346598c3a",
+      "timing": {
+        "mapping_wall_interval_seconds": 1632.432270526886,
+        "mapping_nodes": 470,
+        "final_refinement_seconds": 665.5255492269935,
+        "tracking_host_sum_seconds": 921.2139831848035,
+        "mapping_wait_host_sum_seconds": 679.3403707659163,
+        "training_process_seconds": 2414.1648716926575,
+        "all_frame_evaluation_seconds": 30.29505944252014,
+        "gpu_peak_sampled_train_mib": 19793,
+        "gpu_peak_sampled_evaluation_mib": 1000
+      },
+      "observations_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_rpy/train/attempt-001/run/freiburg3_sitting_rpy/flow4d/observations.jsonl",
+      "observations_sha256": "0edb4b7c268b43589bbfc12ba85c785cf0b871fbc22664b68c2731a113433527",
+      "refinement_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_rpy/train/attempt-001/run/freiburg3_sitting_rpy/flow4d/final_refine_manifest.json",
+      "refinement_sha256": "91157c3834e12bcf1e192eb4dc23a5f399de7268179d2d1b12ac60517f1a6e47",
+      "causal_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_rpy/train/attempt-001/run/freiburg3_sitting_rpy/causal_trajectory.jsonl",
+      "causal_sha256": "8592d99d933e80876b23066a7c3b1eec11054f9f0dddbd690e0385ef87487d99",
+      "train_state_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_rpy/train/attempt-001/worker_state.json",
+      "eval_state_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_rpy/own_source/attempt-001/worker_state.json",
+      "cuda_ipc_warning_lines": []
+    },
+    {
+      "result": {
+        "status": "complete",
+        "sequence": "sitting_static",
+        "frames": 705,
+        "all_frames": {
+          "psnr_raw": 24.9838681917664,
+          "psnr_observed": 24.9838681917664,
+          "psnr_raw_full": 25.149130267961652,
+          "psnr_observed_full": 25.149130267961652,
+          "ssim_raw": 0.8878456964560434,
+          "ssim_observed": 0.8878456964560434,
+          "depth_l1_raw": 0.06553755042189402,
+          "depth_l1_expected": 0.08125041031562691,
+          "opacity_mean_full": 0.9763113105550726,
+          "opacity_mean_valid_depth": 0.9899039379248382,
+          "opacity_ge_0_5": 0.999896441283801,
+          "lpips_raw": 0.09826786898552103,
+          "lpips_observed": 0.09826786898552103
+        },
+        "ate_common_cm": 0.5814091825694139,
+        "ate_reference": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_sitting_static/train/attempt-001/run/freiburg3_sitting_static/gt_poses.txt",
+        "ate_reference_sha256": "b2c080d79aba07645104807c11ba76136a6600913024540168f1f1ac8b39c779",
+        "train": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_static/train/attempt-001",
+        "evaluation": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_static/own_source/attempt-001",
+        "train_seconds": 1333.0490472316742,
+        "evaluation_seconds": 30.255420446395874,
+        "trajectory_sha256": "53d9020845c1630c991cc618b8f1e4cd21e9218ea55efd638e9ce58783d09502",
+        "metrics_sha256": "e786023393626d1c6260ae52007d5e49c482a4a064b810d90063d6f1b084b195",
+        "runtime_config_sha256": "536a1d077aac4b632be824288a5d477a0d197d5a144cc78ade5e53f093315015",
+        "control_cfg_sha256": "0b5efeb015653b89e83360c3c9149e4cac115e8848a7e3f6dbf1465b8ba69f86",
+        "validation": {
+          "ids_shape": [
+            705,
+            8
+          ],
+          "gt_shape": [
+            705,
+            8
+          ],
+          "journal": 705,
+          "metadata": "complete",
+          "manifest": {
+            "status": "complete",
+            "iterations": 4500
+          }
+        },
+        "gpu": 3,
+        "finished_unix": 1794369906.3266242,
+        "protocol": "independent online tracking, all-frame own-source evaluation; aligned SE(3) ATE"
+      },
+      "result_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_static/result.json",
+      "result_sha256": "d8c3fde7d7f27921ca971638d533e8a9c3191e4a333e167070f58f4843a32883",
+      "timing": {
+        "mapping_wall_interval_seconds": 907.0444810390472,
+        "mapping_nodes": 391,
+        "final_refinement_seconds": 353.781299647002,
+        "tracking_host_sum_seconds": 503.2967727930518,
+        "mapping_wait_host_sum_seconds": 381.7688265669858,
+        "training_process_seconds": 1333.0490472316742,
+        "all_frame_evaluation_seconds": 30.255420446395874,
+        "gpu_peak_sampled_train_mib": 16668,
+        "gpu_peak_sampled_evaluation_mib": 899
+      },
+      "observations_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_static/train/attempt-001/run/freiburg3_sitting_static/flow4d/observations.jsonl",
+      "observations_sha256": "bb8ccdf74b40e63eacf3f6585ca44fea6de88288d418d19970c248554954b025",
+      "refinement_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_static/train/attempt-001/run/freiburg3_sitting_static/flow4d/final_refine_manifest.json",
+      "refinement_sha256": "45e78da9dc1b544a244ea6a524a4fb22b5dc6a1346304902b694ed04b0a8c4ee",
+      "causal_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_static/train/attempt-001/run/freiburg3_sitting_static/causal_trajectory.jsonl",
+      "causal_sha256": "c97abe3a74e6d3c72661e2461a9e24ae82470de92e9fbc8418a5797ee3d903e1",
+      "train_state_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_static/train/attempt-001/worker_state.json",
+      "eval_state_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_static/own_source/attempt-001/worker_state.json",
+      "cuda_ipc_warning_lines": []
+    },
+    {
+      "result": {
+        "status": "complete",
+        "sequence": "sitting_xyz",
+        "frames": 1260,
+        "all_frames": {
+          "psnr_raw": 27.30448132923671,
+          "psnr_observed": 27.30448132923671,
+          "psnr_raw_full": 25.635298557887,
+          "psnr_observed_full": 25.635298557887,
+          "ssim_raw": 0.8718994695515859,
+          "ssim_observed": 0.8718994695515859,
+          "depth_l1_raw": 0.08964163297343822,
+          "depth_l1_expected": 0.09240887006892572,
+          "opacity_mean_full": 0.9872949090268877,
+          "opacity_mean_valid_depth": 0.9980118911890756,
+          "opacity_ge_0_5": 0.9999795811989951,
+          "lpips_raw": 0.11098327706789686,
+          "lpips_observed": 0.11098327706789686
+        },
+        "ate_common_cm": 1.3025605375917035,
+        "ate_reference": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_xyz/train/attempt-001/run/freiburg3_sitting_xyz/gt_poses.txt",
+        "ate_reference_sha256": "d48ff155e123fcf64fbd38b9eb9169fe3338b6f4690d8c1e62e8a94d6c122bdb",
+        "train": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_xyz/train/attempt-001",
+        "evaluation": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_xyz/own_source/attempt-001",
+        "train_seconds": 3393.2284696102142,
+        "evaluation_seconds": 50.73871207237244,
+        "trajectory_sha256": "7ef3f52565fef00cca0d181b4ce5b585487e93e0d8c28fd445e1b68a6fd7f69e",
+        "metrics_sha256": "0d11b4825c1b7c8b4bd4104d12baa0a90553d2fea766820d93e82374edbc51b8",
+        "runtime_config_sha256": "f80b7304de3c4987fdb6c21d1e2672c4a289409e697f112c0fd538eaf7d08321",
+        "control_cfg_sha256": "cd9601962e4a38a87908a3780ff7b172e79abe9ed8c1af2a3b8652d7964c61f4",
+        "validation": {
+          "ids_shape": [
+            1260,
+            8
+          ],
+          "gt_shape": [
+            1260,
+            8
+          ],
+          "journal": 1260,
+          "metadata": "complete",
+          "manifest": {
+            "status": "complete",
+            "iterations": 4500
+          }
+        },
+        "gpu": 0,
+        "finished_unix": 1794369401.9451065,
+        "protocol": "independent online tracking, all-frame own-source evaluation; aligned SE(3) ATE"
+      },
+      "result_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_xyz/result.json",
+      "result_sha256": "564a1a403aa4b3a54722c786eed08fe0c84151fd63a1ddea3900c84f06980775",
+      "timing": {
+        "mapping_wall_interval_seconds": 2592.118546485901,
+        "mapping_nodes": 696,
+        "final_refinement_seconds": 639.6340704000031,
+        "tracking_host_sum_seconds": 1235.808586156083,
+        "mapping_wait_host_sum_seconds": 1335.1199427017127,
+        "training_process_seconds": 3393.2284696102142,
+        "all_frame_evaluation_seconds": 50.73871207237244,
+        "gpu_peak_sampled_train_mib": 20160,
+        "gpu_peak_sampled_evaluation_mib": 1325
+      },
+      "observations_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_xyz/train/attempt-001/run/freiburg3_sitting_xyz/flow4d/observations.jsonl",
+      "observations_sha256": "1121508f2c5a184b5f4e377516845628db828494c8d98476f5ecd3bc4010e306",
+      "refinement_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_xyz/train/attempt-001/run/freiburg3_sitting_xyz/flow4d/final_refine_manifest.json",
+      "refinement_sha256": "8b7a463d3fd2a9d6c783e9ba276539ce01a69433a5c18b7b18c9e9de2add4b1e",
+      "causal_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_xyz/train/attempt-001/run/freiburg3_sitting_xyz/causal_trajectory.jsonl",
+      "causal_sha256": "637e5716965d879386b361c6fee2388e65f1c5289ed17d732fee6060f1a8119c",
+      "train_state_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_xyz/train/attempt-001/worker_state.json",
+      "eval_state_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_sitting_xyz/own_source/attempt-001/worker_state.json",
+      "cuda_ipc_warning_lines": []
+    },
+    {
+      "result": {
+        "status": "complete",
+        "sequence": "walking_rpy",
+        "frames": 908,
+        "all_frames": {
+          "psnr_raw": 28.5879250623056,
+          "psnr_observed": 28.5879250623056,
+          "psnr_raw_full": 27.2950315538482,
+          "psnr_observed_full": 27.2950315538482,
+          "ssim_raw": 0.8590216379990137,
+          "ssim_observed": 0.8590216379990137,
+          "depth_l1_raw": 0.0957786490123243,
+          "depth_l1_expected": 0.12186680321831929,
+          "opacity_mean_full": 0.9824765466383375,
+          "opacity_mean_valid_depth": 0.9872022313824834,
+          "opacity_ge_0_5": 0.9999891059382897,
+          "lpips_raw": 0.14837316425705926,
+          "lpips_observed": 0.14837316425705926
+        },
+        "ate_common_cm": 4.149050743730755,
+        "ate_reference": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_rpy/train/attempt-001/run/freiburg3_walking_rpy/gt_poses.txt",
+        "ate_reference_sha256": "d3df4d882f520d42acd8d0ac90b7fdc660eaabb010a456d6792a5b6f6002b297",
+        "train": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_rpy/train/attempt-001",
+        "evaluation": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_rpy/own_source/attempt-001",
+        "train_seconds": 2727.6702494621277,
+        "evaluation_seconds": 60.62009787559509,
+        "trajectory_sha256": "e095e27ec7a7e9ab186a00d971c4186f7d868776bd11ef1470442cc4b8818f64",
+        "metrics_sha256": "b1623ab41c496f3214479e8f3ad4e9ccdcd32a8974e6d16229df70c9f41282e1",
+        "runtime_config_sha256": "0aca13d3faf09bc4c70f8b062c57c94f9bb2beeedac4beb59b1954f6090a3305",
+        "control_cfg_sha256": "9c1f7cdd72efa2f0d8a72308ba0b88547968ab8ea422352787f86bdc72d52fb6",
+        "validation": {
+          "ids_shape": [
+            908,
+            8
+          ],
+          "gt_shape": [
+            908,
+            8
+          ],
+          "journal": 908,
+          "metadata": "complete",
+          "manifest": {
+            "status": "complete",
+            "iterations": 4500
+          }
+        },
+        "gpu": 1,
+        "finished_unix": 1794368746.2651706,
+        "protocol": "independent online tracking, all-frame own-source evaluation; aligned SE(3) ATE"
+      },
+      "result_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_rpy/result.json",
+      "result_sha256": "cf3b5c23e5c5f8363c42f7d3a732deb9cc6aa200af5aeaeaf29d32604c12e606",
+      "timing": {
+        "mapping_wall_interval_seconds": 1943.2172410488129,
+        "mapping_nodes": 511,
+        "final_refinement_seconds": 634.5156671119912,
+        "tracking_host_sum_seconds": 1032.687342426565,
+        "mapping_wait_host_sum_seconds": 900.4650704968662,
+        "training_process_seconds": 2727.6702494621277,
+        "all_frame_evaluation_seconds": 60.62009787559509,
+        "gpu_peak_sampled_train_mib": 21287,
+        "gpu_peak_sampled_evaluation_mib": 2009
+      },
+      "observations_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_rpy/train/attempt-001/run/freiburg3_walking_rpy/flow4d/observations.jsonl",
+      "observations_sha256": "935710870a0b27a7a7464d01f607ce462f506cc82e50c5e124489314aab5f150",
+      "refinement_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_rpy/train/attempt-001/run/freiburg3_walking_rpy/flow4d/final_refine_manifest.json",
+      "refinement_sha256": "2ea7acebdd457b9c7144a845b01e1c9a4922e4136b68a9b7fc261ce026f098fb",
+      "causal_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_rpy/train/attempt-001/run/freiburg3_walking_rpy/causal_trajectory.jsonl",
+      "causal_sha256": "ca75cabb06320bf148f6f59375fc189de3e25a08924e90a56b167de40f682f4e",
+      "train_state_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_rpy/train/attempt-001/worker_state.json",
+      "eval_state_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_rpy/own_source/attempt-001/worker_state.json",
+      "cuda_ipc_warning_lines": []
+    },
+    {
+      "result": {
+        "status": "complete",
+        "sequence": "walking_static",
+        "frames": 742,
+        "all_frames": {
+          "psnr_raw": 30.572425197076925,
+          "psnr_observed": 30.572425197076925,
+          "psnr_raw_full": 28.92989605392086,
+          "psnr_observed_full": 28.92989605392086,
+          "ssim_raw": 0.9135741952937247,
+          "ssim_observed": 0.9135741952937247,
+          "depth_l1_raw": 0.0622876600796643,
+          "depth_l1_expected": 0.09919556417575262,
+          "opacity_mean_full": 0.9669511003314324,
+          "opacity_mean_valid_depth": 0.9841155898217564,
+          "opacity_ge_0_5": 0.9999693071424479,
+          "lpips_raw": 0.06721549203513928,
+          "lpips_observed": 0.06721549203513928
+        },
+        "ate_common_cm": 0.5845775259790242,
+        "ate_reference": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_walking_static/train/attempt-001/run/freiburg3_walking_static/gt_poses.txt",
+        "ate_reference_sha256": "2900259cc472a7bff5cf288e1f06498e4327060d7e48e491e845e6cec5f733cb",
+        "train": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_static/train/attempt-001",
+        "evaluation": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_static/own_source/attempt-001",
+        "train_seconds": 1937.5983788967133,
+        "evaluation_seconds": 30.247304677963257,
+        "trajectory_sha256": "9620f052010f2ecacc08433660d7be9bc357317503d00d29b506b37993032364",
+        "metrics_sha256": "3f95e04f2dba405db35df4b722ca48ebd0c6615eb5e63fb489e0e75448a974e7",
+        "runtime_config_sha256": "c2d97a00ff35f2b1b76f62b28d02e448e85cdd6e098e61298ba743a55c580528",
+        "control_cfg_sha256": "af68786ff65bcd8da8dd762d89911a84528162faa468f7913d055a38f9d59703",
+        "validation": {
+          "ids_shape": [
+            742,
+            8
+          ],
+          "gt_shape": [
+            742,
+            8
+          ],
+          "journal": 742,
+          "metadata": "complete",
+          "manifest": {
+            "status": "complete",
+            "iterations": 4500
+          }
+        },
+        "gpu": 2,
+        "finished_unix": 1794370370.5657485,
+        "protocol": "independent online tracking, all-frame own-source evaluation; aligned SE(3) ATE"
+      },
+      "result_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_static/result.json",
+      "result_sha256": "74e47d42827d166a6f26774a6140aff87571e53925354864a1e0254f906aac7f",
+      "timing": {
+        "mapping_wall_interval_seconds": 1278.0440652370453,
+        "mapping_nodes": 411,
+        "final_refinement_seconds": 587.5881764680089,
+        "tracking_host_sum_seconds": 557.7136132527958,
+        "mapping_wait_host_sum_seconds": 684.740186935087,
+        "training_process_seconds": 1937.5983788967133,
+        "all_frame_evaluation_seconds": 30.247304677963257,
+        "gpu_peak_sampled_train_mib": 16991,
+        "gpu_peak_sampled_evaluation_mib": 1012
+      },
+      "observations_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_static/train/attempt-001/run/freiburg3_walking_static/flow4d/observations.jsonl",
+      "observations_sha256": "0138eb3693967320589b22644230dc12a131ff0addab6101a5f943baafb2f540",
+      "refinement_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_static/train/attempt-001/run/freiburg3_walking_static/flow4d/final_refine_manifest.json",
+      "refinement_sha256": "bfec75488ca098922a664bbf8ed177975bc834e225b359b9e4ec3164b5eef89a",
+      "causal_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_static/train/attempt-001/run/freiburg3_walking_static/causal_trajectory.jsonl",
+      "causal_sha256": "16438519a23cc4699b380f40f47e70b9d788929301bf161ab2ab0e9a048de0fe",
+      "train_state_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_static/train/attempt-001/worker_state.json",
+      "eval_state_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_static/own_source/attempt-001/worker_state.json",
+      "cuda_ipc_warning_lines": []
+    },
+    {
+      "result": {
+        "status": "complete",
+        "sequence": "walking_xyz",
+        "frames": 858,
+        "all_frames": {
+          "psnr_raw": 28.902265390871843,
+          "psnr_observed": 28.902265390871843,
+          "psnr_raw_full": 27.83098092779413,
+          "psnr_observed_full": 27.83098092779413,
+          "ssim_raw": 0.8759516733926493,
+          "ssim_observed": 0.8759516733926493,
+          "depth_l1_raw": 0.09137048964369131,
+          "depth_l1_expected": 0.10385475409736028,
+          "opacity_mean_full": 0.9702157337904532,
+          "opacity_mean_valid_depth": 0.9930913620617562,
+          "opacity_ge_0_5": 0.9999796639789235,
+          "lpips_raw": 0.11089510260049974,
+          "lpips_observed": 0.11089510260049974
+        },
+        "ate_common_cm": 1.678874846146378,
+        "ate_reference": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_xyz/train/attempt-001/run/freiburg3_walking_xyz/gt_poses.txt",
+        "ate_reference_sha256": "983478f0000142af7261ef315b1b9b1f0fd5cddeae3a0d659323cb7055a6d894",
+        "train": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_xyz/train/attempt-001",
+        "evaluation": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_xyz/own_source/attempt-001",
+        "train_seconds": 2544.4500596523285,
+        "evaluation_seconds": 40.339916944503784,
+        "trajectory_sha256": "a7f15bd135e9718efb034d36d0de322e04b2c823c5c92b331d7b22ce1e8bc826",
+        "metrics_sha256": "fd154b2ce92ccbb8ac0c1dc6afe8f3fb64de57abe380206cbce151c5d1730f56",
+        "runtime_config_sha256": "516a1322f92c8c542abc996a7fe264b3bb7cf4dac84f2cfe038de552f81e6180",
+        "control_cfg_sha256": "276d1483364436e7464696d8ab7724243f8ed387b2f3c51d1a8bf72e3a300fdd",
+        "validation": {
+          "ids_shape": [
+            858,
+            8
+          ],
+          "gt_shape": [
+            858,
+            8
+          ],
+          "journal": 858,
+          "metadata": "complete",
+          "manifest": {
+            "status": "complete",
+            "iterations": 4500
+          }
+        },
+        "gpu": 3,
+        "finished_unix": 1794368542.8096821,
+        "protocol": "independent online tracking, all-frame own-source evaluation; aligned SE(3) ATE"
+      },
+      "result_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_xyz/result.json",
+      "result_sha256": "5981306a09a737345a258ee70d4ee282e54b2152f0d601c4d079a69a3a9fed70",
+      "timing": {
+        "mapping_wall_interval_seconds": 1810.9101843833923,
+        "mapping_nodes": 483,
+        "final_refinement_seconds": 608.37991676401,
+        "tracking_host_sum_seconds": 977.5098382798897,
+        "mapping_wait_host_sum_seconds": 819.7241894831241,
+        "training_process_seconds": 2544.4500596523285,
+        "all_frame_evaluation_seconds": 40.339916944503784,
+        "gpu_peak_sampled_train_mib": 19388,
+        "gpu_peak_sampled_evaluation_mib": 1323
+      },
+      "observations_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_xyz/train/attempt-001/run/freiburg3_walking_xyz/flow4d/observations.jsonl",
+      "observations_sha256": "2a3b81e728648c0d661a6326f0af8249ad29a3db08608cdb6f31aeb6679ee184",
+      "refinement_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_xyz/train/attempt-001/run/freiburg3_walking_xyz/flow4d/final_refine_manifest.json",
+      "refinement_sha256": "31cf18a92654d9c3e66a2157da4a7be12413017e0cf49cbaffd65e2eb813f6c1",
+      "causal_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_xyz/train/attempt-001/run/freiburg3_walking_xyz/causal_trajectory.jsonl",
+      "causal_sha256": "cac9627b086bc4da860fd67ace9c956ae96e7c6fcdea3de423966afe98e032fb",
+      "train_state_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_xyz/train/attempt-001/worker_state.json",
+      "eval_state_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-uonly-tum-20261111/jobs/freiburg3_walking_xyz/own_source/attempt-001/worker_state.json",
+      "cuda_ipc_warning_lines": []
+    }
+  ]
+}

@@ -1,0 +1,619 @@
+{
+  "scenes": [
+    {
+      "scene": "bonn_balloon",
+      "dataset": "BONN",
+      "sequence": "balloon",
+      "frames": 439,
+      "flow_gt": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_balloon/attempt-001/run/bonn_balloon/gt_poses.txt",
+      "flow_trajectory": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_balloon/attempt-001/run/bonn_balloon/traj/est_poses_full.txt",
+      "flow_reported_ate_m": 0.02709559409724206,
+      "baselines": [
+        {
+          "method": "monogs",
+          "poses": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon-benchmark-188bcf9eaaf042739d66f92fff0b79f2/results/Flow-Droid-data_BONN/2026-11-10-00-19-55/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon-benchmark-188bcf9eaaf042739d66f92fff0b79f2/results/Flow-Droid-data_BONN/2026-11-10-00-19-55/reval/manifest.json",
+          "reported_ate_cm": 44.70597807476185
+        },
+        {
+          "method": "splatam",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/benchmarks/splatam-balloon-benchmark-b59b9f0f23734cf8b549ff01c40b212e/results/balloon/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/benchmarks/splatam-balloon-benchmark-b59b9f0f23734cf8b549ff01c40b212e/results/balloon/reval/manifest.json",
+          "reported_ate_cm": 37.84584341248316
+        },
+        {
+          "method": "flow4dgs",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/flow4dgs/flow4dgs-balloon-benchmark-20261110-004804-b810e85b2c07/output/BONN/rgbd_bonn_balloon_2026-11-10-00-48-08/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/flow4dgs/flow4dgs-balloon-benchmark-20261110-004804-b810e85b2c07/output/BONN/rgbd_bonn_balloon_2026-11-10-00-48-08/reval/manifest.json",
+          "reported_ate_cm": 2.0401964508374033
+        },
+        {
+          "method": "4dgs",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-balloon-benchmark-20261110-011010-2674f031ef67/output/Flow-Droid-data_BONN/rgbd_bonn_balloon_2026-11-10-01-10-15/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-balloon-benchmark-20261110-011010-2674f031ef67/output/Flow-Droid-data_BONN/rgbd_bonn_balloon_2026-11-10-01-10-15/reval/manifest.json",
+          "reported_ate_cm": 1.8820248575343774
+        }
+      ],
+      "droidw": {
+        "gt": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-balloon-f6147429af26/output/bonn_balloon/gt_poses.txt",
+        "trajectory": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-balloon-f6147429af26/output/bonn_balloon/traj/est_poses_full.txt",
+        "prior_reference": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon-benchmark-188bcf9eaaf042739d66f92fff0b79f2/results/Flow-Droid-data_BONN/2026-11-10-00-19-55/reval/poses.npz",
+        "reported_ate_cm": 8.88111173817063
+      }
+    },
+    {
+      "scene": "bonn_balloon2",
+      "dataset": "BONN",
+      "sequence": "balloon2",
+      "frames": 469,
+      "flow_gt": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_balloon2/attempt-001/run/bonn_balloon2/gt_poses.txt",
+      "flow_trajectory": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_balloon2/attempt-001/run/bonn_balloon2/traj/est_poses_full.txt",
+      "flow_reported_ate_m": 0.023545657416182753,
+      "baselines": [
+        {
+          "method": "monogs",
+          "poses": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon2-benchmark-a5921521025a4e979ed693cbab8dc6c8/results/Flow-Droid-data_BONN/2026-11-10-00-30-32/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon2-benchmark-a5921521025a4e979ed693cbab8dc6c8/results/Flow-Droid-data_BONN/2026-11-10-00-30-32/reval/manifest.json",
+          "reported_ate_cm": 27.079982604267688
+        },
+        {
+          "method": "splatam",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-balloon2-benchmark-d9e3ae543f054859bad6c0fe19d41bd6/results/balloon2/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-balloon2-benchmark-d9e3ae543f054859bad6c0fe19d41bd6/results/balloon2/reval/manifest.json",
+          "reported_ate_cm": 35.71537768223488
+        },
+        {
+          "method": "flow4dgs",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/flow4dgs/flow4dgs-balloon2-benchmark-20261110-031307-f81bd74c6103/output/BONN/rgbd_bonn_balloon2_2026-11-10-03-13-11/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/flow4dgs/flow4dgs-balloon2-benchmark-20261110-031307-f81bd74c6103/output/BONN/rgbd_bonn_balloon2_2026-11-10-03-13-11/reval/manifest.json",
+          "reported_ate_cm": 2.8563998854487926
+        },
+        {
+          "method": "4dgs",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-balloon2-benchmark-20261110-032911-872a91bfb133/output/Flow-Droid-data_BONN/rgbd_bonn_balloon2_2026-11-10-03-29-15/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-balloon2-benchmark-20261110-032911-872a91bfb133/output/Flow-Droid-data_BONN/rgbd_bonn_balloon2_2026-11-10-03-29-15/reval/manifest.json",
+          "reported_ate_cm": 5.007797844739058
+        }
+      ],
+      "droidw": {
+        "gt": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-balloon2-b58d91a4efbe/output/bonn_balloon2/gt_poses.txt",
+        "trajectory": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-balloon2-b58d91a4efbe/output/bonn_balloon2/traj/est_poses_full.txt",
+        "prior_reference": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon2-benchmark-a5921521025a4e979ed693cbab8dc6c8/results/Flow-Droid-data_BONN/2026-11-10-00-30-32/reval/poses.npz",
+        "reported_ate_cm": 5.5038751138543685
+      }
+    },
+    {
+      "scene": "bonn_person_tracking",
+      "dataset": "BONN",
+      "sequence": "person_tracking",
+      "frames": 580,
+      "flow_gt": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_person_tracking/attempt-001/run/bonn_person_tracking/gt_poses.txt",
+      "flow_trajectory": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_person_tracking/attempt-001/run/bonn_person_tracking/traj/est_poses_full.txt",
+      "flow_reported_ate_m": 0.03530846514668181,
+      "baselines": [
+        {
+          "method": "monogs",
+          "poses": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking-benchmark-19a5c30c54af4613b189a5807f0ba61c/results/Flow-Droid-data_BONN/2026-11-10-00-40-21/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking-benchmark-19a5c30c54af4613b189a5807f0ba61c/results/Flow-Droid-data_BONN/2026-11-10-00-40-21/reval/manifest.json",
+          "reported_ate_cm": 54.42851796229793
+        },
+        {
+          "method": "splatam",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-person_tracking-benchmark-aa4c20c1ad854361b5f6349653b8d900/results/person_tracking/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-person_tracking-benchmark-aa4c20c1ad854361b5f6349653b8d900/results/person_tracking/reval/manifest.json",
+          "reported_ate_cm": 93.05455250929356
+        },
+        {
+          "method": "flow4dgs",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-20261110/runs/flow4dgs-person_tracking-benchmark-20261110-091613-7fc23418d760/output/BONN/rgbd_bonn_person_tracking_2026-11-10-09-16-16/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-20261110/runs/flow4dgs-person_tracking-benchmark-20261110-091613-7fc23418d760/output/BONN/rgbd_bonn_person_tracking_2026-11-10-09-16-16/reval/manifest.json",
+          "reported_ate_cm": 7.191490140837729
+        },
+        {
+          "method": "4dgs",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-person_tracking-benchmark-20261110-053109-e0a498c8d612/output/Flow-Droid-data_BONN/rgbd_bonn_person_tracking_2026-11-10-05-31-13/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-person_tracking-benchmark-20261110-053109-e0a498c8d612/output/Flow-Droid-data_BONN/rgbd_bonn_person_tracking_2026-11-10-05-31-13/reval/manifest.json",
+          "reported_ate_cm": 6.896910735067309
+        }
+      ],
+      "droidw": {
+        "gt": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-person_tracking-b4bbea4740d1/output/bonn_person_tracking/gt_poses.txt",
+        "trajectory": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-person_tracking-b4bbea4740d1/output/bonn_person_tracking/traj/est_poses_full.txt",
+        "prior_reference": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking-benchmark-19a5c30c54af4613b189a5807f0ba61c/results/Flow-Droid-data_BONN/2026-11-10-00-40-21/reval/poses.npz",
+        "reported_ate_cm": 22.033095920288773
+      }
+    },
+    {
+      "scene": "bonn_person_tracking2",
+      "dataset": "BONN",
+      "sequence": "person_tracking2",
+      "frames": 567,
+      "flow_gt": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_person_tracking2/attempt-001/run/bonn_person_tracking2/gt_poses.txt",
+      "flow_trajectory": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_person_tracking2/attempt-001/run/bonn_person_tracking2/traj/est_poses_full.txt",
+      "flow_reported_ate_m": 0.03537878836265138,
+      "baselines": [
+        {
+          "method": "monogs",
+          "poses": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking2-benchmark-49297449f7b94577828448acaded4c32/results/Flow-Droid-data_BONN/2026-11-10-00-51-42/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking2-benchmark-49297449f7b94577828448acaded4c32/results/Flow-Droid-data_BONN/2026-11-10-00-51-42/reval/manifest.json",
+          "reported_ate_cm": 75.35399750003037
+        },
+        {
+          "method": "splatam",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-person_tracking2-benchmark-0ee39ca35033412cb904446b62e03b4e/results/person_tracking2/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-person_tracking2-benchmark-0ee39ca35033412cb904446b62e03b4e/results/person_tracking2/reval/manifest.json",
+          "reported_ate_cm": 82.77460629913278
+        },
+        {
+          "method": "flow4dgs",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-20261110/runs/flow4dgs-person_tracking2-benchmark-20261110-091613-db8e9bdd543e/output/BONN/rgbd_bonn_person_tracking2_2026-11-10-09-16-16/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-20261110/runs/flow4dgs-person_tracking2-benchmark-20261110-091613-db8e9bdd543e/output/BONN/rgbd_bonn_person_tracking2_2026-11-10-09-16-16/reval/manifest.json",
+          "reported_ate_cm": 7.5086321865362
+        },
+        {
+          "method": "4dgs",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-person_tracking2-benchmark-20261110-075913-0c4843d70ff3/output/Flow-Droid-data_BONN/rgbd_bonn_person_tracking2_2026-11-10-07-59-16/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-person_tracking2-benchmark-20261110-075913-0c4843d70ff3/output/Flow-Droid-data_BONN/rgbd_bonn_person_tracking2_2026-11-10-07-59-16/reval/manifest.json",
+          "reported_ate_cm": 7.544020554476422
+        }
+      ],
+      "droidw": {
+        "gt": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-person_tracking2-5f067fe70ffc/output/bonn_person_tracking2/gt_poses.txt",
+        "trajectory": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-person_tracking2-5f067fe70ffc/output/bonn_person_tracking2/traj/est_poses_full.txt",
+        "prior_reference": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking2-benchmark-49297449f7b94577828448acaded4c32/results/Flow-Droid-data_BONN/2026-11-10-00-51-42/reval/poses.npz",
+        "reported_ate_cm": 17.07349480765509
+      }
+    },
+    {
+      "scene": "bonn_placing_nonobstructing_box",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box",
+      "frames": 721,
+      "flow_gt": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box/attempt-001/run/bonn_placing_nonobstructing_box/gt_poses.txt",
+      "flow_trajectory": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box/attempt-001/run/bonn_placing_nonobstructing_box/traj/est_poses_full.txt",
+      "flow_reported_ate_m": 0.018124732626237136,
+      "baselines": [
+        {
+          "method": "monogs",
+          "poses": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box-benchmark-fe4a80d5efd7491e9deb00d34f6b57ed/results/Flow-Droid-data_BONN/2026-11-10-01-04-43/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box-benchmark-fe4a80d5efd7491e9deb00d34f6b57ed/results/Flow-Droid-data_BONN/2026-11-10-01-04-43/reval/manifest.json",
+          "reported_ate_cm": 23.38356729563569
+        },
+        {
+          "method": "splatam",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box-benchmark-6930d81435cb4767860f5f7aec0be7f2/results/placing_nonobstructing_box/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box-benchmark-6930d81435cb4767860f5f7aec0be7f2/results/placing_nonobstructing_box/reval/manifest.json",
+          "reported_ate_cm": 21.38037876573593
+        },
+        {
+          "method": "flow4dgs",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box-benchmark-20261110-093538-d42f05a0acbf/output/BONN/rgbd_bonn_placing_nonobstructing_box_2026-11-10-09-35-41/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box-benchmark-20261110-093538-d42f05a0acbf/output/BONN/rgbd_bonn_placing_nonobstructing_box_2026-11-10-09-35-41/reval/manifest.json",
+          "reported_ate_cm": 3.547630280008513
+        },
+        {
+          "method": "4dgs",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-placing_nonobstructing_box-benchmark-20261110-084323-439a785b4d1c/output/Flow-Droid-data_BONN/rgbd_bonn_placing_nonobstructing_box_2026-11-10-08-43-26/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-placing_nonobstructing_box-benchmark-20261110-084323-439a785b4d1c/output/Flow-Droid-data_BONN/rgbd_bonn_placing_nonobstructing_box_2026-11-10-08-43-26/reval/manifest.json",
+          "reported_ate_cm": 37.373150878791115
+        }
+      ],
+      "droidw": {
+        "gt": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-placing_nonobstructing_box-5a3c7b2f23c6/output/bonn_placing_nonobstructing_box/gt_poses.txt",
+        "trajectory": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-placing_nonobstructing_box-5a3c7b2f23c6/output/bonn_placing_nonobstructing_box/traj/est_poses_full.txt",
+        "prior_reference": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box-benchmark-fe4a80d5efd7491e9deb00d34f6b57ed/results/Flow-Droid-data_BONN/2026-11-10-01-04-43/reval/poses.npz",
+        "reported_ate_cm": 1.8976388378893823
+      }
+    },
+    {
+      "scene": "bonn_placing_nonobstructing_box2",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box2",
+      "frames": 677,
+      "flow_gt": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box2/attempt-001/run/bonn_placing_nonobstructing_box2/gt_poses.txt",
+      "flow_trajectory": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box2/attempt-001/run/bonn_placing_nonobstructing_box2/traj/est_poses_full.txt",
+      "flow_reported_ate_m": 0.020704634649053894,
+      "baselines": [
+        {
+          "method": "monogs",
+          "poses": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box2-benchmark-d0866648183d4050a4fcf7ff6ea4a65b/results/Flow-Droid-data_BONN/2026-11-10-01-44-48/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box2-benchmark-d0866648183d4050a4fcf7ff6ea4a65b/results/Flow-Droid-data_BONN/2026-11-10-01-44-48/reval/manifest.json",
+          "reported_ate_cm": 10.090157985483375
+        },
+        {
+          "method": "splatam",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box2-benchmark-e1e466f0d230495da6db6cb7b20f2b2c/results/placing_nonobstructing_box2/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box2-benchmark-e1e466f0d230495da6db6cb7b20f2b2c/results/placing_nonobstructing_box2/reval/manifest.json",
+          "reported_ate_cm": 23.623963342402618
+        },
+        {
+          "method": "flow4dgs",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box2-benchmark-20261110-095925-09a37c6eac64/output/BONN/rgbd_bonn_placing_nonobstructing_box2_2026-11-10-09-59-28/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box2-benchmark-20261110-095925-09a37c6eac64/output/BONN/rgbd_bonn_placing_nonobstructing_box2_2026-11-10-09-59-28/reval/manifest.json",
+          "reported_ate_cm": 1.7024723214168445
+        },
+        {
+          "method": "4dgs",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-placing_nonobstructing_box2-benchmark-20261110-103255-1398976c00fe/output/Flow-Droid-data_BONN/rgbd_bonn_placing_nonobstructing_box2_2026-11-10-10-32-58/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-placing_nonobstructing_box2-benchmark-20261110-103255-1398976c00fe/output/Flow-Droid-data_BONN/rgbd_bonn_placing_nonobstructing_box2_2026-11-10-10-32-58/reval/manifest.json",
+          "reported_ate_cm": 1.5229346956394152
+        }
+      ],
+      "droidw": {
+        "gt": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-placing_nonobstructing_box2-56eb69fcae11/output/bonn_placing_nonobstructing_box2/gt_poses.txt",
+        "trajectory": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-placing_nonobstructing_box2-56eb69fcae11/output/bonn_placing_nonobstructing_box2/traj/est_poses_full.txt",
+        "prior_reference": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box2-benchmark-d0866648183d4050a4fcf7ff6ea4a65b/results/Flow-Droid-data_BONN/2026-11-10-01-44-48/reval/poses.npz",
+        "reported_ate_cm": 1.9938152652202736
+      }
+    },
+    {
+      "scene": "bonn_placing_nonobstructing_box3",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box3",
+      "frames": 662,
+      "flow_gt": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box3/attempt-001/run/bonn_placing_nonobstructing_box3/gt_poses.txt",
+      "flow_trajectory": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box3/attempt-001/run/bonn_placing_nonobstructing_box3/traj/est_poses_full.txt",
+      "flow_reported_ate_m": 0.02398607692357252,
+      "baselines": [
+        {
+          "method": "monogs",
+          "poses": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box3-benchmark-3bb2bf77c2d7411ba291a67a0d681bb4/results/Flow-Droid-data_BONN/2026-11-10-01-52-18/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box3-benchmark-3bb2bf77c2d7411ba291a67a0d681bb4/results/Flow-Droid-data_BONN/2026-11-10-01-52-18/reval/manifest.json",
+          "reported_ate_cm": 2.9586421888535908
+        },
+        {
+          "method": "splatam",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box3-benchmark-af5c2a50d17845799a56ca9f6f4bf660/results/placing_nonobstructing_box3/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box3-benchmark-af5c2a50d17845799a56ca9f6f4bf660/results/placing_nonobstructing_box3/reval/manifest.json",
+          "reported_ate_cm": 18.4570399523216
+        },
+        {
+          "method": "flow4dgs",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box3-benchmark-20261110-100106-d298f32c6215/output/BONN/rgbd_bonn_placing_nonobstructing_box3_2026-11-10-10-01-09/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box3-benchmark-20261110-100106-d298f32c6215/output/BONN/rgbd_bonn_placing_nonobstructing_box3_2026-11-10-10-01-09/reval/manifest.json",
+          "reported_ate_cm": 2.738488912557243
+        },
+        {
+          "method": "4dgs",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-placing_nonobstructing_box3-benchmark-20261110-105459-3c47ae0d9202/output/Flow-Droid-data_BONN/rgbd_bonn_placing_nonobstructing_box3_2026-11-10-10-55-02/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-placing_nonobstructing_box3-benchmark-20261110-105459-3c47ae0d9202/output/Flow-Droid-data_BONN/rgbd_bonn_placing_nonobstructing_box3_2026-11-10-10-55-02/reval/manifest.json",
+          "reported_ate_cm": 1.7493574181488658
+        }
+      ],
+      "droidw": {
+        "gt": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-placing_nonobstructing_box3-675061f55f1c/output/bonn_placing_nonobstructing_box3/gt_poses.txt",
+        "trajectory": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-placing_nonobstructing_box3-675061f55f1c/output/bonn_placing_nonobstructing_box3/traj/est_poses_full.txt",
+        "prior_reference": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box3-benchmark-3bb2bf77c2d7411ba291a67a0d681bb4/results/Flow-Droid-data_BONN/2026-11-10-01-52-18/reval/poses.npz",
+        "reported_ate_cm": 5.860430502349607
+      }
+    },
+    {
+      "scene": "bonn_synchronous",
+      "dataset": "BONN",
+      "sequence": "synchronous",
+      "frames": 332,
+      "flow_gt": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_synchronous/attempt-001/run/bonn_synchronous/gt_poses.txt",
+      "flow_trajectory": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_synchronous/attempt-001/run/bonn_synchronous/traj/est_poses_full.txt",
+      "flow_reported_ate_m": 0.19219421937492567,
+      "baselines": [
+        {
+          "method": "monogs",
+          "poses": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous-benchmark-1b92126dcc4b42d2870f5ea6b1ca2930/results/Flow-Droid-data_BONN/2026-11-09-23-50-46/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous-benchmark-1b92126dcc4b42d2870f5ea6b1ca2930/results/Flow-Droid-data_BONN/2026-11-09-23-50-46/reval/manifest.json",
+          "reported_ate_cm": 77.4754933486804
+        },
+        {
+          "method": "splatam",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-synchronous-benchmark-35f45a83fb1d43e9987a4f4bd3996c7b/results/synchronous/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-synchronous-benchmark-35f45a83fb1d43e9987a4f4bd3996c7b/results/synchronous/reval/manifest.json",
+          "reported_ate_cm": 71.56531037876965
+        },
+        {
+          "method": "flow4dgs",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-synchronous-benchmark-20261110-100206-91cc8f763b6f/output/BONN/rgbd_bonn_synchronous_2026-11-10-10-02-09/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-synchronous-benchmark-20261110-100206-91cc8f763b6f/output/BONN/rgbd_bonn_synchronous_2026-11-10-10-02-09/reval/manifest.json",
+          "reported_ate_cm": 0.5106345215543384
+        },
+        {
+          "method": "4dgs",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-synchronous-benchmark-20261110-113234-daf436c19a5e/output/Flow-Droid-data_BONN/rgbd_bonn_synchronous_2026-11-10-11-32-38/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-synchronous-benchmark-20261110-113234-daf436c19a5e/output/Flow-Droid-data_BONN/rgbd_bonn_synchronous_2026-11-10-11-32-38/reval/manifest.json",
+          "reported_ate_cm": 1.0208265309553943
+        }
+      ],
+      "droidw": {
+        "gt": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-synchronous-ad4ba6eb4868/output/bonn_synchronous/gt_poses.txt",
+        "trajectory": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-synchronous-ad4ba6eb4868/output/bonn_synchronous/traj/est_poses_full.txt",
+        "prior_reference": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous-benchmark-1b92126dcc4b42d2870f5ea6b1ca2930/results/Flow-Droid-data_BONN/2026-11-09-23-50-46/reval/poses.npz",
+        "reported_ate_cm": 23.52067470961651
+      }
+    },
+    {
+      "scene": "bonn_synchronous2",
+      "dataset": "BONN",
+      "sequence": "synchronous2",
+      "frames": 358,
+      "flow_gt": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_synchronous2/attempt-001/run/bonn_synchronous2/gt_poses.txt",
+      "flow_trajectory": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_synchronous2/attempt-001/run/bonn_synchronous2/traj/est_poses_full.txt",
+      "flow_reported_ate_m": 0.00525513481270011,
+      "baselines": [
+        {
+          "method": "monogs",
+          "poses": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous2-benchmark-a1eff7be20e24e55bbfb7d205167d8b0/results/Flow-Droid-data_BONN/2026-11-09-23-57-52/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous2-benchmark-a1eff7be20e24e55bbfb7d205167d8b0/results/Flow-Droid-data_BONN/2026-11-09-23-57-52/reval/manifest.json",
+          "reported_ate_cm": 0.7887589683229317
+        },
+        {
+          "method": "splatam",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-synchronous2-benchmark-f2505b70039b4a9a9c6251cd01d478ab/results/synchronous2/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-synchronous2-benchmark-f2505b70039b4a9a9c6251cd01d478ab/results/synchronous2/reval/manifest.json",
+          "reported_ate_cm": 67.29107497356877
+        },
+        {
+          "method": "flow4dgs",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-synchronous2-benchmark-20261110-101550-706b5f667cd9/output/BONN/rgbd_bonn_synchronous2_2026-11-10-10-15-54/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-synchronous2-benchmark-20261110-101550-706b5f667cd9/output/BONN/rgbd_bonn_synchronous2_2026-11-10-10-15-54/reval/manifest.json",
+          "reported_ate_cm": 0.6346438846503903
+        },
+        {
+          "method": "4dgs",
+          "poses": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-synchronous2-benchmark-20261110-122713-49893262c9b8/output/Flow-Droid-data_BONN/rgbd_bonn_synchronous2_2026-11-10-12-27-17/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-synchronous2-benchmark-20261110-122713-49893262c9b8/output/Flow-Droid-data_BONN/rgbd_bonn_synchronous2_2026-11-10-12-27-17/reval/manifest.json",
+          "reported_ate_cm": 0.6691697436280213
+        }
+      ],
+      "droidw": {
+        "gt": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-synchronous2-dcb038bd0c4f/output/bonn_synchronous2/gt_poses.txt",
+        "trajectory": "/home/brave/code/baselines-reval/droid-w/jobs/bonn-synchronous2-dcb038bd0c4f/output/bonn_synchronous2/traj/est_poses_full.txt",
+        "prior_reference": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous2-benchmark-a1eff7be20e24e55bbfb7d205167d8b0/results/Flow-Droid-data_BONN/2026-11-09-23-57-52/reval/poses.npz",
+        "reported_ate_cm": 3.53052183775616
+      }
+    },
+    {
+      "scene": "freiburg3_sitting_static",
+      "dataset": "TUM",
+      "sequence": "sitting_static",
+      "frames": 705,
+      "flow_gt": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_sitting_static/train/attempt-001/run/freiburg3_sitting_static/gt_poses.txt",
+      "flow_trajectory": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_sitting_static/train/attempt-001/run/freiburg3_sitting_static/traj/est_poses_full.txt",
+      "flow_reported_ate_m": 0.005814225127334402,
+      "baselines": [
+        {
+          "method": "monogs",
+          "poses": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/sitting_static/results/Flow-Droid-data_BONN/2026-11-09-21-08-32/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/sitting_static/results/Flow-Droid-data_BONN/2026-11-09-21-08-32/reval/manifest.json",
+          "reported_ate_cm": 0.7775451981041631
+        },
+        {
+          "method": "splatam",
+          "poses": "/home/brave/code/baselines-reval/splatam/runs/tum60-85158f25/results/sitting_static/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/splatam/runs/tum60-85158f25/results/sitting_static/reval/manifest.json",
+          "reported_ate_cm": 0.5620977035620432
+        },
+        {
+          "method": "flow4dgs",
+          "poses": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_static-20261110-090921-dfd2552b/output/tum/rgbd_dataset_freiburg3_sitting_static_2026-11-10-09-09-24/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_static-20261110-090921-dfd2552b/output/tum/rgbd_dataset_freiburg3_sitting_static_2026-11-10-09-09-24/reval/manifest.json",
+          "reported_ate_cm": 0.7342203709610571
+        },
+        {
+          "method": "4dgs",
+          "poses": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_static-20261110-134702-7ebdfa55/output/input_tum/rgbd_dataset_freiburg3_sitting_static_2026-11-10-13-47-05/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_static-20261110-134702-7ebdfa55/output/input_tum/rgbd_dataset_freiburg3_sitting_static_2026-11-10-13-47-05/reval/manifest.json",
+          "reported_ate_cm": 0.6867202057665115
+        }
+      ],
+      "droidw": {
+        "gt": "/home/brave/code/baselines-reval/droid-w/jobs/tum-sitting_static-6aa1930c7958/output/freiburg3_sitting_static/gt_poses.txt",
+        "trajectory": "/home/brave/code/baselines-reval/droid-w/jobs/tum-sitting_static-6aa1930c7958/output/freiburg3_sitting_static/traj/est_poses_full.txt",
+        "prior_reference": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_static-20261110-090921-dfd2552b/output/tum/rgbd_dataset_freiburg3_sitting_static_2026-11-10-09-09-24/reval/poses.npz",
+        "reported_ate_cm": 1.6434701430427296
+      }
+    },
+    {
+      "scene": "freiburg3_sitting_rpy",
+      "dataset": "TUM",
+      "sequence": "sitting_rpy",
+      "frames": 819,
+      "flow_gt": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_rpy/train/attempt-004/run/freiburg3_sitting_rpy/gt_poses.txt",
+      "flow_trajectory": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_rpy/train/attempt-004/run/freiburg3_sitting_rpy/traj/est_poses_full.txt",
+      "flow_reported_ate_m": 0.025500440705634154,
+      "baselines": [
+        {
+          "method": "monogs",
+          "poses": "/home/brave/code/baselines-reval/monogs/queues/tum6-retry-nofile-20261109/sitting_rpy/results/Flow-Droid-data_BONN/2026-11-09-22-19-08/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/monogs/queues/tum6-retry-nofile-20261109/sitting_rpy/results/Flow-Droid-data_BONN/2026-11-09-22-19-08/reval/manifest.json",
+          "reported_ate_cm": 7.014946213911174
+        },
+        {
+          "method": "splatam",
+          "poses": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/sitting_rpy/results/sitting_rpy/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/sitting_rpy/results/sitting_rpy/reval/manifest.json",
+          "reported_ate_cm": 11.167541317613336
+        },
+        {
+          "method": "flow4dgs",
+          "poses": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_rpy-20261110-102531-0d8cd046/output/tum/rgbd_dataset_freiburg3_sitting_rpy_2026-11-10-10-25-34/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_rpy-20261110-102531-0d8cd046/output/tum/rgbd_dataset_freiburg3_sitting_rpy_2026-11-10-10-25-34/reval/manifest.json",
+          "reported_ate_cm": 4.094896361865361
+        },
+        {
+          "method": "4dgs",
+          "poses": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_rpy-20261110-131544-dd722dd3/output/input_tum/rgbd_dataset_freiburg3_sitting_rpy_2026-11-10-13-15-48/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_rpy-20261110-131544-dd722dd3/output/input_tum/rgbd_dataset_freiburg3_sitting_rpy_2026-11-10-13-15-48/reval/manifest.json",
+          "reported_ate_cm": 2.666020609666075
+        }
+      ],
+      "droidw": {
+        "gt": "/home/brave/code/baselines-reval/droid-w/jobs/tum-sitting_rpy-13fa71d18fde/output/freiburg3_sitting_rpy/gt_poses.txt",
+        "trajectory": "/home/brave/code/baselines-reval/droid-w/jobs/tum-sitting_rpy-13fa71d18fde/output/freiburg3_sitting_rpy/traj/est_poses_full.txt",
+        "prior_reference": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_rpy-20261110-102531-0d8cd046/output/tum/rgbd_dataset_freiburg3_sitting_rpy_2026-11-10-10-25-34/reval/poses.npz",
+        "reported_ate_cm": 2.3936291644867507
+      }
+    },
+    {
+      "scene": "freiburg3_sitting_xyz",
+      "dataset": "TUM",
+      "sequence": "sitting_xyz",
+      "frames": 1260,
+      "flow_gt": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_xyz/train/attempt-001/run/freiburg3_sitting_xyz/gt_poses.txt",
+      "flow_trajectory": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_xyz/train/attempt-001/run/freiburg3_sitting_xyz/traj/est_poses_full.txt",
+      "flow_reported_ate_m": 0.013027185293539259,
+      "baselines": [
+        {
+          "method": "monogs",
+          "poses": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/sitting_xyz/results/Flow-Droid-data_BONN/2026-11-09-22-35-42/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/sitting_xyz/results/Flow-Droid-data_BONN/2026-11-09-22-35-42/reval/manifest.json",
+          "reported_ate_cm": 2.680751717240374
+        },
+        {
+          "method": "splatam",
+          "poses": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/sitting_xyz/results/sitting_xyz/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/sitting_xyz/results/sitting_xyz/reval/manifest.json",
+          "reported_ate_cm": 2.1316486623806767
+        },
+        {
+          "method": "flow4dgs",
+          "poses": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_xyz-20261110-093621-81c6b7c1/output/tum/rgbd_dataset_freiburg3_sitting_xyz_2026-11-10-09-36-24/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_xyz-20261110-093621-81c6b7c1/output/tum/rgbd_dataset_freiburg3_sitting_xyz_2026-11-10-09-36-24/reval/manifest.json",
+          "reported_ate_cm": 4.267476352198253
+        },
+        {
+          "method": "4dgs",
+          "poses": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_xyz-20261110-131544-8433a492/output/input_tum/rgbd_dataset_freiburg3_sitting_xyz_2026-11-10-13-15-48/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_xyz-20261110-131544-8433a492/output/input_tum/rgbd_dataset_freiburg3_sitting_xyz_2026-11-10-13-15-48/reval/manifest.json",
+          "reported_ate_cm": 1.9473635146708943
+        }
+      ],
+      "droidw": {
+        "gt": "/home/brave/code/baselines-reval/droid-w/jobs/tum-sitting_xyz-110f5715945f/output/freiburg3_sitting_xyz/gt_poses.txt",
+        "trajectory": "/home/brave/code/baselines-reval/droid-w/jobs/tum-sitting_xyz-110f5715945f/output/freiburg3_sitting_xyz/traj/est_poses_full.txt",
+        "prior_reference": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_xyz-20261110-093621-81c6b7c1/output/tum/rgbd_dataset_freiburg3_sitting_xyz_2026-11-10-09-36-24/reval/poses.npz",
+        "reported_ate_cm": 9.448960620982303
+      }
+    },
+    {
+      "scene": "freiburg3_walking_static",
+      "dataset": "TUM",
+      "sequence": "walking_static",
+      "frames": 742,
+      "flow_gt": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_walking_static/train/attempt-001/run/freiburg3_walking_static/gt_poses.txt",
+      "flow_trajectory": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_walking_static/train/attempt-001/run/freiburg3_walking_static/traj/est_poses_full.txt",
+      "flow_reported_ate_m": 0.005845758110526269,
+      "baselines": [
+        {
+          "method": "monogs",
+          "poses": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/walking_static/results/Flow-Droid-data_BONN/2026-11-09-22-52-25/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/walking_static/results/Flow-Droid-data_BONN/2026-11-09-22-52-25/reval/manifest.json",
+          "reported_ate_cm": 5.343304007274684
+        },
+        {
+          "method": "splatam",
+          "poses": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/walking_static/results/walking_static/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/walking_static/results/walking_static/reval/manifest.json",
+          "reported_ate_cm": 160.5969799257005
+        },
+        {
+          "method": "flow4dgs",
+          "poses": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_static-20261109-232138-b4c05bc2/output/tum/rgbd_dataset_freiburg3_walking_static_2026-11-09-23-21-44/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_static-20261109-232138-b4c05bc2/output/tum/rgbd_dataset_freiburg3_walking_static_2026-11-09-23-21-44/reval/manifest.json",
+          "reported_ate_cm": 0.560941165224067
+        },
+        {
+          "method": "4dgs",
+          "poses": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_static-20261110-144744-17afdc9e/output/input_tum/rgbd_dataset_freiburg3_walking_static_2026-11-10-14-47-47/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_static-20261110-144744-17afdc9e/output/input_tum/rgbd_dataset_freiburg3_walking_static_2026-11-10-14-47-47/reval/manifest.json",
+          "reported_ate_cm": 0.5982302593571005
+        }
+      ],
+      "droidw": {
+        "gt": "/home/brave/code/baselines-reval/droid-w/jobs/tum-walking_static-a31f325e153b/output/freiburg3_walking_static/gt_poses.txt",
+        "trajectory": "/home/brave/code/baselines-reval/droid-w/jobs/tum-walking_static-a31f325e153b/output/freiburg3_walking_static/traj/est_poses_full.txt",
+        "prior_reference": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_static-20261109-232138-b4c05bc2/output/tum/rgbd_dataset_freiburg3_walking_static_2026-11-09-23-21-44/reval/poses.npz",
+        "reported_ate_cm": 0.916768155866163
+      }
+    },
+    {
+      "scene": "freiburg3_walking_rpy",
+      "dataset": "TUM",
+      "sequence": "walking_rpy",
+      "frames": 908,
+      "flow_gt": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_rpy/train/attempt-001/run/freiburg3_walking_rpy/gt_poses.txt",
+      "flow_trajectory": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_rpy/train/attempt-001/run/freiburg3_walking_rpy/traj/est_poses_full.txt",
+      "flow_reported_ate_m": 0.041483089417418885,
+      "baselines": [
+        {
+          "method": "monogs",
+          "poses": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/walking_rpy/results/Flow-Droid-data_BONN/2026-11-09-23-00-44/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/walking_rpy/results/Flow-Droid-data_BONN/2026-11-09-23-00-44/reval/manifest.json",
+          "reported_ate_cm": 30.893621246897123
+        },
+        {
+          "method": "splatam",
+          "poses": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/walking_rpy/results/walking_rpy/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/walking_rpy/results/walking_rpy/reval/manifest.json",
+          "reported_ate_cm": 66.17551065816629
+        },
+        {
+          "method": "flow4dgs",
+          "poses": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_rpy-20261110-001953-b3665eb3/output/tum/rgbd_dataset_freiburg3_walking_rpy_2026-11-10-00-19-59/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_rpy-20261110-001953-b3665eb3/output/tum/rgbd_dataset_freiburg3_walking_rpy_2026-11-10-00-19-59/reval/manifest.json",
+          "reported_ate_cm": 5.039132681077429
+        },
+        {
+          "method": "4dgs",
+          "poses": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_rpy-20261110-165241-65bca1f6/output/input_tum/rgbd_dataset_freiburg3_walking_rpy_2026-11-10-16-52-44/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_rpy-20261110-165241-65bca1f6/output/input_tum/rgbd_dataset_freiburg3_walking_rpy_2026-11-10-16-52-44/reval/manifest.json",
+          "reported_ate_cm": 3.7410847662363156
+        }
+      ],
+      "droidw": {
+        "gt": "/home/brave/code/baselines-reval/droid-w/jobs/tum-walking_rpy-c356a6edf771/output/freiburg3_walking_rpy/gt_poses.txt",
+        "trajectory": "/home/brave/code/baselines-reval/droid-w/jobs/tum-walking_rpy-c356a6edf771/output/freiburg3_walking_rpy/traj/est_poses_full.txt",
+        "prior_reference": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_rpy-20261110-001953-b3665eb3/output/tum/rgbd_dataset_freiburg3_walking_rpy_2026-11-10-00-19-59/reval/poses.npz",
+        "reported_ate_cm": 6.706092290055242
+      }
+    },
+    {
+      "scene": "freiburg3_walking_xyz",
+      "dataset": "TUM",
+      "sequence": "walking_xyz",
+      "frames": 858,
+      "flow_gt": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_xyz/train/attempt-001/run/freiburg3_walking_xyz/gt_poses.txt",
+      "flow_trajectory": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_xyz/train/attempt-001/run/freiburg3_walking_xyz/traj/est_poses_full.txt",
+      "flow_reported_ate_m": 0.016790916742496394,
+      "baselines": [
+        {
+          "method": "monogs",
+          "poses": "/home/brave/code/baselines-reval/monogs/runs/tum60-85158f25/results/Flow-Droid-data_BONN/2026-11-09-20-56-05/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/monogs/runs/tum60-85158f25/results/Flow-Droid-data_BONN/2026-11-09-20-56-05/reval/manifest.json",
+          "reported_ate_cm": 38.40158294657339
+        },
+        {
+          "method": "splatam",
+          "poses": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/walking_xyz/results/walking_xyz/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/walking_xyz/results/walking_xyz/reval/manifest.json",
+          "reported_ate_cm": 140.69051530036685
+        },
+        {
+          "method": "flow4dgs",
+          "poses": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_xyz-20261109-223157-8c1c4601/output/tum/rgbd_dataset_freiburg3_walking_xyz_2026-11-09-22-32-00/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_xyz-20261109-223157-8c1c4601/output/tum/rgbd_dataset_freiburg3_walking_xyz_2026-11-09-22-32-00/reval/manifest.json",
+          "reported_ate_cm": 3.8941799003900517
+        },
+        {
+          "method": "4dgs",
+          "poses": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_xyz-20261110-105900-3629a81f/output/input_tum/rgbd_dataset_freiburg3_walking_xyz_2026-11-10-10-59-04/reval/poses.npz",
+          "manifest": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_xyz-20261110-105900-3629a81f/output/input_tum/rgbd_dataset_freiburg3_walking_xyz_2026-11-10-10-59-04/reval/manifest.json",
+          "reported_ate_cm": 2.109080495572056
+        }
+      ],
+      "droidw": {
+        "gt": "/home/brave/code/baselines-reval/droid-w/jobs/tum-walking_xyz-15fc80e07621/output/freiburg3_walking_xyz/gt_poses.txt",
+        "trajectory": "/home/brave/code/baselines-reval/droid-w/jobs/tum-walking_xyz-15fc80e07621/output/freiburg3_walking_xyz/traj/est_poses_full.txt",
+        "prior_reference": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_xyz-20261109-223157-8c1c4601/output/tum/rgbd_dataset_freiburg3_walking_xyz_2026-11-09-22-32-00/reval/poses.npz",
+        "reported_ate_cm": 8.157293522246842
+      }
+    }
+  ]
+}

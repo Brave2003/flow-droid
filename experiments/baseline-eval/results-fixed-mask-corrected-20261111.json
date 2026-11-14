@@ -1,0 +1,243 @@
+{
+  "status": "complete",
+  "frame_protocol": "all input frames; average per frame then equally over six sequences",
+  "fixed_inputs": "same source trajectory, prepared RGB-D and U archive, nodes, seed and optimization budget per sequence",
+  "valid_mask_comparison": "none, yolo, u_only_corrected and u_support; u_only_legacy is retained as invalid provenance",
+  "evaluation": "all six corrected runs matched support controls by evaluator SHA, source trajectory SHA and all-frame count",
+  "replay_ate": "inherited source trajectory, no tracker rerun",
+  "ate_mean_cm": 1.807693589949156,
+  "means": {
+    "none": {
+      "psnr_raw": 21.460163031585868,
+      "psnr_raw_full": 20.88074618952645,
+      "ssim_observed": 0.7857542190265497,
+      "lpips_observed": 0.20572312585792588
+    },
+    "yolo": {
+      "psnr_raw": 29.732932889411007,
+      "psnr_raw_full": 27.69680224687237,
+      "ssim_observed": 0.887054505842534,
+      "lpips_observed": 0.10567411271256928
+    },
+    "u_only_legacy": {
+      "psnr_raw": 29.85871023034495,
+      "psnr_raw_full": 29.210304182708878,
+      "ssim_observed": 0.902388147940289,
+      "lpips_observed": 0.09162759194443736
+    },
+    "u_only_corrected": {
+      "psnr_raw": 27.59828642548921,
+      "psnr_raw_full": 26.28068583683859,
+      "ssim_observed": 0.869690150356362,
+      "lpips_observed": 0.1207478375984944
+    },
+    "u_support": {
+      "psnr_raw": 30.44246098884487,
+      "psnr_raw_full": 28.955255551317823,
+      "ssim_observed": 0.8982354612865359,
+      "lpips_observed": 0.09405435532240243
+    }
+  },
+  "sequences": {
+    "sitting_static": {
+      "none": {
+        "psnr_raw": 24.91992221588784,
+        "psnr_raw_full": 24.921260436037752,
+        "ssim_observed": 0.8851240286590359,
+        "lpips_observed": 0.09968367115931308
+      },
+      "yolo": {
+        "psnr_raw": 32.628864491239504,
+        "psnr_raw_full": 30.178812668171336,
+        "ssim_observed": 0.9366601174604808,
+        "lpips_observed": 0.051258235646689194
+      },
+      "u_only_legacy": {
+        "psnr_raw": 29.955132472261468,
+        "psnr_raw_full": 30.04447558517997,
+        "ssim_observed": 0.929272504393936,
+        "lpips_observed": 0.05955205033434198
+      },
+      "u_only_corrected": {
+        "psnr_raw": 24.855663396957073,
+        "psnr_raw_full": 24.974220903545408,
+        "ssim_observed": 0.8858683409420312,
+        "lpips_observed": 0.09942202649957745
+      },
+      "u_support": {
+        "psnr_raw": 32.207401557002505,
+        "psnr_raw_full": 30.799733945156664,
+        "ssim_observed": 0.9355476675304115,
+        "lpips_observed": 0.050825888985860435
+      }
+    },
+    "sitting_rpy": {
+      "none": {
+        "psnr_raw": 23.825327434237042,
+        "psnr_raw_full": 22.44653983343215,
+        "ssim_observed": 0.7981493832573058,
+        "lpips_observed": 0.19854693214826385
+      },
+      "yolo": {
+        "psnr_raw": 29.409117432013247,
+        "psnr_raw_full": 27.245998233520357,
+        "ssim_observed": 0.8720848857992589,
+        "lpips_observed": 0.13348520638578104
+      },
+      "u_only_legacy": {
+        "psnr_raw": 30.262678668030308,
+        "psnr_raw_full": 29.76838996849945,
+        "ssim_observed": 0.9006217220327356,
+        "lpips_observed": 0.10646908765292576
+      },
+      "u_only_corrected": {
+        "psnr_raw": 25.034981477246035,
+        "psnr_raw_full": 23.279009501139324,
+        "ssim_observed": 0.8144706256951459,
+        "lpips_observed": 0.18677755296048373
+      },
+      "u_support": {
+        "psnr_raw": 30.40583729074406,
+        "psnr_raw_full": 29.074559604146398,
+        "ssim_observed": 0.8931863522646046,
+        "lpips_observed": 0.11507179143227937
+      }
+    },
+    "sitting_xyz": {
+      "none": {
+        "psnr_raw": 24.825921573336164,
+        "psnr_raw_full": 23.34218515214466,
+        "ssim_observed": 0.8423446541740781,
+        "lpips_observed": 0.13361277003728209
+      },
+      "yolo": {
+        "psnr_raw": 30.051872156536767,
+        "psnr_raw_full": 27.160991965399848,
+        "ssim_observed": 0.8907994366827465,
+        "lpips_observed": 0.09376926763308427
+      },
+      "u_only_legacy": {
+        "psnr_raw": 29.03457003396655,
+        "psnr_raw_full": 28.11895976142278,
+        "ssim_observed": 0.8966689925818216,
+        "lpips_observed": 0.09166950150910351
+      },
+      "u_only_corrected": {
+        "psnr_raw": 27.22676695263575,
+        "psnr_raw_full": 25.734061440967377,
+        "ssim_observed": 0.8737158561509754,
+        "lpips_observed": 0.10870369710619487
+      },
+      "u_support": {
+        "psnr_raw": 30.038637460981096,
+        "psnr_raw_full": 28.75734678450085,
+        "ssim_observed": 0.9028380506095433,
+        "lpips_observed": 0.08526760282379295
+      }
+    },
+    "walking_static": {
+      "none": {
+        "psnr_raw": 18.575183400567973,
+        "psnr_raw_full": 18.776577428987405,
+        "ssim_observed": 0.7797011804548557,
+        "lpips_observed": 0.21347974792042512
+      },
+      "yolo": {
+        "psnr_raw": 30.658622019374466,
+        "psnr_raw_full": 28.726437617505013,
+        "ssim_observed": 0.9146259745979566,
+        "lpips_observed": 0.06746673339982881
+      },
+      "u_only_legacy": {
+        "psnr_raw": 30.893112426819506,
+        "psnr_raw_full": 29.75726769491026,
+        "ssim_observed": 0.9196121029937364,
+        "lpips_observed": 0.06254083816102653
+      },
+      "u_only_corrected": {
+        "psnr_raw": 30.842880133348654,
+        "psnr_raw_full": 28.89734394916627,
+        "ssim_observed": 0.9153619879339583,
+        "lpips_observed": 0.06602722704611377
+      },
+      "u_support": {
+        "psnr_raw": 30.854442043767143,
+        "psnr_raw_full": 28.73610954850189,
+        "ssim_observed": 0.9131259191229015,
+        "lpips_observed": 0.0680130674199997
+      }
+    },
+    "walking_rpy": {
+      "none": {
+        "psnr_raw": 18.36957595842,
+        "psnr_raw_full": 18.05791859689788,
+        "ssim_observed": 0.7011108007199964,
+        "lpips_observed": 0.3142778434121924
+      },
+      "yolo": {
+        "psnr_raw": 27.794375885950835,
+        "psnr_raw_full": 26.508796975476102,
+        "ssim_observed": 0.8491319081200377,
+        "lpips_observed": 0.1613804005693628
+      },
+      "u_only_legacy": {
+        "psnr_raw": 29.92289296961041,
+        "psnr_raw_full": 29.224410800681767,
+        "ssim_observed": 0.8828315300300783,
+        "lpips_observed": 0.12442131108288461
+      },
+      "u_only_corrected": {
+        "psnr_raw": 28.949289149649868,
+        "psnr_raw_full": 27.711067474886185,
+        "ssim_observed": 0.8631760417627343,
+        "lpips_observed": 0.14429673511485697
+      },
+      "u_support": {
+        "psnr_raw": 29.723010649239963,
+        "psnr_raw_full": 28.47717928991444,
+        "ssim_observed": 0.86932882686281,
+        "lpips_observed": 0.13571130030579243
+      }
+    },
+    "walking_xyz": {
+      "none": {
+        "psnr_raw": 18.24504760706619,
+        "psnr_raw_full": 17.73999568965885,
+        "ssim_observed": 0.708095266894027,
+        "lpips_observed": 0.27473779047007885
+      },
+      "yolo": {
+        "psnr_raw": 27.854745351351223,
+        "psnr_raw_full": 26.359776021161558,
+        "ssim_observed": 0.8590247123947232,
+        "lpips_observed": 0.12668483264066957
+      },
+      "u_only_legacy": {
+        "psnr_raw": 29.08387481138145,
+        "psnr_raw_full": 28.348321285559024,
+        "ssim_observed": 0.8853220356094254,
+        "lpips_observed": 0.10511276292634177
+      },
+      "u_only_corrected": {
+        "psnr_raw": 28.680137443097877,
+        "psnr_raw_full": 27.08841175132698,
+        "ssim_observed": 0.8655480496533268,
+        "lpips_observed": 0.11925978686373967
+      },
+      "u_support": {
+        "psnr_raw": 29.425436931334453,
+        "psnr_raw_full": 27.8866041356867,
+        "ssim_observed": 0.8753859513289445,
+        "lpips_observed": 0.1094364809666897
+      }
+    }
+  },
+  "corrected_source": "results-fixed-uonly-valid-20261111.json",
+  "previous_source": "results-fixed-mask-replay-complete.json",
+  "source_ate": "table2-ate-provenance-20261111.json",
+  "limitations": [
+    "Different U-only replay entry script adds synchronized timers; source mask policy contains added U-only selection. Correction changes U-only unknown semantics at mask assignment, Gaussian birth, opacity supervision, and destination validity.",
+    "YOLO cache was not individually rehashed in the prior audit.",
+    "Single seed; motion candidates are not semantic ground truth."
+  ]
+}

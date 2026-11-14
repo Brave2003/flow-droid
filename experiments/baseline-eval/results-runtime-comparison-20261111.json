@@ -1,0 +1,820 @@
+{
+  "status": "complete",
+  "source": "/home/brave/flow-droid-local/baseline-eval/results-5090-complete.json",
+  "source_sha256": "f02eef662a018106a86072fc9b404f3963bde381e89a578d56ba6805c694cc19",
+  "aggregation": "divide each mapping and run time by its input frames, then equally average 15 sequences; final refinement is average seconds per sequence",
+  "limitations": [
+    "recorded mapping intervals have method-specific boundaries, can overlap tracking or include waiting",
+    "GPU sharing and workloads differ; not an isolated speed or throughput benchmark",
+    "4DGS run uses the post-import child pipeline for all 15 sequences to exclude a paused launcher; other methods use the recorded process interval",
+    "SplaTAM has no separately recorded final-refinement phase; null is not zero",
+    "separate independent full-frame evaluation is not added; method-specific internal evaluation or export may remain in recorded run intervals"
+  ],
+  "results": [
+    {
+      "method": "monogs",
+      "sequence_count": 15,
+      "frame_count": 10097,
+      "mapping_mean_s_per_frame": 0.6474719610513786,
+      "refinement_mean_s_per_sequence": 130.76345505173333,
+      "run_mean_s_per_frame": 1.0814108746175626,
+      "run_source_field": "train_process_s",
+      "records": [
+        {
+          "dataset": "BONN",
+          "sequence": "balloon",
+          "frames": 439,
+          "mapping_s": 286.020178762,
+          "final_refinement_s": 162.236871096,
+          "run_s": 624.580957515,
+          "source_job": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon-benchmark-188bcf9eaaf042739d66f92fff0b79f2",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "balloon2",
+          "frames": 469,
+          "mapping_s": 303.06606145,
+          "final_refinement_s": 153.998623221,
+          "run_s": 581.432828441,
+          "source_job": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon2-benchmark-a5921521025a4e979ed693cbab8dc6c8",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "person_tracking",
+          "frames": 580,
+          "mapping_s": 388.829563668,
+          "final_refinement_s": 156.240448307,
+          "run_s": 668.106096149,
+          "source_job": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking-benchmark-19a5c30c54af4613b189a5807f0ba61c",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "person_tracking2",
+          "frames": 567,
+          "mapping_s": 420.948792194,
+          "final_refinement_s": 167.614030881,
+          "run_s": 768.379923341,
+          "source_job": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking2-benchmark-49297449f7b94577828448acaded4c32",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "placing_nonobstructing_box",
+          "frames": 721,
+          "mapping_s": 456.667105864,
+          "final_refinement_s": 162.668532692,
+          "run_s": 796.422279724,
+          "source_job": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box-benchmark-fe4a80d5efd7491e9deb00d34f6b57ed",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "placing_nonobstructing_box2",
+          "frames": 677,
+          "mapping_s": 273.922551687,
+          "final_refinement_s": 96.684872859,
+          "run_s": 437.716232229,
+          "source_job": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box2-benchmark-d0866648183d4050a4fcf7ff6ea4a65b",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "placing_nonobstructing_box3",
+          "frames": 662,
+          "mapping_s": 257.290459962,
+          "final_refinement_s": 96.297292236,
+          "run_s": 416.619652799,
+          "source_job": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box3-benchmark-3bb2bf77c2d7411ba291a67a0d681bb4",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "synchronous",
+          "frames": 332,
+          "mapping_s": 195.234064214,
+          "final_refinement_s": 133.43026208,
+          "run_s": 414.916242879,
+          "source_job": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous-benchmark-1b92126dcc4b42d2870f5ea6b1ca2930",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "synchronous2",
+          "frames": 358,
+          "mapping_s": 68.230530733,
+          "final_refinement_s": 166.572749347,
+          "run_s": 442.027408993,
+          "source_job": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous2-benchmark-a1eff7be20e24e55bbfb7d205167d8b0",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "sitting_rpy",
+          "frames": 819,
+          "mapping_s": 497.246212205,
+          "final_refinement_s": 95.380005616,
+          "run_s": 645.28290754,
+          "source_job": "/home/brave/code/baselines-reval/monogs/queues/tum6-retry-nofile-20261109/sitting_rpy",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "sitting_static",
+          "frames": 705,
+          "mapping_s": 606.898014605,
+          "final_refinement_s": 100.772243448,
+          "run_s": 797.488208278,
+          "source_job": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/sitting_static",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "sitting_xyz",
+          "frames": 1260,
+          "mapping_s": 790.317099713,
+          "final_refinement_s": 99.027132932,
+          "run_s": 993.672278653,
+          "source_job": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/sitting_xyz",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "walking_rpy",
+          "frames": 908,
+          "mapping_s": 1470.719877363,
+          "final_refinement_s": 178.686562267,
+          "run_s": 1779.130495067,
+          "source_job": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/walking_rpy",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "walking_static",
+          "frames": 742,
+          "mapping_s": 315.239939245,
+          "final_refinement_s": 94.623400083,
+          "run_s": 493.222084787,
+          "source_job": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/walking_static",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "walking_xyz",
+          "frames": 858,
+          "mapping_s": 563.230542379,
+          "final_refinement_s": 97.218798711,
+          "run_s": 733.456092911,
+          "source_job": "/home/brave/code/baselines-reval/monogs/runs/tum60-85158f25",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        }
+      ]
+    },
+    {
+      "method": "splatam",
+      "sequence_count": 15,
+      "frame_count": 10097,
+      "mapping_mean_s_per_frame": 0.9594013945318381,
+      "refinement_mean_s_per_sequence": null,
+      "run_mean_s_per_frame": 7.593033515064339,
+      "run_source_field": "train_process_s",
+      "records": [
+        {
+          "dataset": "BONN",
+          "sequence": "balloon",
+          "frames": 439,
+          "mapping_s": 334.909030555,
+          "final_refinement_s": null,
+          "run_s": 2493.420631245,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/benchmarks/splatam-balloon-benchmark-b59b9f0f23734cf8b549ff01c40b212e",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "balloon2",
+          "frames": 469,
+          "mapping_s": 721.32194321,
+          "final_refinement_s": null,
+          "run_s": 5515.73588542,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-balloon2-benchmark-d9e3ae543f054859bad6c0fe19d41bd6",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "person_tracking",
+          "frames": 580,
+          "mapping_s": 942.049589063,
+          "final_refinement_s": null,
+          "run_s": 6786.505607346,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-person_tracking-benchmark-aa4c20c1ad854361b5f6349653b8d900",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "person_tracking2",
+          "frames": 567,
+          "mapping_s": 902.939066036,
+          "final_refinement_s": null,
+          "run_s": 6576.769451252,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-person_tracking2-benchmark-0ee39ca35033412cb904446b62e03b4e",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "placing_nonobstructing_box",
+          "frames": 721,
+          "mapping_s": 779.991625761,
+          "final_refinement_s": null,
+          "run_s": 6044.067031858,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box-benchmark-6930d81435cb4767860f5f7aec0be7f2",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "placing_nonobstructing_box2",
+          "frames": 677,
+          "mapping_s": 583.066113201,
+          "final_refinement_s": null,
+          "run_s": 4388.762033279,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box2-benchmark-e1e466f0d230495da6db6cb7b20f2b2c",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "placing_nonobstructing_box3",
+          "frames": 662,
+          "mapping_s": 564.930179353,
+          "final_refinement_s": null,
+          "run_s": 4163.310325321,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box3-benchmark-af5c2a50d17845799a56ca9f6f4bf660",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "synchronous",
+          "frames": 332,
+          "mapping_s": 259.087467898,
+          "final_refinement_s": null,
+          "run_s": 2067.505475738,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-synchronous-benchmark-35f45a83fb1d43e9987a4f4bd3996c7b",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "synchronous2",
+          "frames": 358,
+          "mapping_s": 135.214331828,
+          "final_refinement_s": null,
+          "run_s": 1089.385208346,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-synchronous2-benchmark-f2505b70039b4a9a9c6251cd01d478ab",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "sitting_rpy",
+          "frames": 819,
+          "mapping_s": 1099.288000003,
+          "final_refinement_s": null,
+          "run_s": 10103.085841804,
+          "source_job": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/sitting_rpy",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "sitting_static",
+          "frames": 705,
+          "mapping_s": 429.483152409,
+          "final_refinement_s": null,
+          "run_s": 3094.370687158,
+          "source_job": "/home/brave/code/baselines-reval/splatam/runs/tum60-85158f25",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "sitting_xyz",
+          "frames": 1260,
+          "mapping_s": 2019.335729544,
+          "final_refinement_s": null,
+          "run_s": 17408.849807452,
+          "source_job": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/sitting_xyz",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "walking_rpy",
+          "frames": 908,
+          "mapping_s": 426.041654318,
+          "final_refinement_s": null,
+          "run_s": 4026.212099108,
+          "source_job": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/walking_rpy",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "walking_static",
+          "frames": 742,
+          "mapping_s": 215.020098657,
+          "final_refinement_s": null,
+          "run_s": 1776.732749916,
+          "source_job": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/walking_static",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "walking_xyz",
+          "frames": 858,
+          "mapping_s": 519.808660996,
+          "final_refinement_s": null,
+          "run_s": 4598.674657811,
+          "source_job": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/walking_xyz",
+          "timing_note": "Source-specific stage clocks may overlap; host timing and GPU concurrency differ."
+        }
+      ]
+    },
+    {
+      "method": "4dgs",
+      "sequence_count": 15,
+      "frame_count": 10097,
+      "mapping_mean_s_per_frame": 14.60095913641204,
+      "refinement_mean_s_per_sequence": 331.05623522133334,
+      "run_mean_s_per_frame": 15.2612938326584,
+      "run_source_field": "child_pipeline_excl_import_s",
+      "records": [
+        {
+          "dataset": "BONN",
+          "sequence": "balloon",
+          "frames": 439,
+          "mapping_s": 6951.517634291,
+          "final_refinement_s": 311.53308048,
+          "run_s": 7337.171675087,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-balloon-benchmark-20261110-011010-2674f031ef67",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "balloon2",
+          "frames": 469,
+          "mapping_s": 6934.271804168,
+          "final_refinement_s": 321.52088006,
+          "run_s": 7293.241188198,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-balloon2-benchmark-20261110-032911-872a91bfb133",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "person_tracking",
+          "frames": 580,
+          "mapping_s": 8526.999982481,
+          "final_refinement_s": 279.204504392,
+          "run_s": 8868.766455944,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-person_tracking-benchmark-20261110-053109-e0a498c8d612",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "person_tracking2",
+          "frames": 567,
+          "mapping_s": 10165.78765957,
+          "final_refinement_s": 297.458943521,
+          "run_s": 10519.888211524,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-person_tracking2-benchmark-20261110-075913-0c4843d70ff3",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "placing_nonobstructing_box",
+          "frames": 721,
+          "mapping_s": 9768.007346037,
+          "final_refinement_s": 297.283023135,
+          "run_s": 10137.690341359,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-placing_nonobstructing_box-benchmark-20261110-084323-439a785b4d1c",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "placing_nonobstructing_box2",
+          "frames": 677,
+          "mapping_s": 6575.587478804,
+          "final_refinement_s": 405.657346356,
+          "run_s": 7068.688163681,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-placing_nonobstructing_box2-benchmark-20261110-103255-1398976c00fe",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "placing_nonobstructing_box3",
+          "frames": 662,
+          "mapping_s": 5100.537665146,
+          "final_refinement_s": 345.487225966,
+          "run_s": 5511.762313814,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-placing_nonobstructing_box3-benchmark-20261110-105459-3c47ae0d9202",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "synchronous",
+          "frames": 332,
+          "mapping_s": 5241.976323508,
+          "final_refinement_s": 332.274476771,
+          "run_s": 5612.19881651,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-synchronous-benchmark-20261110-113234-daf436c19a5e",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "synchronous2",
+          "frames": 358,
+          "mapping_s": 3941.143926181,
+          "final_refinement_s": 305.500337159,
+          "run_s": 4286.687398609,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-synchronous2-benchmark-20261110-122713-49893262c9b8",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "sitting_rpy",
+          "frames": 819,
+          "mapping_s": 15769.775328215,
+          "final_refinement_s": 443.218778643,
+          "run_s": 16298.192641727,
+          "source_job": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_rpy-20261110-131544-dd722dd3",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "sitting_static",
+          "frames": 705,
+          "mapping_s": 10355.747383104,
+          "final_refinement_s": 325.623792576,
+          "run_s": 10753.287039224,
+          "source_job": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_static-20261110-134702-7ebdfa55",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "sitting_xyz",
+          "frames": 1260,
+          "mapping_s": 22302.910300017,
+          "final_refinement_s": 307.665923602,
+          "run_s": 22731.298845403,
+          "source_job": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_xyz-20261110-131544-8433a492",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "walking_rpy",
+          "frames": 908,
+          "mapping_s": 14610.543431294,
+          "final_refinement_s": 356.210707914,
+          "run_s": 15077.231074983,
+          "source_job": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_rpy-20261110-165241-65bca1f6",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "walking_static",
+          "frames": 742,
+          "mapping_s": 10975.226402622,
+          "final_refinement_s": 310.704344324,
+          "run_s": 11375.038726556,
+          "source_job": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_static-20261110-144744-17afdc9e",
+          "timing_note": "Recorded launcher wait includes ~11210 s paused supervisor; train_process_s omitted; pipeline_excl_import_s is the child phase, not full process time."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "walking_xyz",
+          "frames": 858,
+          "mapping_s": 13276.011471205,
+          "final_refinement_s": 326.500163421,
+          "run_s": 13707.482912638,
+          "source_job": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_xyz-20261110-105900-3629a81f",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        }
+      ]
+    },
+    {
+      "method": "flow4dgs",
+      "sequence_count": 15,
+      "frame_count": 10097,
+      "mapping_mean_s_per_frame": 2.614064437649801,
+      "refinement_mean_s_per_sequence": 365.4008447859333,
+      "run_mean_s_per_frame": 3.3827930637572736,
+      "run_source_field": "train_process_s",
+      "records": [
+        {
+          "dataset": "BONN",
+          "sequence": "balloon",
+          "frames": 439,
+          "mapping_s": 895.251801893,
+          "final_refinement_s": 252.246818139,
+          "run_s": 1304.722762987,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/flow4dgs/flow4dgs-balloon-benchmark-20261110-004804-b810e85b2c07",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "balloon2",
+          "frames": 469,
+          "mapping_s": 697.083920088,
+          "final_refinement_s": 202.286967409,
+          "run_s": 956.996538821,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/flow4dgs/flow4dgs-balloon2-benchmark-20261110-031307-f81bd74c6103",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "person_tracking",
+          "frames": 580,
+          "mapping_s": 2030.484755129,
+          "final_refinement_s": 578.055186442,
+          "run_s": 2683.212777787,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-20261110/runs/flow4dgs-person_tracking-benchmark-20261110-091613-7fc23418d760",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "person_tracking2",
+          "frames": 567,
+          "mapping_s": 1928.516102241,
+          "final_refinement_s": 567.622259577,
+          "run_s": 2573.676289393,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-20261110/runs/flow4dgs-person_tracking2-benchmark-20261110-091613-db8e9bdd543e",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "placing_nonobstructing_box",
+          "frames": 721,
+          "mapping_s": 1215.911124873,
+          "final_refinement_s": 282.945424257,
+          "run_s": 1572.902289998,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box-benchmark-20261110-093538-d42f05a0acbf",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "placing_nonobstructing_box2",
+          "frames": 677,
+          "mapping_s": 2244.063036092,
+          "final_refinement_s": 582.854662105,
+          "run_s": 2921.038024686,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box2-benchmark-20261110-095925-09a37c6eac64",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "placing_nonobstructing_box3",
+          "frames": 662,
+          "mapping_s": 2278.529190527,
+          "final_refinement_s": 625.753655044,
+          "run_s": 2988.163464568,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box3-benchmark-20261110-100106-d298f32c6215",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "synchronous",
+          "frames": 332,
+          "mapping_s": 509.628107194,
+          "final_refinement_s": 260.494529358,
+          "run_s": 809.766986349,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-synchronous-benchmark-20261110-100206-91cc8f763b6f",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "synchronous2",
+          "frames": 358,
+          "mapping_s": 541.421413172,
+          "final_refinement_s": 246.416304881,
+          "run_s": 829.296544603,
+          "source_job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-synchronous2-benchmark-20261110-101550-706b5f667cd9",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "sitting_rpy",
+          "frames": 819,
+          "mapping_s": 1620.630151956,
+          "final_refinement_s": 274.838255639,
+          "run_s": 1998.805989514,
+          "source_job": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_rpy-20261110-102531-0d8cd046",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "sitting_static",
+          "frames": 705,
+          "mapping_s": 1263.436418234,
+          "final_refinement_s": 257.006139317,
+          "run_s": 1609.390843513,
+          "source_job": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_static-20261110-090921-dfd2552b",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "sitting_xyz",
+          "frames": 1260,
+          "mapping_s": 2476.983913544,
+          "final_refinement_s": 290.678893025,
+          "run_s": 2933.657841649,
+          "source_job": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_xyz-20261110-093621-81c6b7c1",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "walking_rpy",
+          "frames": 908,
+          "mapping_s": 4563.346117085,
+          "final_refinement_s": 331.789655275,
+          "run_s": 5081.827588016,
+          "source_job": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_rpy-20261110-001953-b3665eb3",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "walking_static",
+          "frames": 742,
+          "mapping_s": 2806.455996819,
+          "final_refinement_s": 377.438961089,
+          "run_s": 3481.837003965,
+          "source_job": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_static-20261109-232138-b4c05bc2",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "walking_xyz",
+          "frames": 858,
+          "mapping_s": 2357.862501238,
+          "final_refinement_s": 350.584960232,
+          "run_s": 2966.546874519,
+          "source_job": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_xyz-20261109-223157-8c1c4601",
+          "timing_note": "Tracking/mapping windows overlap; train process includes initialization and refinement."
+        }
+      ]
+    },
+    {
+      "method": "flow-droid",
+      "sequence_count": 15,
+      "frame_count": 10097,
+      "mapping_mean_s_per_frame": 1.5519390050766553,
+      "refinement_mean_s_per_sequence": 568.2696745874632,
+      "run_mean_s_per_frame": 2.6183224100747204,
+      "run_source_field": "train_process_s",
+      "records": [
+        {
+          "dataset": "BONN",
+          "sequence": "balloon",
+          "frames": 439,
+          "mapping_s": 662.4477226734161,
+          "final_refinement_s": 553.1102199020097,
+          "run_s": 1284.8724286556244,
+          "source_job": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_balloon/attempt-001",
+          "timing_note": "Mapping is first-to-last node wall interval including waits; per-frame tracking timing is not CUDA-synchronized and is not a tracking-stage total. Per-frame tracking sum includes warmup, excludes mapping-reply wait, and is not a CUDA-synchronized stage wall time."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "balloon2",
+          "frames": 469,
+          "mapping_s": 731.3118605613708,
+          "final_refinement_s": 558.851076646999,
+          "run_s": 1365.6575412750244,
+          "source_job": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_balloon2/attempt-001",
+          "timing_note": "Mapping is first-to-last node wall interval including waits; per-frame tracking timing is not CUDA-synchronized and is not a tracking-stage total. Per-frame tracking sum includes warmup, excludes mapping-reply wait, and is not a CUDA-synchronized stage wall time."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "person_tracking",
+          "frames": 580,
+          "mapping_s": 815.4690294265747,
+          "final_refinement_s": 557.3930073739903,
+          "run_s": 1443.232578277588,
+          "source_job": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_person_tracking/attempt-001",
+          "timing_note": "Mapping is first-to-last node wall interval including waits; per-frame tracking timing is not CUDA-synchronized and is not a tracking-stage total. Per-frame tracking sum includes warmup, excludes mapping-reply wait, and is not a CUDA-synchronized stage wall time."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "person_tracking2",
+          "frames": 567,
+          "mapping_s": 766.0568046569824,
+          "final_refinement_s": 542.7335523799993,
+          "run_s": 1372.696736574173,
+          "source_job": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_person_tracking2/attempt-001",
+          "timing_note": "Mapping is first-to-last node wall interval including waits; per-frame tracking timing is not CUDA-synchronized and is not a tracking-stage total. Per-frame tracking sum includes warmup, excludes mapping-reply wait, and is not a CUDA-synchronized stage wall time."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "placing_nonobstructing_box",
+          "frames": 721,
+          "mapping_s": 1180.3338117599487,
+          "final_refinement_s": 558.4410412659927,
+          "run_s": 1807.0813236236572,
+          "source_job": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box/attempt-001",
+          "timing_note": "Mapping is first-to-last node wall interval including waits; per-frame tracking timing is not CUDA-synchronized and is not a tracking-stage total. Per-frame tracking sum includes warmup, excludes mapping-reply wait, and is not a CUDA-synchronized stage wall time."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "placing_nonobstructing_box2",
+          "frames": 677,
+          "mapping_s": 1089.9950008392334,
+          "final_refinement_s": 516.6008112279815,
+          "run_s": 1675.7446315288544,
+          "source_job": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box2/attempt-001",
+          "timing_note": "Mapping is first-to-last node wall interval including waits; per-frame tracking timing is not CUDA-synchronized and is not a tracking-stage total. Per-frame tracking sum includes warmup, excludes mapping-reply wait, and is not a CUDA-synchronized stage wall time."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "placing_nonobstructing_box3",
+          "frames": 662,
+          "mapping_s": 981.5988829135895,
+          "final_refinement_s": 592.5207249779778,
+          "run_s": 1649.714096546173,
+          "source_job": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box3/attempt-001",
+          "timing_note": "Mapping is first-to-last node wall interval including waits; per-frame tracking timing is not CUDA-synchronized and is not a tracking-stage total. Per-frame tracking sum includes warmup, excludes mapping-reply wait, and is not a CUDA-synchronized stage wall time."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "synchronous",
+          "frames": 332,
+          "mapping_s": 458.77476716041565,
+          "final_refinement_s": 592.0772771970078,
+          "run_s": 1120.0299866199493,
+          "source_job": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_synchronous/attempt-001",
+          "timing_note": "Mapping is first-to-last node wall interval including waits; per-frame tracking timing is not CUDA-synchronized and is not a tracking-stage total. Per-frame tracking sum includes warmup, excludes mapping-reply wait, and is not a CUDA-synchronized stage wall time."
+        },
+        {
+          "dataset": "BONN",
+          "sequence": "synchronous2",
+          "frames": 358,
+          "mapping_s": 439.3799192905426,
+          "final_refinement_s": 515.9944323110103,
+          "run_s": 1011.2570374011993,
+          "source_job": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_synchronous2/attempt-001",
+          "timing_note": "Mapping is first-to-last node wall interval including waits; per-frame tracking timing is not CUDA-synchronized and is not a tracking-stage total. Per-frame tracking sum includes warmup, excludes mapping-reply wait, and is not a CUDA-synchronized stage wall time."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "sitting_rpy",
+          "frames": 819,
+          "mapping_s": 1306.906522512436,
+          "final_refinement_s": 573.7098006339802,
+          "run_s": 1954.208422422409,
+          "source_job": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_rpy/train/attempt-004",
+          "timing_note": "Mapping is first-to-last node wall interval including waits; per-frame tracking timing is not CUDA-synchronized and is not a tracking-stage total. Per-frame tracking sum includes warmup, excludes mapping-reply wait, and is not a CUDA-synchronized stage wall time."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "sitting_static",
+          "frames": 705,
+          "mapping_s": 1193.2174603939056,
+          "final_refinement_s": 637.7872578990064,
+          "run_s": 1913.826869726181,
+          "source_job": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_sitting_static/train/attempt-001",
+          "timing_note": "Mapping is first-to-last node wall interval including waits; per-frame tracking timing is not CUDA-synchronized and is not a tracking-stage total. Per-frame tracking sum includes warmup, excludes mapping-reply wait, and is not a CUDA-synchronized stage wall time."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "sitting_xyz",
+          "frames": 1260,
+          "mapping_s": 2265.63138961792,
+          "final_refinement_s": 602.564720127004,
+          "run_s": 2962.433252096176,
+          "source_job": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_xyz/train/attempt-001",
+          "timing_note": "Mapping is first-to-last node wall interval including waits; per-frame tracking timing is not CUDA-synchronized and is not a tracking-stage total. Per-frame tracking sum includes warmup, excludes mapping-reply wait, and is not a CUDA-synchronized stage wall time."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "walking_rpy",
+          "frames": 908,
+          "mapping_s": 1559.5350530147552,
+          "final_refinement_s": 573.5504934829951,
+          "run_s": 2215.511167526245,
+          "source_job": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_rpy/train/attempt-001",
+          "timing_note": "Mapping is first-to-last node wall interval including waits; per-frame tracking timing is not CUDA-synchronized and is not a tracking-stage total. Per-frame tracking sum includes warmup, excludes mapping-reply wait, and is not a CUDA-synchronized stage wall time."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "walking_static",
+          "frames": 742,
+          "mapping_s": 1197.9014937877655,
+          "final_refinement_s": 586.8280336259922,
+          "run_s": 1872.2573068141937,
+          "source_job": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_walking_static/train/attempt-001",
+          "timing_note": "Mapping is first-to-last node wall interval including waits; per-frame tracking timing is not CUDA-synchronized and is not a tracking-stage total. Per-frame tracking sum includes warmup, excludes mapping-reply wait, and is not a CUDA-synchronized stage wall time."
+        },
+        {
+          "dataset": "TUM",
+          "sequence": "walking_xyz",
+          "frames": 858,
+          "mapping_s": 1455.4629266262054,
+          "final_refinement_s": 561.8826697600016,
+          "run_s": 2093.3371686935425,
+          "source_job": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_xyz/train/attempt-001",
+          "timing_note": "Mapping is first-to-last node wall interval including waits; per-frame tracking timing is not CUDA-synchronized and is not a tracking-stage total. Per-frame tracking sum includes warmup, excludes mapping-reply wait, and is not a CUDA-synchronized stage wall time."
+        }
+      ]
+    }
+  ]
+}

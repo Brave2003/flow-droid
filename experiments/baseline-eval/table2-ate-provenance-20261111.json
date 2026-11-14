@@ -1,0 +1,54 @@
+{
+  "alignment": "ATE translation RMSE after SE(3), no scale fitting, cm",
+  "replay_source_ate_mean_cm": 1.807693589949156,
+  "replay_source_ate_rows": [
+    {
+      "sequence": "sitting_static",
+      "source_ate_cm": 0.5814225127334403,
+      "source_trajectory_sha256": "d727b661985d06da0c67f02dc8646e51f7a93d2153e25bf54830d2a9a2813d44"
+    },
+    {
+      "sequence": "sitting_xyz",
+      "source_ate_cm": 1.3027185293539258,
+      "source_trajectory_sha256": "698107f5f6148f6dc43ab01dc162e87a7a1233e380245759087bb7e309530f19"
+    },
+    {
+      "sequence": "sitting_rpy",
+      "source_ate_cm": 2.5500440705634153,
+      "source_trajectory_sha256": "bb87c7beafe2df26bb9eaf519a41bf6ca091ce1db1054a0f0b66553ccc1efd57"
+    },
+    {
+      "sequence": "walking_static",
+      "source_ate_cm": 0.5845758110526268,
+      "source_trajectory_sha256": "baec2732578577c68ea1dbd6c0c4e610807837bc1202a8213a97c9850a4bd9f3"
+    },
+    {
+      "sequence": "walking_xyz",
+      "source_ate_cm": 1.6790916742496393,
+      "source_trajectory_sha256": "fec2fb7169582262ec7f49a930bd8e93f90920c22bc52158397180203301e222"
+    },
+    {
+      "sequence": "walking_rpy",
+      "source_ate_cm": 4.148308941741888,
+      "source_trajectory_sha256": "0390561fc413047bbd54a033b9724a416ae10c5908dfefe1003532077317873e"
+    }
+  ],
+  "verification": "All four arms times six sequences have trajectory file SHA-256 identical to the evaluated Flow-Droid TUM source trajectories. No new tracking occurred.",
+  "replay_ate_is_new_measurement": false,
+  "source_evaluation": "baseline-eval/results-common-ate-5090.json",
+  "historical_u_only": {
+    "reported_filled_ate_cm": 1.8,
+    "mean_of_printed_sequence_values_cm": 1.8,
+    "sequence_values_cm": {
+      "sitting_rpy": 2.561,
+      "sitting_static": 0.581,
+      "sitting_xyz": 1.306,
+      "walking_rpy": 4.107,
+      "walking_static": 0.584,
+      "walking_xyz": 1.661
+    },
+    "source": "working/sections/benchmark_results_20261103.tex:45-52",
+    "status": "historical reported result; not recomputed on common-reference protocol in this audit"
+  },
+  "caution": "Source ATE is shared by replay arms; it cannot establish localization benefit from changing mapping masks."
+}

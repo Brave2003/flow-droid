@@ -1,0 +1,144 @@
+{
+  "method": "flow-droid",
+  "coverage": 15,
+  "init_iterations": 1050,
+  "per_mapping_node_iterations": 50,
+  "final_refine_iterations": 4500,
+  "configs_and_completion": [
+    {
+      "scene": "bonn_balloon",
+      "init": 1050,
+      "per_node": 50,
+      "refine_cfg": 4500,
+      "refine_actual": 4500,
+      "refine_status": "complete",
+      "path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_balloon/attempt-001/run/bonn_balloon/cfg.yaml"
+    },
+    {
+      "scene": "bonn_balloon2",
+      "init": 1050,
+      "per_node": 50,
+      "refine_cfg": 4500,
+      "refine_actual": 4500,
+      "refine_status": "complete",
+      "path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_balloon2/attempt-001/run/bonn_balloon2/cfg.yaml"
+    },
+    {
+      "scene": "bonn_person_tracking",
+      "init": 1050,
+      "per_node": 50,
+      "refine_cfg": 4500,
+      "refine_actual": 4500,
+      "refine_status": "complete",
+      "path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_person_tracking/attempt-001/run/bonn_person_tracking/cfg.yaml"
+    },
+    {
+      "scene": "bonn_person_tracking2",
+      "init": 1050,
+      "per_node": 50,
+      "refine_cfg": 4500,
+      "refine_actual": 4500,
+      "refine_status": "complete",
+      "path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_person_tracking2/attempt-001/run/bonn_person_tracking2/cfg.yaml"
+    },
+    {
+      "scene": "bonn_placing_nonobstructing_box",
+      "init": 1050,
+      "per_node": 50,
+      "refine_cfg": 4500,
+      "refine_actual": 4500,
+      "refine_status": "complete",
+      "path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box/attempt-001/run/bonn_placing_nonobstructing_box/cfg.yaml"
+    },
+    {
+      "scene": "bonn_placing_nonobstructing_box2",
+      "init": 1050,
+      "per_node": 50,
+      "refine_cfg": 4500,
+      "refine_actual": 4500,
+      "refine_status": "complete",
+      "path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box2/attempt-001/run/bonn_placing_nonobstructing_box2/cfg.yaml"
+    },
+    {
+      "scene": "bonn_placing_nonobstructing_box3",
+      "init": 1050,
+      "per_node": 50,
+      "refine_cfg": 4500,
+      "refine_actual": 4500,
+      "refine_status": "complete",
+      "path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box3/attempt-001/run/bonn_placing_nonobstructing_box3/cfg.yaml"
+    },
+    {
+      "scene": "bonn_synchronous",
+      "init": 1050,
+      "per_node": 50,
+      "refine_cfg": 4500,
+      "refine_actual": 4500,
+      "refine_status": "complete",
+      "path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_synchronous/attempt-001/run/bonn_synchronous/cfg.yaml"
+    },
+    {
+      "scene": "bonn_synchronous2",
+      "init": 1050,
+      "per_node": 50,
+      "refine_cfg": 4500,
+      "refine_actual": 4500,
+      "refine_status": "complete",
+      "path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_synchronous2/attempt-001/run/bonn_synchronous2/cfg.yaml"
+    },
+    {
+      "scene": "freiburg3_sitting_static",
+      "init": 1050,
+      "per_node": 50,
+      "refine_cfg": 4500,
+      "refine_actual": 4500,
+      "refine_status": "complete",
+      "path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_sitting_static/train/attempt-001/run/freiburg3_sitting_static/cfg.yaml"
+    },
+    {
+      "scene": "freiburg3_sitting_rpy",
+      "init": 1050,
+      "per_node": 50,
+      "refine_cfg": 4500,
+      "refine_actual": 4500,
+      "refine_status": "complete",
+      "path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_rpy/train/attempt-004/run/freiburg3_sitting_rpy/cfg.yaml"
+    },
+    {
+      "scene": "freiburg3_sitting_xyz",
+      "init": 1050,
+      "per_node": 50,
+      "refine_cfg": 4500,
+      "refine_actual": 4500,
+      "refine_status": "complete",
+      "path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_xyz/train/attempt-001/run/freiburg3_sitting_xyz/cfg.yaml"
+    },
+    {
+      "scene": "freiburg3_walking_static",
+      "init": 1050,
+      "per_node": 50,
+      "refine_cfg": 4500,
+      "refine_actual": 4500,
+      "refine_status": "complete",
+      "path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_walking_static/train/attempt-001/run/freiburg3_walking_static/cfg.yaml"
+    },
+    {
+      "scene": "freiburg3_walking_rpy",
+      "init": 1050,
+      "per_node": 50,
+      "refine_cfg": 4500,
+      "refine_actual": 4500,
+      "refine_status": "complete",
+      "path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_rpy/train/attempt-001/run/freiburg3_walking_rpy/cfg.yaml"
+    },
+    {
+      "scene": "freiburg3_walking_xyz",
+      "init": 1050,
+      "per_node": 50,
+      "refine_cfg": 4500,
+      "refine_actual": 4500,
+      "refine_status": "complete",
+      "path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_xyz/train/attempt-001/run/freiburg3_walking_xyz/cfg.yaml"
+    }
+  ]
+}

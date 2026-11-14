@@ -1,0 +1,909 @@
+{
+  "status": "complete",
+  "collected_unix": 1794383830.5929282,
+  "expected": 60,
+  "completed": 60,
+  "missing": [],
+  "dataset_means": [
+    {
+      "dataset": "BONN",
+      "method": "4dgs",
+      "sequences": 9,
+      "ssim": 0.8603266835078203,
+      "lpips": 0.21578309390816697
+    },
+    {
+      "dataset": "BONN",
+      "method": "flow4dgs",
+      "sequences": 9,
+      "ssim": 0.9062121612900891,
+      "lpips": 0.1508471791178475
+    },
+    {
+      "dataset": "BONN",
+      "method": "monogs",
+      "sequences": 9,
+      "ssim": 0.7356618466715857,
+      "lpips": 0.3402351475195581
+    },
+    {
+      "dataset": "BONN",
+      "method": "splatam",
+      "sequences": 9,
+      "ssim": 0.6911393245622617,
+      "lpips": 0.40084314855588854
+    },
+    {
+      "dataset": "TUM",
+      "method": "4dgs",
+      "sequences": 6,
+      "ssim": 0.8122891343257979,
+      "lpips": 0.17815121100217104
+    },
+    {
+      "dataset": "TUM",
+      "method": "flow4dgs",
+      "sequences": 6,
+      "ssim": 0.8538688014170237,
+      "lpips": 0.13006746082678508
+    },
+    {
+      "dataset": "TUM",
+      "method": "monogs",
+      "sequences": 6,
+      "ssim": 0.6205193498860869,
+      "lpips": 0.31915270105418414
+    },
+    {
+      "dataset": "TUM",
+      "method": "splatam",
+      "sequences": 6,
+      "ssim": 0.5516452280610307,
+      "lpips": 0.43088996107219807
+    }
+  ],
+  "records": [
+    {
+      "dataset": "BONN",
+      "method": "monogs",
+      "sequence": "balloon",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-monogs-balloon.json",
+      "sha256": "824f8f0b7b88ab4440455be22525816cd3802153c56da0589f860e27dd459f46",
+      "frames": 439,
+      "mean": {
+        "psnr_valid": 15.781473211223688,
+        "psnr_full": 15.365317947470205,
+        "ssim": 0.6069701277992449,
+        "lpips": 0.4581011249630761
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "splatam",
+      "sequence": "balloon",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-splatam-balloon.json",
+      "sha256": "16a1f6edffb3e1a1713b0feae94254026284724864c46331b67ea1167b7e1e69",
+      "frames": 439,
+      "mean": {
+        "psnr_valid": 18.99020325735731,
+        "psnr_full": 18.2373062645547,
+        "ssim": 0.7340476311963892,
+        "lpips": 0.37220811871026804
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "flow4dgs",
+      "sequence": "balloon",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-flow4dgs-balloon.json",
+      "sha256": "1cfe8c7484f3d892221037bdbd0d72ba1ad8e382268c96e7d364ca021d25c76b",
+      "frames": 439,
+      "mean": {
+        "psnr_valid": 30.994865372286323,
+        "psnr_full": 26.949532669468255,
+        "ssim": 0.9100753172111946,
+        "lpips": 0.16026661668931705
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "4dgs",
+      "sequence": "balloon",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-4dgs-balloon.json",
+      "sha256": "42f9cc6aa51d588dee994429fbecffe1e52c4889d90965264f64ba510f6c2b82",
+      "frames": 439,
+      "mean": {
+        "psnr_valid": 26.76958362533081,
+        "psnr_full": 24.70694876772832,
+        "ssim": 0.8927836210418127,
+        "lpips": 0.1945946518340252
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "monogs",
+      "sequence": "balloon2",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-monogs-balloon2.json",
+      "sha256": "277ba4d8fbee28fe8f2920318abf89d0d78c4b99b79e22d2a472b893980c342b",
+      "frames": 469,
+      "mean": {
+        "psnr_valid": 18.3385496926924,
+        "psnr_full": 17.740424688130595,
+        "ssim": 0.6801312560084533,
+        "lpips": 0.3578949591307752
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "splatam",
+      "sequence": "balloon2",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-splatam-balloon2.json",
+      "sha256": "98bde326946ad29faa72944a1ad786d7f01fb6fcc41d1dd43608f57ced02eab7",
+      "frames": 469,
+      "mean": {
+        "psnr_valid": 17.17726582326574,
+        "psnr_full": 16.823991743907172,
+        "ssim": 0.6523151537502753,
+        "lpips": 0.4862002463483099
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "flow4dgs",
+      "sequence": "balloon2",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-flow4dgs-balloon2.json",
+      "sha256": "1cf1177373d6eba68537e2e7175e78fe2a21c54b6452fdb27b9e5f36c203dc2b",
+      "frames": 469,
+      "mean": {
+        "psnr_valid": 29.026693169471177,
+        "psnr_full": 26.15696813405644,
+        "ssim": 0.8912487155847204,
+        "lpips": 0.1627528254570229
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "4dgs",
+      "sequence": "balloon2",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-4dgs-balloon2.json",
+      "sha256": "2f917ff87dc32ed00d244af9ca708567c8f1f0829899c0360fe032dd4ca7a983",
+      "frames": 469,
+      "mean": {
+        "psnr_valid": 23.545466871866914,
+        "psnr_full": 22.58233970084778,
+        "ssim": 0.8519127553205754,
+        "lpips": 0.22720625106968098
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "monogs",
+      "sequence": "person_tracking",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-monogs-person_tracking.json",
+      "sha256": "0dcda8b8cac5e958ec9d5410f8114b2f1dce53f40f64bbd2698ff35441733cb1",
+      "frames": 580,
+      "mean": {
+        "psnr_valid": 17.941216971922422,
+        "psnr_full": 17.380051839901935,
+        "ssim": 0.6942376905988003,
+        "lpips": 0.4126567941801301
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "splatam",
+      "sequence": "person_tracking",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-splatam-person_tracking.json",
+      "sha256": "8b010534875966584431c65cda0ee091fd389e58ff51bc397ab3c730dc656406",
+      "frames": 580,
+      "mean": {
+        "psnr_valid": 16.04494762150495,
+        "psnr_full": 15.684194849624078,
+        "ssim": 0.6326468436368581,
+        "lpips": 0.489607434642726
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "flow4dgs",
+      "sequence": "person_tracking",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-flow4dgs-person_tracking.json",
+      "sha256": "179be12d8cbb267d0d3eea66908c57ff2c7131f7961cbedd3a1632d6fcf8cef0",
+      "frames": 580,
+      "mean": {
+        "psnr_valid": 29.357696124719745,
+        "psnr_full": 26.175279060922914,
+        "ssim": 0.8916818160435249,
+        "lpips": 0.18868795351992393
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "4dgs",
+      "sequence": "person_tracking",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-4dgs-person_tracking.json",
+      "sha256": "fa7c4dcd5e25fbc4b0b691d28d9fb42f80d2bd633ca7ba0dadffa6cfe96b5f40",
+      "frames": 580,
+      "mean": {
+        "psnr_valid": 19.63337743756306,
+        "psnr_full": 18.437855978109788,
+        "ssim": 0.8236966652089152,
+        "lpips": 0.2753095809241821
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "monogs",
+      "sequence": "person_tracking2",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-monogs-person_tracking2.json",
+      "sha256": "a7329bb14a8e93a3ee37e63ce4da19a0591191ad8ddd5a1f0327d59d686f1b4b",
+      "frames": 567,
+      "mean": {
+        "psnr_valid": 19.403799793431318,
+        "psnr_full": 18.62898358686628,
+        "ssim": 0.7011666997505033,
+        "lpips": 0.3870143475934101
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "splatam",
+      "sequence": "person_tracking2",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-splatam-person_tracking2.json",
+      "sha256": "fabe57b8986ead5424ac57338e9459f5f539f3e43f8042ca938430c6cf07d27c",
+      "frames": 567,
+      "mean": {
+        "psnr_valid": 15.66155076717323,
+        "psnr_full": 14.80029493402709,
+        "ssim": 0.5632219448606804,
+        "lpips": 0.5145393919850153
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "flow4dgs",
+      "sequence": "person_tracking2",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-flow4dgs-person_tracking2.json",
+      "sha256": "b84c1a329db22239bb3ea21795e9396ca20319f519c4c3c35913f71dcaf6d790",
+      "frames": 567,
+      "mean": {
+        "psnr_valid": 29.2986068050428,
+        "psnr_full": 26.486182941998138,
+        "ssim": 0.8969160293145154,
+        "lpips": 0.16590873632954542
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "4dgs",
+      "sequence": "person_tracking2",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-4dgs-person_tracking2.json",
+      "sha256": "fb47b99cfa994736588cb387eb2ce5db4808e7ee81151c1fba4bdec9c026e76e",
+      "frames": 567,
+      "mean": {
+        "psnr_valid": 20.531910052215117,
+        "psnr_full": 19.734458604293447,
+        "ssim": 0.8404471765960545,
+        "lpips": 0.2515799551413804
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "monogs",
+      "sequence": "placing_nonobstructing_box",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-monogs-placing_nonobstructing_box.json",
+      "sha256": "70bafaf7f07281962673a83c7b65e45966ecfaa2b62ae6becf923d4bec7f9336",
+      "frames": 721,
+      "mean": {
+        "psnr_valid": 18.69258354790148,
+        "psnr_full": 18.099584594600916,
+        "ssim": 0.7137976001105923,
+        "lpips": 0.4381063166339255
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "splatam",
+      "sequence": "placing_nonobstructing_box",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-splatam-placing_nonobstructing_box.json",
+      "sha256": "0c16ac5aae0c20b4d9965f15016c054634a8c65e97bc11c4ea07dfd4972469c3",
+      "frames": 721,
+      "mean": {
+        "psnr_valid": 19.202442651594062,
+        "psnr_full": 18.445724807209743,
+        "ssim": 0.7280853703597382,
+        "lpips": 0.3620692890204603
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "flow4dgs",
+      "sequence": "placing_nonobstructing_box",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-flow4dgs-placing_nonobstructing_box.json",
+      "sha256": "1e351f19aa8619966af04be1a2dde2f7b580cce267cc19ecf0f5187d0de3bf83",
+      "frames": 721,
+      "mean": {
+        "psnr_valid": 30.164697866230586,
+        "psnr_full": 26.528023978163947,
+        "ssim": 0.9004866771823655,
+        "lpips": 0.1574356285196402
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "4dgs",
+      "sequence": "placing_nonobstructing_box",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-4dgs-placing_nonobstructing_box.json",
+      "sha256": "a533fd312784e9fb8dfb2d7cf49e9d59724cb293855a7634e0c04c9ccf58187d",
+      "frames": 721,
+      "mean": {
+        "psnr_valid": 21.51396595260382,
+        "psnr_full": 20.391077785425928,
+        "ssim": 0.8226002966481339,
+        "lpips": 0.2813007718109721
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "monogs",
+      "sequence": "placing_nonobstructing_box2",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-monogs-placing_nonobstructing_box2.json",
+      "sha256": "2e8aeb0693fb87d2ae428585593779fb8f6b5294eeb8499b2370a0e36111b59c",
+      "frames": 677,
+      "mean": {
+        "psnr_valid": 19.892280534866327,
+        "psnr_full": 19.054281722235615,
+        "ssim": 0.7752193757491063,
+        "lpips": 0.3174943863751265
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "splatam",
+      "sequence": "placing_nonobstructing_box2",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-splatam-placing_nonobstructing_box2.json",
+      "sha256": "d0df4790a6a3c52c2d44f55dd2ab40e7ed325d3dfe086c8a8c3d59028319207e",
+      "frames": 677,
+      "mean": {
+        "psnr_valid": 21.127417060341664,
+        "psnr_full": 20.13096734459519,
+        "ssim": 0.7946703932309961,
+        "lpips": 0.3104153095663386
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "flow4dgs",
+      "sequence": "placing_nonobstructing_box2",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-flow4dgs-placing_nonobstructing_box2.json",
+      "sha256": "ac0fdff58200f23896fb2f98610e2692c4f6463fb486d3dd46879f4dea518b81",
+      "frames": 677,
+      "mean": {
+        "psnr_valid": 30.92105303448181,
+        "psnr_full": 26.982873965511104,
+        "ssim": 0.9161421035029863,
+        "lpips": 0.15000606241307196
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "4dgs",
+      "sequence": "placing_nonobstructing_box2",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-4dgs-placing_nonobstructing_box2.json",
+      "sha256": "a4eb2d7be7dccfd0b26a338a6a6fd682d6b9e3c7217c85ce6c7ee435088956d2",
+      "frames": 677,
+      "mean": {
+        "psnr_valid": 24.117585155866802,
+        "psnr_full": 22.65408530239496,
+        "ssim": 0.8890344639648539,
+        "lpips": 0.18596204138048641
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "monogs",
+      "sequence": "placing_nonobstructing_box3",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-monogs-placing_nonobstructing_box3.json",
+      "sha256": "3114a8c6bcd38a3e767917d58d689b928f775819824a8354b9dddb58ce41d1c8",
+      "frames": 662,
+      "mean": {
+        "psnr_valid": 24.822604884662148,
+        "psnr_full": 22.750540400424576,
+        "ssim": 0.8586864294062209,
+        "lpips": 0.19981574150100576
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "splatam",
+      "sequence": "placing_nonobstructing_box3",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-splatam-placing_nonobstructing_box3.json",
+      "sha256": "7e324791093d5135092e1eda36fedf54668a364356ff5e34657f650c76bf9689",
+      "frames": 662,
+      "mean": {
+        "psnr_valid": 20.817400010732246,
+        "psnr_full": 19.907226684037152,
+        "ssim": 0.815806046713515,
+        "lpips": 0.2581890731644774
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "flow4dgs",
+      "sequence": "placing_nonobstructing_box3",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-flow4dgs-placing_nonobstructing_box3.json",
+      "sha256": "e4e74419f5e761c33940ae09d7c036c677e06fe1f8bb701d9542d26e37744e2a",
+      "frames": 662,
+      "mean": {
+        "psnr_valid": 31.413333650556265,
+        "psnr_full": 27.334070149633835,
+        "ssim": 0.9204111875364067,
+        "lpips": 0.1400001040375665
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "4dgs",
+      "sequence": "placing_nonobstructing_box3",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-4dgs-placing_nonobstructing_box3.json",
+      "sha256": "92b6f0e90753c633babd9fabf48fac3c3792d9bb7a8bf31e2b57ad5f62234df0",
+      "frames": 662,
+      "mean": {
+        "psnr_valid": 25.545852166925922,
+        "psnr_full": 23.941484883225925,
+        "ssim": 0.8972006278996021,
+        "lpips": 0.17770772432947807
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "monogs",
+      "sequence": "synchronous",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-monogs-synchronous.json",
+      "sha256": "632b11299f9065fd5b91ffae1699d57b44dc9f77d9ecd63708a87e871d1c6343",
+      "frames": 332,
+      "mean": {
+        "psnr_valid": 22.716274114134407,
+        "psnr_full": 21.51447805995329,
+        "ssim": 0.7649497384407434,
+        "lpips": 0.27824395818703146
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "splatam",
+      "sequence": "synchronous",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-splatam-synchronous.json",
+      "sha256": "1a821aa1b58449da71cde7e7e3d366667a48470198c857fa19f54d2eb751f5a8",
+      "frames": 332,
+      "mean": {
+        "psnr_valid": 18.80543158400101,
+        "psnr_full": 17.926289820559514,
+        "ssim": 0.6776371546179415,
+        "lpips": 0.39272797897637607
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "flow4dgs",
+      "sequence": "synchronous",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-flow4dgs-synchronous.json",
+      "sha256": "93ccecbb0f249209b48426513d3a471072d52372500de9b24cae2a1b02ca8cd4",
+      "frames": 332,
+      "mean": {
+        "psnr_valid": 30.504103135482872,
+        "psnr_full": 28.190005816654676,
+        "ssim": 0.891527490443494,
+        "lpips": 0.13179571935570383
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "4dgs",
+      "sequence": "synchronous",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-4dgs-synchronous.json",
+      "sha256": "6aee1188e9c96231c5df53ebdb99c8b19c6048fe34f109cd82d407af5bcfad26",
+      "frames": 332,
+      "mean": {
+        "psnr_valid": 24.026046073719648,
+        "psnr_full": 23.179431740939304,
+        "ssim": 0.834644796259432,
+        "lpips": 0.20326558693525304
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "monogs",
+      "sequence": "synchronous2",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-monogs-synchronous2.json",
+      "sha256": "30353fec99c23126ec25dd9cb4fe7a5d39033b0d8b539ac8eac2a3c55033b454",
+      "frames": 358,
+      "mean": {
+        "psnr_valid": 20.609482154110097,
+        "psnr_full": 18.907536126943462,
+        "ssim": 0.8257977021806067,
+        "lpips": 0.21278869911154222
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "splatam",
+      "sequence": "synchronous2",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-splatam-synchronous2.json",
+      "sha256": "5b240f2aa9c261cd5be24a6e8f4f76f9792c687f23e225f65947dde124f50dd7",
+      "frames": 358,
+      "mean": {
+        "psnr_valid": 18.980685210592775,
+        "psnr_full": 17.38121989762318,
+        "ssim": 0.621823382693962,
+        "lpips": 0.4216314945890251
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "flow4dgs",
+      "sequence": "synchronous2",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-flow4dgs-synchronous2.json",
+      "sha256": "8575500c3c7367635cd2d6f8b6856d5264ff057d8e763ab541647d0bde9b156a",
+      "frames": 358,
+      "mean": {
+        "psnr_valid": 32.811765756047926,
+        "psnr_full": 27.803127544712478,
+        "ssim": 0.937420114791593,
+        "lpips": 0.10077096573883594
+      }
+    },
+    {
+      "dataset": "BONN",
+      "method": "4dgs",
+      "sequence": "synchronous2",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/BONN-4dgs-synchronous2.json",
+      "sha256": "700833694330928107924e485b86232ef58ff690fad4e226cacd58ff5818dce4",
+      "frames": 358,
+      "mean": {
+        "psnr_valid": 24.830864255582167,
+        "psnr_full": 23.1711304013216,
+        "ssim": 0.8906197486310031,
+        "lpips": 0.14512128174804442
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "monogs",
+      "sequence": "sitting_static",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-monogs-sitting_static.json",
+      "sha256": "a9482b3e8c1e47d877ecfe2e2c20ead74361abc6d3368bc6d9d8597105fbce6c",
+      "frames": 705,
+      "mean": {
+        "psnr_valid": 21.5904408116398,
+        "psnr_full": 21.742790399952128,
+        "ssim": 0.8058857779130868,
+        "lpips": 0.1347744386352546
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "splatam",
+      "sequence": "sitting_static",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-splatam-sitting_static.json",
+      "sha256": "4eee8a66d3bc683ed77902b111f42309c57ed50bf30d617cfc488dcfd4ed9821",
+      "frames": 705,
+      "mean": {
+        "psnr_valid": 22.867177558263677,
+        "psnr_full": 21.694560458062266,
+        "ssim": 0.8033008362384553,
+        "lpips": 0.17383004088773796
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "flow4dgs",
+      "sequence": "sitting_static",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-flow4dgs-sitting_static.json",
+      "sha256": "ee144f95404b72d8b29991d9db262ababf1248de056680921e82cb2351c69eb6",
+      "frames": 705,
+      "mean": {
+        "psnr_valid": 30.4857245966461,
+        "psnr_full": 29.411513118845814,
+        "ssim": 0.9260967709493976,
+        "lpips": 0.05491041154303449
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "4dgs",
+      "sequence": "sitting_static",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-4dgs-sitting_static.json",
+      "sha256": "7f28adb471987e7fbe40eecc19858da786ce87c458ddec40feec0f2cde0f3e3b",
+      "frames": 705,
+      "mean": {
+        "psnr_valid": 28.033486953187587,
+        "psnr_full": 27.40661079941077,
+        "ssim": 0.914288299979893,
+        "lpips": 0.0680217720145452
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "monogs",
+      "sequence": "sitting_rpy",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-monogs-sitting_rpy.json",
+      "sha256": "a03fc93bd02692ed82629a555661aac6692103f2068293bf7edaa7c90f16490a",
+      "frames": 819,
+      "mean": {
+        "psnr_valid": 16.263758512964618,
+        "psnr_full": 15.032643970117588,
+        "ssim": 0.5634630854094859,
+        "lpips": 0.33266894597564717
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "splatam",
+      "sequence": "sitting_rpy",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-splatam-sitting_rpy.json",
+      "sha256": "c3f98472e2f7cb24711e5e1ecac57257978a8fad87d1ec2ec6bbcb999c8b0125",
+      "frames": 819,
+      "mean": {
+        "psnr_valid": 18.17232094530494,
+        "psnr_full": 16.58924208566222,
+        "ssim": 0.5634359725738474,
+        "lpips": 0.3832010087512788
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "flow4dgs",
+      "sequence": "sitting_rpy",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-flow4dgs-sitting_rpy.json",
+      "sha256": "564e733bf03dfc69a127be3143326d6f0057ada68d9cf50a884d4ca05a4bd588",
+      "frames": 819,
+      "mean": {
+        "psnr_valid": 27.452054249788883,
+        "psnr_full": 25.646936103915216,
+        "ssim": 0.844814449257612,
+        "lpips": 0.1533212010067534
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "4dgs",
+      "sequence": "sitting_rpy",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-4dgs-sitting_rpy.json",
+      "sha256": "e691ffffd4c05c219acd6cc9b27ac7412f37d47b3599eb31f39699bf3680eb70",
+      "frames": 819,
+      "mean": {
+        "psnr_valid": 20.96424261697159,
+        "psnr_full": 20.524292235857356,
+        "ssim": 0.7775760229326721,
+        "lpips": 0.20576081904372306
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "monogs",
+      "sequence": "sitting_xyz",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-monogs-sitting_xyz.json",
+      "sha256": "690024f68f3642f9ed318e8e7fefba815b47935f7e9d2ac7dc25c27e18e6fd2e",
+      "frames": 1260,
+      "mean": {
+        "psnr_valid": 23.87182511157276,
+        "psnr_full": 22.83832538985526,
+        "ssim": 0.8333534286135719,
+        "lpips": 0.14032288018673186
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "splatam",
+      "sequence": "sitting_xyz",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-splatam-sitting_xyz.json",
+      "sha256": "f058ea3739e3d31dd6a69369a5b2adfb5db082e591d94861ce4cf6ef5b410719",
+      "frames": 1260,
+      "mean": {
+        "psnr_valid": 20.811251855909692,
+        "psnr_full": 17.63041923317996,
+        "ssim": 0.6433377153343625,
+        "lpips": 0.3208992564370708
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "flow4dgs",
+      "sequence": "sitting_xyz",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-flow4dgs-sitting_xyz.json",
+      "sha256": "2792586d6f2ba5239882cf633724691a23e97f14291fb92fffb0338ca208e475",
+      "frames": 1260,
+      "mean": {
+        "psnr_valid": 28.2651860732497,
+        "psnr_full": 26.874383115517134,
+        "ssim": 0.8806728619904746,
+        "lpips": 0.10491416375965826
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "4dgs",
+      "sequence": "sitting_xyz",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-4dgs-sitting_xyz.json",
+      "sha256": "abbb6d02c43649c483f9c2d22eb695610a653fa2218ad5d79f86e8a408f0359b",
+      "frames": 1260,
+      "mean": {
+        "psnr_valid": 24.97782199703444,
+        "psnr_full": 23.961285568012773,
+        "ssim": 0.8594200329175071,
+        "lpips": 0.12315395305317546
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "monogs",
+      "sequence": "walking_static",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-monogs-walking_static.json",
+      "sha256": "fe99eeadc14f66908a79c1c5da77d71024baa714e75c14ba916f292fae9ef6ca",
+      "frames": 742,
+      "mean": {
+        "psnr_valid": 16.4980125489879,
+        "psnr_full": 15.499380390927955,
+        "ssim": 0.5986882161820996,
+        "lpips": 0.311937488294194
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "splatam",
+      "sequence": "walking_static",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-splatam-walking_static.json",
+      "sha256": "86ea0192706737e850df1be8f79b1849a0d59b4a6d3daaec4d9dcbaa1337950b",
+      "frames": 742,
+      "mean": {
+        "psnr_valid": 17.721136576062797,
+        "psnr_full": 15.983485276808644,
+        "ssim": 0.537327993510547,
+        "lpips": 0.419109917434078
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "flow4dgs",
+      "sequence": "walking_static",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-flow4dgs-walking_static.json",
+      "sha256": "d4bc764803a338d9dba8de27aa6fac52a4d89b464cc9f891ea45e75ef840a7d4",
+      "frames": 742,
+      "mean": {
+        "psnr_valid": 28.524502081071624,
+        "psnr_full": 26.675053420989943,
+        "ssim": 0.8854459773176764,
+        "lpips": 0.08701335264726308
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "4dgs",
+      "sequence": "walking_static",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-4dgs-walking_static.json",
+      "sha256": "46201cc668feb10436558c7627b822e626355152daef01eb230e97e4db4c037b",
+      "frames": 742,
+      "mean": {
+        "psnr_valid": 23.62844413847928,
+        "psnr_full": 23.34206073426738,
+        "ssim": 0.844837350504739,
+        "lpips": 0.1468023835929899
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "monogs",
+      "sequence": "walking_rpy",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-monogs-walking_rpy.json",
+      "sha256": "36e1963c311516eef4a9dba042950cd065a48e3773257c78a7dd1a078d9cece7",
+      "frames": 908,
+      "mean": {
+        "psnr_valid": 15.812545232318275,
+        "psnr_full": 15.06468835010982,
+        "ssim": 0.4945270249103134,
+        "lpips": 0.4981127285156481
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "splatam",
+      "sequence": "walking_rpy",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-splatam-walking_rpy.json",
+      "sha256": "16f7ab2defdac5610df0172e04382f93aab1d7e855b3aa13f78ab94a03c3e7df",
+      "frames": 908,
+      "mean": {
+        "psnr_valid": 13.734729536251784,
+        "psnr_full": 12.949631068918942,
+        "ssim": 0.3946221665302825,
+        "lpips": 0.640165195098795
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "flow4dgs",
+      "sequence": "walking_rpy",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-flow4dgs-walking_rpy.json",
+      "sha256": "a1e0b4b9fc7c2c4311ced1d996fc96ac47f468846142e49130ba60129543a1f4",
+      "frames": 908,
+      "mean": {
+        "psnr_valid": 25.336435994002585,
+        "psnr_full": 23.796749457509474,
+        "ssim": 0.7870696649480496,
+        "lpips": 0.20420861837458243
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "4dgs",
+      "sequence": "walking_rpy",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-4dgs-walking_rpy.json",
+      "sha256": "88aed94bd4a061cd05943624538438ba27bcc3b93d058f6ea4f80e8018d3514b",
+      "frames": 908,
+      "mean": {
+        "psnr_valid": 19.43293162499473,
+        "psnr_full": 19.090924274060505,
+        "ssim": 0.7248782666506747,
+        "lpips": 0.2842235304415226
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "monogs",
+      "sequence": "walking_xyz",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-monogs-walking_xyz.json",
+      "sha256": "be9fbfe69d1c96179b0e02b5d40b90a9edfcfb0e618cb965dd4bd00d5a16e8d3",
+      "frames": 858,
+      "mean": {
+        "psnr_valid": 15.0291608083555,
+        "psnr_full": 14.304442503379608,
+        "ssim": 0.4271985662879644,
+        "lpips": 0.49709972471762925
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "splatam",
+      "sequence": "walking_xyz",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-splatam-walking_xyz.json",
+      "sha256": "9f7a26e73f54ee1606073698e08da8512f05542ed931ac89ca53c7a17c3b614e",
+      "frames": 858,
+      "mean": {
+        "psnr_valid": 14.896664920055741,
+        "psnr_full": 13.838077221667723,
+        "ssim": 0.36784668417868915,
+        "lpips": 0.6481343478242279
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "flow4dgs",
+      "sequence": "walking_xyz",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-flow4dgs-walking_xyz.json",
+      "sha256": "9768b947651a6dd4cdf296cb19a513ce7d1a9692bb9277fd71ac9b61410e5ba3",
+      "frames": 858,
+      "mean": {
+        "psnr_valid": 25.45744910308333,
+        "psnr_full": 23.57716736983378,
+        "ssim": 0.7991130840389323,
+        "lpips": 0.1760370176294189
+      }
+    },
+    {
+      "dataset": "TUM",
+      "method": "4dgs",
+      "sequence": "walking_xyz",
+      "result": "/home/brave/code/baselines-reval/image-metrics-20261111/results/TUM-4dgs-walking_xyz.json",
+      "sha256": "5a4df00886ba2d11960719cd6cd8be01e30c38ce5efb65f272d64beec51a37f6",
+      "frames": 858,
+      "mean": {
+        "psnr_valid": 20.324506296673515,
+        "psnr_full": 19.66959729722316,
+        "ssim": 0.752734832969301,
+        "lpips": 0.24094480786707018
+      }
+    }
+  ],
+  "protocol": "full-image SSIM and AlexNet LPIPS on common 512x384 grid; equal-sequence means",
+  "warning": "full-frame scores include mapping views; native render cameras and preprocessing differ"
+}

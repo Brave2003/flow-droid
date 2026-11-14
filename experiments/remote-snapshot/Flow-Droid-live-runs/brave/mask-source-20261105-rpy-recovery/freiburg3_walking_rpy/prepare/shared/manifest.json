@@ -1,0 +1,3704 @@
+{
+  "frame_ids": [
+    0,
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    24,
+    25,
+    27,
+    28,
+    29,
+    31,
+    33,
+    34,
+    35,
+    37,
+    38,
+    39,
+    41,
+    43,
+    44,
+    45,
+    47,
+    49,
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    64,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81,
+    82,
+    83,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95,
+    97,
+    99,
+    101,
+    103,
+    104,
+    105,
+    107,
+    109,
+    110,
+    111,
+    113,
+    115,
+    117,
+    119,
+    121,
+    123,
+    125,
+    127,
+    128,
+    129,
+    131,
+    133,
+    135,
+    137,
+    139,
+    141,
+    143,
+    145,
+    147,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    157,
+    158,
+    159,
+    161,
+    162,
+    163,
+    165,
+    167,
+    169,
+    171,
+    173,
+    175,
+    176,
+    177,
+    179,
+    181,
+    182,
+    183,
+    185,
+    187,
+    189,
+    191,
+    193,
+    195,
+    197,
+    199,
+    201,
+    203,
+    205,
+    207,
+    208,
+    209,
+    211,
+    213,
+    215,
+    217,
+    219,
+    221,
+    223,
+    225,
+    227,
+    229,
+    231,
+    233,
+    235,
+    237,
+    239,
+    241,
+    243,
+    245,
+    247,
+    248,
+    249,
+    251,
+    253,
+    255,
+    257,
+    259,
+    261,
+    263,
+    265,
+    266,
+    267,
+    269,
+    271,
+    273,
+    275,
+    277,
+    279,
+    281,
+    283,
+    285,
+    287,
+    289,
+    291,
+    293,
+    295,
+    297,
+    299,
+    301,
+    303,
+    305,
+    306,
+    307,
+    309,
+    311,
+    313,
+    315,
+    317,
+    318,
+    319,
+    321,
+    322,
+    323,
+    325,
+    327,
+    329,
+    331,
+    333,
+    335,
+    337,
+    339,
+    340,
+    341,
+    343,
+    345,
+    347,
+    349,
+    351,
+    353,
+    355,
+    357,
+    358,
+    359,
+    361,
+    363,
+    365,
+    367,
+    369,
+    370,
+    371,
+    373,
+    375,
+    377,
+    379,
+    381,
+    383,
+    385,
+    387,
+    388,
+    389,
+    391,
+    393,
+    395,
+    397,
+    399,
+    401,
+    403,
+    405,
+    406,
+    407,
+    409,
+    411,
+    413,
+    415,
+    417,
+    419,
+    421,
+    422,
+    423,
+    425,
+    427,
+    429,
+    431,
+    433,
+    434,
+    435,
+    437,
+    439,
+    441,
+    442,
+    443,
+    445,
+    447,
+    449,
+    451,
+    453,
+    455,
+    457,
+    459,
+    460,
+    461,
+    463,
+    465,
+    467,
+    468,
+    469,
+    471,
+    473,
+    474,
+    475,
+    477,
+    479,
+    480,
+    481,
+    483,
+    485,
+    487,
+    489,
+    491,
+    493,
+    494,
+    495,
+    497,
+    499,
+    501,
+    503,
+    505,
+    507,
+    509,
+    511,
+    512,
+    513,
+    515,
+    517,
+    519,
+    521,
+    523,
+    525,
+    527,
+    529,
+    530,
+    531,
+    533,
+    535,
+    537,
+    539,
+    541,
+    543,
+    545,
+    547,
+    548,
+    549,
+    551,
+    553,
+    555,
+    557,
+    559,
+    561,
+    563,
+    565,
+    566,
+    567,
+    569,
+    571,
+    573,
+    575,
+    577,
+    579,
+    581,
+    583,
+    585,
+    587,
+    588,
+    589,
+    591,
+    593,
+    595,
+    597,
+    599,
+    601,
+    603,
+    605,
+    607,
+    609,
+    611,
+    613,
+    614,
+    615,
+    617,
+    619,
+    620,
+    621,
+    623,
+    625,
+    627,
+    629,
+    631,
+    633,
+    635,
+    637,
+    638,
+    639,
+    641,
+    643,
+    645,
+    647,
+    649,
+    651,
+    653,
+    655,
+    656,
+    657,
+    659,
+    661,
+    663,
+    665,
+    667,
+    669,
+    671,
+    673,
+    675,
+    677,
+    679,
+    681,
+    683,
+    685,
+    687,
+    689,
+    691,
+    693,
+    695,
+    697,
+    699,
+    701,
+    702,
+    703,
+    705,
+    706,
+    707,
+    709,
+    711,
+    713,
+    715,
+    717,
+    719,
+    721,
+    723,
+    724,
+    725,
+    727,
+    729,
+    731,
+    733,
+    735,
+    737,
+    739,
+    741,
+    742,
+    743,
+    745,
+    747,
+    749,
+    751,
+    753,
+    755,
+    757,
+    759,
+    760,
+    761,
+    763,
+    765,
+    767,
+    769,
+    771,
+    773,
+    775,
+    777,
+    778,
+    779,
+    781,
+    783,
+    785,
+    787,
+    789,
+    791,
+    793,
+    795,
+    796,
+    797,
+    799,
+    801,
+    803,
+    805,
+    807,
+    809,
+    810,
+    811,
+    813,
+    815,
+    817,
+    819,
+    821,
+    823,
+    825,
+    827,
+    829,
+    831,
+    833,
+    834,
+    835,
+    837,
+    839,
+    841,
+    843,
+    845,
+    847,
+    849,
+    850,
+    851,
+    853,
+    855,
+    857,
+    859,
+    861,
+    863,
+    865,
+    867,
+    868,
+    869,
+    871,
+    873,
+    875,
+    877,
+    879,
+    881,
+    883,
+    885,
+    886,
+    887,
+    889,
+    891,
+    893,
+    895,
+    897,
+    899,
+    901,
+    903,
+    904
+  ],
+  "time_horizon_frames": 908,
+  "source_config": {
+    "path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_rpy/train/attempt-001/run/freiburg3_walking_rpy/cfg.yaml",
+    "sha256": "9c1f7cdd72efa2f0d8a72308ba0b88547968ab8ea422352787f86bdc72d52fb6"
+  },
+  "source_video": {
+    "path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_rpy/train/attempt-001/run/freiburg3_walking_rpy/video.npz",
+    "sha256": "91781c83630dd22d17c29131b119370808fdbfd0f8151bea3a14b595a3e9ff72"
+  },
+  "source_trajectory": {
+    "path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_rpy/train/attempt-001/run/freiburg3_walking_rpy/traj/est_poses_full.txt",
+    "sha256": "0390561fc413047bbd54a033b9724a416ae10c5908dfefe1003532077317873e"
+  },
+  "source_map_metadata": {
+    "path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_rpy/train/attempt-001/run/freiburg3_walking_rpy/flow4d/final_refine_manifest.json",
+    "sha256": "5b4077a8ca3cc0c839b0e454decdac52ddb7a067df44e0661c6d397e7a78c231"
+  },
+  "input_images": [
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846647.802247.png",
+      "sha256": "80e41a67193c973641c760bebfe2eeb4ea2adea3f7e7d4015808f25508791dca"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846647.834093.png",
+      "sha256": "676fcaf21b6813da4977f00c95a6cf3ec0e6700b292f56b0cb83d5edcce7454a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846647.901972.png",
+      "sha256": "1ac8502e26275aa5824dc9c64c1eb2379b4d6a56011ce1bab35c2b64af8c4bab"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846647.970225.png",
+      "sha256": "2a62688b0d40fbe705b782a33fe0532583fc75714cadcf8fbb08c158b8e91a25"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.034343.png",
+      "sha256": "437970785b9235efc5cbd3b94d5971e51ffd90be847c0efc8a8fde09a7c13eae"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.102152.png",
+      "sha256": "eed417d909f6bde9655a8aabadb6e5e35e9dd35a3406b756a399e56afbbcba56"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.170568.png",
+      "sha256": "b4c3f899bcf405d4d41ca937ad78ed674aef6091b8d838d187e91d7ff41a14e5"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.238157.png",
+      "sha256": "73444ced02062c9d56d3f7bcbff5b518289c0f4adb5e25453ebb618a0142940b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.302183.png",
+      "sha256": "95af9db127506747b3b5c47dd55b580241b9174bc7429fea75cdcdcae4f79ec5"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.370216.png",
+      "sha256": "720267bb4f2277485ad9b972d9a29e0a7f64fd68d8d375764c3114000aec6830"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.438342.png",
+      "sha256": "4196bb6f893184801b1d123cb2611c7ec601e71c03fb6f47c877b0075f791b6a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.506263.png",
+      "sha256": "1ca47471ee6ed837f69c958f5166757511c93408eebf1b4dbd07b8468a1ed33f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.570179.png",
+      "sha256": "699065a35719eb573e4a0f790dc0611009e60a9ca1ea75805aff9e1d70fa1de7"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.606081.png",
+      "sha256": "5e68c59bf18901196fc12fb910249d427ab22ef2ce2d0e7ac9d5abb03e6a14d1"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.638395.png",
+      "sha256": "c9545702c16af4590dc03b27125d8b99f863f9142178230d486d9ebd3f6b6837"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.706058.png",
+      "sha256": "f1f11863f9befa5fe4406f01ed7056cc95ec3978ee81070da61a7877b15d7ef4"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.738116.png",
+      "sha256": "d0a323797d124c2db87d00c22131212e6c7b60d1ee123bc4600158f315fe7a85"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.774049.png",
+      "sha256": "84dd899f8682fcc2c99cf07280f65b75c1486c015ebfe69bd29e6f8a8a5f4ed6"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.838602.png",
+      "sha256": "fc3cb244de2c9c2f840dc95a0829f35e35c7cb1a4a43a77b9956904050706e94"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.906165.png",
+      "sha256": "3c3b40db09b47ee4f2948b18952dc5c4f6d56ac7cf3b503135e85517336ee7c3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.942154.png",
+      "sha256": "d423b141047652f6a097d09ca744163c953dfb1fcfdbf6c026feedc66f2a1c70"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.974090.png",
+      "sha256": "c64678640bce493aef7a86d839c4804c4ca52b7b40da475c42ee078f5342534c"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.042101.png",
+      "sha256": "9b136a654a134c96e23be54c37cfbed624f119dc7c0ccbabf8fcf943950e15ed"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.074128.png",
+      "sha256": "d154e6d871a0654ff799631eab596acf720357b589345c09ac96f65df95c7351"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.106188.png",
+      "sha256": "d90df2e6d6d5c56c0d778f7da1b4c83b4c1a97dedf50a59c8c69c5daf5db149a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.174442.png",
+      "sha256": "f50d95b90769a870f0bf7e118174784ee3fb000369401375260e5be232b1bf5e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.248048.png",
+      "sha256": "2e28d8afe2dec2160969b1a28e6d270572991abb899a7e53ee80f2096f7344cc"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.280075.png",
+      "sha256": "5f849a0c868ab35285098ca027fadae313c45b648ae7f667bf1615a1f7b67f73"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.316071.png",
+      "sha256": "cb3aaa9e57aeb91e36954899e56a985da9357f93cb82b177c71a33b546f4ab5a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.383973.png",
+      "sha256": "c7bbb9306277a9378f11a52a5798d07e6ff2d137c80f7d506f3db3ca187d6c03"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.448084.png",
+      "sha256": "8085617fd826d8a18010b1d12169d67ff3e4463b04d81632d2e461a407ae1ffd"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.516198.png",
+      "sha256": "4edecd10a71fc01ac52df4b9723f7208036822fbb34947b2ab04ae62d76d0237"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.616167.png",
+      "sha256": "4883abb9dd8f4529ee2dc16f8b83e5898f76d8c80bce2b6887162b1946d47e0f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.678101.png",
+      "sha256": "8020530344379332b77e069186b7002af48a1c269a28a447312bd087c8a735fe"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.746112.png",
+      "sha256": "c0c8b866d22d61fa141949b363fcd6bd737664c3ac61c1dea8b2e6a84ce8d101"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.810257.png",
+      "sha256": "5144393a539145c9a5cd7c725f22c7d316151fd08e86173f908870b3db1d8057"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.878137.png",
+      "sha256": "c99801af95de2133b60ab107173c849f6f5aee63ac3abb67f67164d9cf1e6d50"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.952612.png",
+      "sha256": "cd372955c4cbc6e78a00bbc6e34b17592477ffe8c3ead2e4a27b33870c6b36bb"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.978335.png",
+      "sha256": "8400c47d2c948dbea974cbc43f455936cd33e6b1e8872dca26740c149111217e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846650.014156.png",
+      "sha256": "fb0b3df57583172d3a2746e66a5c5de28e75a565d6ba14c3d4d36c2929e69b09"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846650.078250.png",
+      "sha256": "32a1065faf8a5c072969a070492d0bdd0fbd6e77b361e81caca850233ce59a68"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846650.146137.png",
+      "sha256": "785649781b498fa01d8e72fc6cbd17aec91ed25498f1047752f487bae1f86fcd"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846650.214164.png",
+      "sha256": "82d145b91a5bf7bb881cc4e25c1e0f1e073315e7dc2f6e055ee626b08d782374"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846650.282167.png",
+      "sha256": "fe77f6e2eb92f01d34eca223685385970b9d359a50cd4f3260a2fa36f8e064da"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846650.350453.png",
+      "sha256": "b3c08e7b56f2f874359d7fb0c5439365c1fa110e190a87253a4d654d15adebcf"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846650.414224.png",
+      "sha256": "b828eddaa28b508b8ab176255409631a4a49219d8268b657ca9bea12b9cd378d"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846650.484849.png",
+      "sha256": "82f3877849c8aa58730c50ab6a7f7a44735abec3aa2f82c1823b2eb38d979ea9"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846650.550746.png",
+      "sha256": "33f7bbbbdc30b550d6489ba2654c44cc9249ffac2ecd17d4ed654ff32a502ebe"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846650.582069.png",
+      "sha256": "b7445dc4b6f9df0dc4f125147cd1b24b2167182da3aba251149aa4c4c2bd87ce"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846650.618092.png",
+      "sha256": "f4f19b776219b28cca603dcff08a5351d2ae01795e9cd69088820f83eda78781"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846650.682114.png",
+      "sha256": "f2a9a72866021faf54ab7496467d58486f738d080256931f212050c6a4e5eb96"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846650.750112.png",
+      "sha256": "3338ab81f9924a9b25bdbcd295565bf465b9324bd894326faaaa37bc38bb95a9"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846650.818115.png",
+      "sha256": "dd326e69bf8d6eccb5e90c507c8b187f5cb4b19b57f0207f3b9364cb329d42bc"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846650.886238.png",
+      "sha256": "89c9b2942fe6b9ad5c7652bddcf9f06e9e12ec7243ddc5aef89ac5dc5428e9fc"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846650.950233.png",
+      "sha256": "6400b3c3b176afbc5978af181fe111a5ee48c0daf2916869b1b4e8a6b6b24a13"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.018106.png",
+      "sha256": "c4413b5fc0797ea3a9dfcb62207aefecef097030b45868c71e7ddd668f43d1c7"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.086169.png",
+      "sha256": "5400fb3711a830daad0dcb75fe52ab22f4eb127935eeb1bd6936921fd69c8897"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.154189.png",
+      "sha256": "9755c93aee069b7bdf69be48175aa6d8afd34ed2694b8cbcd98f8a4e65c0cd89"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.218036.png",
+      "sha256": "7bb4a91c82988d6d2201e9523138002f6cd50a03eb3d004eb381d1f7798b4f45"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.286406.png",
+      "sha256": "6399235fe02744c8c0aaf965d8e5f6c7f70f98ce9fab430e249a59963a510d8d"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.318309.png",
+      "sha256": "161c0c1f86185aa9e62981993bb9ef8b21df859a368cba9d62065325a5695cb8"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.354135.png",
+      "sha256": "8984f02fc2ef52045197d130fb308637bc3b045e2e97ee06bd889d88252d49ea"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.422237.png",
+      "sha256": "7e7d754a6c5e9e85ec00420516e0fbdae6cea5ff0ff0a19d37ffb2d3aaf4cdc8"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.522099.png",
+      "sha256": "35a22169b209fa7aafbda25afa5450aabdf62d4bb1122cf5c301b23542cb41c6"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.560316.png",
+      "sha256": "f55728779ffc2c0966faa74ce62ca351273da77cb7a955d63be61e353d1e00f9"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.590585.png",
+      "sha256": "43ea89e99b76677ef6b75cf9fadd9aeae683563a614de70bd399df3207998c4a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.654223.png",
+      "sha256": "4950d47e77ff9cf573b1809d95289e5094f566ca5e282231a5f62267eb97a3a3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.722318.png",
+      "sha256": "d6ccf11ff26427abcf3ccc52f95ff7b7c32f45e0fa7e071e4e17891e98ed3c96"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.790200.png",
+      "sha256": "8947b6f29fd557173876f1425fe3fd08f56d6db9c35cf4bc0835166e5ac209d5"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.858213.png",
+      "sha256": "75f7f19f1b06b70b0971095bf82473c6efaef5685141165418234f81f53dcfbe"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.922186.png",
+      "sha256": "f015b24a9db8013c44d417969db1491ed292ada7b67f628108252db62dc75971"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.990020.png",
+      "sha256": "919934f624e453e8a1f212d7211e3fab030946a195474da2661bf812f4a31b03"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.058058.png",
+      "sha256": "bcd187695c0cda1fa62b6c0953c22d2d4be8a01e1e6bcd5d490d287aac990c83"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.126257.png",
+      "sha256": "c02e92ebf0555c429aa052a043a74827c1ddf0dce5e09193462b6be46724e1a3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.158232.png",
+      "sha256": "7b7349702e237d03120183da101eb53f5f5f1d7b9b5bbfd05ac0402ff2a6c887"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.190049.png",
+      "sha256": "9a478f6955269b457869ff068e7df75247c590719b856a9c74a9b2b3697cd034"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.258089.png",
+      "sha256": "18852e1cef8db24c21b55bcd705b860c2b12485fae75df37f16eed2ce7fb76e3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.326148.png",
+      "sha256": "a554db00be996f74ddeae866a313f949113e073dda0934b231bb5af06ab82cd2"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.394279.png",
+      "sha256": "2ee9e0b766da7f9555ebf07b85e049f12a39e5a71c57b536ee619aa60de158e1"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.458277.png",
+      "sha256": "64e45bf7a7ad8fbd049d6e62ff087528e89e41e7fd9771d5e255af1844d526dd"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.526469.png",
+      "sha256": "59f91a5fbd7dfb7b271f5878d6f507232f107951b9192f5a5a5a414b69596ee0"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.594254.png",
+      "sha256": "809c872c81eba9f6bdd39ca30cb388c1372bf8225f5c4f62bffd5152db0c1c76"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.662152.png",
+      "sha256": "10b4ae5746b4bbc9688bc955da25997a191416c8be5d2ee18d63ea44f635cc8b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.726378.png",
+      "sha256": "0950731a52fa876e6366ba19770a91f9981c9a1b171e8ecbfbcc589790264b00"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.794152.png",
+      "sha256": "cf0da9d13a05635da11fa84fa957402d6259c5d552a585ba9515c2df7b7abc91"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.862014.png",
+      "sha256": "7c630b387302efd2f8a33feb52c15f67fcc7c0c255b531ba83f3ba745b7863f5"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.894426.png",
+      "sha256": "a1f26c145ec708fb29699aef9cc1795e6be35db2967b36cb88000b65b3159c86"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.930346.png",
+      "sha256": "34d446192d2c6dbc12686709121e27e36012eb2221612f9572caf31d7b8408bf"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.962213.png",
+      "sha256": "55161292292bc8b13256ae697755a04fd7571d41c1461a80f6e8926708d94dfa"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.994687.png",
+      "sha256": "562e18c78958ca31b6b3c6176eafeb3ffb327fb7679b7def07c9361d6fce8895"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.030292.png",
+      "sha256": "d2804d75958b52c85dfe55505410c824b7b7ae3274d33bc5a587cd89ab375f31"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.062672.png",
+      "sha256": "68ef768d5d13592049e3eca09fab43d8db4ef6b43ef683251b86915bf9bd3886"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.130475.png",
+      "sha256": "0a985668217cd4bc6979292b3f4ae6cc0539a70cf01cf56b6a2e6011fdddda8c"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.162620.png",
+      "sha256": "a96a2c99327c2633381765200cbe5199b4628ecbdd9fb8886b87f51dcb02a4a8"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.198437.png",
+      "sha256": "7089d2aa32ba6d2913f71e90f70b69a841790a734d906a2f3ddfe455578fa40c"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.262357.png",
+      "sha256": "4de76748859beac9f3a213b4886e46ba77a50e576e4b2e0d4d8ffee22bae416a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.298380.png",
+      "sha256": "7d9a207dd0f79189b4dcca6feb46d971c099410468cd8e8686a9d006fd1c4d47"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.330162.png",
+      "sha256": "a6b482d34503872f01ecf48aa2375cfa6cc6e5c46a1048f04ac210604d3d2dbc"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.398226.png",
+      "sha256": "ec7983757754be2be80c33905325c1cfb380a487e13730fb468ed89fca17dc4e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.466341.png",
+      "sha256": "4805118dc2471020fb3484f50c94b1c43b96851b58081e2c41762ae65c7cb5c3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.530205.png",
+      "sha256": "2211708e56cd58ca080a888f49f6f877cfc7dcf364a171c0eb78c5f974339dff"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.598213.png",
+      "sha256": "d1d1bdeb26291723d7f1b3275d35bc0af35627fd9d6a6444248cff09492cabbb"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.666143.png",
+      "sha256": "82248f6548d016bd75fac245b7cabc48da7356bd435c13a01bd802925669afae"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.734313.png",
+      "sha256": "54da91d859e374b08a8b2fa9543b6350a4fdd587adcf6df44287677263fb59dc"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.766275.png",
+      "sha256": "84450771188e2bc70e20d2e4713667ab3d9fded81748e294dee087ff3f0eea0a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.802358.png",
+      "sha256": "e0e667dc0de51c6fa22ad7444a3742f6bcc5032109f8457099d217c609d37b27"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.866214.png",
+      "sha256": "a8d5035eff49bdc57bc4c08b28bbd2c8b0b140564f8f8f466312d335530b6e92"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.934160.png",
+      "sha256": "85e05be95499858460b131e5901ea7c84e57b566915fa6ebfd55d6e5904f2c91"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.966155.png",
+      "sha256": "4744fa9296d1ec4481d342b791a08dad31f6f99c15942eb1e25d6271f42ffe27"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.002169.png",
+      "sha256": "fead5f0c1320843eb0449f8f2104e852c383a5c5e3b318c646b50d275ec89c2e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.070172.png",
+      "sha256": "976c8fb8eb103d5f24f7ea4e9d7e4b8e8f9a4e1161ebd759e8630bd180859c25"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.134349.png",
+      "sha256": "31551e3aab7030986b5d538eb8dd9e9b0d19a3e994762f3142d3eec673895a3a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.202087.png",
+      "sha256": "36b452a28c9b24cfdf43574f0fd9e57ff045858a6900c72da08da63a3ca2e20f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.270041.png",
+      "sha256": "a384400ce00a4260fc309155c6f0081d2cb93facdd96305fbc2e1ad4363d5ada"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.338026.png",
+      "sha256": "d210b99a616809ca492fb1c3f8072aae85121d470d8c8b71672383aa58a02758"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.402172.png",
+      "sha256": "880d6aecb77d76f83bfb26d22251289aa93008aa2754ad398e522dc3a7e976f0"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.470186.png",
+      "sha256": "81810abf6987f8c7aaa152cb6633f0a3073bf0bdfb8a5e75d484d6c02931c256"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.539064.png",
+      "sha256": "2d90578f48a13cbd93aeaec83daf5836de63ba0687faeb762cf4070523cbc09c"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.606030.png",
+      "sha256": "dbcaba8eda743b0becfeae8762fd2fa6f22f718c9438465025d88364ec133aea"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.670155.png",
+      "sha256": "f1d16ee98838333b8accdace22db97f2028f0fcdd723ecdcfe7e9da3cd128cfe"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.738497.png",
+      "sha256": "b2225ae6e196e92486a9d5afcadb7e7bbef0b619e89f546a930c8f43995a734f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.806040.png",
+      "sha256": "e4f9001d1cfae1b52400d54020c8db62f5821cca399ad27b31495da82e015cee"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.838060.png",
+      "sha256": "9dddb83a767e49b00d74424dccf037630dcc015c8e7080b5cb6693fbb59340f4"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.874136.png",
+      "sha256": "0b9525b671e8200ba52ecbb88bb4dbf44ba8b9e09cae8e210bd761305100d9d5"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.938214.png",
+      "sha256": "f783cc129ede4f7003e0356e276bb4508e345bd42773481792430adec3d3da24"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.006124.png",
+      "sha256": "0f6d4607ed101cda606ae0e29a141130925da94f9d8e9598a23bebe3ea4a11eb"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.074179.png",
+      "sha256": "b7d09e81688113fb19e4420c39e71aab1ff713c61398345c2c9e2decab6f5e28"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.142070.png",
+      "sha256": "2c5df9e257671959fd87f4f6df3fd783f402f6bd1d779194d1b6858fee370907"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.206124.png",
+      "sha256": "68198d88168bac9764f3237dc4d87ccd6d6cdcb6a0af13bd22cab1d482199e4b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.274211.png",
+      "sha256": "a3d64ac8d100882c3fa7b12b13e2fb17468d8e48fad868e2c13f99c40be01ad2"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.342236.png",
+      "sha256": "efc0b08cf2ab33152cfcdd1c4065a1d2b2a467b58cff2e5ba41b4b971d177ae7"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.410207.png",
+      "sha256": "ca5cf73992696259b9902a86e7551818abf943fc1578a3e23bf6a16fa2397d97"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.474205.png",
+      "sha256": "afec6ea1ef01d54b1a548ea26665ec09d6503a777f8cfe5f8aa05096649e7bae"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.542135.png",
+      "sha256": "7dd8818d47dd3f160c2387c7766881440ae41a2a6283f960742961bc7e3f02ba"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.610085.png",
+      "sha256": "068d3b0198bf6fb3af6bfb2af1b71c9a61596dc827904a7b29b18a40b5bd504f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.678110.png",
+      "sha256": "781ba29c27d5281ce4c96d16791bb4512e9d414cab88bc70751251f165743a93"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.748050.png",
+      "sha256": "c4dbe5ccb606ece9847452f6f25fc6354859ab7fec3d1099ac9d9d6cbc8a8a8f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.810222.png",
+      "sha256": "45311b0c803abecca5240583a03c21be3468cbedbb965d609aa727d4eb9198d9"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.910355.png",
+      "sha256": "a01c46e6781b9e629b3e49c0eff3e4fd6ddd0fbf118812f9c3e21a00847e0ac1"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.978412.png",
+      "sha256": "6995637c67b229d407aeb08015264495c65fe17f2fa91f035d95e620e788343b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.046211.png",
+      "sha256": "de9305d47ece901b676ddeac5c749fecdcc97d9ca68ca6f650f783871e0dabb7"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.114220.png",
+      "sha256": "73e2303e6c595274c768f57c73f8297db96fd4ac5ca6fe4ceca43e6cfb33a35c"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.178154.png",
+      "sha256": "cf52ab79b924c59a3db347bca89dfebf0cf66ab10fd27a3472ba347356c34248"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.214132.png",
+      "sha256": "ff09e6e9538576ae2706bcae348872039fa233fdd0a9d36a73f33c1e79265477"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.246093.png",
+      "sha256": "d9d633476d1335d3e857bb7f2031a9d2bb98f9dbe34b35da0f021e4781cdccac"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.314258.png",
+      "sha256": "87bb27a7207c3b41f75101a53c7ce2c77e2a6de97dee7c45a45f0702904e2266"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.382222.png",
+      "sha256": "cd48e11dc7a674723fcad85344449f3c8856d13f806c67a8d8d58f84f929776e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.446177.png",
+      "sha256": "fab9e676edf0890efe69781bf90d0cfc54188860a110aa03b765f5da128a47e8"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.519461.png",
+      "sha256": "d7ecc22697ec2d6b8de160e83020d7d137d1e986ccb2d207a41cfcde40425188"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.582247.png",
+      "sha256": "ac56efb8376d740b2cd5a4e4f7d593917c615086ade6fd73e9ff7c829d4de60c"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.649995.png",
+      "sha256": "5db2e8ff1538cc9c7df92f6f88cf58e05ef1ee294ae1c326ec1ce98e78bd6e9d"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.714216.png",
+      "sha256": "5533d9e3c47e1e23f104d75e05c2ff3cdeb2a07ce358c6c88cbcfafd5e64efe4"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.782653.png",
+      "sha256": "3e459356eb5fa90367dee7b759a162bfcb6b5584a1e8e055799eab2c3a3039ca"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.824388.png",
+      "sha256": "d1100db46da88a55c0e823a04f3d0ee50aab5a712fe35e005eb426398adad40c"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.856226.png",
+      "sha256": "292763e843cb0025b4702b30139c8ab6682b3f0e1b6dae209e944e37a2043cfc"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.924099.png",
+      "sha256": "b4a68020dba23341d1a9f508e403973f7fd675a5829a59db13d9d0b35c536f9b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.992122.png",
+      "sha256": "6600214a1d7afa518002f60a05de411d8484b4c782cd6bd06b77c4a455dcfc5c"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.056121.png",
+      "sha256": "e3591456103aeb24386d3eab6a17fa49e94f081c9c0df34b4dab864fbbace89e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.124027.png",
+      "sha256": "1cd8f26a94bfa0941cc8b241583d0cbddf8b23443b951f013ccdd1c3ff46f29e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.192094.png",
+      "sha256": "fbe4638b93c6f7002f596ed9bacd5cc4fcb1d88f4640d11facbaccc4dde29b00"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.292164.png",
+      "sha256": "dae924b6ae4480864c6804b4a184da5f4f859f6f17d9cfaee05e6b9c631b9013"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.354367.png",
+      "sha256": "0021b6e68001f28d3fbdb174ff03563ec2806bd148e65e5caf05f1756ac50ef3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.418105.png",
+      "sha256": "f40a61b5921b065928734389f99f98a9666f2485d8e656b92a3f12e706621cca"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.486117.png",
+      "sha256": "71f3112974265feaf0bfa1c72b50348e9f443b4c2363174438eba7630aeef4a2"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.554062.png",
+      "sha256": "89b4dc9fdac8b047d0ae3c3b3e5fa1afe99a16bdbacd7c7ceafcc15e2e6a9294"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.622205.png",
+      "sha256": "3591ec63a3b36f25d5a59f64d75d4583adcb907e5e67dae42be3eed1e8d201f3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.686517.png",
+      "sha256": "cf6b2af4783a9e8d72cf70a8cc9672bed93b8cf813fce97e87b42534535e41db"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.754104.png",
+      "sha256": "cc8d05849442cbeed256db48d8d6c009fc76a910268cedc2637bab7b3f3dbde1"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.822089.png",
+      "sha256": "59f10522a092b446fdf00a74bc5e44ed38e5d2c0da29141b0a4360661fd3d63b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.889993.png",
+      "sha256": "f4da7eb0c314e1293fb463f8b5c8674ab62cfe586daddf9be2156c87e12b1745"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.954192.png",
+      "sha256": "7fbff54748c272a840697ded3fc9ed9f2312c51c5860d6fa3e02108d5dbb28e5"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.022419.png",
+      "sha256": "c4f7e3fed1153ff24c39c52d8d43efb76bc7284294ea92e6e63f8b8c84b72bb5"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.090215.png",
+      "sha256": "4b2e78ecbdd7f23eb7b074567908ef96bdac84f36be7b00a7c738cc945341b94"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.158136.png",
+      "sha256": "c1413850c46205d8465340ed94c8864cf01e137b9ed6b4930ca7e76230975197"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.190098.png",
+      "sha256": "a001aa592d163540ab8f5bbf9f1469fb64cb1c9050c779c2f4458634889c619b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.226027.png",
+      "sha256": "fab6708ab126c66c064b6bedd824766ec2e2c53e23a478b1730131099e662b77"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.290020.png",
+      "sha256": "f4e9e76db6eda6fba48c44a2894abbc54c2f3743636c65d576ea16e746b045d8"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.358248.png",
+      "sha256": "b3cb57fd2bd6ac0a6c50cbc5a5e52e3b4aaf50077996cfa4230cd10b1fffb463"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.426300.png",
+      "sha256": "579a9166207da4992e8e9b5c0ffbd38699cc1b5b9b4dee4f48095b7fb6416711"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.494176.png",
+      "sha256": "b38aa48df752432e1a9cf2f629c3053f91123819018368764cd26d237d456e96"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.558129.png",
+      "sha256": "1fb6ca35887cc6300811377358c1ab47d1a74e93cd13c540eff63ee1cb74b914"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.594206.png",
+      "sha256": "389b1153dd9999a21fe4d7a27eeeccf80e271cb3509a39f74248ddfb79739f62"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.626105.png",
+      "sha256": "cd58950082216a4e60e639d0b0549df5a577e605fe93eb5770b7873e59f2de79"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.694141.png",
+      "sha256": "af5ee3a6504cdf3a329ca79881613d04952d900a4972be28e3a09072ae78e8aa"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.726153.png",
+      "sha256": "c8eaaa8356073b9594ed5408fa967605601df37a1ac29728d74ea893a250b3c7"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.762100.png",
+      "sha256": "a3d037957cd9b6d6396260f7404a110d54c06029e3adacd0a8c1517f1216185f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.826155.png",
+      "sha256": "a777ca7348187d448063cf68fa735e7acd3a784edb7c215822c882602b96781a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.894170.png",
+      "sha256": "16533378d3c399ba500ff12bbad1afc1db90b3cddcd0a1ef0c4628817c2bae05"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.962404.png",
+      "sha256": "c88cf6ccf03af6d494adec7e32ed8cd676b354c9cd9b6fb770ed31115ac8dad8"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.030070.png",
+      "sha256": "bc7fbe05407e638c171b2fa4b0937a55255f61b27294fc40c444cb84918ed071"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.094100.png",
+      "sha256": "0ea9dfc647dec9cdb3d28c511d3520c1e750243f01e4db90758f6cd902f4459c"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.162537.png",
+      "sha256": "1db79111e2fcfddd19e047ce0fc6089bc425057b8635bafe3d0593d8bfd3faeb"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.231286.png",
+      "sha256": "819034f3f42e3146032cc250e1d1643c123569a38af1f16298ab05206ebe9299"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.298797.png",
+      "sha256": "254dc03854b13411fab1ea8f46390d84a887a7a2fb7e3be649ff8d3d0f6bb2ad"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.331074.png",
+      "sha256": "4969551a7afd0c4cb63dba9834afc60f114dea566c8c793eb2aaacb24a426481"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.362420.png",
+      "sha256": "a3a04a05faaea71ff8b8fee814b39a6272a79c5dc30e903b482e3cf5e289e6b3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.430262.png",
+      "sha256": "6b52bfb05752e013425adc21d84fb67eb45f869568fb38eb488788455b192b81"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.498531.png",
+      "sha256": "c046c8059987cf96f25d4ebcc884ed2b007c9377d5f94adab6f48dc724b749a9"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.566571.png",
+      "sha256": "8ea4a315c550339acf1b132bdce0bf42897d6e7f5945f9883986ce6bfa81a57a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.630209.png",
+      "sha256": "d3175821c98eea4e7a2d66017fe8bb63cf21353d87deb8f512d8cf79a4b93371"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.698237.png",
+      "sha256": "fd853201e2a60813948b91705db45070f3acf3e6685f09545d2b1def47b662e6"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.766421.png",
+      "sha256": "53f6fc455426d25cfec3d195eaff74cc7a0fed46fb68c3e5d2a3aa3da43293d1"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.834075.png",
+      "sha256": "aecdea44cdefccdb8e09edae67e0a7224b062703fdf2e672ee7268f4c6cc242e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.898128.png",
+      "sha256": "be9a1b28a139559ea577695e0126555f5dcd6d110a91dd5449c3e14f16dfa8a6"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.934286.png",
+      "sha256": "0579afc2cb7f6eb88644d579ceb0a5719a04589bc52ed9994dcf97c831f56ab9"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.966354.png",
+      "sha256": "afd758a685f51dad0de3623f7578ff436c22ed260acfc4d034ec679a995ad17d"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.034581.png",
+      "sha256": "e98b4f002e07e801a823915689377f54ff74e43f8bbde148c86bc02cfd89c885"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.102245.png",
+      "sha256": "b66d9fd4f40daaeb583e7e0510846ebf90a198a3c548441b406f635780ef2b49"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.167903.png",
+      "sha256": "0a336af963211b5f60a9fe82533fe963150e0597a62cbe8c26d00d09cae41a5a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.234105.png",
+      "sha256": "ea796b733bafdc3c623122d6ff120832e98b1934fb8adcf1768f68b0d53d21f5"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.302258.png",
+      "sha256": "0328aee3c764fa75173bf944f3360ff478848785e671bf5d278c3eb3c1857313"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.334349.png",
+      "sha256": "d56a50d78b11cebf968b54338c0f496e14dea7403dce39c6aa0aa8fcc31b6590"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.370214.png",
+      "sha256": "f18fc4a260ad7e68062b656c0e46e23044022f701fc78f554eda3610e6d8c972"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.438062.png",
+      "sha256": "a17a02062d48ecd5d88f8a97f0f0015c2ad966440248287faa225019baa39d8e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.502233.png",
+      "sha256": "ad5c3dae215125d17d58fbad4af68085cadf94dc30aac3779fe597908b6c8473"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.570279.png",
+      "sha256": "a063aa09b632932af00b9f7f39e30191c3c5114914c8ca8f06abeba9a23fb79b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.638256.png",
+      "sha256": "e1aa50f0cdf7da9f3a258adc733e75f2e806930a1d19a3b1c5e8970f57744a3e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.706457.png",
+      "sha256": "dbf2c2f7059b2c363efaa34b357d9ccb31a2c2a17c9461f3fc4bca4a14a1e65a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.770121.png",
+      "sha256": "2f81ca43ddae575d13901d64643ca74dc7fc3bda65abb00e2b4c3e734c063976"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.838338.png",
+      "sha256": "b96ca95de8f9d764ea7de92b45b8eec7226f48bf9011c64fff2a5aa0fee6c8ec"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.906366.png",
+      "sha256": "adcc68a7a1b9d9e3964d94b8f1d3cdab57e2a212435450fb7a39b98e2d0a1545"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.938063.png",
+      "sha256": "3f96b268f2b507a78cf1cbd16e35b2bec9533cd3f0c86361e34e6718796ea2e6"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.974147.png",
+      "sha256": "c1335f737a2cd4bfd91ff5bd4ca1e3fa92ba1f3a8463e3b8c375108e5cfb88c7"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846661.038225.png",
+      "sha256": "263723b798a65b4e909a32bb09fe2bbf970fc4dc0a981b17f82601b3cdfc2c47"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846661.106184.png",
+      "sha256": "6261cc8dca9a45f4526356043e5466667dd304b0f00c2cc7a85d79304a90f7c3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846661.174244.png",
+      "sha256": "d3cdcac555bb5fd8b5b5cbddebc4fd0d952959be12c8c175e3c1b7f80d715095"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846661.242184.png",
+      "sha256": "648d11767da407d2f82df353b84f7f5c9caededd81dd86b3051cb579b51e9359"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846661.308814.png",
+      "sha256": "2d78530c1078b4b43060c8b631bfd0a097c3ec9bf63855f2f543c11aa5c6748b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846661.374640.png",
+      "sha256": "7951968171637295ef13dc117f23b64cf36474c7ffcfda8116f95bed233c4a8f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846661.442211.png",
+      "sha256": "09227c1cb4e85a39070007a5b65e993590f60000f99f54635b7cdac0af413826"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846661.510169.png",
+      "sha256": "70e0277f52a88bd79c1b7b701643ed945b7edb62a6aee1d7785aa65e5ba2426b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846661.542767.png",
+      "sha256": "3cce40bc56e23c023ca2401520e1c609969ca8637037ac111cfcdf01089350b7"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846661.574217.png",
+      "sha256": "4b1ccb3a202bf45fe5edbc5b5fe8c14a9dc37cad8006e63195dff91ddc168f00"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846661.642253.png",
+      "sha256": "e60f18c571e747be47827e4d86892f54096c737ee1396bc1cd6f62c4ca6e5bbb"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846661.710142.png",
+      "sha256": "babae81e4974dd421090e135435dd5700a49f8fd7790d51c78a685f1eea0ca37"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846661.778063.png",
+      "sha256": "968c6792134b0008ff28c286d60958ea5ae6001e6805860c4f97c0f9911b45d5"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846661.842216.png",
+      "sha256": "4fb52eda62b5cf7a2d4255045b153fb7297cd0c88ff3f3a12822beddeb35c391"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846661.910222.png",
+      "sha256": "a618e92c3f968f6b35b420731556755ebac79b13a98bec904c24c92fa42b3bb2"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846661.978208.png",
+      "sha256": "6311cf254ff3e5013340c99612b468369feab7f24a5e68a2bbd9a45f427ddfb5"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.046195.png",
+      "sha256": "f2c8e8e5abe40115eb624646426349d7dc2a2c7b3a4b4ccb3b1f2b981d111132"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.078099.png",
+      "sha256": "84f625cc3cff3670c1c5b7dbff6d496fda60a56573f7915f1f84f6a1871b81df"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.110672.png",
+      "sha256": "a32b85b7abce780f73ef1a05c114c8b173428fc1911036f44fffa2e2476456bd"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.178168.png",
+      "sha256": "61de146fd90dca410a5cad3041fcc0ec7ced743c886d4ddcdd6da602788046d4"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.246167.png",
+      "sha256": "8fa489cce23489a431f95c70519741401aefd4d407dd7d1cba1ef30854750e16"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.314144.png",
+      "sha256": "a7a5f3a2df4df8f65ad0263e53de0f600e1d506553713510f7fac2e2f6b42a14"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.378069.png",
+      "sha256": "639605c0ed92efc9cb8bb3b0ab07415522875729de13c16eaef81bc51599944e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.446102.png",
+      "sha256": "1a1c1e8c696bfa7b20ec8f27e58f45943a069ea966894ccbdc7f01717b22a3b1"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.482229.png",
+      "sha256": "cadbf9c8b4c240c27d5abdc546d9d60de9a9a60bbfb44faff63504d8ff4d81a8"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.514117.png",
+      "sha256": "e0e763cc4ea12458dbd32bf9cf3af6ac3c0bca003dd27e5241e995850b0cdc2b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.582101.png",
+      "sha256": "f7fc3bcb54e124dd20d3ed679a1ead9b0bf07fc595df4cfb4dd8bd0c7a6f1f40"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.650174.png",
+      "sha256": "6e152b8baed32a77fe238af248543b6d9d8719386cd8f637c56f2cbaafe8390f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.714075.png",
+      "sha256": "098ba137e40a145046a3b316cec627178c345b1fabbba84f6b9ca7a9a1d4535e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.750127.png",
+      "sha256": "8e5f50b765c46f4e4ce06891683922c87718070d62f46b6ebcab4b0c8926ef22"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.782002.png",
+      "sha256": "b9a05f0e6457f1b8d6a336a8f4d954bbd8c3981d3dd1c858976de7027eadb028"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.850193.png",
+      "sha256": "6977993897661b0bf5285ecd902237f41b99dcd2b81e408d14a1e40577d1380b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.918191.png",
+      "sha256": "2e7ad0a9568500e8b880d1a8b908f386406a09c2edb6812724d803f5d5109b13"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.982678.png",
+      "sha256": "f40ff46cf110505ae9aec1e4ccc0b34cdb3609ea02d4558446bc69812a51025b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.049994.png",
+      "sha256": "b6ea34212332242e088c7460da59ce0b337c43b424e346f3fdb4b08c871b9579"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.118078.png",
+      "sha256": "39f826c43093e4966d4c1a3036cbaefe2563e5d92af8ca953d0ac9f1695ac19f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.186300.png",
+      "sha256": "100158ad6a60df48734d9d7d5ac0c23bbcbd26b8bc032d66cdd8eee2dffc1092"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.250380.png",
+      "sha256": "8fb41f6c9d829ac76d7aa67931ff578b5af21371a56b454adf255c360601a06e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.318060.png",
+      "sha256": "3f33c7400455343b64954c1f280e63d4092e3c228e8a479a8f0bef88569e6c42"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.350114.png",
+      "sha256": "ba69f5161382cf8b808ce119225f88283ef0cd6e9b5c2bc98b7fb829045afc9e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.385985.png",
+      "sha256": "af5a341556300d3af24eff97f90b314baf518fc6aa4bf158fe438f6c8df8a8ad"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.454044.png",
+      "sha256": "e1d54a57ec441da96ec0fed8aedaef658934c440fbce5a15923476f09ecb486e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.518394.png",
+      "sha256": "633f82b87847db0bd1369737348c4e10e7bf6b3e1ae31c68f2a31979df9a401a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.586143.png",
+      "sha256": "dc849040d2332cb7bd83f8658e872e5a4f3e5150d867af3c8b8d51a767b9d513"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.622145.png",
+      "sha256": "793a07d48d1e1b132793d3453ea8c08590e7238e805b3d04575349d9b081dd72"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.654099.png",
+      "sha256": "fa9b85493a3fcf558f123d10eba528a636c588866fe19b9c0b201770e9ad917a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.722109.png",
+      "sha256": "88e6819de7dbf3ed2acad16c54d796a119f3fc970af3e6c54053f5957d6a8094"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.786304.png",
+      "sha256": "8d799c1949dddd242e4d663940d1a7c0f82f8ad52e2189324f70b63f9ddecbb7"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.822090.png",
+      "sha256": "9ae73fac8a236a2f6d4d77f3602871ef1df15c972d7b0f779afe201db58b3294"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.854115.png",
+      "sha256": "ddf228f0159ec8e5c4e61b3da0d845bc36aa487feaa6b079025a785f7fafd818"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.921987.png",
+      "sha256": "e8c585d90534e07db432467aee4f206edc1aff28191f8f4d20318f4e34ddba2d"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.990370.png",
+      "sha256": "309473545e2ba62dfdab3192b0aecb5191b9c1a0d27cb75356a747b88ee56412"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.022124.png",
+      "sha256": "18cf367d5b4f44bcda9a2036f730f5337a49d9c9ca36ce3d149121f1bd055efc"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.054171.png",
+      "sha256": "e278899c7ff4e610cf5f58f780ea18b49c9d030fbbf7e36ae7ba5fd2b6c950e7"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.122237.png",
+      "sha256": "d463e2e5c7b222f41286028465e8adb46be4e57bc07e8c2776d008c8ba160ec4"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.190141.png",
+      "sha256": "9917f41584536bfd389c4645f79161bf0681e6df73f5819683f7cb0346a230dd"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.258172.png",
+      "sha256": "80a6bde31c0cd813d65bb5e2560234f9db4e18d0d667b6a82521e8f9b88b8b36"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.322491.png",
+      "sha256": "94fcf75adadd34b8dba9bf68ede5371f411454b0bbc0dc3131493d3e91941f51"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.390101.png",
+      "sha256": "4b1917d64972b08e5268d0aa266662e80a8a5c40db594526bdfe408d3a3cd98f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.458304.png",
+      "sha256": "400a221fad398bc6c1db905de67a6640c829477405025fc6b941c6fbf8197986"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.490116.png",
+      "sha256": "866a37a957ed4a1514432658ff30c8949189433698ac1b365c026e635e1f841d"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.526173.png",
+      "sha256": "44b666eba7721b5bc29dfe49116b4040fb0167917776556d0e6ba8bf7a75e35f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.590129.png",
+      "sha256": "e090fb636e37656f4884433cfce7cea0ff9589314334b40634db14c62704dcf7"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.658276.png",
+      "sha256": "2b5b7d699c666f113e501ade5f6ff4ca08e3985a4a6fcd958d32f9f82d77bb7b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.726667.png",
+      "sha256": "6a0084ba4896353dd6da57fe68ccc55415c29a6aa03a54450b66fc264e9e748f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.794104.png",
+      "sha256": "f2357af5619e4669b253c759db1d342c2d61fc1e342e1369c61eda12c2152843"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.862093.png",
+      "sha256": "0bbc5cecf53e244417b81f6a7cdd28450c6be3cdf93845ce2b22f3746aad44f2"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.926270.png",
+      "sha256": "60e2c4b1102f6c2d6cc63c4c4d61736c4c5a2723bd503e864d139c9729576352"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.997077.png",
+      "sha256": "d65e4af55bbfce964c87993858c8b63d31a880e14e96ae4b6665aa56a65a29f7"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.062417.png",
+      "sha256": "ee08f4fa19ddc25d2c213007c5d7ab42298c422eeff3da031ec1dfb359c0d159"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.094077.png",
+      "sha256": "a580a9be908200e8e89bb63d28726c08ff39a4d64d1d5ea3912edc90fad17409"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.130160.png",
+      "sha256": "d870717c5fc818fc779bf074c01e1d6fa840b674124393fd663bf45a45dbc3e9"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.194100.png",
+      "sha256": "6e6e2e2415ca5a98a86f5c43d308aa84b89cbbdfa5c04463428a1f84c2f7ae53"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.262005.png",
+      "sha256": "e56b06f1e565bf43067eea8b7ed216bc02e0d75bb67fecf266be5d2c51c60b2a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.330156.png",
+      "sha256": "82597d9f9cca13ab5054db3f0b5a46db31607c35a6f24645d4216bb3cea1f32f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.398079.png",
+      "sha256": "9c289a303ddb7ec2574268410b4aa2c32032d3e69c99bb0520bc9832ec7b85c1"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.462226.png",
+      "sha256": "e044ac20d490d581aa7c1be7ad34e88434581ddd94a661d1b56474e85f4a70b8"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.530109.png",
+      "sha256": "e963e0259c52ab14f821b7d4cd7fc9974c1d81f2a7e11f5314ee19a557015620"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.598196.png",
+      "sha256": "54a60afa5cc0f474296f36cc81687f89e47a2d268e4ac6b45e5a4fb081e324b4"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.666289.png",
+      "sha256": "c2d29de54bd1e80562bde184e063af5cc7729cff150c374bc33b0d4f287bb5d0"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.698060.png",
+      "sha256": "3f4a98114af3e36a0f5f24151c02bde132f3f9d1ccadd231c67d64b609906f4e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.730361.png",
+      "sha256": "f286ac30ca7a2c252601c1e98daebc332a09210b722343597641f09d0f234ab4"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.798338.png",
+      "sha256": "41549716b8f8232c0802e35066abbcbd51225cbaa00752be220713b2ad13069a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.866106.png",
+      "sha256": "db37e8f589906b65807335e1e2659ebeabedd02457244b61e9a3a5adfc45e0e7"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.934076.png",
+      "sha256": "887157a50241d3ca6dd44607a44d6285effef13a47a3c99b6ed9f43366acc926"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.998149.png",
+      "sha256": "c94d8496d48f41ed59cbd64bb07097de5bd265b0a882f3fb090e2dc5416d7913"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.072502.png",
+      "sha256": "9eb275c0aeabf8fafff457ba5f5e08d9323451542df0f8adfa8ddaef889d0647"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.134147.png",
+      "sha256": "46424bb0d0d5490b169b4f3cec1117c758ee118d70dc00e8a99e9171b75322d0"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.202327.png",
+      "sha256": "48d742b92565dbfb58de50e3bee2881a7aac2f4bbed7ddea54ce7ffde5205b6f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.266322.png",
+      "sha256": "cdb72c15963c1d08b46504577b520971218bf6d5313562fef8584b60f55ac66c"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.302195.png",
+      "sha256": "032f4c49ca20fd971d69ccf469a8d2a7e049b1d2ea5f3a05e00226061d13c6c8"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.335080.png",
+      "sha256": "accd315b01ccafb7bdff9b8c88ff3827011aa89f338036f798c21b97d39a3a46"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.402019.png",
+      "sha256": "bd62713f573f095ed54a6f301bf7d9d41088b01475802762afbf90170e2940ae"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.470060.png",
+      "sha256": "a2b335d210dc7c8026ddbe830f5a11d9c215b04d224d84737e7af9a70fbf5ef9"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.534121.png",
+      "sha256": "2eb279a869673102a38390a2dd7b06685a189409aaeb0fd9ead564731cf97452"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.602180.png",
+      "sha256": "1526ebb6a3843f0276b7cdaee1a4ac9cee41c56a7437e5d6b4430f4609073426"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.670134.png",
+      "sha256": "e6c79f7b900ba89d961480de6cea21a51232559cbdb75d117c8f1e420832d968"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.738266.png",
+      "sha256": "74e2e3b72c959fde6103e89424b7155276197254e21d997f64fa1cfdb2d087c1"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.802119.png",
+      "sha256": "98a2f259ad8810bc6140056ea3cf78a226352433bbee97d4b82bea13a12fc22e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.870483.png",
+      "sha256": "175466f4aec540ced36da25ba2e8cabd7d2c2c52b6b345f5d6fdb2449d4f358e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.906019.png",
+      "sha256": "45acc9e3090746ce5078e837fad0c5fba82f18d35de3196a44457611f3171691"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.937989.png",
+      "sha256": "315ec1eafee88903c240cf24a79b2745e2d6b58f61e385dcfc4a45b65d9bb0ee"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.006200.png",
+      "sha256": "a807a770497487bbeca1e38623f9190d05c9b34d5fb7faeacf414cf40f4a8c21"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.074153.png",
+      "sha256": "264adea6e030251d1999cc8b968d9679094838ccf7973ae3c5cf0733c9efb4c8"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.138108.png",
+      "sha256": "8b48b49ff61db1c815a13e03700f8e4bb6f567adf22975ac73711df782dfe43c"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.206107.png",
+      "sha256": "42513b0c162ff9cf9d93f88aea9f7050c67aa68c49356180d75c975447caa4f4"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.274016.png",
+      "sha256": "52f27a9e981521481db695b07cca84c0d3b2ecf4a192b8c178be8fe9e3f226d6"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.342253.png",
+      "sha256": "3f98dd206ec70878cfd506d7ddd85ec31e6a280c54dc8cd81d6ff74e4ac22fc3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.406982.png",
+      "sha256": "4764409b1575e642bade17e79183ad9ad8a61df95d3e811fd29912b982d991a0"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.474109.png",
+      "sha256": "11a232703ce3155a02b3726c4292e1a510cb4514e9014132ef41ca858bca1649"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.542298.png",
+      "sha256": "82568ae65ff92c3567768f477be4670b80aa33436ef52fe45caa89b3f6e5040d"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.610099.png",
+      "sha256": "b31976393d3765792f79f5f424ce4fd15e8a208d18f9f4693c4623aabf2a9b40"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.642293.png",
+      "sha256": "7a2066feec6c0b2df669d7d5c7607e18cee5f40a078bd39eac29f8029d7aec44"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.674072.png",
+      "sha256": "7554a68dd499f3b031a05e9a1f9f65584e9bde789244f69787b687d7c2f59d4d"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.742255.png",
+      "sha256": "3751ae3772dc112f2d5c1eb367787e0c569cf24eb6415b270c8cb467c95b6a7a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.810099.png",
+      "sha256": "e6cef111c1354cd28fa560254ce349822827fc395970978eeecc7665f069c808"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.878139.png",
+      "sha256": "743c11164609bb78d9f0919e3b0ef9d9cc0983dff6215f0759516069ce68c3e1"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.942116.png",
+      "sha256": "063984ed354ea28e99643f767f36248c3318f1acd38877bfa063e3b030741c22"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.010215.png",
+      "sha256": "9dda5cf19c7937e6a2bdbc7d54c9dd178c3d8872cf5b6bea6258f4a1ddc5a7ea"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.078111.png",
+      "sha256": "9f472f7e742348951352a2da2f282a29c5787fc3c26178cdba84906b04d02ebd"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.146332.png",
+      "sha256": "dc1d24eba8dc12d7a4bf9b8019b48313a05654e36811b034db751ae3e31be6b3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.211262.png",
+      "sha256": "83f0ee6cf2193fab7e92d31665edd1f506a0ff12b5db7ba8ab7d1c8f72269d52"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.278397.png",
+      "sha256": "74b34b62b8be06bc5ea5a272f844307292058c0d2b5b924a17149f458774cbd4"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.346231.png",
+      "sha256": "58c8d0f343a60fa4f313f2dcaf987fbf9bb960612ba548c2e85f1e3fca99519e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.414247.png",
+      "sha256": "044aa8030576ecda535bcb59311561b62d6765a4215556f7e92bf13770717788"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.478153.png",
+      "sha256": "6cd712573c1fe7797dc6172b4e24ea16254ef95c32a2e18d54a2185e05e245e4"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.514213.png",
+      "sha256": "62d854a7f03953ab0f47921775b2da829fce4facbfd2d5ef8fa6a6ec6a417657"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.546115.png",
+      "sha256": "1aa9f5b1d51be4767a24dae8457f926b84b988b7e9c622f923cd236ce452365c"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.614140.png",
+      "sha256": "1400088bcbd1ab49eb91259c584c0002774c0cf16f288dc0e5d65b94ba472fd9"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.682455.png",
+      "sha256": "e0f6a6a54e92dffbbd98af7265dd3aa1ee66c182b01a4a5175ae56bae1a7965a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.714133.png",
+      "sha256": "6b3d7482c3e7c13f204e95bb5668aabb30c7acb62fc8278530eed657bc848714"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.746132.png",
+      "sha256": "1a9008ce0444cf69850217aad27f10c198756eadcb5b705d517452554891bd3a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.814140.png",
+      "sha256": "a25b97b8eef4dda64b8626d69205fe057267ccab4d3d0a7d00119851ef8c6b75"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.882442.png",
+      "sha256": "af1075c5bceb9929880d97d64ff6365cc4c6f9b0388511bc1682c242188d6a7d"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.950088.png",
+      "sha256": "d3c813452f4be228145e7d17fd0ce04ef20bf78efb95095b255003cff9e6469c"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.014062.png",
+      "sha256": "cd423c4f0b2a18fc67a2237bdbf819ccecd6ebe353cee019869aac964c0e46f9"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.082525.png",
+      "sha256": "c7ae05f880a4fc88c7dba679678a9044e22114c4bac6d1b9b961cdb88d9bc141"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.150086.png",
+      "sha256": "5035e61c6b5ffd9a9dbf04c66d13b17d69a08c3450ac4cb85c7cc16305ed12a0"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.218046.png",
+      "sha256": "00045eceb5205f54be543fb8ef646808b8151449eba198b80a0f26c019893a9a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.286114.png",
+      "sha256": "c4513f9f64e23b3fd2a7e453ffb7d20785a2d2fca496d68c3dc92273d2a39fe3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.318030.png",
+      "sha256": "e0ee3707dc5c7af6a7924089b6fcf72fcc4d904c074cbe0caf4b1219f6e7b408"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.350255.png",
+      "sha256": "6382dc430ac667478bff4606a62e55238ed82ed61e6e874640e02f8e7a38c331"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.418200.png",
+      "sha256": "a6dc417aed26f97767003767e822efb1bec907e7ac82077fa4ae56822df66495"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.486175.png",
+      "sha256": "0c1b720c119097b33a1ed926a66c01dc20f09c19971e7c39ced9db10677f9ba4"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.554159.png",
+      "sha256": "66e1250f767b5fc3041192dc8f617cce0486ef836ba669b037899a19774d69f3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.617976.png",
+      "sha256": "8465d4760c978075a978630c6a98245712b1a206c3da30f36ad28019ce4afbfb"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.686069.png",
+      "sha256": "39e22f1bc48d398b59483d31ff3362f1ce6c32916eb1dcfc70c5ef970575864b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.754171.png",
+      "sha256": "ffbde15caf7f0706ec040e1fcd33d960ef0b630d21ca18c32f4cfda9f49c6e7f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.822151.png",
+      "sha256": "815012bbe7c5a5a6cb9a35bd32dd80595c508ffc18545d35be30e78c689c644d"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.886219.png",
+      "sha256": "6917016fc061c9b205f1f4f46b7824b0e17f6b99a8c2bea725b8383fda6ee990"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.922050.png",
+      "sha256": "e4b1021f4cacbf93ab4d69f8220b270c2666ff39dfce4e09ac2d6039582b57a9"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.954047.png",
+      "sha256": "6b724c6ed256b3c602463d6e32d41285eee403e5b26a7ed32caa31f927ef546f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.022242.png",
+      "sha256": "6bd44a00e798be5387c903b9e2d39c910ca9f8d77b04882db80c2381eb74dfcc"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.090228.png",
+      "sha256": "9ae1cbcd61a4ce60b6d7563bb7dca85b24e72aa78210a624496b03ec97d0d2b8"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.154057.png",
+      "sha256": "5c88b66d2bf0fab369eeaef340ad512b2b82e97666769b802877ac67ea087bee"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.222197.png",
+      "sha256": "74f6fbfabf90f1a24275317ed49068b24efc3c04a99b74ded063ded0d08198f8"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.290254.png",
+      "sha256": "52324222471da6ef74e673855d1b049f5da06bd91d052e9ae6224a18b96fc88b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.358377.png",
+      "sha256": "8d3244b4b8e64367eb736ca224d8aa24aa8f4b29d9aa5241c26312bf2650162a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.422206.png",
+      "sha256": "cffdf980658d43a59c0f3c2a960efb159eb0fb050f37891ab966a4cf98c0a423"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.490173.png",
+      "sha256": "da244bcf53867db3bddc1a4cdb798483718dd5886bcaa58e9859fba863e4dad7"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.566977.png",
+      "sha256": "b4fc79e490d72c89195a649df74927c62f0806dbcff858bf8aab299008783f4a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.628412.png",
+      "sha256": "07fd31a65d2259147c02eae021f7f793341402e348840a594e9e77ba0588be75"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.696002.png",
+      "sha256": "e90f2948bbabcbe50a1d09c811609c85d03afaa1be17e312f8d79489b223aceb"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.764128.png",
+      "sha256": "a6b61ffd84534bb8e418fc6c091d9e21be2d9b666529691129d586a88771438c"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.832246.png",
+      "sha256": "8f8421cb73de02042699d9fc381b16021e73f33ba278601a6d0c2081fb6bfcbc"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.896139.png",
+      "sha256": "de433d1fa823e9b2457cb08e92fc054f1b75394ae4e6109a4aa4133e1a408b69"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.964063.png",
+      "sha256": "f7c54bc77872ac51ba585573a75a73f0b6558ea21080a291c5c180e71161ce06"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.032112.png",
+      "sha256": "ca89d781100645410bb3cf03bc2a04cc10ac098f63a8becce0b37251c7ff5075"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.101398.png",
+      "sha256": "eb520f94ce6bc9052bcf0d17e5234670abf5a1e53e9aee8871605565cdbd7454"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.168159.png",
+      "sha256": "9ffe79e618ec8db12ddc0357b8b946722d44a722f210260f7441f20ad4475eb7"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.232280.png",
+      "sha256": "18d40dbdc8f387fb2b72d7b6151440a780fd6b7246b71b0d6223686439d0fde8"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.300337.png",
+      "sha256": "c44656677c42bdecf5cdcba3a023c7513a6fac76f940e132e684ecc9d0dcfce0"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.368236.png",
+      "sha256": "e7c8f1ab7b5b926cbc7c8c3f25107f92ca4f75199b5a065f03a0324e956260f6"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.436064.png",
+      "sha256": "b1e9e56829c968e623cbc9a05733cbc2f1db3af1101dc13faa5791dba5e34750"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.468197.png",
+      "sha256": "f227b83e250f3ba83df3ea84d8391dbf168f579130f59f77601d8a1b7f724ac9"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.504294.png",
+      "sha256": "d558d4afc1f06f132f5bbefe602a13f38be25d0baaa9005245580cec94bbd323"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.568120.png",
+      "sha256": "1409eeb61ffc02b26e6ab4b90b974ee3225b911412deb9ed33252c01f5f94da2"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.604188.png",
+      "sha256": "92ff7c4daeacaf65b224f80d95e8a1b7690c12b2e60a2b56a7b4571b6d6d66ae"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.636057.png",
+      "sha256": "1b80d7f8c3a79aad9d7eab5350e379e121b08dcfb5ba678e13763b2f46dd592f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.704027.png",
+      "sha256": "830730f5592f5f66538c92b961c0cebddc2b6dc0c5d0f4db8fe418218fe8616f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.774745.png",
+      "sha256": "2ed82d379e2dba1d0c6a11fbee0a1ec3e528ee2d239efaa78791a79430a5176b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.840252.png",
+      "sha256": "c604cd9b03a0ea3c8d06e35bb54364053f3412b7607d95bacfc97e22149e69c3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.904035.png",
+      "sha256": "d68ddf037e60ca60b938ae81b4a558ff922edcb3ab22feb2b2c13c75c8310a52"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.998175.png",
+      "sha256": "bab8e417e89fa9f140b6e70ef1ce3daa4caf6d4820e52538f24d70ba1cda0f67"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846672.066227.png",
+      "sha256": "2b39de53ac08a531bb99bbd9e44abf87904440a01dc7bcc01dd2cdcbbb5ed9be"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846672.134061.png",
+      "sha256": "6e94254474ac6e0eea2534117e05ace9fd4a5fda91f5fed41724e96ab78db850"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846672.198405.png",
+      "sha256": "e7141ac4297f3119bb3b58429cf3948465c2b579db6432f2ea2e10a990ac0efe"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846672.234130.png",
+      "sha256": "db6c0699396e838921eec1a523ab647883510e10fbbe68559e97c69eee2f4cec"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846672.266403.png",
+      "sha256": "5107975052558a7515d344f912991f813932b23761689e5fc7057abe94750591"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846672.335022.png",
+      "sha256": "fe5d72f1fd86d456b7f2197e591932b94f781a4823439412b97e7f05ef836ec4"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846672.402478.png",
+      "sha256": "f235079fbf4de0cc842bc05baec396fef9702f4fc919701610359784a28e931b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846672.472323.png",
+      "sha256": "a03fe647e589cd79f98271552132605ebf88b7a557ccc2e09e54879a5d314ca6"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846672.534812.png",
+      "sha256": "9387a230963332b9e6400c96e2fb41ee7e34895cd9a0de6cc92d7c49b2c0c809"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846672.608881.png",
+      "sha256": "4ad75f8981fc57f117b0b64eb58c41f49200a1e960a14b99ea68a6de585eed2c"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846672.708152.png",
+      "sha256": "0d5dd700e15a1a826e467510fc66e040110a2dc31f46482a79601f184a2855d3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846672.770288.png",
+      "sha256": "dc771748c75fad4c84e992fb2381d5c0ea254b422ff9b55afea361979b564013"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846672.838034.png",
+      "sha256": "7022a41688786032f13aa241ee5d485622adc8bc6bc0a51e6cb1f01e141cb7ee"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846672.870092.png",
+      "sha256": "c3148aa6dee59161bb9f48d92d1fa1c4d19af610ad63631ad66d494610a44b3d"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846672.902275.png",
+      "sha256": "94458e1423e01bbbe7a20e061ffe5ddbd04e29c2a992ee71a146fb25d2a0e4fc"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846672.970326.png",
+      "sha256": "9a4f8c9266f023ee0bbfa8286e722ceb1f507017d0ead2aa41e84d6db96df2ba"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846673.038175.png",
+      "sha256": "f7c93a30f5a6a139b2b39ba53f9b23814f35f114a2c34834662b314d549c7eb1"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846673.106189.png",
+      "sha256": "147c617eaf41979b773bb194726cb3217538440d4e77c697b46d3bb1d3289b05"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846673.170298.png",
+      "sha256": "7fa53ea27a0e34441f795ed8a0c43d97abb20c20f1b9f55bb36a6b846bc332b7"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846673.238153.png",
+      "sha256": "bbf9110ceabcc74117eaece0dcee9c971d6ba35c000a80fb1bb3ad9d22a38cc0"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846673.306107.png",
+      "sha256": "cd7617307449c9ce9cf5ab2bcea410b13daeaab6ee10df7e95db53fcc28c1a7e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846673.374098.png",
+      "sha256": "d1ff88cccabd77861e9945534b25b03d6a592c8320f9b2a941bccf47ff3d9ec6"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846673.438267.png",
+      "sha256": "ec9028b7d18e0c1fb01a7444b401945b087011247249a267dd141c43b404fd01"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846673.474135.png",
+      "sha256": "c9eb93c6c3ea14cbf7f971f106c6286b8f6420c349006eea9fdfa798efeb0b8b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846673.506260.png",
+      "sha256": "56764b28c3bf8f86a40f6a3f572f9d49e80b0cd87db75251c1a27df0f9f479de"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846673.574072.png",
+      "sha256": "c9da67ad7ce48da789e57fa4383e1726e4b207bbf5eb2086032774edaec235bd"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846673.648026.png",
+      "sha256": "be8c192424ef454829b33103d7bc7f1b7120d81a796fd2da70abf96c23806eeb"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846673.710162.png",
+      "sha256": "2892d10e8560b2c79be45b5c6e5e16dfd35992cb427d95fdbf8ef6479bd1d25f"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846673.774298.png",
+      "sha256": "2fabda87a280c1ae27383a5b9ae62ad0a4671cf20da37de34de6134524037bdb"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846673.842305.png",
+      "sha256": "e70ab26d4d607e795080fed964bf9f4b550e8623040e680dc8dbb6b0aa869d56"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846673.910253.png",
+      "sha256": "871346d7f55b0af2447c2e330f08503105e1e247b5e04b6e2d328f2d1e89e0ff"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846673.978434.png",
+      "sha256": "5d79400d85de64e74c261bcc9dca479b56116aa5866a818fbb2665cf10f9e985"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846674.052060.png",
+      "sha256": "4e13f405a3ac368c01aa75e9ff4f5b182e48ced6dabca821f310590970fe2a88"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846674.084057.png",
+      "sha256": "fb82d850e5dbe43f1fadbe71b11bb7d12a1b3c79af44583c2fa5ef741c9562c7"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846674.152235.png",
+      "sha256": "24033c1c2ed64c1b97b280cdabf5273053b3e6b2a4f623c4e5577210fb276344"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846674.210322.png",
+      "sha256": "deb4311823aed5253c08027653e300ad9517b2fa618807510f537e4ada8dfb5c"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846674.278035.png",
+      "sha256": "dda7ba84a616601a4ea4d81e3d614ef2c92ee655865c66cf39652bba526ec0ed"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846674.346212.png",
+      "sha256": "f6a3d67d20efe1ce2687c0a731d57bbeb39b388c8dc94c500b4a4a9582eba2e6"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846674.410162.png",
+      "sha256": "30f8d095beabaccd8955a6ac0c3a62c73209af2015e198e52bf5ae281f29e205"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846674.478198.png",
+      "sha256": "a182469327639c957671231831cd32bcde125b7e71fa980bd8ec7919dd7e09e4"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846674.546062.png",
+      "sha256": "53b89b2be0a74bfe8ff5bf5836fdf45054be5948eec8a4fea4853feac683025b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846674.614179.png",
+      "sha256": "67d278fd925f37a94416fc43b6ea666c15721ea0e409004283c973f5c82b6dd4"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846674.682209.png",
+      "sha256": "00115d299aa308f9ea78bd1590ab9b2a46927a5715dbcae56bb1028bf408acae"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846674.714186.png",
+      "sha256": "06143d24747b8bac57b112da73c55d84f6f72645cbe5c1caaff5208aefad3316"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846674.752271.png",
+      "sha256": "86af1552e2229a50f90d6e17d8c29c84e26155f72ba30db7c8f09fdec365aab3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846674.814222.png",
+      "sha256": "c4e34a84de49096716bc89fdf1f7795c688eb7108a2ecf94ce28d430a9e1d9ef"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846674.882158.png",
+      "sha256": "8ea5e7e139ba1eeebd1d438b86f17594c64e6b215c9d9afc22c4a4f2daf5e52d"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846674.950305.png",
+      "sha256": "1fa6f426f4710bf8b4d74d7c83cabccddd9d9b9e4cb5ad4bf846030111b1fba3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.014137.png",
+      "sha256": "632fd02c5d033c7602ba40b44b2d73b18400e2fa50e5998380b1db6e61fd78bc"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.088201.png",
+      "sha256": "55bac0473c7b5dc07145a17cdd3d4e7753629173ba0c910e390a0d5976869d77"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.150188.png",
+      "sha256": "47561c008fdcf983f497979b6cdc691ead5626bd1583f15f2783f17ed6e514d1"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.182290.png",
+      "sha256": "1bd1eaf150bc6e41168f1126d03964c79afb077a9ffd7eb2548d3d9405f82bc4"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.218759.png",
+      "sha256": "9b6b1d2e7f21b38d9d5c0399e8ed3c6582e226e097b3f4146b3d42dd4b89480a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.282406.png",
+      "sha256": "8fa7ff147bd4b5df9f72519428637c121870635bbed8ef9f5ecdee478156917d"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.350149.png",
+      "sha256": "ebbf8a8ccf73bc793f0398abc953711885f2a15908e5fc77d932b040f9de9bb3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.418247.png",
+      "sha256": "126b97831fead9ea6a7ac0193fff54d16be89f80ce7f583b4eef4dd71140f8fa"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.486165.png",
+      "sha256": "373a377ce8244f775dc1079eb1c27af498bcb8d6a6f69063fe1ebd1f2cedadfb"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.550092.png",
+      "sha256": "8b44803206989a56a42868080885bd7ba5062b4255cf0b54533e180c93261c5b"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.618075.png",
+      "sha256": "24389dc80035f3871f02601e720a465a1058ffccbd5621138029818bca21a8b3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.686118.png",
+      "sha256": "ad90b03850ed348195de0e18b2d0d4fc1408b369cdae74133d3b17eaaa6cf3c1"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.754170.png",
+      "sha256": "fbb0996bd51a4b6e03960018bd4491aed0c9d7d1df88b0aab106e09558c14cd4"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.818106.png",
+      "sha256": "b46c2778e7ca673b7b466b05e94e6f1adc2f479bd85401f6fe91fa8650348838"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.886163.png",
+      "sha256": "77b8da3f60be2c0012e4132ae7c2763797016bb2b852ea9d9ccb5be78f0c1132"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.961651.png",
+      "sha256": "60694a8dc298538baf1086a2dd796a5a2c608444ac31b869a4a0d52922e886c0"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.028080.png",
+      "sha256": "20fbd9c9fcf71388d2821513556d4000c95c6c0ef428e25f89fdaf091d867de6"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.054246.png",
+      "sha256": "53d432f393832681cea44be06f7ff89f1f7bc268c5807b0d52111fc430e925d3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.122163.png",
+      "sha256": "f051238fcb919a67796cbd130ffaba2d3c5540646bdb3ec9c812451901cd8886"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.190230.png",
+      "sha256": "7fe93f1f90779f4e984521f06e256ee96e5fada2704af37805b438fdc2390cd1"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.257017.png",
+      "sha256": "96a88462549b6c88f17aa2d931026bb4428473a266365b73f7633e93f4e2d848"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.322689.png",
+      "sha256": "82943cde56513988c2df18f6bdb75d236dbcd15bc4bbe85628df3248e1916fcd"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.390851.png",
+      "sha256": "d81356425fa9bdcc8bf9fe30116ca6f803b00d009112c43f0db4bd61447830c6"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.459033.png",
+      "sha256": "4434fec160e21984a652dddcb0a0bbb6a95cc7b87c00a04eb6883a5cef1ebaf9"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.532743.png",
+      "sha256": "cf0cdc6420305e9c5be502ad5fa4e3ebdf8899ac05416c26f064d9fe4d139cb8"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.564052.png",
+      "sha256": "2cda463021fed684318d0cbd6acf990d433540089624eb7982fe4b50c12b37d3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.596566.png",
+      "sha256": "07118a9b3e0db56e02b9a1c6fbc3327e684bed6ace41cad3212b204b4871530a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.664083.png",
+      "sha256": "872bffc887a24ca7ba0afa6a0c86c353d80507b50a6321aa5ff51638f373f6b3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.726102.png",
+      "sha256": "2265addadc28c6ffa3ee970a9135a810be9a45a76622435a027bda96adcae5bb"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.790227.png",
+      "sha256": "6abd5b530623d78acada1581c23cd7da00124f966edcbd344422403f96b16b8d"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.858331.png",
+      "sha256": "a8280379c698682e877ae9d30df1bddf6e6852f49ab97fb3eda9d81fb8d5d915"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.926062.png",
+      "sha256": "e44f8da392f1b79da0b204f71a524c3108a24d09a24edb052f3f955573c49ec3"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.994140.png",
+      "sha256": "6263b3df96c63f6883de30e90b6c725da86b72517a38083ed19d0b3942ffa316"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.058104.png",
+      "sha256": "bd81be08f4f15a18b29d43ea79855b66f7bc73749ffc070b5021a312530c26be"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.126108.png",
+      "sha256": "6e54149e21b5a89ac9c78ceae9c3172b9f7aa6b49eca367cff97972e9ba70119"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.162066.png",
+      "sha256": "cfa4b46ce97e97d99671b2b3264bdb51fb67e12b948342a441b2be7b4b98db5d"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.194068.png",
+      "sha256": "0b019c40f87a55922cc26fba0f629e94321e93c2ffeb284322a9bdfe6a17054a"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.262033.png",
+      "sha256": "6a68c708b907cdfd6b9b74ab01ef20e4e884083957bcef65ae0f3aa04e46cb46"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.326503.png",
+      "sha256": "8e71cbcfc814ff7166c3b978ede335383ec2a5ba54535f9f2cffe05f1c7c20c0"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.394280.png",
+      "sha256": "da80f9a6ec668a84de1c62405b7b438dc4b3fe302b4c69903dd7e3b1017d35cf"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.468326.png",
+      "sha256": "a18358c291a6dcdfdad0ef9b936173ac4badcd4400895f7aa9edbcb8af843420"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.530161.png",
+      "sha256": "64e855119e6ba75b4de8316c9cffead5a0f5789af7b2b2430f3864b7f637c09d"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.594105.png",
+      "sha256": "1277c9ef2544447c90229c04dc3fb76232168f4ba177bee6929a0acc991d8137"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.662033.png",
+      "sha256": "9c6cced027f0cc13c70de3c246fffdd6ffed0ff7094711fe16391bd496968c5e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.730320.png",
+      "sha256": "614a5ff588a44b4b65f7e55008761702a8864d8ad396d73eeee7322bc9634501"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.763691.png",
+      "sha256": "10c9d2aecbf484194c1d42870fa0453811988ffc2cef107a9edc99fc58a21300"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.798630.png",
+      "sha256": "938f29bbee814e55b939055841f6498bc055e13fdd673b25d076f3a1078a70e9"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.862185.png",
+      "sha256": "7e1971c3c8fcf66485921a60ff67b750e8af55cfbc7a07a1063c645e266ab647"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.930181.png",
+      "sha256": "4734805afdd07de2677440f4ba6ab0881ee8538f5c65bf85c182412e47d3d17d"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.998516.png",
+      "sha256": "6acb7ded7bec5a9efea2b39bf0bca43f886ec5bbeb8b22d2f372043db14dc8b0"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846678.066187.png",
+      "sha256": "07c820b94a593ee01c4e1c9007a016f8f280531fbe9a3c09853ca302f676c4d7"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846678.134082.png",
+      "sha256": "b5624c2d905d279b81823919851617df9966dbb1235db69623ec21cc0741bf76"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846678.204293.png",
+      "sha256": "fe355eb354eed2941b173acf2e9cd882e8de5c733027897f5ce4378d27bcfe7e"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846678.266209.png",
+      "sha256": "11c861ba44166b18ff0807fdd6803534bc8ee7b266ae89990c28dca0ffccf2ee"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846678.334135.png",
+      "sha256": "ccb1b9cefbacf577972b87a93a52b5c487f8ca64ccacb78a4f052172f1f9bee8"
+    },
+    {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846678.366593.png",
+      "sha256": "e483174553ea507ff03501102db639d505fd9379d19a86bf4c46c01ca9a2b878"
+    }
+  ],
+  "uncertainty_keyframe_images": {
+    "0": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846647.802247.png",
+      "sha256": "80e41a67193c973641c760bebfe2eeb4ea2adea3f7e7d4015808f25508791dca"
+    },
+    "9": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.102152.png",
+      "sha256": "eed417d909f6bde9655a8aabadb6e5e35e9dd35a3406b756a399e56afbbcba56"
+    },
+    "15": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.302183.png",
+      "sha256": "95af9db127506747b3b5c47dd55b580241b9174bc7429fea75cdcdcae4f79ec5"
+    },
+    "19": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.438342.png",
+      "sha256": "4196bb6f893184801b1d123cb2611c7ec601e71c03fb6f47c877b0075f791b6a"
+    },
+    "24": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.606081.png",
+      "sha256": "5e68c59bf18901196fc12fb910249d427ab22ef2ce2d0e7ac9d5abb03e6a14d1"
+    },
+    "28": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.738116.png",
+      "sha256": "d0a323797d124c2db87d00c22131212e6c7b60d1ee123bc4600158f315fe7a85"
+    },
+    "34": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846648.942154.png",
+      "sha256": "d423b141047652f6a097d09ca744163c953dfb1fcfdbf6c026feedc66f2a1c70"
+    },
+    "38": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.074128.png",
+      "sha256": "d154e6d871a0654ff799631eab596acf720357b589345c09ac96f65df95c7351"
+    },
+    "44": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.280075.png",
+      "sha256": "5f849a0c868ab35285098ca027fadae313c45b648ae7f667bf1615a1f7b67f73"
+    },
+    "53": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.616167.png",
+      "sha256": "4883abb9dd8f4529ee2dc16f8b83e5898f76d8c80bce2b6887162b1946d47e0f"
+    },
+    "59": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.810257.png",
+      "sha256": "5144393a539145c9a5cd7c725f22c7d316151fd08e86173f908870b3db1d8057"
+    },
+    "64": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846649.978335.png",
+      "sha256": "8400c47d2c948dbea974cbc43f455936cd33e6b1e8872dca26740c149111217e"
+    },
+    "73": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846650.282167.png",
+      "sha256": "fe77f6e2eb92f01d34eca223685385970b9d359a50cd4f3260a2fa36f8e064da"
+    },
+    "82": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846650.582069.png",
+      "sha256": "b7445dc4b6f9df0dc4f125147cd1b24b2167182da3aba251149aa4c4c2bd87ce"
+    },
+    "91": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846650.886238.png",
+      "sha256": "89c9b2942fe6b9ad5c7652bddcf9f06e9e12ec7243ddc5aef89ac5dc5428e9fc"
+    },
+    "95": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.018106.png",
+      "sha256": "c4413b5fc0797ea3a9dfcb62207aefecef097030b45868c71e7ddd668f43d1c7"
+    },
+    "104": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.318309.png",
+      "sha256": "161c0c1f86185aa9e62981993bb9ef8b21df859a368cba9d62065325a5695cb8"
+    },
+    "110": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.560316.png",
+      "sha256": "f55728779ffc2c0966faa74ce62ca351273da77cb7a955d63be61e353d1e00f9"
+    },
+    "119": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846651.858213.png",
+      "sha256": "75f7f19f1b06b70b0971095bf82473c6efaef5685141165418234f81f53dcfbe"
+    },
+    "128": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.158232.png",
+      "sha256": "7b7349702e237d03120183da101eb53f5f5f1d7b9b5bbfd05ac0402ff2a6c887"
+    },
+    "137": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.458277.png",
+      "sha256": "64e45bf7a7ad8fbd049d6e62ff087528e89e41e7fd9771d5e255af1844d526dd"
+    },
+    "143": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.662152.png",
+      "sha256": "10b4ae5746b4bbc9688bc955da25997a191416c8be5d2ee18d63ea44f635cc8b"
+    },
+    "145": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.726378.png",
+      "sha256": "0950731a52fa876e6366ba19770a91f9981c9a1b171e8ecbfbcc589790264b00"
+    },
+    "147": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.794152.png",
+      "sha256": "cf0da9d13a05635da11fa84fa957402d6259c5d552a585ba9515c2df7b7abc91"
+    },
+    "150": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.894426.png",
+      "sha256": "a1f26c145ec708fb29699aef9cc1795e6be35db2967b36cb88000b65b3159c86"
+    },
+    "152": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846652.962213.png",
+      "sha256": "55161292292bc8b13256ae697755a04fd7571d41c1461a80f6e8926708d94dfa"
+    },
+    "154": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.030292.png",
+      "sha256": "d2804d75958b52c85dfe55505410c824b7b7ae3274d33bc5a587cd89ab375f31"
+    },
+    "158": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.162620.png",
+      "sha256": "a96a2c99327c2633381765200cbe5199b4628ecbdd9fb8886b87f51dcb02a4a8"
+    },
+    "162": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.298380.png",
+      "sha256": "7d9a207dd0f79189b4dcca6feb46d971c099410468cd8e8686a9d006fd1c4d47"
+    },
+    "167": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.466341.png",
+      "sha256": "4805118dc2471020fb3484f50c94b1c43b96851b58081e2c41762ae65c7cb5c3"
+    },
+    "176": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.766275.png",
+      "sha256": "84450771188e2bc70e20d2e4713667ab3d9fded81748e294dee087ff3f0eea0a"
+    },
+    "182": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846653.966155.png",
+      "sha256": "4744fa9296d1ec4481d342b791a08dad31f6f99c15942eb1e25d6271f42ffe27"
+    },
+    "185": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.070172.png",
+      "sha256": "976c8fb8eb103d5f24f7ea4e9d7e4b8e8f9a4e1161ebd759e8630bd180859c25"
+    },
+    "189": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.202087.png",
+      "sha256": "36b452a28c9b24cfdf43574f0fd9e57ff045858a6900c72da08da63a3ca2e20f"
+    },
+    "193": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.338026.png",
+      "sha256": "d210b99a616809ca492fb1c3f8072aae85121d470d8c8b71672383aa58a02758"
+    },
+    "195": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.402172.png",
+      "sha256": "880d6aecb77d76f83bfb26d22251289aa93008aa2754ad398e522dc3a7e976f0"
+    },
+    "199": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.539064.png",
+      "sha256": "2d90578f48a13cbd93aeaec83daf5836de63ba0687faeb762cf4070523cbc09c"
+    },
+    "203": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.670155.png",
+      "sha256": "f1d16ee98838333b8accdace22db97f2028f0fcdd723ecdcfe7e9da3cd128cfe"
+    },
+    "205": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.738497.png",
+      "sha256": "b2225ae6e196e92486a9d5afcadb7e7bbef0b619e89f546a930c8f43995a734f"
+    },
+    "208": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.838060.png",
+      "sha256": "9dddb83a767e49b00d74424dccf037630dcc015c8e7080b5cb6693fbb59340f4"
+    },
+    "211": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846654.938214.png",
+      "sha256": "f783cc129ede4f7003e0356e276bb4508e345bd42773481792430adec3d3da24"
+    },
+    "215": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.074179.png",
+      "sha256": "b7d09e81688113fb19e4420c39e71aab1ff713c61398345c2c9e2decab6f5e28"
+    },
+    "217": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.142070.png",
+      "sha256": "2c5df9e257671959fd87f4f6df3fd783f402f6bd1d779194d1b6858fee370907"
+    },
+    "219": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.206124.png",
+      "sha256": "68198d88168bac9764f3237dc4d87ccd6d6cdcb6a0af13bd22cab1d482199e4b"
+    },
+    "227": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.474205.png",
+      "sha256": "afec6ea1ef01d54b1a548ea26665ec09d6503a777f8cfe5f8aa05096649e7bae"
+    },
+    "233": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.678110.png",
+      "sha256": "781ba29c27d5281ce4c96d16791bb4512e9d414cab88bc70751251f165743a93"
+    },
+    "239": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846655.910355.png",
+      "sha256": "a01c46e6781b9e629b3e49c0eff3e4fd6ddd0fbf118812f9c3e21a00847e0ac1"
+    },
+    "248": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.214132.png",
+      "sha256": "ff09e6e9538576ae2706bcae348872039fa233fdd0a9d36a73f33c1e79265477"
+    },
+    "257": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.519461.png",
+      "sha256": "d7ecc22697ec2d6b8de160e83020d7d137d1e986ccb2d207a41cfcde40425188"
+    },
+    "266": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846656.824388.png",
+      "sha256": "d1100db46da88a55c0e823a04f3d0ee50aab5a712fe35e005eb426398adad40c"
+    },
+    "275": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.124027.png",
+      "sha256": "1cd8f26a94bfa0941cc8b241583d0cbddf8b23443b951f013ccdd1c3ff46f29e"
+    },
+    "279": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.292164.png",
+      "sha256": "dae924b6ae4480864c6804b4a184da5f4f859f6f17d9cfaee05e6b9c631b9013"
+    },
+    "283": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.418105.png",
+      "sha256": "f40a61b5921b065928734389f99f98a9666f2485d8e656b92a3f12e706621cca"
+    },
+    "287": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.554062.png",
+      "sha256": "89b4dc9fdac8b047d0ae3c3b3e5fa1afe99a16bdbacd7c7ceafcc15e2e6a9294"
+    },
+    "291": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.686517.png",
+      "sha256": "cf6b2af4783a9e8d72cf70a8cc9672bed93b8cf813fce97e87b42534535e41db"
+    },
+    "295": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.822089.png",
+      "sha256": "59f10522a092b446fdf00a74bc5e44ed38e5d2c0da29141b0a4360661fd3d63b"
+    },
+    "299": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846657.954192.png",
+      "sha256": "7fbff54748c272a840697ded3fc9ed9f2312c51c5860d6fa3e02108d5dbb28e5"
+    },
+    "306": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.190098.png",
+      "sha256": "a001aa592d163540ab8f5bbf9f1469fb64cb1c9050c779c2f4458634889c619b"
+    },
+    "315": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.494176.png",
+      "sha256": "b38aa48df752432e1a9cf2f629c3053f91123819018368764cd26d237d456e96"
+    },
+    "318": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.594206.png",
+      "sha256": "389b1153dd9999a21fe4d7a27eeeccf80e271cb3509a39f74248ddfb79739f62"
+    },
+    "322": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846658.726153.png",
+      "sha256": "c8eaaa8356073b9594ed5408fa967605601df37a1ac29728d74ea893a250b3c7"
+    },
+    "331": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.030070.png",
+      "sha256": "bc7fbe05407e638c171b2fa4b0937a55255f61b27294fc40c444cb84918ed071"
+    },
+    "340": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.331074.png",
+      "sha256": "4969551a7afd0c4cb63dba9834afc60f114dea566c8c793eb2aaacb24a426481"
+    },
+    "349": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.630209.png",
+      "sha256": "d3175821c98eea4e7a2d66017fe8bb63cf21353d87deb8f512d8cf79a4b93371"
+    },
+    "358": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846659.934286.png",
+      "sha256": "0579afc2cb7f6eb88644d579ceb0a5719a04589bc52ed9994dcf97c831f56ab9"
+    },
+    "367": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.234105.png",
+      "sha256": "ea796b733bafdc3c623122d6ff120832e98b1934fb8adcf1768f68b0d53d21f5"
+    },
+    "370": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.334349.png",
+      "sha256": "d56a50d78b11cebf968b54338c0f496e14dea7403dce39c6aa0aa8fcc31b6590"
+    },
+    "379": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.638256.png",
+      "sha256": "e1aa50f0cdf7da9f3a258adc733e75f2e806930a1d19a3b1c5e8970f57744a3e"
+    },
+    "388": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846660.938063.png",
+      "sha256": "3f96b268f2b507a78cf1cbd16e35b2bec9533cd3f0c86361e34e6718796ea2e6"
+    },
+    "397": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846661.242184.png",
+      "sha256": "648d11767da407d2f82df353b84f7f5c9caededd81dd86b3051cb579b51e9359"
+    },
+    "406": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846661.542767.png",
+      "sha256": "3cce40bc56e23c023ca2401520e1c609969ca8637037ac111cfcdf01089350b7"
+    },
+    "415": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846661.842216.png",
+      "sha256": "4fb52eda62b5cf7a2d4255045b153fb7297cd0c88ff3f3a12822beddeb35c391"
+    },
+    "422": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.078099.png",
+      "sha256": "84f625cc3cff3670c1c5b7dbff6d496fda60a56573f7915f1f84f6a1871b81df"
+    },
+    "427": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.246167.png",
+      "sha256": "8fa489cce23489a431f95c70519741401aefd4d407dd7d1cba1ef30854750e16"
+    },
+    "434": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.482229.png",
+      "sha256": "cadbf9c8b4c240c27d5abdc546d9d60de9a9a60bbfb44faff63504d8ff4d81a8"
+    },
+    "442": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846662.750127.png",
+      "sha256": "8e5f50b765c46f4e4ce06891683922c87718070d62f46b6ebcab4b0c8926ef22"
+    },
+    "451": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.049994.png",
+      "sha256": "b6ea34212332242e088c7460da59ce0b337c43b424e346f3fdb4b08c871b9579"
+    },
+    "460": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.350114.png",
+      "sha256": "ba69f5161382cf8b808ce119225f88283ef0cd6e9b5c2bc98b7fb829045afc9e"
+    },
+    "468": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.622145.png",
+      "sha256": "793a07d48d1e1b132793d3453ea8c08590e7238e805b3d04575349d9b081dd72"
+    },
+    "474": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.822090.png",
+      "sha256": "9ae73fac8a236a2f6d4d77f3602871ef1df15c972d7b0f779afe201db58b3294"
+    },
+    "477": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846663.921987.png",
+      "sha256": "e8c585d90534e07db432467aee4f206edc1aff28191f8f4d20318f4e34ddba2d"
+    },
+    "480": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.022124.png",
+      "sha256": "18cf367d5b4f44bcda9a2036f730f5337a49d9c9ca36ce3d149121f1bd055efc"
+    },
+    "487": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.258172.png",
+      "sha256": "80a6bde31c0cd813d65bb5e2560234f9db4e18d0d667b6a82521e8f9b88b8b36"
+    },
+    "494": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.490116.png",
+      "sha256": "866a37a957ed4a1514432658ff30c8949189433698ac1b365c026e635e1f841d"
+    },
+    "503": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846664.794104.png",
+      "sha256": "f2357af5619e4669b253c759db1d342c2d61fc1e342e1369c61eda12c2152843"
+    },
+    "512": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.094077.png",
+      "sha256": "a580a9be908200e8e89bb63d28726c08ff39a4d64d1d5ea3912edc90fad17409"
+    },
+    "521": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.398079.png",
+      "sha256": "9c289a303ddb7ec2574268410b4aa2c32032d3e69c99bb0520bc9832ec7b85c1"
+    },
+    "530": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.698060.png",
+      "sha256": "3f4a98114af3e36a0f5f24151c02bde132f3f9d1ccadd231c67d64b609906f4e"
+    },
+    "539": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846665.998149.png",
+      "sha256": "c94d8496d48f41ed59cbd64bb07097de5bd265b0a882f3fb090e2dc5416d7913"
+    },
+    "548": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.302195.png",
+      "sha256": "032f4c49ca20fd971d69ccf469a8d2a7e049b1d2ea5f3a05e00226061d13c6c8"
+    },
+    "553": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.470060.png",
+      "sha256": "a2b335d210dc7c8026ddbe830f5a11d9c215b04d224d84737e7af9a70fbf5ef9"
+    },
+    "557": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.602180.png",
+      "sha256": "1526ebb6a3843f0276b7cdaee1a4ac9cee41c56a7437e5d6b4430f4609073426"
+    },
+    "566": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846666.906019.png",
+      "sha256": "45acc9e3090746ce5078e837fad0c5fba82f18d35de3196a44457611f3171691"
+    },
+    "575": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.206107.png",
+      "sha256": "42513b0c162ff9cf9d93f88aea9f7050c67aa68c49356180d75c975447caa4f4"
+    },
+    "579": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.342253.png",
+      "sha256": "3f98dd206ec70878cfd506d7ddd85ec31e6a280c54dc8cd81d6ff74e4ac22fc3"
+    },
+    "583": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.474109.png",
+      "sha256": "11a232703ce3155a02b3726c4292e1a510cb4514e9014132ef41ca858bca1649"
+    },
+    "585": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.542298.png",
+      "sha256": "82568ae65ff92c3567768f477be4670b80aa33436ef52fe45caa89b3f6e5040d"
+    },
+    "588": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.642293.png",
+      "sha256": "7a2066feec6c0b2df669d7d5c7607e18cee5f40a078bd39eac29f8029d7aec44"
+    },
+    "595": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846667.878139.png",
+      "sha256": "743c11164609bb78d9f0919e3b0ef9d9cc0983dff6215f0759516069ce68c3e1"
+    },
+    "601": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.078111.png",
+      "sha256": "9f472f7e742348951352a2da2f282a29c5787fc3c26178cdba84906b04d02ebd"
+    },
+    "605": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.211262.png",
+      "sha256": "83f0ee6cf2193fab7e92d31665edd1f506a0ff12b5db7ba8ab7d1c8f72269d52"
+    },
+    "609": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.346231.png",
+      "sha256": "58c8d0f343a60fa4f313f2dcaf987fbf9bb960612ba548c2e85f1e3fca99519e"
+    },
+    "614": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.514213.png",
+      "sha256": "62d854a7f03953ab0f47921775b2da829fce4facbfd2d5ef8fa6a6ec6a417657"
+    },
+    "620": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846668.714133.png",
+      "sha256": "6b3d7482c3e7c13f204e95bb5668aabb30c7acb62fc8278530eed657bc848714"
+    },
+    "629": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.014062.png",
+      "sha256": "cd423c4f0b2a18fc67a2237bdbf819ccecd6ebe353cee019869aac964c0e46f9"
+    },
+    "638": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.318030.png",
+      "sha256": "e0ee3707dc5c7af6a7924089b6fcf72fcc4d904c074cbe0caf4b1219f6e7b408"
+    },
+    "647": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.617976.png",
+      "sha256": "8465d4760c978075a978630c6a98245712b1a206c3da30f36ad28019ce4afbfb"
+    },
+    "656": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846669.922050.png",
+      "sha256": "e4b1021f4cacbf93ab4d69f8220b270c2666ff39dfce4e09ac2d6039582b57a9"
+    },
+    "663": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.154057.png",
+      "sha256": "5c88b66d2bf0fab369eeaef340ad512b2b82e97666769b802877ac67ea087bee"
+    },
+    "669": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.358377.png",
+      "sha256": "8d3244b4b8e64367eb736ca224d8aa24aa8f4b29d9aa5241c26312bf2650162a"
+    },
+    "673": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.490173.png",
+      "sha256": "da244bcf53867db3bddc1a4cdb798483718dd5886bcaa58e9859fba863e4dad7"
+    },
+    "679": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.696002.png",
+      "sha256": "e90f2948bbabcbe50a1d09c811609c85d03afaa1be17e312f8d79489b223aceb"
+    },
+    "685": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846670.896139.png",
+      "sha256": "de433d1fa823e9b2457cb08e92fc054f1b75394ae4e6109a4aa4133e1a408b69"
+    },
+    "691": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.101398.png",
+      "sha256": "eb520f94ce6bc9052bcf0d17e5234670abf5a1e53e9aee8871605565cdbd7454"
+    },
+    "695": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.232280.png",
+      "sha256": "18d40dbdc8f387fb2b72d7b6151440a780fd6b7246b71b0d6223686439d0fde8"
+    },
+    "702": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.468197.png",
+      "sha256": "f227b83e250f3ba83df3ea84d8391dbf168f579130f59f77601d8a1b7f724ac9"
+    },
+    "706": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.604188.png",
+      "sha256": "92ff7c4daeacaf65b224f80d95e8a1b7690c12b2e60a2b56a7b4571b6d6d66ae"
+    },
+    "715": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846671.904035.png",
+      "sha256": "d68ddf037e60ca60b938ae81b4a558ff922edcb3ab22feb2b2c13c75c8310a52"
+    },
+    "724": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846672.234130.png",
+      "sha256": "db6c0699396e838921eec1a523ab647883510e10fbbe68559e97c69eee2f4cec"
+    },
+    "733": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846672.534812.png",
+      "sha256": "9387a230963332b9e6400c96e2fb41ee7e34895cd9a0de6cc92d7c49b2c0c809"
+    },
+    "742": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846672.870092.png",
+      "sha256": "c3148aa6dee59161bb9f48d92d1fa1c4d19af610ad63631ad66d494610a44b3d"
+    },
+    "751": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846673.170298.png",
+      "sha256": "7fa53ea27a0e34441f795ed8a0c43d97abb20c20f1b9f55bb36a6b846bc332b7"
+    },
+    "760": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846673.474135.png",
+      "sha256": "c9eb93c6c3ea14cbf7f971f106c6286b8f6420c349006eea9fdfa798efeb0b8b"
+    },
+    "769": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846673.774298.png",
+      "sha256": "2fabda87a280c1ae27383a5b9ae62ad0a4671cf20da37de34de6134524037bdb"
+    },
+    "778": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846674.084057.png",
+      "sha256": "fb82d850e5dbe43f1fadbe71b11bb7d12a1b3c79af44583c2fa5ef741c9562c7"
+    },
+    "787": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846674.410162.png",
+      "sha256": "30f8d095beabaccd8955a6ac0c3a62c73209af2015e198e52bf5ae281f29e205"
+    },
+    "796": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846674.714186.png",
+      "sha256": "06143d24747b8bac57b112da73c55d84f6f72645cbe5c1caaff5208aefad3316"
+    },
+    "805": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.014137.png",
+      "sha256": "632fd02c5d033c7602ba40b44b2d73b18400e2fa50e5998380b1db6e61fd78bc"
+    },
+    "810": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.182290.png",
+      "sha256": "1bd1eaf150bc6e41168f1126d03964c79afb077a9ffd7eb2548d3d9405f82bc4"
+    },
+    "817": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.418247.png",
+      "sha256": "126b97831fead9ea6a7ac0193fff54d16be89f80ce7f583b4eef4dd71140f8fa"
+    },
+    "823": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.618075.png",
+      "sha256": "24389dc80035f3871f02601e720a465a1058ffccbd5621138029818bca21a8b3"
+    },
+    "831": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846675.886163.png",
+      "sha256": "77b8da3f60be2c0012e4132ae7c2763797016bb2b852ea9d9ccb5be78f0c1132"
+    },
+    "834": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.028080.png",
+      "sha256": "20fbd9c9fcf71388d2821513556d4000c95c6c0ef428e25f89fdaf091d867de6"
+    },
+    "843": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.322689.png",
+      "sha256": "82943cde56513988c2df18f6bdb75d236dbcd15bc4bbe85628df3248e1916fcd"
+    },
+    "850": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.564052.png",
+      "sha256": "2cda463021fed684318d0cbd6acf990d433540089624eb7982fe4b50c12b37d3"
+    },
+    "859": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846676.858331.png",
+      "sha256": "a8280379c698682e877ae9d30df1bddf6e6852f49ab97fb3eda9d81fb8d5d915"
+    },
+    "868": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.162066.png",
+      "sha256": "cfa4b46ce97e97d99671b2b3264bdb51fb67e12b948342a441b2be7b4b98db5d"
+    },
+    "877": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.468326.png",
+      "sha256": "a18358c291a6dcdfdad0ef9b936173ac4badcd4400895f7aa9edbcb8af843420"
+    },
+    "886": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846677.763691.png",
+      "sha256": "10c9d2aecbf484194c1d42870fa0453811988ffc2cef107a9edc99fc58a21300"
+    },
+    "895": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846678.066187.png",
+      "sha256": "07c820b94a593ee01c4e1c9007a016f8f280531fbe9a3c09853ca302f676c4d7"
+    },
+    "904": {
+      "path": "/home/brave/code/Flow-Droid-data/BONN/rgbd_dataset_freiburg3_walking_rpy/rgb/1341846678.366593.png",
+      "sha256": "e483174553ea507ff03501102db639d505fd9379d19a86bf4c46c01ca9a2b878"
+    }
+  },
+  "script": {
+    "path": "/home/brave/code/Flow-Droid-run-snapshots/brave/mask-source-20261105/scripts/prepare_mask_source_inputs.py",
+    "sha256": "091f1526f425a47e1b475802545d04db2e60f2cc530201582bf3865d84266dd4"
+  },
+  "mode": "offline final estimated DROID poses; not causal online mapping",
+  "observation_selection": "source final refinement training_frame_ids",
+  "max_observations": null,
+  "uncertainty_source_frame_ids": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    9,
+    9,
+    9,
+    15,
+    15,
+    19,
+    19,
+    19,
+    24,
+    24,
+    24,
+    28,
+    28,
+    28,
+    28,
+    34,
+    34,
+    34,
+    38,
+    38,
+    38,
+    38,
+    44,
+    44,
+    44,
+    44,
+    44,
+    53,
+    53,
+    53,
+    59,
+    59,
+    59,
+    64,
+    64,
+    64,
+    64,
+    64,
+    73,
+    73,
+    73,
+    73,
+    73,
+    82,
+    82,
+    82,
+    82,
+    82,
+    91,
+    91,
+    95,
+    95,
+    95,
+    95,
+    95,
+    104,
+    104,
+    104,
+    104,
+    110,
+    110,
+    110,
+    110,
+    110,
+    119,
+    119,
+    119,
+    119,
+    119,
+    128,
+    128,
+    128,
+    128,
+    128,
+    137,
+    137,
+    137,
+    143,
+    145,
+    147,
+    147,
+    150,
+    150,
+    152,
+    152,
+    154,
+    154,
+    154,
+    158,
+    158,
+    158,
+    162,
+    162,
+    162,
+    167,
+    167,
+    167,
+    167,
+    167,
+    176,
+    176,
+    176,
+    176,
+    182,
+    182,
+    185,
+    185,
+    189,
+    189,
+    193,
+    195,
+    195,
+    199,
+    199,
+    203,
+    205,
+    205,
+    208,
+    208,
+    211,
+    211,
+    215,
+    217,
+    219,
+    219,
+    219,
+    219,
+    227,
+    227,
+    227,
+    233,
+    233,
+    233,
+    239,
+    239,
+    239,
+    239,
+    239,
+    248,
+    248,
+    248,
+    248,
+    248,
+    257,
+    257,
+    257,
+    257,
+    257,
+    266,
+    266,
+    266,
+    266,
+    266,
+    275,
+    275,
+    279,
+    279,
+    283,
+    283,
+    287,
+    287,
+    291,
+    291,
+    295,
+    295,
+    299,
+    299,
+    299,
+    299,
+    306,
+    306,
+    306,
+    306,
+    306,
+    315,
+    315,
+    318,
+    318,
+    318,
+    322,
+    322,
+    322,
+    322,
+    322,
+    331,
+    331,
+    331,
+    331,
+    331,
+    340,
+    340,
+    340,
+    340,
+    340,
+    349,
+    349,
+    349,
+    349,
+    349,
+    358,
+    358,
+    358,
+    358,
+    358,
+    367,
+    367,
+    370,
+    370,
+    370,
+    370,
+    370,
+    379,
+    379,
+    379,
+    379,
+    379,
+    388,
+    388,
+    388,
+    388,
+    388,
+    397,
+    397,
+    397,
+    397,
+    397,
+    406,
+    406,
+    406,
+    406,
+    406,
+    415,
+    415,
+    415,
+    415,
+    422,
+    422,
+    422,
+    427,
+    427,
+    427,
+    427,
+    434,
+    434,
+    434,
+    434,
+    434,
+    442,
+    442,
+    442,
+    442,
+    442,
+    451,
+    451,
+    451,
+    451,
+    451,
+    460,
+    460,
+    460,
+    460,
+    460,
+    468,
+    468,
+    468,
+    468,
+    474,
+    474,
+    477,
+    477,
+    480,
+    480,
+    480,
+    480,
+    487,
+    487,
+    487,
+    487,
+    494,
+    494,
+    494,
+    494,
+    494,
+    503,
+    503,
+    503,
+    503,
+    503,
+    512,
+    512,
+    512,
+    512,
+    512,
+    521,
+    521,
+    521,
+    521,
+    521,
+    530,
+    530,
+    530,
+    530,
+    530,
+    539,
+    539,
+    539,
+    539,
+    539,
+    548,
+    548,
+    548,
+    553,
+    553,
+    557,
+    557,
+    557,
+    557,
+    557,
+    566,
+    566,
+    566,
+    566,
+    566,
+    575,
+    575,
+    579,
+    579,
+    583,
+    585,
+    585,
+    588,
+    588,
+    588,
+    588,
+    595,
+    595,
+    595,
+    601,
+    601,
+    605,
+    605,
+    609,
+    609,
+    609,
+    614,
+    614,
+    614,
+    614,
+    620,
+    620,
+    620,
+    620,
+    620,
+    629,
+    629,
+    629,
+    629,
+    629,
+    638,
+    638,
+    638,
+    638,
+    638,
+    647,
+    647,
+    647,
+    647,
+    647,
+    656,
+    656,
+    656,
+    656,
+    663,
+    663,
+    663,
+    669,
+    669,
+    673,
+    673,
+    673,
+    679,
+    679,
+    679,
+    685,
+    685,
+    685,
+    691,
+    691,
+    695,
+    695,
+    695,
+    695,
+    702,
+    702,
+    702,
+    706,
+    706,
+    706,
+    706,
+    706,
+    715,
+    715,
+    715,
+    715,
+    715,
+    724,
+    724,
+    724,
+    724,
+    724,
+    733,
+    733,
+    733,
+    733,
+    733,
+    742,
+    742,
+    742,
+    742,
+    742,
+    751,
+    751,
+    751,
+    751,
+    751,
+    760,
+    760,
+    760,
+    760,
+    760,
+    769,
+    769,
+    769,
+    769,
+    769,
+    778,
+    778,
+    778,
+    778,
+    778,
+    787,
+    787,
+    787,
+    787,
+    787,
+    796,
+    796,
+    796,
+    796,
+    796,
+    805,
+    805,
+    805,
+    810,
+    810,
+    810,
+    810,
+    817,
+    817,
+    817,
+    823,
+    823,
+    823,
+    823,
+    831,
+    831,
+    834,
+    834,
+    834,
+    834,
+    834,
+    843,
+    843,
+    843,
+    843,
+    850,
+    850,
+    850,
+    850,
+    850,
+    859,
+    859,
+    859,
+    859,
+    859,
+    868,
+    868,
+    868,
+    868,
+    868,
+    877,
+    877,
+    877,
+    877,
+    877,
+    886,
+    886,
+    886,
+    886,
+    886,
+    895,
+    895,
+    895,
+    895,
+    895,
+    904
+  ],
+  "uncertainty": "recomputed offline U: source keyframe U resized to reader resolution; current-to-past RAFT warp for other nodes; invalid warp is unknown; not identical to original online birth U",
+  "raft_weights": {
+    "path": "/home/brave/code/Flow-Droid/DROID-W/pretrained/raft-things.pth",
+    "sha256": "fcfa4125d6418f4de95d84aec20a3c5f4e205101715a79f193243c186ac9a7e1"
+  },
+  "raft_calls": 370,
+  "yolo": {
+    "model": "Ultralytics segmentation; requested YOLOv9e-seg",
+    "weights": {
+      "path": "/home/brave/code/flow-droid-tools/mask-source-study-assets/yolov9e-seg.pt",
+      "sha256": "d7803f5946df2897c1746658bdc46c61c2de1a740ce740804f7099c8abbe660e"
+    },
+    "ultralytics_version": "8.3.237",
+    "confidence": 0.25,
+    "classes": [
+      0
+    ],
+    "input": "RGB dataset reader tensor in [0,1]",
+    "retina_masks": true,
+    "resize": "nearest to reader resolution",
+    "dynamic": "union of selected detected instance masks; empty when no detections",
+    "image_shape": [
+      384,
+      512
+    ]
+  },
+  "output_video": {
+    "path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_walking_rpy/prepare/shared/video.npz",
+    "sha256": "4013f3ba420407291c410204b64907b32351d24a0c369c4d5b5c5c11e561e954"
+  },
+  "output_config": {
+    "path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_walking_rpy/prepare/shared/cfg.yaml",
+    "sha256": "373a2cb8f011683671d88d6795e98e002f4624c8b094dc7ffddee0af8ce4a0c1"
+  },
+  "yolo_manifest": {
+    "path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_walking_rpy/prepare/shared/yolo_masks/manifest.json",
+    "sha256": "cc2dde0d9108a2fcbd43da28cc34615f5974d5513ec5066947ac54924ca9beb7"
+  },
+  "ground_truth_usage": "none",
+  "seconds": 51.87288952595554
+}

@@ -1,0 +1,450 @@
+{
+  "description": "Historical independent vs fixed-input U-only paired frame IDs; protocols, code and poses differ, so not a causal intervention.",
+  "records": [
+    {
+      "sequence": "sitting_static",
+      "matched_frames": 705,
+      "old_sha256": "a1dd047eda4e65d1a68ef38a4b5d1596c246717b4d721ffe277491d6f878a3e4",
+      "new_sha256": "2c39597e5b2df9bbd9bce77598ac9b47c2faaa75dca1ec89878b6792db1cc52f",
+      "mean_delta": 4.1634086473613765,
+      "median_delta": 4.376501083374023,
+      "positive_delta_frames": 705,
+      "over_3db_frames": 512,
+      "over_5db_frames": 251,
+      "common_nontraining_frames": 314,
+      "common_nontraining_delta": 3.3186178085910285,
+      "common_training_frames": 391,
+      "common_training_delta": 4.841834026834239,
+      "bins": [
+        {
+          "frames": [
+            0,
+            87
+          ],
+          "delta_mean": 2.0073260394009678,
+          "old_mean": 24.05101303620772,
+          "new_mean": 26.058339075608686
+        },
+        {
+          "frames": [
+            88,
+            175
+          ],
+          "delta_mean": 1.8634555773301558,
+          "old_mean": 25.193786014210094,
+          "new_mean": 27.05724159154025
+        },
+        {
+          "frames": [
+            176,
+            263
+          ],
+          "delta_mean": 5.334115526892922,
+          "old_mean": 22.99198393388228,
+          "new_mean": 28.3260994607752
+        },
+        {
+          "frames": [
+            264,
+            351
+          ],
+          "delta_mean": 5.453762661327016,
+          "old_mean": 24.64775375886397,
+          "new_mean": 30.101516420190986
+        },
+        {
+          "frames": [
+            352,
+            439
+          ],
+          "delta_mean": 5.232306827198375,
+          "old_mean": 25.45544567975131,
+          "new_mean": 30.687752506949685
+        },
+        {
+          "frames": [
+            440,
+            527
+          ],
+          "delta_mean": 4.1738385720686475,
+          "old_mean": 27.53393179720098,
+          "new_mean": 31.70777036926963
+        },
+        {
+          "frames": [
+            528,
+            615
+          ],
+          "delta_mean": 4.276242537931963,
+          "old_mean": 28.339939312501386,
+          "new_mean": 32.61618185043335
+        },
+        {
+          "frames": [
+            616,
+            704
+          ],
+          "delta_mean": 4.957201068320971,
+          "old_mean": 28.09377736723825,
+          "new_mean": 33.050978435559216
+        }
+      ]
+    },
+    {
+      "sequence": "sitting_rpy",
+      "matched_frames": 819,
+      "old_sha256": "f163ea6b69f5051c69d26cb228d806e0af9b7adc10d377500dd7eca95b483628",
+      "new_sha256": "b7cbf21b034ccee003f719aec8835719115a2b00fa1862b35c85b0c3336d552f",
+      "mean_delta": 5.236132341135698,
+      "median_delta": 5.201440811157227,
+      "positive_delta_frames": 814,
+      "over_3db_frames": 588,
+      "over_5db_frames": 441,
+      "common_nontraining_frames": 349,
+      "common_nontraining_delta": 2.9628949315636754,
+      "common_training_frames": 470,
+      "common_training_delta": 6.924132034626413,
+      "bins": [
+        {
+          "frames": [
+            0,
+            101
+          ],
+          "delta_mean": 4.565245516159955,
+          "old_mean": 21.60394109464159,
+          "new_mean": 26.169186610801546
+        },
+        {
+          "frames": [
+            102,
+            203
+          ],
+          "delta_mean": 5.195314182954676,
+          "old_mean": 25.04963306352204,
+          "new_mean": 30.244947246476716
+        },
+        {
+          "frames": [
+            204,
+            306
+          ],
+          "delta_mean": 8.854522871739656,
+          "old_mean": 22.1181983207036,
+          "new_mean": 30.972721192443256
+        },
+        {
+          "frames": [
+            307,
+            408
+          ],
+          "delta_mean": 6.074874335644292,
+          "old_mean": 25.580875490226,
+          "new_mean": 31.655749825870288
+        },
+        {
+          "frames": [
+            409,
+            510
+          ],
+          "delta_mean": 4.8516230863683365,
+          "old_mean": 25.1334877949135,
+          "new_mean": 29.985110881281834
+        },
+        {
+          "frames": [
+            511,
+            613
+          ],
+          "delta_mean": 4.176773571273656,
+          "old_mean": 25.966027509818957,
+          "new_mean": 30.142801081092614
+        },
+        {
+          "frames": [
+            614,
+            715
+          ],
+          "delta_mean": 4.245115616742303,
+          "old_mean": 26.49480987997616,
+          "new_mean": 30.739925496718463
+        },
+        {
+          "frames": [
+            716,
+            818
+          ],
+          "delta_mean": 3.913468296088061,
+          "old_mean": 28.253067516586157,
+          "new_mean": 32.16653581267422
+        }
+      ]
+    },
+    {
+      "sequence": "sitting_xyz",
+      "matched_frames": 1260,
+      "old_sha256": "30fa3da4b25f733df9734f122320feaba8152b3483dc162abb45b2b4115f7f8e",
+      "new_sha256": "7078d94699ad9d40b4bd6ce5aa39e7f379d6f8d3743f78846f953d906bd31fd5",
+      "mean_delta": 1.674497195652553,
+      "median_delta": 1.4611682891845703,
+      "positive_delta_frames": 1204,
+      "over_3db_frames": 173,
+      "over_5db_frames": 40,
+      "common_nontraining_frames": 564,
+      "common_nontraining_delta": 1.035997302819651,
+      "common_training_frames": 696,
+      "common_training_delta": 2.1919022812240425,
+      "bins": [
+        {
+          "frames": [
+            0,
+            156
+          ],
+          "delta_mean": 1.082064671121585,
+          "old_mean": 24.63132644458941,
+          "new_mean": 25.713391115710994
+        },
+        {
+          "frames": [
+            157,
+            314
+          ],
+          "delta_mean": 2.6382503509521484,
+          "old_mean": 25.298166600963736,
+          "new_mean": 27.936416951915884
+        },
+        {
+          "frames": [
+            315,
+            471
+          ],
+          "delta_mean": 3.3674010137084185,
+          "old_mean": 25.13866535113875,
+          "new_mean": 28.50606636484717
+        },
+        {
+          "frames": [
+            472,
+            629
+          ],
+          "delta_mean": 0.9432240981089918,
+          "old_mean": 27.372593433042116,
+          "new_mean": 28.315817531151108
+        },
+        {
+          "frames": [
+            630,
+            786
+          ],
+          "delta_mean": 1.6766973604821855,
+          "old_mean": 27.739993210810766,
+          "new_mean": 29.41669057129295
+        },
+        {
+          "frames": [
+            787,
+            944
+          ],
+          "delta_mean": 1.4076288802714287,
+          "old_mean": 29.178539360625834,
+          "new_mean": 30.586168240897262
+        },
+        {
+          "frames": [
+            945,
+            1101
+          ],
+          "delta_mean": 1.0967141777087168,
+          "old_mean": 30.369064100229057,
+          "new_mean": 31.465778277937773
+        },
+        {
+          "frames": [
+            1102,
+            1259
+          ],
+          "delta_mean": 1.1873190916037257,
+          "old_mean": 29.142352925071233,
+          "new_mean": 30.32967201667496
+        }
+      ]
+    },
+    {
+      "sequence": "walking_rpy",
+      "matched_frames": 908,
+      "old_sha256": "913c3dae00d3fa2f2909298ad93d74bc0f3d4d1660d5970e224027e4281e47a3",
+      "new_sha256": "faf41cb092b9b2478b014de99f3a1bf4aaaf1ed7e8778639bf68e629ce5d3ad2",
+      "mean_delta": 1.3769257478251857,
+      "median_delta": 0.9549455642700195,
+      "positive_delta_frames": 848,
+      "over_3db_frames": 113,
+      "over_5db_frames": 21,
+      "common_nontraining_frames": 397,
+      "common_nontraining_delta": 0.6504166120245715,
+      "common_training_frames": 511,
+      "common_training_delta": 1.941356524562649,
+      "bins": [
+        {
+          "frames": [
+            0,
+            112
+          ],
+          "delta_mean": 2.0702478864551646,
+          "old_mean": 26.03682701988558,
+          "new_mean": 28.107074906340742
+        },
+        {
+          "frames": [
+            113,
+            226
+          ],
+          "delta_mean": 0.8681088665075469,
+          "old_mean": 28.96018541904918,
+          "new_mean": 29.828294285556726
+        },
+        {
+          "frames": [
+            227,
+            339
+          ],
+          "delta_mean": 1.56897581995061,
+          "old_mean": 28.101626286464455,
+          "new_mean": 29.670602106415064
+        },
+        {
+          "frames": [
+            340,
+            453
+          ],
+          "delta_mean": 1.0050073924817537,
+          "old_mean": 28.90191834433037,
+          "new_mean": 29.906925736812124
+        },
+        {
+          "frames": [
+            454,
+            566
+          ],
+          "delta_mean": 2.4748801678682852,
+          "old_mean": 29.57962567827343,
+          "new_mean": 32.054505846141716
+        },
+        {
+          "frames": [
+            567,
+            680
+          ],
+          "delta_mean": 1.447997260511967,
+          "old_mean": 29.237799410234416,
+          "new_mean": 30.685796670746385
+        },
+        {
+          "frames": [
+            681,
+            793
+          ],
+          "delta_mean": 1.0145932087856055,
+          "old_mean": 28.305038755973882,
+          "new_mean": 29.319631964759488
+        },
+        {
+          "frames": [
+            794,
+            907
+          ],
+          "delta_mean": 0.5798146264594898,
+          "old_mean": 29.225762902644643,
+          "new_mean": 29.80557752910413
+        }
+      ]
+    },
+    {
+      "sequence": "walking_xyz",
+      "matched_frames": 858,
+      "old_sha256": "ab7bd188b2987ea877e31e671fa69d2521358a0df53d28576795f62265769c01",
+      "new_sha256": "84304ee6b4174b2027c0f51c752127c62dd88e3889f55256448d16910ff1ffa9",
+      "mean_delta": 0.19534561183902768,
+      "median_delta": 0.19080829620361328,
+      "positive_delta_frames": 565,
+      "over_3db_frames": 0,
+      "over_5db_frames": 0,
+      "common_nontraining_frames": 375,
+      "common_nontraining_delta": 0.25515242513020836,
+      "common_training_frames": 483,
+      "common_training_delta": 0.148911750588111,
+      "bins": [
+        {
+          "frames": [
+            0,
+            106
+          ],
+          "delta_mean": 0.1157488956629673,
+          "old_mean": 27.500651190214068,
+          "new_mean": 27.616400085877036
+        },
+        {
+          "frames": [
+            107,
+            213
+          ],
+          "delta_mean": 0.1914453239084404,
+          "old_mean": 28.52306829434689,
+          "new_mean": 28.71451361825533
+        },
+        {
+          "frames": [
+            214,
+            320
+          ],
+          "delta_mean": 0.01272873566529461,
+          "old_mean": 29.543377154341368,
+          "new_mean": 29.556105890006663
+        },
+        {
+          "frames": [
+            321,
+            428
+          ],
+          "delta_mean": 0.4610968695746528,
+          "old_mean": 28.895721347243697,
+          "new_mean": 29.35681821681835
+        },
+        {
+          "frames": [
+            429,
+            535
+          ],
+          "delta_mean": 0.3020017748681184,
+          "old_mean": 29.23682268089223,
+          "new_mean": 29.53882445576035
+        },
+        {
+          "frames": [
+            536,
+            642
+          ],
+          "delta_mean": 0.07911418308721524,
+          "old_mean": 29.112141849838686,
+          "new_mean": 29.1912560329259
+        },
+        {
+          "frames": [
+            643,
+            749
+          ],
+          "delta_mean": 0.15329667563750365,
+          "old_mean": 28.8517622368358,
+          "new_mean": 29.005058912473306
+        },
+        {
+          "frames": [
+            750,
+            857
+          ],
+          "delta_mean": 0.24439041702835648,
+          "old_mean": 29.43947262234158,
+          "new_mean": 29.683863039369935
+        }
+      ]
+    }
+  ]
+}

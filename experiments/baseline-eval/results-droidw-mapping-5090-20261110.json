@@ -1,0 +1,168 @@
+{
+  "status": "running",
+  "protocol": {
+    "method": "official DROID-W with optional Gaussian mapping enabled",
+    "trajectory": "all associated frames; final BA and non-keyframe filling",
+    "ate_se3": "meters preserved; rigid alignment to shared local reference",
+    "official_sim3": "upstream first-frame-normalized reference, fitted scale",
+    "psnr": "direct 512x384 rendering, audited aligned depth and shared reference RGB mask",
+    "time": "host wall stages can overlap; CUDA not synchronized; GPU may be shared"
+  },
+  "datasets": {
+    "bonn": {
+      "completed": 1,
+      "expected": 9,
+      "mean_ate_se3_cm": null,
+      "mean_psnr_valid_db": null,
+      "mean_psnr_full_db": null
+    },
+    "tum": {
+      "completed": 0,
+      "expected": 6,
+      "mean_ate_se3_cm": null,
+      "mean_psnr_valid_db": null,
+      "mean_psnr_full_db": null
+    }
+  },
+  "rows": [
+    {
+      "dataset": "bonn",
+      "sequence": "balloon",
+      "frame_count": 439,
+      "gpu": 2,
+      "ate_se3_cm": 8.99634968723111,
+      "official_ate_sim3_cm": 2.512985917165753,
+      "official_sim3_scale": 1.3074084928793714,
+      "wall_seconds": 190.18839636899065,
+      "phase_timers": [
+        {
+          "Name": "Final Global BA",
+          "Count": "1",
+          "Total Time": "4.010603",
+          "Average Time": "4.010603",
+          "FPS": "0.25"
+        }
+      ],
+      "psnr_valid_db": 18.38666907467394,
+      "psnr_full_db": 17.826828886469027,
+      "runtime_warnings": [
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.",
+        "warnings.warn(",
+        "/home/brave/code/baselines-reval/droid-w/env/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown",
+        "warnings.warn('resource_tracker: There appear to be %d '"
+      ],
+      "job": "/home/brave/code/baselines-reval/droid-w/mapping-jobs/bonn-balloon-a28b09521dd7",
+      "metrics_sha256": "6b17120dc1ac39350496764cf5c5a5cc1f33f0d97f8e67cf3f38596ce00f3812",
+      "status_sha256": "f83e98501033a9c9bf44d162f264ea3c671352a9dd77e14c023d6ddb255717a8",
+      "valid_psnr_frame_count": 439,
+      "stages": {
+        "mapping_initialization": {
+          "count": 1,
+          "total_wall_seconds": 15.264611839
+        },
+        "mapping_frame_update": {
+          "count": 41,
+          "total_wall_seconds": 42.87733595699999
+        },
+        "tracking": {
+          "count": 1,
+          "total_wall_seconds": 72.378334314
+        },
+        "incremental_mapping_including_wait": {
+          "count": 1,
+          "total_wall_seconds": 71.728811109
+        },
+        "final_refinement": {
+          "count": 1,
+          "total_wall_seconds": 86.258721788
+        }
+      }
+    }
+  ],
+  "active": [
+    {
+      "dataset": "bonn",
+      "sequence": "balloon2",
+      "attempt": 1,
+      "gpu": 2,
+      "pid": 2312466,
+      "job": "/home/brave/code/baselines-reval/droid-w/mapping-jobs/bonn-balloon2-b35689c56032",
+      "free_mib_at_dispatch": 25371,
+      "cotenant_types": [
+        "bonn"
+      ],
+      "gpu_pids": [
+        2209014,
+        2210265
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "dataset": "bonn",
+      "sequence": "person_tracking",
+      "attempt": 0
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "person_tracking2",
+      "attempt": 0
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "placing_nonobstructing_box",
+      "attempt": 0
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "placing_nonobstructing_box2",
+      "attempt": 0
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "placing_nonobstructing_box3",
+      "attempt": 0
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "synchronous",
+      "attempt": 0
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "synchronous2",
+      "attempt": 0
+    },
+    {
+      "dataset": "tum",
+      "sequence": "sitting_static",
+      "attempt": 0
+    },
+    {
+      "dataset": "tum",
+      "sequence": "sitting_xyz",
+      "attempt": 0
+    },
+    {
+      "dataset": "tum",
+      "sequence": "sitting_rpy",
+      "attempt": 0
+    },
+    {
+      "dataset": "tum",
+      "sequence": "walking_static",
+      "attempt": 0
+    },
+    {
+      "dataset": "tum",
+      "sequence": "walking_xyz",
+      "attempt": 0
+    },
+    {
+      "dataset": "tum",
+      "sequence": "walking_rpy",
+      "attempt": 0
+    }
+  ],
+  "failed_attempts": []
+}

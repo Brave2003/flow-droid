@@ -1,0 +1,140 @@
+{
+  "protocol": "official RGB-D dataset selection: max 0.08s association, 60 Hz, all selected frames; compared with existing baseline frame triplets and first-pose-normalized GT poses",
+  "results": [
+    {
+      "dataset": "bonn",
+      "sequence": "balloon",
+      "frame_count": 439,
+      "triples_match_existing_baseline": true,
+      "ground_truth_first_pose_normalized_max_abs_delta": 1.3322676295501878e-15,
+      "gt_reference": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon-benchmark-188bcf9eaaf042739d66f92fff0b79f2/results/Flow-Droid-data_BONN/2026-11-10-00-19-55/reval/poses.npz",
+      "config_sha256": "0bb261e9bf6ce76e81297a87e4a76dcbfdd46307333efda5579d2897197dd18c"
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "balloon2",
+      "frame_count": 469,
+      "triples_match_existing_baseline": true,
+      "ground_truth_first_pose_normalized_max_abs_delta": 1.3322676295501878e-15,
+      "gt_reference": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon2-benchmark-a5921521025a4e979ed693cbab8dc6c8/results/Flow-Droid-data_BONN/2026-11-10-00-30-32/reval/poses.npz",
+      "config_sha256": "15c3a30b1f4bf0c44a5eac043a1ec201ba74fca469040ab9c9c76f1ce766903f"
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "person_tracking",
+      "frame_count": 580,
+      "triples_match_existing_baseline": true,
+      "ground_truth_first_pose_normalized_max_abs_delta": 1.7763568394002505e-15,
+      "gt_reference": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking-benchmark-19a5c30c54af4613b189a5807f0ba61c/results/Flow-Droid-data_BONN/2026-11-10-00-40-21/reval/poses.npz",
+      "config_sha256": "924c7b79b8c7d2d360b13f799ec06b989447ec0d0534009b51c1ff92515493fd"
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "person_tracking2",
+      "frame_count": 567,
+      "triples_match_existing_baseline": true,
+      "ground_truth_first_pose_normalized_max_abs_delta": 1.3322676295501878e-15,
+      "gt_reference": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking2-benchmark-49297449f7b94577828448acaded4c32/results/Flow-Droid-data_BONN/2026-11-10-00-51-42/reval/poses.npz",
+      "config_sha256": "bb0a852b3ef1ab45b2754f4cedc12bfa9a730674bc735abcdbb40656e3078bef"
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "placing_nonobstructing_box",
+      "frame_count": 721,
+      "triples_match_existing_baseline": true,
+      "ground_truth_first_pose_normalized_max_abs_delta": 8.881784197001252e-16,
+      "gt_reference": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box-benchmark-fe4a80d5efd7491e9deb00d34f6b57ed/results/Flow-Droid-data_BONN/2026-11-10-01-04-43/reval/poses.npz",
+      "config_sha256": "f349abfc3c028689d0acb87f7204607d83802cac0d870baac2605c6fbc809c45"
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "placing_nonobstructing_box2",
+      "frame_count": 677,
+      "triples_match_existing_baseline": true,
+      "ground_truth_first_pose_normalized_max_abs_delta": 1.1102230246251565e-15,
+      "gt_reference": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box2-benchmark-d0866648183d4050a4fcf7ff6ea4a65b/results/Flow-Droid-data_BONN/2026-11-10-01-44-48/reval/poses.npz",
+      "config_sha256": "e306d26af3f04d01940fb2f64b1ce7b110fea45bf77f539c7d28020dad86b8bd"
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "placing_nonobstructing_box3",
+      "frame_count": 662,
+      "triples_match_existing_baseline": true,
+      "ground_truth_first_pose_normalized_max_abs_delta": 8.881784197001252e-16,
+      "gt_reference": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box3-benchmark-3bb2bf77c2d7411ba291a67a0d681bb4/results/Flow-Droid-data_BONN/2026-11-10-01-52-18/reval/poses.npz",
+      "config_sha256": "59bd44917eacc47251ba6682c27450e5749bd42fbd428f8c2f5b22b7b44d3664"
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "synchronous",
+      "frame_count": 332,
+      "triples_match_existing_baseline": true,
+      "ground_truth_first_pose_normalized_max_abs_delta": 8.881784197001252e-16,
+      "gt_reference": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous-benchmark-1b92126dcc4b42d2870f5ea6b1ca2930/results/Flow-Droid-data_BONN/2026-11-09-23-50-46/reval/poses.npz",
+      "config_sha256": "35665c6fad82120f37955e6a99611f32139ed4c255fc06183bad38f03684d29a"
+    },
+    {
+      "dataset": "bonn",
+      "sequence": "synchronous2",
+      "frame_count": 358,
+      "triples_match_existing_baseline": true,
+      "ground_truth_first_pose_normalized_max_abs_delta": 1.1102230246251565e-15,
+      "gt_reference": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous2-benchmark-a1eff7be20e24e55bbfb7d205167d8b0/results/Flow-Droid-data_BONN/2026-11-09-23-57-52/reval/poses.npz",
+      "config_sha256": "230ccba69fa242c4a5ec762b9f845939992654188f87b61a2ef7f9e7db20fd42"
+    },
+    {
+      "dataset": "tum",
+      "sequence": "sitting_static",
+      "frame_count": 705,
+      "triples_match_existing_baseline": true,
+      "ground_truth_first_pose_normalized_max_abs_delta": 1.3322676295501878e-15,
+      "gt_reference": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_static-20261110-090921-dfd2552b/output/tum/rgbd_dataset_freiburg3_sitting_static_2026-11-10-09-09-24/reval/poses.npz",
+      "config_sha256": "cfc81e7eee4b6fc39be7560fb17f1eef0a563f677b44b2f632778ec6d0cc504d"
+    },
+    {
+      "dataset": "tum",
+      "sequence": "sitting_xyz",
+      "frame_count": 1260,
+      "triples_match_existing_baseline": true,
+      "ground_truth_first_pose_normalized_max_abs_delta": 1.7763568394002505e-15,
+      "gt_reference": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_xyz-20261110-093621-81c6b7c1/output/tum/rgbd_dataset_freiburg3_sitting_xyz_2026-11-10-09-36-24/reval/poses.npz",
+      "config_sha256": "94d43d6980aed679f481d87d359c9f6418eb73f6d7bddda3c18bf9d7bc73f889"
+    },
+    {
+      "dataset": "tum",
+      "sequence": "sitting_rpy",
+      "frame_count": 819,
+      "triples_match_existing_baseline": true,
+      "ground_truth_first_pose_normalized_max_abs_delta": 1.7763568394002505e-15,
+      "gt_reference": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_rpy-20261110-102531-0d8cd046/output/tum/rgbd_dataset_freiburg3_sitting_rpy_2026-11-10-10-25-34/reval/poses.npz",
+      "config_sha256": "2edabe5b00292ee67f4e45b08d93cc31b5f298afb9c8c974b711b17b1f2f611d"
+    },
+    {
+      "dataset": "tum",
+      "sequence": "walking_static",
+      "frame_count": 742,
+      "triples_match_existing_baseline": true,
+      "ground_truth_first_pose_normalized_max_abs_delta": 1.3322676295501878e-15,
+      "gt_reference": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_static-20261109-232138-b4c05bc2/output/tum/rgbd_dataset_freiburg3_walking_static_2026-11-09-23-21-44/reval/poses.npz",
+      "config_sha256": "bcd3939898be37dd10c9046ec0b28c3c4a7bfac17455e8e8a00bc9290b4a124b"
+    },
+    {
+      "dataset": "tum",
+      "sequence": "walking_xyz",
+      "frame_count": 858,
+      "triples_match_existing_baseline": true,
+      "ground_truth_first_pose_normalized_max_abs_delta": 1.7763568394002505e-15,
+      "gt_reference": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_xyz-20261109-223157-8c1c4601/output/tum/rgbd_dataset_freiburg3_walking_xyz_2026-11-09-22-32-00/reval/poses.npz",
+      "config_sha256": "cb86a944e5e3de3e127402333fc8521263cb2fe4a170d7f92c6cfda39ac4e5a3"
+    },
+    {
+      "dataset": "tum",
+      "sequence": "walking_rpy",
+      "frame_count": 908,
+      "triples_match_existing_baseline": true,
+      "ground_truth_first_pose_normalized_max_abs_delta": 1.7763568394002505e-15,
+      "gt_reference": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_rpy-20261110-001953-b3665eb3/output/tum/rgbd_dataset_freiburg3_walking_rpy_2026-11-10-00-19-59/reval/poses.npz",
+      "config_sha256": "21f1872633a8aa367faa5f75dc659c97e776ab3f46d11f4b815305d74c83cd5c"
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "staged_from": "/home/brave/code/Flow-Droid-build",
+  "reason": "PyTorch 2.7 / CUDA 12.8 / sm_120 compatibility; official clone unchanged",
+  "files": [
+    {
+      "file": "setup.py",
+      "upstream_sha256": "ac43c0c94239c42ca983ebf45a8a6c68db0ad6c1a75a059226fa16d96f4b7921",
+      "staged_sha256": "c14fdea24965dfe3fabca4ba2b4df93493643233699049eb6866154744cc8e14"
+    },
+    {
+      "file": "src/lib/droid.cpp",
+      "upstream_sha256": "3dfd4059a243ee1f4cd90de06f70282eaede058c8d3647ddbff6ef0b8d9c9b87",
+      "staged_sha256": "3dfd4059a243ee1f4cd90de06f70282eaede058c8d3647ddbff6ef0b8d9c9b87"
+    },
+    {
+      "file": "src/lib/droid_kernels.cu",
+      "upstream_sha256": "4cbb9132ea7bd8daaa8a0e429762b9265ee31530c5a9d3fa6ca921cb1a34fdd7",
+      "staged_sha256": "4cbb9132ea7bd8daaa8a0e429762b9265ee31530c5a9d3fa6ca921cb1a34fdd7"
+    },
+    {
+      "file": "src/lib/correlation_kernels.cu",
+      "upstream_sha256": "0fe2e30a33eb35c273114bd1cdb7f89b6abcaf3a2aa6efc0045bf51386675e99",
+      "staged_sha256": "47f6867e680580408036cd43c49b928705cacb431780e6e97aa22d71e945630e"
+    },
+    {
+      "file": "src/lib/altcorr_kernel.cu",
+      "upstream_sha256": "5fd3d0d7c6dc414be0d3c7196f051978bd2457029215fc4a53c22bf71a99e88f",
+      "staged_sha256": "d8252d937d85e6a85a13cee79f6f5c317319bb5c9b6c223ab22956bc553d5932"
+    },
+    {
+      "file": "thirdparty/lietorch/setup.py",
+      "upstream_sha256": "f10eba30b02e62667160174ed16d886efa8b5666836db538be8bd6d89d1f0990",
+      "staged_sha256": "cff2c79baa155474cc137afe794f4b8ff8b7a605dead7f3096b1e6c77012d572"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/group_ops.py",
+      "upstream_sha256": "304185cd507e142aa379eabd379b63fb0959763b6a7fcc87d678ebf70ec4b81d",
+      "staged_sha256": "304185cd507e142aa379eabd379b63fb0959763b6a7fcc87d678ebf70ec4b81d"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/broadcasting.py",
+      "upstream_sha256": "6dd188ee0ae2890006029c86359eaaa38597c3591c2b455976033d867b22b143",
+      "staged_sha256": "6dd188ee0ae2890006029c86359eaaa38597c3591c2b455976033d867b22b143"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/gradcheck.py",
+      "upstream_sha256": "767c8f5d9f11d4101063d4811b08cd1b38259d5402f994f2d15cd018699cfafe",
+      "staged_sha256": "767c8f5d9f11d4101063d4811b08cd1b38259d5402f994f2d15cd018699cfafe"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/__init__.py",
+      "upstream_sha256": "a48acae939f2005c2efec3aa49194a62d4bec0727b811fda27320df6b00bbcc6",
+      "staged_sha256": "a48acae939f2005c2efec3aa49194a62d4bec0727b811fda27320df6b00bbcc6"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/run_tests.py",
+      "upstream_sha256": "e470a784e8707bf62d2edcf3db3023d8a00058cc4ead78d6e345b580415b3bc9",
+      "staged_sha256": "e470a784e8707bf62d2edcf3db3023d8a00058cc4ead78d6e345b580415b3bc9"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/groups.py",
+      "upstream_sha256": "c169847978bcf82f69d7612b60a6cfa863b62b13f32bdd0cde93cd5e938a1bca",
+      "staged_sha256": "c169847978bcf82f69d7612b60a6cfa863b62b13f32bdd0cde93cd5e938a1bca"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/extras/se3_builder.cu",
+      "upstream_sha256": "1c10178ec8cfa257b74e675232de41b20a0309df2ff0cc0766e50e5f8e72e493",
+      "staged_sha256": "1c10178ec8cfa257b74e675232de41b20a0309df2ff0cc0766e50e5f8e72e493"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/extras/altcorr_kernel.cu",
+      "upstream_sha256": "e53c55be5cf097bfc37f30c919cbf9ff27f2f91da4a650e7ce64516bd9322e7b",
+      "staged_sha256": "e53c55be5cf097bfc37f30c919cbf9ff27f2f91da4a650e7ce64516bd9322e7b"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/extras/se3_inplace_builder.cu",
+      "upstream_sha256": "3cd73d24e246438f5a41e3b023ab910a0dcb88b029e3c6c838542921bf2accdb",
+      "staged_sha256": "3cd73d24e246438f5a41e3b023ab910a0dcb88b029e3c6c838542921bf2accdb"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/extras/corr_index_kernel.cu",
+      "upstream_sha256": "7432aba780651e8d652082c489ee5068e94b6e7eb49c4bfd590731cabea39b5c",
+      "staged_sha256": "3a9ae5c923f3379d6af9182c69bdaa502ab04e8925fdd3fc172bb78784cb21d9"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/extras/extras.cpp",
+      "upstream_sha256": "b580e047d50f63dbc7b2229e00b2d7025a44d6c6aa313473c97c4648f0d68d4e",
+      "staged_sha256": "b580e047d50f63dbc7b2229e00b2d7025a44d6c6aa313473c97c4648f0d68d4e"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/extras/se3_solver.cu",
+      "upstream_sha256": "5a8286f047a8026af840eb545ef7a91bc2686b4242cdbd9bdcfc8d4e29777a8b",
+      "staged_sha256": "5a8286f047a8026af840eb545ef7a91bc2686b4242cdbd9bdcfc8d4e29777a8b"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/src/lietorch_gpu.cu",
+      "upstream_sha256": "f9a9d7d7f5e72fedb2eb0360015b2db5f840db45365d23d78c9792ec6de1eb44",
+      "staged_sha256": "f9a9d7d7f5e72fedb2eb0360015b2db5f840db45365d23d78c9792ec6de1eb44"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/src/lietorch.cpp",
+      "upstream_sha256": "1aaeaaa6e5c5dcd878ec28584fed3f2e7ca7acfe613958441b66db53b4f6d2d9",
+      "staged_sha256": "1aaeaaa6e5c5dcd878ec28584fed3f2e7ca7acfe613958441b66db53b4f6d2d9"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/src/lietorch_cpu.cpp",
+      "upstream_sha256": "87ed2479b77673cbf314026035bec66662ee6ad57d5f06e8046e11e7b9a061c9",
+      "staged_sha256": "87ed2479b77673cbf314026035bec66662ee6ad57d5f06e8046e11e7b9a061c9"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/include/common.h",
+      "upstream_sha256": "891df445846cffd2eef9a0570462cbc531eff9674c3edf42ee13e1e55ede46ea",
+      "staged_sha256": "891df445846cffd2eef9a0570462cbc531eff9674c3edf42ee13e1e55ede46ea"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/include/dispatch.h",
+      "upstream_sha256": "444366a092856410785c0c3e59159c3dcbe4df449e2ec520b2e9853eb32070b7",
+      "staged_sha256": "a2f4059b108ff786527cdac41ee935f8c95dbe5df7ea62da2c6fe1494384f924"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/include/se3.h",
+      "upstream_sha256": "fed0a9f649babc6032437c03fd6a79ee9d0706540b690c8f6b9ac388bcbd5e18",
+      "staged_sha256": "fed0a9f649babc6032437c03fd6a79ee9d0706540b690c8f6b9ac388bcbd5e18"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/include/lietorch_cpu.h",
+      "upstream_sha256": "495a90578d31fbaba0d15b7bfd5743778cd0a6025cf876813d9b870350fb168d",
+      "staged_sha256": "495a90578d31fbaba0d15b7bfd5743778cd0a6025cf876813d9b870350fb168d"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/include/rxso3.h",
+      "upstream_sha256": "f90f43bcf44de312f3613a058939a1452e0e1d1c12e2dd72d3a419f139b297f1",
+      "staged_sha256": "f90f43bcf44de312f3613a058939a1452e0e1d1c12e2dd72d3a419f139b297f1"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/include/so3.h",
+      "upstream_sha256": "af7bd0a19804e0e9407245f5e435b456ce3aa072856cf97895b840612e4b06ba",
+      "staged_sha256": "af7bd0a19804e0e9407245f5e435b456ce3aa072856cf97895b840612e4b06ba"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/include/sim3.h",
+      "upstream_sha256": "50bcabb3f8b3d039297d7cbc8bda7be5f64aba265b2915a1a4cc659915a8f124",
+      "staged_sha256": "50bcabb3f8b3d039297d7cbc8bda7be5f64aba265b2915a1a4cc659915a8f124"
+    },
+    {
+      "file": "thirdparty/lietorch/lietorch/include/lietorch_gpu.h",
+      "upstream_sha256": "9fc8baca1f796c098b1661068c0870eec50193e853a9ed8aad0db9087d66a114",
+      "staged_sha256": "9fc8baca1f796c098b1661068c0870eec50193e853a9ed8aad0db9087d66a114"
+    },
+    {
+      "file": "thirdparty/simple-knn/spatial.h",
+      "upstream_sha256": "8b77845eb74106e7a4130af8585b340a4a035425327b97559af250e1de6ae7ee",
+      "staged_sha256": "8b77845eb74106e7a4130af8585b340a4a035425327b97559af250e1de6ae7ee"
+    },
+    {
+      "file": "thirdparty/simple-knn/setup.py",
+      "upstream_sha256": "7bdd8713863b446f3b1e3c059cb2db8598e51c8fe7f73937a0097f5c047ae841",
+      "staged_sha256": "7bdd8713863b446f3b1e3c059cb2db8598e51c8fe7f73937a0097f5c047ae841"
+    },
+    {
+      "file": "thirdparty/simple-knn/spatial.cu",
+      "upstream_sha256": "4b94cb026f176e3fb3e3ac642a571e5f6146514d82f683e7f6b8d14e119584eb",
+      "staged_sha256": "4b94cb026f176e3fb3e3ac642a571e5f6146514d82f683e7f6b8d14e119584eb"
+    },
+    {
+      "file": "thirdparty/simple-knn/ext.cpp",
+      "upstream_sha256": "73fed2a598c6f51bda77a20f108b4495deed93785f19da5ac5f4330d32f0f1be",
+      "staged_sha256": "73fed2a598c6f51bda77a20f108b4495deed93785f19da5ac5f4330d32f0f1be"
+    },
+    {
+      "file": "thirdparty/simple-knn/simple_knn.cu",
+      "upstream_sha256": "1b24c6befe58c159d3d44da3c17edfffb37b5ee2bc39e7fd8970e3ab5573cef3",
+      "staged_sha256": "93fecb1fab540efbfc3ff577aadcd87b8495ecf8a7c8c23580cb3be053022038"
+    },
+    {
+      "file": "thirdparty/simple-knn/simple_knn.h",
+      "upstream_sha256": "70bf131948a9af90225ed1c1c1fc6c0cf5164e12eceb781429ee4dafe3a95971",
+      "staged_sha256": "70bf131948a9af90225ed1c1c1fc6c0cf5164e12eceb781429ee4dafe3a95971"
+    },
+    {
+      "file": "thirdparty/diff-gaussian-rasterization-w-pose/rasterize_points.cu",
+      "upstream_sha256": "9204e0471157689de72b8b10a446fcdda3936ab0f51ffc7883559ba399c95e0a",
+      "staged_sha256": "9204e0471157689de72b8b10a446fcdda3936ab0f51ffc7883559ba399c95e0a"
+    },
+    {
+      "file": "thirdparty/diff-gaussian-rasterization-w-pose/setup.py",
+      "upstream_sha256": "3bc4065d0ba274aca98a68930c8897f56110bd56f17c5d04c4b66c20bdf36e71",
+      "staged_sha256": "3bc4065d0ba274aca98a68930c8897f56110bd56f17c5d04c4b66c20bdf36e71"
+    },
+    {
+      "file": "thirdparty/diff-gaussian-rasterization-w-pose/ext.cpp",
+      "upstream_sha256": "102d6ca2a07cf57717e5828c49a7100841cc0147f7373de768070f06bc4909ef",
+      "staged_sha256": "102d6ca2a07cf57717e5828c49a7100841cc0147f7373de768070f06bc4909ef"
+    },
+    {
+      "file": "thirdparty/diff-gaussian-rasterization-w-pose/rasterize_points.h",
+      "upstream_sha256": "db8a09be27738be66e454177031e7d728313dd62d87e7716ed9581566931f19b",
+      "staged_sha256": "db8a09be27738be66e454177031e7d728313dd62d87e7716ed9581566931f19b"
+    },
+    {
+      "file": "thirdparty/diff-gaussian-rasterization-w-pose/cuda_rasterizer/rasterizer_impl.h",
+      "upstream_sha256": "58b97a9728e24d41602a2ac3e8eace025cfd3228de6e75033dc458d0303a46f4",
+      "staged_sha256": "aa9dd5960b765706b687454ab60802c8087bde17886276e3de9524c3698c4e48"
+    },
+    {
+      "file": "thirdparty/diff-gaussian-rasterization-w-pose/cuda_rasterizer/rasterizer.h",
+      "upstream_sha256": "b1e1a4faf843fd088150bc01469838987a6cf9cbbedd8f66fad1a0a36a62628d",
+      "staged_sha256": "b1e1a4faf843fd088150bc01469838987a6cf9cbbedd8f66fad1a0a36a62628d"
+    },
+    {
+      "file": "thirdparty/diff-gaussian-rasterization-w-pose/cuda_rasterizer/backward.cu",
+      "upstream_sha256": "e7d0d25033e698f806a97672b419d235769940d66859a0b0fa738d695dbe2298",
+      "staged_sha256": "e7d0d25033e698f806a97672b419d235769940d66859a0b0fa738d695dbe2298"
+    },
+    {
+      "file": "thirdparty/diff-gaussian-rasterization-w-pose/cuda_rasterizer/forward.h",
+      "upstream_sha256": "072de86c4e64ba5f721b8c65ef24789875fa2ae7fabc887690d53cec2566e6b3",
+      "staged_sha256": "072de86c4e64ba5f721b8c65ef24789875fa2ae7fabc887690d53cec2566e6b3"
+    },
+    {
+      "file": "thirdparty/diff-gaussian-rasterization-w-pose/cuda_rasterizer/math.h",
+      "upstream_sha256": "c16fd1b6be498d110464892bb7d8d659078b8cc958c16f704abd8d908365165b",
+      "staged_sha256": "c16fd1b6be498d110464892bb7d8d659078b8cc958c16f704abd8d908365165b"
+    },
+    {
+      "file": "thirdparty/diff-gaussian-rasterization-w-pose/cuda_rasterizer/helper_math.h",
+      "upstream_sha256": "5dfe4db8f39ba66b123b46160fcec7340fcf828ee6235e09e123bcff05fad746",
+      "staged_sha256": "5dfe4db8f39ba66b123b46160fcec7340fcf828ee6235e09e123bcff05fad746"
+    },
+    {
+      "file": "thirdparty/diff-gaussian-rasterization-w-pose/cuda_rasterizer/auxiliary.h",
+      "upstream_sha256": "f3a1a046df7e68076ecb15f145aa682e51c7e69b0054d6cd59c3cadc217f918a",
+      "staged_sha256": "f3a1a046df7e68076ecb15f145aa682e51c7e69b0054d6cd59c3cadc217f918a"
+    },
+    {
+      "file": "thirdparty/diff-gaussian-rasterization-w-pose/cuda_rasterizer/forward.cu",
+      "upstream_sha256": "c6067e05c3e4b29c8adb4ff1ff898ca50fa2e70aeb13860d092f80a917166776",
+      "staged_sha256": "c6067e05c3e4b29c8adb4ff1ff898ca50fa2e70aeb13860d092f80a917166776"
+    },
+    {
+      "file": "thirdparty/diff-gaussian-rasterization-w-pose/cuda_rasterizer/backward.h",
+      "upstream_sha256": "9dea880c451a7cee900968325125e13dac3133450f1d64e65500e72a142cd78f",
+      "staged_sha256": "9dea880c451a7cee900968325125e13dac3133450f1d64e65500e72a142cd78f"
+    },
+    {
+      "file": "thirdparty/diff-gaussian-rasterization-w-pose/cuda_rasterizer/rasterizer_impl.cu",
+      "upstream_sha256": "e1c192bc78fc196bd0f69a417e0405cbd7bde2d18e4f4ef3ac71c041251b08fb",
+      "staged_sha256": "e1c192bc78fc196bd0f69a417e0405cbd7bde2d18e4f4ef3ac71c041251b08fb"
+    },
+    {
+      "file": "thirdparty/diff-gaussian-rasterization-w-pose/cuda_rasterizer/config.h",
+      "upstream_sha256": "86d90fe26989e5a991104842961341d1bcb4374d5068dcb2a56d63a9017f8d65",
+      "staged_sha256": "86d90fe26989e5a991104842961341d1bcb4374d5068dcb2a56d63a9017f8d65"
+    },
+    {
+      "file": "thirdparty/diff-gaussian-rasterization-w-pose/diff_gaussian_rasterization/__init__.py",
+      "upstream_sha256": "0ef349b89b2dfac3a08ef4a949fb7c94de4840aa5f0fa9778e254317b229017c",
+      "staged_sha256": "0ef349b89b2dfac3a08ef4a949fb7c94de4840aa5f0fa9778e254317b229017c"
+    }
+  ],
+  "changed": [
+    "setup.py",
+    "src/lib/correlation_kernels.cu",
+    "src/lib/altcorr_kernel.cu",
+    "thirdparty/lietorch/setup.py",
+    "thirdparty/lietorch/lietorch/extras/corr_index_kernel.cu",
+    "thirdparty/lietorch/lietorch/include/dispatch.h",
+    "thirdparty/simple-knn/simple_knn.cu",
+    "thirdparty/diff-gaussian-rasterization-w-pose/cuda_rasterizer/rasterizer_impl.h"
+  ]
+}

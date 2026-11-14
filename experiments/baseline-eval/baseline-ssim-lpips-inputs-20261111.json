@@ -1,0 +1,545 @@
+{
+  "protocol": "per-frame 512x384 grid; unchanged local exports; full-image SSIM and AlexNet LPIPS",
+  "records": [
+    {
+      "method": "monogs",
+      "dataset": "BONN",
+      "sequence": "balloon",
+      "manifest": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon-benchmark-188bcf9eaaf042739d66f92fff0b79f2/results/Flow-Droid-data_BONN/2026-11-10-00-19-55/reval/manifest.json",
+      "frames": 439,
+      "expected_valid_psnr": 15.781473211223688,
+      "expected_full_psnr": 15.365317947470205
+    },
+    {
+      "method": "splatam",
+      "dataset": "BONN",
+      "sequence": "balloon",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/benchmarks/splatam-balloon-benchmark-b59b9f0f23734cf8b549ff01c40b212e/results/balloon/reval/manifest.json",
+      "frames": 439,
+      "expected_valid_psnr": 18.99020325735731,
+      "expected_full_psnr": 18.2373062645547
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "BONN",
+      "sequence": "balloon",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/flow4dgs/flow4dgs-balloon-benchmark-20261110-004804-b810e85b2c07/output/BONN/rgbd_bonn_balloon_2026-11-10-00-48-08/reval/manifest.json",
+      "frames": 439,
+      "expected_valid_psnr": 30.994865372286323,
+      "expected_full_psnr": 26.949532669468255
+    },
+    {
+      "method": "4dgs",
+      "dataset": "BONN",
+      "sequence": "balloon",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-balloon-benchmark-20261110-011010-2674f031ef67/output/Flow-Droid-data_BONN/rgbd_bonn_balloon_2026-11-10-01-10-15/reval/manifest.json",
+      "frames": 439,
+      "expected_valid_psnr": 26.76958362533081,
+      "expected_full_psnr": 24.70694876772832
+    },
+    {
+      "method": "monogs",
+      "dataset": "BONN",
+      "sequence": "balloon2",
+      "manifest": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-balloon2-benchmark-a5921521025a4e979ed693cbab8dc6c8/results/Flow-Droid-data_BONN/2026-11-10-00-30-32/reval/manifest.json",
+      "frames": 469,
+      "expected_valid_psnr": 18.3385496926924,
+      "expected_full_psnr": 17.740424688130595
+    },
+    {
+      "method": "splatam",
+      "dataset": "BONN",
+      "sequence": "balloon2",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-balloon2-benchmark-d9e3ae543f054859bad6c0fe19d41bd6/results/balloon2/reval/manifest.json",
+      "frames": 469,
+      "expected_valid_psnr": 17.17726582326574,
+      "expected_full_psnr": 16.823991743907172
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "BONN",
+      "sequence": "balloon2",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/flow4dgs/flow4dgs-balloon2-benchmark-20261110-031307-f81bd74c6103/output/BONN/rgbd_bonn_balloon2_2026-11-10-03-13-11/reval/manifest.json",
+      "frames": 469,
+      "expected_valid_psnr": 29.026693169471177,
+      "expected_full_psnr": 26.15696813405644
+    },
+    {
+      "method": "4dgs",
+      "dataset": "BONN",
+      "sequence": "balloon2",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-balloon2-benchmark-20261110-032911-872a91bfb133/output/Flow-Droid-data_BONN/rgbd_bonn_balloon2_2026-11-10-03-29-15/reval/manifest.json",
+      "frames": 469,
+      "expected_valid_psnr": 23.545466871866914,
+      "expected_full_psnr": 22.58233970084778
+    },
+    {
+      "method": "monogs",
+      "dataset": "BONN",
+      "sequence": "person_tracking",
+      "manifest": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking-benchmark-19a5c30c54af4613b189a5807f0ba61c/results/Flow-Droid-data_BONN/2026-11-10-00-40-21/reval/manifest.json",
+      "frames": 580,
+      "expected_valid_psnr": 17.941216971922422,
+      "expected_full_psnr": 17.380051839901935
+    },
+    {
+      "method": "splatam",
+      "dataset": "BONN",
+      "sequence": "person_tracking",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-person_tracking-benchmark-aa4c20c1ad854361b5f6349653b8d900/results/person_tracking/reval/manifest.json",
+      "frames": 580,
+      "expected_valid_psnr": 16.04494762150495,
+      "expected_full_psnr": 15.684194849624078
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "BONN",
+      "sequence": "person_tracking",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-20261110/runs/flow4dgs-person_tracking-benchmark-20261110-091613-7fc23418d760/output/BONN/rgbd_bonn_person_tracking_2026-11-10-09-16-16/reval/manifest.json",
+      "frames": 580,
+      "expected_valid_psnr": 29.357696124719745,
+      "expected_full_psnr": 26.175279060922914
+    },
+    {
+      "method": "4dgs",
+      "dataset": "BONN",
+      "sequence": "person_tracking",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-person_tracking-benchmark-20261110-053109-e0a498c8d612/output/Flow-Droid-data_BONN/rgbd_bonn_person_tracking_2026-11-10-05-31-13/reval/manifest.json",
+      "frames": 580,
+      "expected_valid_psnr": 19.63337743756306,
+      "expected_full_psnr": 18.437855978109788
+    },
+    {
+      "method": "monogs",
+      "dataset": "BONN",
+      "sequence": "person_tracking2",
+      "manifest": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-person_tracking2-benchmark-49297449f7b94577828448acaded4c32/results/Flow-Droid-data_BONN/2026-11-10-00-51-42/reval/manifest.json",
+      "frames": 567,
+      "expected_valid_psnr": 19.403799793431318,
+      "expected_full_psnr": 18.62898358686628
+    },
+    {
+      "method": "splatam",
+      "dataset": "BONN",
+      "sequence": "person_tracking2",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler/runs/splatam/splatam-person_tracking2-benchmark-0ee39ca35033412cb904446b62e03b4e/results/person_tracking2/reval/manifest.json",
+      "frames": 567,
+      "expected_valid_psnr": 15.66155076717323,
+      "expected_full_psnr": 14.80029493402709
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "BONN",
+      "sequence": "person_tracking2",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-20261110/runs/flow4dgs-person_tracking2-benchmark-20261110-091613-db8e9bdd543e/output/BONN/rgbd_bonn_person_tracking2_2026-11-10-09-16-16/reval/manifest.json",
+      "frames": 567,
+      "expected_valid_psnr": 29.2986068050428,
+      "expected_full_psnr": 26.486182941998138
+    },
+    {
+      "method": "4dgs",
+      "dataset": "BONN",
+      "sequence": "person_tracking2",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-person_tracking2-benchmark-20261110-075913-0c4843d70ff3/output/Flow-Droid-data_BONN/rgbd_bonn_person_tracking2_2026-11-10-07-59-16/reval/manifest.json",
+      "frames": 567,
+      "expected_valid_psnr": 20.531910052215117,
+      "expected_full_psnr": 19.734458604293447
+    },
+    {
+      "method": "monogs",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box",
+      "manifest": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box-benchmark-fe4a80d5efd7491e9deb00d34f6b57ed/results/Flow-Droid-data_BONN/2026-11-10-01-04-43/reval/manifest.json",
+      "frames": 721,
+      "expected_valid_psnr": 18.69258354790148,
+      "expected_full_psnr": 18.099584594600916
+    },
+    {
+      "method": "splatam",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box-benchmark-6930d81435cb4767860f5f7aec0be7f2/results/placing_nonobstructing_box/reval/manifest.json",
+      "frames": 721,
+      "expected_valid_psnr": 19.202442651594062,
+      "expected_full_psnr": 18.445724807209743
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box-benchmark-20261110-093538-d42f05a0acbf/output/BONN/rgbd_bonn_placing_nonobstructing_box_2026-11-10-09-35-41/reval/manifest.json",
+      "frames": 721,
+      "expected_valid_psnr": 30.164697866230586,
+      "expected_full_psnr": 26.528023978163947
+    },
+    {
+      "method": "4dgs",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-placing_nonobstructing_box-benchmark-20261110-084323-439a785b4d1c/output/Flow-Droid-data_BONN/rgbd_bonn_placing_nonobstructing_box_2026-11-10-08-43-26/reval/manifest.json",
+      "frames": 721,
+      "expected_valid_psnr": 21.51396595260382,
+      "expected_full_psnr": 20.391077785425928
+    },
+    {
+      "method": "monogs",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box2",
+      "manifest": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box2-benchmark-d0866648183d4050a4fcf7ff6ea4a65b/results/Flow-Droid-data_BONN/2026-11-10-01-44-48/reval/manifest.json",
+      "frames": 677,
+      "expected_valid_psnr": 19.892280534866327,
+      "expected_full_psnr": 19.054281722235615
+    },
+    {
+      "method": "splatam",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box2",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box2-benchmark-e1e466f0d230495da6db6cb7b20f2b2c/results/placing_nonobstructing_box2/reval/manifest.json",
+      "frames": 677,
+      "expected_valid_psnr": 21.127417060341664,
+      "expected_full_psnr": 20.13096734459519
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box2",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box2-benchmark-20261110-095925-09a37c6eac64/output/BONN/rgbd_bonn_placing_nonobstructing_box2_2026-11-10-09-59-28/reval/manifest.json",
+      "frames": 677,
+      "expected_valid_psnr": 30.92105303448181,
+      "expected_full_psnr": 26.982873965511104
+    },
+    {
+      "method": "4dgs",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box2",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-placing_nonobstructing_box2-benchmark-20261110-103255-1398976c00fe/output/Flow-Droid-data_BONN/rgbd_bonn_placing_nonobstructing_box2_2026-11-10-10-32-58/reval/manifest.json",
+      "frames": 677,
+      "expected_valid_psnr": 24.117585155866802,
+      "expected_full_psnr": 22.65408530239496
+    },
+    {
+      "method": "monogs",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box3",
+      "manifest": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-placing_nonobstructing_box3-benchmark-3bb2bf77c2d7411ba291a67a0d681bb4/results/Flow-Droid-data_BONN/2026-11-10-01-52-18/reval/manifest.json",
+      "frames": 662,
+      "expected_valid_psnr": 24.822604884662148,
+      "expected_full_psnr": 22.750540400424576
+    },
+    {
+      "method": "splatam",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box3",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-placing_nonobstructing_box3-benchmark-af5c2a50d17845799a56ca9f6f4bf660/results/placing_nonobstructing_box3/reval/manifest.json",
+      "frames": 662,
+      "expected_valid_psnr": 20.817400010732246,
+      "expected_full_psnr": 19.907226684037152
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box3",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box3-benchmark-20261110-100106-d298f32c6215/output/BONN/rgbd_bonn_placing_nonobstructing_box3_2026-11-10-10-01-09/reval/manifest.json",
+      "frames": 662,
+      "expected_valid_psnr": 31.413333650556265,
+      "expected_full_psnr": 27.334070149633835
+    },
+    {
+      "method": "4dgs",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box3",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-placing_nonobstructing_box3-benchmark-20261110-105459-3c47ae0d9202/output/Flow-Droid-data_BONN/rgbd_bonn_placing_nonobstructing_box3_2026-11-10-10-55-02/reval/manifest.json",
+      "frames": 662,
+      "expected_valid_psnr": 25.545852166925922,
+      "expected_full_psnr": 23.941484883225925
+    },
+    {
+      "method": "monogs",
+      "dataset": "BONN",
+      "sequence": "synchronous",
+      "manifest": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous-benchmark-1b92126dcc4b42d2870f5ea6b1ca2930/results/Flow-Droid-data_BONN/2026-11-09-23-50-46/reval/manifest.json",
+      "frames": 332,
+      "expected_valid_psnr": 22.716274114134407,
+      "expected_full_psnr": 21.51447805995329
+    },
+    {
+      "method": "splatam",
+      "dataset": "BONN",
+      "sequence": "synchronous",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-synchronous-benchmark-35f45a83fb1d43e9987a4f4bd3996c7b/results/synchronous/reval/manifest.json",
+      "frames": 332,
+      "expected_valid_psnr": 18.80543158400101,
+      "expected_full_psnr": 17.926289820559514
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "BONN",
+      "sequence": "synchronous",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-synchronous-benchmark-20261110-100206-91cc8f763b6f/output/BONN/rgbd_bonn_synchronous_2026-11-10-10-02-09/reval/manifest.json",
+      "frames": 332,
+      "expected_valid_psnr": 30.504103135482872,
+      "expected_full_psnr": 28.190005816654676
+    },
+    {
+      "method": "4dgs",
+      "dataset": "BONN",
+      "sequence": "synchronous",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-synchronous-benchmark-20261110-113234-daf436c19a5e/output/Flow-Droid-data_BONN/rgbd_bonn_synchronous_2026-11-10-11-32-38/reval/manifest.json",
+      "frames": 332,
+      "expected_valid_psnr": 24.026046073719648,
+      "expected_full_psnr": 23.179431740939304
+    },
+    {
+      "method": "monogs",
+      "dataset": "BONN",
+      "sequence": "synchronous2",
+      "manifest": "/home/brave/code/baselines-reval/monogs-ipc-continue-20261109/runs/monogs-synchronous2-benchmark-a1eff7be20e24e55bbfb7d205167d8b0/results/Flow-Droid-data_BONN/2026-11-09-23-57-52/reval/manifest.json",
+      "frames": 358,
+      "expected_valid_psnr": 20.609482154110097,
+      "expected_full_psnr": 18.907536126943462
+    },
+    {
+      "method": "splatam",
+      "dataset": "BONN",
+      "sequence": "synchronous2",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/splatam/splatam-synchronous2-benchmark-f2505b70039b4a9a9c6251cd01d478ab/results/synchronous2/reval/manifest.json",
+      "frames": 358,
+      "expected_valid_psnr": 18.980685210592775,
+      "expected_full_psnr": 17.38121989762318
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "BONN",
+      "sequence": "synchronous2",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-synchronous2-benchmark-20261110-101550-706b5f667cd9/output/BONN/rgbd_bonn_synchronous2_2026-11-10-10-15-54/reval/manifest.json",
+      "frames": 358,
+      "expected_valid_psnr": 32.811765756047926,
+      "expected_full_psnr": 27.803127544712478
+    },
+    {
+      "method": "4dgs",
+      "dataset": "BONN",
+      "sequence": "synchronous2",
+      "manifest": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-synchronous2-benchmark-20261110-122713-49893262c9b8/output/Flow-Droid-data_BONN/rgbd_bonn_synchronous2_2026-11-10-12-27-17/reval/manifest.json",
+      "frames": 358,
+      "expected_valid_psnr": 24.830864255582167,
+      "expected_full_psnr": 23.1711304013216
+    },
+    {
+      "method": "monogs",
+      "dataset": "TUM",
+      "sequence": "sitting_static",
+      "manifest": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/sitting_static/results/Flow-Droid-data_BONN/2026-11-09-21-08-32/reval/manifest.json",
+      "frames": 705,
+      "expected_valid_psnr": 21.5904408116398,
+      "expected_full_psnr": 21.742790399952128
+    },
+    {
+      "method": "splatam",
+      "dataset": "TUM",
+      "sequence": "sitting_static",
+      "manifest": "/home/brave/code/baselines-reval/splatam/runs/tum60-85158f25/results/sitting_static/reval/manifest.json",
+      "frames": 705,
+      "expected_valid_psnr": 22.867177558263677,
+      "expected_full_psnr": 21.694560458062266
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "TUM",
+      "sequence": "sitting_static",
+      "manifest": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_static-20261110-090921-dfd2552b/output/tum/rgbd_dataset_freiburg3_sitting_static_2026-11-10-09-09-24/reval/manifest.json",
+      "frames": 705,
+      "expected_valid_psnr": 30.4857245966461,
+      "expected_full_psnr": 29.411513118845814
+    },
+    {
+      "method": "4dgs",
+      "dataset": "TUM",
+      "sequence": "sitting_static",
+      "manifest": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_static-20261110-134702-7ebdfa55/output/input_tum/rgbd_dataset_freiburg3_sitting_static_2026-11-10-13-47-05/reval/manifest.json",
+      "frames": 705,
+      "expected_valid_psnr": 28.033486953187587,
+      "expected_full_psnr": 27.40661079941077
+    },
+    {
+      "method": "monogs",
+      "dataset": "TUM",
+      "sequence": "sitting_rpy",
+      "manifest": "/home/brave/code/baselines-reval/monogs/queues/tum6-retry-nofile-20261109/sitting_rpy/results/Flow-Droid-data_BONN/2026-11-09-22-19-08/reval/manifest.json",
+      "frames": 819,
+      "expected_valid_psnr": 16.263758512964618,
+      "expected_full_psnr": 15.032643970117588
+    },
+    {
+      "method": "splatam",
+      "dataset": "TUM",
+      "sequence": "sitting_rpy",
+      "manifest": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/sitting_rpy/results/sitting_rpy/reval/manifest.json",
+      "frames": 819,
+      "expected_valid_psnr": 18.17232094530494,
+      "expected_full_psnr": 16.58924208566222
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "TUM",
+      "sequence": "sitting_rpy",
+      "manifest": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_rpy-20261110-102531-0d8cd046/output/tum/rgbd_dataset_freiburg3_sitting_rpy_2026-11-10-10-25-34/reval/manifest.json",
+      "frames": 819,
+      "expected_valid_psnr": 27.452054249788883,
+      "expected_full_psnr": 25.646936103915216
+    },
+    {
+      "method": "4dgs",
+      "dataset": "TUM",
+      "sequence": "sitting_rpy",
+      "manifest": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_rpy-20261110-131544-dd722dd3/output/input_tum/rgbd_dataset_freiburg3_sitting_rpy_2026-11-10-13-15-48/reval/manifest.json",
+      "frames": 819,
+      "expected_valid_psnr": 20.96424261697159,
+      "expected_full_psnr": 20.524292235857356
+    },
+    {
+      "method": "monogs",
+      "dataset": "TUM",
+      "sequence": "sitting_xyz",
+      "manifest": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/sitting_xyz/results/Flow-Droid-data_BONN/2026-11-09-22-35-42/reval/manifest.json",
+      "frames": 1260,
+      "expected_valid_psnr": 23.87182511157276,
+      "expected_full_psnr": 22.83832538985526
+    },
+    {
+      "method": "splatam",
+      "dataset": "TUM",
+      "sequence": "sitting_xyz",
+      "manifest": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/sitting_xyz/results/sitting_xyz/reval/manifest.json",
+      "frames": 1260,
+      "expected_valid_psnr": 20.811251855909692,
+      "expected_full_psnr": 17.63041923317996
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "TUM",
+      "sequence": "sitting_xyz",
+      "manifest": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_xyz-20261110-093621-81c6b7c1/output/tum/rgbd_dataset_freiburg3_sitting_xyz_2026-11-10-09-36-24/reval/manifest.json",
+      "frames": 1260,
+      "expected_valid_psnr": 28.2651860732497,
+      "expected_full_psnr": 26.874383115517134
+    },
+    {
+      "method": "4dgs",
+      "dataset": "TUM",
+      "sequence": "sitting_xyz",
+      "manifest": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_xyz-20261110-131544-8433a492/output/input_tum/rgbd_dataset_freiburg3_sitting_xyz_2026-11-10-13-15-48/reval/manifest.json",
+      "frames": 1260,
+      "expected_valid_psnr": 24.97782199703444,
+      "expected_full_psnr": 23.961285568012773
+    },
+    {
+      "method": "monogs",
+      "dataset": "TUM",
+      "sequence": "walking_static",
+      "manifest": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/walking_static/results/Flow-Droid-data_BONN/2026-11-09-22-52-25/reval/manifest.json",
+      "frames": 742,
+      "expected_valid_psnr": 16.4980125489879,
+      "expected_full_psnr": 15.499380390927955
+    },
+    {
+      "method": "splatam",
+      "dataset": "TUM",
+      "sequence": "walking_static",
+      "manifest": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/walking_static/results/walking_static/reval/manifest.json",
+      "frames": 742,
+      "expected_valid_psnr": 17.721136576062797,
+      "expected_full_psnr": 15.983485276808644
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "TUM",
+      "sequence": "walking_static",
+      "manifest": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_static-20261109-232138-b4c05bc2/output/tum/rgbd_dataset_freiburg3_walking_static_2026-11-09-23-21-44/reval/manifest.json",
+      "frames": 742,
+      "expected_valid_psnr": 28.524502081071624,
+      "expected_full_psnr": 26.675053420989943
+    },
+    {
+      "method": "4dgs",
+      "dataset": "TUM",
+      "sequence": "walking_static",
+      "manifest": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_static-20261110-144744-17afdc9e/output/input_tum/rgbd_dataset_freiburg3_walking_static_2026-11-10-14-47-47/reval/manifest.json",
+      "frames": 742,
+      "expected_valid_psnr": 23.62844413847928,
+      "expected_full_psnr": 23.34206073426738
+    },
+    {
+      "method": "monogs",
+      "dataset": "TUM",
+      "sequence": "walking_rpy",
+      "manifest": "/home/brave/code/baselines-reval/monogs/queues/tum6-98aea426/walking_rpy/results/Flow-Droid-data_BONN/2026-11-09-23-00-44/reval/manifest.json",
+      "frames": 908,
+      "expected_valid_psnr": 15.812545232318275,
+      "expected_full_psnr": 15.06468835010982
+    },
+    {
+      "method": "splatam",
+      "dataset": "TUM",
+      "sequence": "walking_rpy",
+      "manifest": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/walking_rpy/results/walking_rpy/reval/manifest.json",
+      "frames": 908,
+      "expected_valid_psnr": 13.734729536251784,
+      "expected_full_psnr": 12.949631068918942
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "TUM",
+      "sequence": "walking_rpy",
+      "manifest": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_rpy-20261110-001953-b3665eb3/output/tum/rgbd_dataset_freiburg3_walking_rpy_2026-11-10-00-19-59/reval/manifest.json",
+      "frames": 908,
+      "expected_valid_psnr": 25.336435994002585,
+      "expected_full_psnr": 23.796749457509474
+    },
+    {
+      "method": "4dgs",
+      "dataset": "TUM",
+      "sequence": "walking_rpy",
+      "manifest": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_rpy-20261110-165241-65bca1f6/output/input_tum/rgbd_dataset_freiburg3_walking_rpy_2026-11-10-16-52-44/reval/manifest.json",
+      "frames": 908,
+      "expected_valid_psnr": 19.43293162499473,
+      "expected_full_psnr": 19.090924274060505
+    },
+    {
+      "method": "monogs",
+      "dataset": "TUM",
+      "sequence": "walking_xyz",
+      "manifest": "/home/brave/code/baselines-reval/monogs/runs/tum60-85158f25/results/Flow-Droid-data_BONN/2026-11-09-20-56-05/reval/manifest.json",
+      "frames": 858,
+      "expected_valid_psnr": 15.0291608083555,
+      "expected_full_psnr": 14.304442503379608
+    },
+    {
+      "method": "splatam",
+      "dataset": "TUM",
+      "sequence": "walking_xyz",
+      "manifest": "/home/brave/code/baselines-reval/splatam/queues/tum6-98aea426/walking_xyz/results/walking_xyz/reval/manifest.json",
+      "frames": 858,
+      "expected_valid_psnr": 14.896664920055741,
+      "expected_full_psnr": 13.838077221667723
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "TUM",
+      "sequence": "walking_xyz",
+      "manifest": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_xyz-20261109-223157-8c1c4601/output/tum/rgbd_dataset_freiburg3_walking_xyz_2026-11-09-22-32-00/reval/manifest.json",
+      "frames": 858,
+      "expected_valid_psnr": 25.45744910308333,
+      "expected_full_psnr": 23.57716736983378
+    },
+    {
+      "method": "4dgs",
+      "dataset": "TUM",
+      "sequence": "walking_xyz",
+      "manifest": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_xyz-20261110-105900-3629a81f/output/input_tum/rgbd_dataset_freiburg3_walking_xyz_2026-11-10-10-59-04/reval/manifest.json",
+      "frames": 858,
+      "expected_valid_psnr": 20.324506296673515,
+      "expected_full_psnr": 19.66959729722316
+    }
+  ]
+}

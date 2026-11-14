@@ -1,0 +1,174 @@
+{
+  "purpose": "Audit nonfinite uncertainty in legacy fixed-input TUM U-only replay",
+  "diagnosis": "Legacy static_motion_mask returns false for nonfinite U, while motion_known returns true when temporal motion is disabled; motion_dynamic then labels nonfinite U dynamic. Invalid optical-flow masking is a separate setting.",
+  "cpu_actual_source_smoke": {
+    "uncertainty": [
+      [
+        "0.6",
+        "0.8"
+      ],
+      [
+        "nan",
+        "inf"
+      ]
+    ],
+    "static": [
+      [
+        true,
+        false
+      ],
+      [
+        false,
+        false
+      ]
+    ],
+    "dynamic": [
+      [
+        false,
+        true
+      ],
+      [
+        true,
+        true
+      ]
+    ],
+    "known": [
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ]
+    ]
+  },
+  "per_view_check": "For every prepared observation, legacy dynamic fraction equals finite(U)>0.7 OR nonfinite(U), within float rounding; metric values are candidates, not ground truth.",
+  "sequences": [
+    {
+      "sequence": "sitting_static",
+      "video": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_sitting_static/prepare/shared/video.npz",
+      "metrics": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-u-only-20261109/scientific/freiburg3_sitting_static/run/flow4d/after_refine/metrics.json",
+      "views": 391,
+      "pixels": 76873728,
+      "nan_fraction": 0.012183746311873935,
+      "positive_inf_fraction": 0.0,
+      "negative_inf_fraction": 0.0,
+      "finite_above_threshold_fraction": 0.0,
+      "actual_replay_dynamic_fraction": 0.01218374664246169,
+      "max_per_view_reconstruction_error": 4.967053726656623e-09
+    },
+    {
+      "sequence": "sitting_xyz",
+      "video": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_sitting_xyz/prepare/shared/video.npz",
+      "metrics": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-u-only-20261109/scientific/freiburg3_sitting_xyz/run/flow4d/after_refine/metrics.json",
+      "views": 696,
+      "pixels": 136839168,
+      "nan_fraction": 0.022327342709362277,
+      "positive_inf_fraction": 0.0,
+      "negative_inf_fraction": 0.0,
+      "finite_above_threshold_fraction": 0.007747430911009339,
+      "actual_replay_dynamic_fraction": 0.03007477455739247,
+      "max_per_view_reconstruction_error": 4.967053740534411e-09
+    },
+    {
+      "sequence": "sitting_rpy",
+      "video": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_sitting_rpy/prepare/shared/video.npz",
+      "metrics": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-u-only-20261109/scientific/freiburg3_sitting_rpy/run/flow4d/after_refine/metrics.json",
+      "views": 470,
+      "pixels": 92405760,
+      "nan_fraction": 0.03916396553634752,
+      "positive_inf_fraction": 0.0,
+      "negative_inf_fraction": 0.0,
+      "finite_above_threshold_fraction": 0.03668152288342198,
+      "actual_replay_dynamic_fraction": 0.07584549061944114,
+      "max_per_view_reconstruction_error": 3.973642981325298e-08
+    },
+    {
+      "sequence": "walking_static",
+      "video": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_walking_static/prepare/shared/video.npz",
+      "metrics": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-u-only-20261109/scientific/freiburg3_walking_static/run/flow4d/after_refine/metrics.json",
+      "views": 411,
+      "pixels": 80805888,
+      "nan_fraction": 0.01440974202275953,
+      "positive_inf_fraction": 0.0,
+      "negative_inf_fraction": 0.0,
+      "finite_above_threshold_fraction": 0.1950672827207839,
+      "actual_replay_dynamic_fraction": 0.20947703100976572,
+      "max_per_view_reconstruction_error": 3.973642981325298e-08
+    },
+    {
+      "sequence": "walking_xyz",
+      "video": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_walking_xyz/prepare/shared/video.npz",
+      "metrics": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-u-only-20261109/scientific/freiburg3_walking_xyz/run/flow4d/after_refine/metrics.json",
+      "views": 483,
+      "pixels": 94961664,
+      "nan_fraction": 0.03388433673613807,
+      "positive_inf_fraction": 0.0,
+      "negative_inf_fraction": 0.0,
+      "finite_above_threshold_fraction": 0.272147516286151,
+      "actual_replay_dynamic_fraction": 0.3060318621407662,
+      "max_per_view_reconstruction_error": 3.973642981325298e-08
+    },
+    {
+      "sequence": "walking_rpy",
+      "video": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_walking_rpy/prepare/shared/video.npz",
+      "metrics": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-u-only-20261109/scientific/freiburg3_walking_rpy/run/flow4d/after_refine/metrics.json",
+      "views": 511,
+      "pixels": 100466688,
+      "nan_fraction": 0.04100611936167339,
+      "positive_inf_fraction": 0.0,
+      "negative_inf_fraction": 0.0,
+      "finite_above_threshold_fraction": 0.2742684221858692,
+      "actual_replay_dynamic_fraction": 0.31527455022230694,
+      "max_per_view_reconstruction_error": 3.973642981325298e-08
+    }
+  ],
+  "source_sha256": {
+    "mask-source-20261105": {
+      "src/flow_droid/mapping/flow4d_backend.py": "a829c692c2fa2c21d59eca7a839bd287fbc313e75aa817cf999979fad9307107",
+      "src/flow_droid/mapping/nonrigid_evidence.py": "a936e7fa8b765cd2a4e7a48babe60b5da6b9f753e95887fb3d3de7cf94228b3d",
+      "src/flow_droid/mapping/reference/mapping.py": "c18cbe48400488f18ce1815ba45876b4ade493ae967dc34b9dc58a95f25ade3b",
+      "src/flow_droid/mapping/reference/mapping_loss.py": "205dae6e02848a0e66fc5d8c9b09172fbfa5c67a1154f9423d86b4259f8e6721",
+      "scripts/replay_flow4d.py": "a9fd2dc92f2eb780bb093fdfec0fbbe841fd5a5d136f046443d5d25da5b9485b"
+    },
+    "u-only-20261109": {
+      "src/flow_droid/mapping/flow4d_backend.py": "a829c692c2fa2c21d59eca7a839bd287fbc313e75aa817cf999979fad9307107",
+      "src/flow_droid/mapping/nonrigid_evidence.py": "a936e7fa8b765cd2a4e7a48babe60b5da6b9f753e95887fb3d3de7cf94228b3d",
+      "src/flow_droid/mapping/reference/mapping.py": "c18cbe48400488f18ce1815ba45876b4ade493ae967dc34b9dc58a95f25ade3b",
+      "src/flow_droid/mapping/reference/mapping_loss.py": "205dae6e02848a0e66fc5d8c9b09172fbfa5c67a1154f9423d86b4259f8e6721",
+      "scripts/replay_flow4d.py": "71097b60f1d2279b18ef16bf940c3ccf184bc6fd941587679c3d7d9c81382c7f",
+      "smoke_replay.py": "629fff99dc02f9a04538d45fbc96639f492dd1ea6307894851fd60357b81cf74"
+    },
+    "u-only-valid-20261111": {
+      "src/flow_droid/mapping/flow4d_backend.py": "eab70f2c41f4207ec0c940a111b28ce3ba1c1b85063a2a47a8d220a6c64da04b",
+      "src/flow_droid/mapping/nonrigid_evidence.py": "28e9fc323b98afbe6fd807c9ff9cc44bdc040faac8952dc7522cd68439e14bdd",
+      "src/flow_droid/mapping/reference/mapping.py": "be3f7236ad0f02e5ae8dd62f687468706667bb5dba7fd8c2e478dba2e56672e9",
+      "src/flow_droid/mapping/reference/mapping_loss.py": "f8f6cd33be3ed408d0f1d720185ff3f9179c702d88be95bb2cac7692b384a9d0",
+      "scripts/replay_flow4d.py": "71097b60f1d2279b18ef16bf940c3ccf184bc6fd941587679c3d7d9c81382c7f",
+      "smoke_replay.py": "f1c43abbce23cbe614d2d66a21f8123169f4131f2f79adbec1f5609eed162e6d",
+      "tests/test_u_only_unknown.py": "6a223d06a2054a7f2f3340338059b79c63e3e953dee2a3d7404d6a3e273160a9"
+    }
+  },
+  "snapshot_comparison": {
+    "common_src_python": 104,
+    "unchanged_src_python": 103,
+    "changed_src_python": [
+      "src/flow_droid/mapping/mask_source.py"
+    ],
+    "common_scripts_python": 38,
+    "unchanged_scripts_python": 37,
+    "changed_scripts_python": [
+      "scripts/replay_flow4d.py"
+    ],
+    "changed_file_interpretation": "mask_source.py adds the u_only choice only; replay_flow4d.py adds that CLI choice and CUDA-synchronized phase timing, without changing the replay observation or optimization loop."
+  },
+  "corrected_snapshot": "/home/brave/code/Flow-Droid-run-snapshots/brave/u-only-valid-20261111",
+  "corrected_cpu_regression": "20 passed: tests.test_u_only_unknown, tests.test_temporal_motion_unknown, tests.test_mask_source",
+  "corrected_real_data_gpu_smoke": "passed five sitting-static observations; 48981 nonfinite U pixels, zero misclassified dynamic pixels; see fixed-uonly-valid-smoke-20261111.json",
+  "limitations": [
+    "Unknown-as-dynamic was verified, but its causal effect on PSNR has not been isolated.",
+    "Historical online run and fixed replay also differ in pose, U history, source and evaluation.",
+    "Correction passed CPU regression and a real-data GPU smoke; all six corrected replays and all-frame evaluations completed. See results-fixed-uonly-valid-20261111.json."
+  ]
+}

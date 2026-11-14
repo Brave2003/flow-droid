@@ -1,0 +1,880 @@
+{
+  "description": "Exact copied source files; SHA-256 hashes cover the archived bytes. Generated README and this manifest are not source copies.",
+  "files": {
+    "baseline-eval/5090-固定轨迹消融-未知值修正.csv": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/5090-固定轨迹消融-未知值修正.csv",
+      "sha256": "9ca49bc88f3c7e09d96fd2aa024ba08213ac2dfa6c954a97254841c43b659688"
+    },
+    "baseline-eval/5090-固定轨迹消融.csv": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/5090-固定轨迹消融.csv",
+      "sha256": "8558014d710629fd98a8c30a65016c6952ce4408a6243c8b3285205c76fa9b17"
+    },
+    "baseline-eval/5090-数据集均值.csv": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/5090-数据集均值.csv",
+      "sha256": "ea91db37d9933d2e91b0789a871af372036f4e4a9479ab2dff47751eaa985d78"
+    },
+    "baseline-eval/5090-逐序列结果.csv": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/5090-逐序列结果.csv",
+      "sha256": "30560a7eee01939668a3537ef9f75aa7770dee9e08e8e926a9631c0c54198d9b"
+    },
+    "baseline-eval/README.md": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/README.md",
+      "sha256": "4014a66cd0159053b156dd16bbac9f877bfb50505fa3a9c6002c429fbe2778b7"
+    },
+    "baseline-eval/aggregate_runtime_comparison.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/aggregate_runtime_comparison.py",
+      "sha256": "97733c743ae2bd024322a4e078a1242bbd85a14b4826f10a228e010fad444d65"
+    },
+    "baseline-eval/audit_flowdroid_image_metrics.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/audit_flowdroid_image_metrics.py",
+      "sha256": "e2501d6fefd63e0d7576ba54d9e4daca2c90d84642e5e39347e585749fe4dd71"
+    },
+    "baseline-eval/audit_rescored_metric_provenance.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/audit_rescored_metric_provenance.py",
+      "sha256": "7bf5b4810bb2ba6452f501a013a076123c846a9f98813407733a34363a5417fc"
+    },
+    "baseline-eval/baseline-ssim-lpips-inputs-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/baseline-ssim-lpips-inputs-20261111.json",
+      "sha256": "42d19eb38698fbce860b460ce48fd628f401f683821860426166041d7e226219"
+    },
+    "baseline-eval/baseline-ssim-lpips-provenance-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/baseline-ssim-lpips-provenance-20261111.json",
+      "sha256": "3801c6e245d4e7803de04b79fb3672fbd7df4db28f2aa6042d82a32d123e74d5"
+    },
+    "baseline-eval/check_bonn_associations.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/check_bonn_associations.py",
+      "sha256": "f02896dc9ab7249bbaaf53bfbb582a9b5fc367aa1bc824ddf71297797c23d765"
+    },
+    "baseline-eval/collect_baseline_image_metrics.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/collect_baseline_image_metrics.py",
+      "sha256": "dedd523982b8d8643e79adcb1ad41473d8b7d4ea5e7122c3167e249589f1566b"
+    },
+    "baseline-eval/collect_droidw.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/collect_droidw.py",
+      "sha256": "dfbfa530831fd1416a616d1ddcfe5b91d4d7afa5466ae8f6eadfed63df90f903"
+    },
+    "baseline-eval/collect_mapping_droidw.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/collect_mapping_droidw.py",
+      "sha256": "c5735825dae437265597bc1f4e9b062937b75c5862f9aa9dfda9efd60341e50e"
+    },
+    "baseline-eval/collect_online_mask_tum.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/collect_online_mask_tum.py",
+      "sha256": "4774e52ed2db26ca9e00642aeea93cc6d7d298dea4648b29905b621a7db2ee1e"
+    },
+    "baseline-eval/common-ate-inputs-5090.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/common-ate-inputs-5090.json",
+      "sha256": "5d980a05bf8f1ab789369876435c8b3f57b2ee24a9dbd20f8c3b28e414833b6b"
+    },
+    "baseline-eval/common_ate.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/common_ate.py",
+      "sha256": "08baec455e4a2d51ea1b260358426af9769b731baca8145b0c28fe6968c564e0"
+    },
+    "baseline-eval/common_grid.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/common_grid.py",
+      "sha256": "75ab64229cc027ad15d9d92b9ca517ce785dd037718fb3251a150f7341190f5a"
+    },
+    "baseline-eval/evaluate.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/evaluate.py",
+      "sha256": "3fc7a6c9a1872c891c468bf47619a1d9fd4aefd79831306aa2f5e1d65a781355"
+    },
+    "baseline-eval/fixed-uonly-valid-smoke-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/fixed-uonly-valid-smoke-20261111.json",
+      "sha256": "3742e7254105805ad0fb3f5fece81d73597e55aab41666be9efb7c53ccc8884a"
+    },
+    "baseline-eval/fixed_uonly_valid_20261111.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/fixed_uonly_valid_20261111.py",
+      "sha256": "0bd0962023cb6d5a7f666008ae8df3ddcfa1b629088260dad84d2378ecef0d5f"
+    },
+    "baseline-eval/flowdroid-image-metric-audit-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/flowdroid-image-metric-audit-20261111.json",
+      "sha256": "2011543eadb0ced2f5a9586153b09bb0b8f7ebe6016a0acc2a13aa1970a79e0b"
+    },
+    "baseline-eval/flowdroid-iterations-audit-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/flowdroid-iterations-audit-20261111.json",
+      "sha256": "69212bb9313c7874a4a7008923617f02e9cb0c1f27fb53baeacbed929bf1b409"
+    },
+    "baseline-eval/historical-u-mask-candidates-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/historical-u-mask-candidates-20261111.json",
+      "sha256": "58c17541f61539103a8d667f72492ca7db364f30e62fb9ae9cdb2d74892c7f85"
+    },
+    "baseline-eval/historical-u-only-tum-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/historical-u-only-tum-20261111.json",
+      "sha256": "a478618bc848399d33488a195527440a99d4cd2da9280cfd3e9759fdb92a70ab"
+    },
+    "baseline-eval/historical-vs-replay-frame-audit-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/historical-vs-replay-frame-audit-20261111.json",
+      "sha256": "35606ce36380ce7f9d0618ddf3cbeaf2b58d52b4d14fc2420cd67fd1b4afbf2c"
+    },
+    "baseline-eval/inspect_lpips_environment.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/inspect_lpips_environment.py",
+      "sha256": "eb338fe8b1c7419b8ef75f770bdc7276cf50526e08edafbcea86cceaa97426b3"
+    },
+    "baseline-eval/iteration-budget-audit-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/iteration-budget-audit-20261111.json",
+      "sha256": "363bf2775b7f272db7c8953213cb0f4bc5414528c48a1dce08c06627f561dc13"
+    },
+    "baseline-eval/lpips-environment-audit-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/lpips-environment-audit-20261111.json",
+      "sha256": "23d47930bbd8566e17dd04f7ac284d55f362f838ab7517a5f69fecb2a0742ff3"
+    },
+    "baseline-eval/metrics.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/metrics.py",
+      "sha256": "54e9d005399486f8d124c157924aaaebdd142559347f1a96ac9de85d6371d5fa"
+    },
+    "baseline-eval/monogs_retry.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/monogs_retry.py",
+      "sha256": "f76cd50f382e8a270c8b0da0d2aa29e2eab481319e29a7ba018fd5c42f2a3b3d"
+    },
+    "baseline-eval/online-mask-independent-audit-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/online-mask-independent-audit-20261111.json",
+      "sha256": "df7debc4584f90e92c6ed296208d8e47eb6543b8b94aa145eb297ca34b6e3a30"
+    },
+    "baseline-eval/online-mask-independent-partial-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/online-mask-independent-partial-20261111.json",
+      "sha256": "4f0b19d91bfecfbba831bcc8cb7a40ddc24e71126339e916e1d724b64b613f0e"
+    },
+    "baseline-eval/online-uonly-coupled-behavior-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/online-uonly-coupled-behavior-20261111.json",
+      "sha256": "1d3267615881dd00b4f87c1c9ac973fbec459d3f0e040a08209aa2218444d995"
+    },
+    "baseline-eval/online-uonly-tum-partial-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/online-uonly-tum-partial-20261111.json",
+      "sha256": "bc502cef864b1505bc0bfe59a8a63264fa93047e041041be53a2180ba8a3241a"
+    },
+    "baseline-eval/online_mask_gpu1_handoff.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/online_mask_gpu1_handoff.py",
+      "sha256": "e7b0b980fe81d2266cc2e105fc2e56bbae6f1eea2fc7d4564a1604611f193400"
+    },
+    "baseline-eval/online_uonly_tum_20261111.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/online_uonly_tum_20261111.py",
+      "sha256": "e65177d849ec4afb4f9cc8309a0770340ec1e1afeb2d5fcfb63967750b0d18b5"
+    },
+    "baseline-eval/parallel_tum_gpu01.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/parallel_tum_gpu01.py",
+      "sha256": "a7816314840d8854549f3a76b751940c6c992693213a782fe8cda287ad1c55ab"
+    },
+    "baseline-eval/postprocess_monogs_grid.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/postprocess_monogs_grid.py",
+      "sha256": "bd2942402308f8223f0d32c1a16edef07c5c2799e10ba7427b3f91656c7421aa"
+    },
+    "baseline-eval/postprocess_splatam_grid.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/postprocess_splatam_grid.py",
+      "sha256": "c483d75e4edb4506c2f3110614931177ce6ac6ab57a00978bdcb74cd2588d8dd"
+    },
+    "baseline-eval/prepare_online_mask_smoke.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/prepare_online_mask_smoke.py",
+      "sha256": "c15dc947313169c40028f67242ce8b1beb2a25a46c1394d2caec79851804304a"
+    },
+    "baseline-eval/queue_monogs_continue.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/queue_monogs_continue.py",
+      "sha256": "c7105e9850d240fe1ca855ad3ba5e4c75a319912aea3d75e5b2a283b180d73b9"
+    },
+    "baseline-eval/render_droidw.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/render_droidw.py",
+      "sha256": "3543c905c2c2fdf02a9c9adeadbb9988609cc671432bf592a2be0f63ac7d5675"
+    },
+    "baseline-eval/replay-unknown-u-audit-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/replay-unknown-u-audit-20261111.json",
+      "sha256": "17edf7b40aeafb05e9ffbef5c21b1b8bb7c7a3e3c74d096eb58b9e2455618a39"
+    },
+    "baseline-eval/rescore_baseline_image_metrics.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/rescore_baseline_image_metrics.py",
+      "sha256": "98080d430cdb32c2bb4ee4c4c39d1c97f29a3c3d964b063e84a164f0cf80a28f"
+    },
+    "baseline-eval/rescore_baseline_image_metrics_executed_20261111.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/rescore_baseline_image_metrics_executed_20261111.py",
+      "sha256": "351bdcd859c22540c196fd5704f32f3e564468855fd619224c8efd5f15a2a2a5"
+    },
+    "baseline-eval/results-5090-20261110.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/results-5090-20261110.json",
+      "sha256": "ff0a493f1eb83177be9eb70f0ac360c73834258980a6317742f30c23e2d83db1"
+    },
+    "baseline-eval/results-5090-complete.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/results-5090-complete.json",
+      "sha256": "f02eef662a018106a86072fc9b404f3963bde381e89a578d56ba6805c694cc19"
+    },
+    "baseline-eval/results-baseline-ssim-lpips-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/results-baseline-ssim-lpips-20261111.json",
+      "sha256": "396f7bce323f84db8e07ec89a972e2394ea0fe71f484814934a57a27b522bbfe"
+    },
+    "baseline-eval/results-common-ate-5090.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/results-common-ate-5090.json",
+      "sha256": "82c69cdf622eefa2e28c100a0658addc24c3ce915efcd994522f1cf3413b6be6"
+    },
+    "baseline-eval/results-droidw-5090-20261110.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/results-droidw-5090-20261110.json",
+      "sha256": "b740192dbbd4e25e55b013a5f1b5261c9e60041a899e1b4f36e425ed2a31c109"
+    },
+    "baseline-eval/results-droidw-mapping-5090-20261110.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/results-droidw-mapping-5090-20261110.json",
+      "sha256": "a10a96a85803801bec1e0afbf50003018fa725ff87745f6e9d4959f9b51a92dc"
+    },
+    "baseline-eval/results-dynamic-5090-20261110.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/results-dynamic-5090-20261110.json",
+      "sha256": "c443771bf15847f6d10edac69470489e58106125cce19fe37548b44afcbd8a6a"
+    },
+    "baseline-eval/results-fixed-mask-corrected-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/results-fixed-mask-corrected-20261111.json",
+      "sha256": "cb6768ec772c6906ec17ab9401ba3b9f536fbd70397a0269c40160242dc91a22"
+    },
+    "baseline-eval/results-fixed-mask-replay-complete.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/results-fixed-mask-replay-complete.json",
+      "sha256": "78d1d20e1d7366ef05fe2c1b8b4d6b81ab5fe70d1aa230b8a44ff74348b7c757"
+    },
+    "baseline-eval/results-fixed-uonly-valid-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/results-fixed-uonly-valid-20261111.json",
+      "sha256": "00dd2ae88e2a278ca1cf4aff0502877a18a3893a11f95e72b4f5a94393e4f485"
+    },
+    "baseline-eval/results-flowdroid-5090-complete.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/results-flowdroid-5090-complete.json",
+      "sha256": "7f7d582698c6c91a8a04037bd660f648eed9319a950da75fd41f93ac033c627c"
+    },
+    "baseline-eval/results-online-mask-independent-tum-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/results-online-mask-independent-tum-20261111.json",
+      "sha256": "83a15f73e9d6d412280410c7009cbbf8b2266f5897e3a9d82d475c7a72e23fb9"
+    },
+    "baseline-eval/results-online-uonly-tum-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/results-online-uonly-tum-20261111.json",
+      "sha256": "d8ee8f5247bbcaa1ff8975a3009ec7680a970565a76d68a34c08293a1816c408"
+    },
+    "baseline-eval/results-runtime-comparison-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/results-runtime-comparison-20261111.json",
+      "sha256": "51f38b0c36bd858d9ffb39414e7245d088e7315e64eded043a1f03473430d3c4"
+    },
+    "baseline-eval/resume_dynamic_tum.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/resume_dynamic_tum.py",
+      "sha256": "a03415a90c5e528cf8d3d197d1eb50e371aa2b6f66397eb8393aed18aeab72d6"
+    },
+    "baseline-eval/resume_flow_bonn.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/resume_flow_bonn.py",
+      "sha256": "16632c5cafdda61504dc7d123c7992b9eedcf2f3056d4c9afcb38a477d210528"
+    },
+    "baseline-eval/reviewer-response-table-snapshot-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/reviewer-response-table-snapshot-20261111.json",
+      "sha256": "4350c3ab551edba354113293271e5a7caeae07bbf1ebf7bf049fae30eb79037b"
+    },
+    "baseline-eval/run_droidw.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/run_droidw.py",
+      "sha256": "dd1bb2dd57805798af03d6036f1f960015c7e6f9fbf7060a583621d5f21eb104"
+    },
+    "baseline-eval/run_droidw_mapping.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/run_droidw_mapping.py",
+      "sha256": "228160a86c7184dccb4eed036a15e2cf97f6c902938fb41049c3bd53e56135d6"
+    },
+    "baseline-eval/schedule_bonn.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/schedule_bonn.py",
+      "sha256": "9c12c0eb2f8dad2520c92bff96b87df22a97419996607a1bf8d2b5e748a08ca8"
+    },
+    "baseline-eval/start_baseline_rescore.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/start_baseline_rescore.py",
+      "sha256": "21399cac030771141c9391c5bf1d9894cdb1c67b66c444150524cb7333bee95d"
+    },
+    "baseline-eval/support-evidence-history-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/support-evidence-history-20261111.json",
+      "sha256": "e61a851f06a110f2ee2326bc231e07396d173686e5078ee62df47c193bfeda73"
+    },
+    "baseline-eval/table2-ate-provenance-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/table2-ate-provenance-20261111.json",
+      "sha256": "e9282274d2097604a35e6a29a8a2b7ac0ddb1a5878758083d3a759a27f03253c"
+    },
+    "baseline-eval/test_collect_droidw.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/test_collect_droidw.py",
+      "sha256": "717937909ac2ecfe6d3b4e651ab9263c48329bc5450892d9d6918634cbfcb9a9"
+    },
+    "baseline-eval/test_collect_mapping_droidw.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/test_collect_mapping_droidw.py",
+      "sha256": "e69201085d52fa05843d59acb39875d6834433dbce98ef49718881e7b9d11b26"
+    },
+    "baseline-eval/test_common_ate.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/test_common_ate.py",
+      "sha256": "a3df2fa6b9a0cb37c72bb5594608ed20c260637968c921e2d6232f6640f1df2d"
+    },
+    "baseline-eval/test_common_grid.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/test_common_grid.py",
+      "sha256": "d566de5b233e3c880479e96f7aab8a3d7f2e188d357302ed2be7ec760c0ddd1b"
+    },
+    "baseline-eval/test_droidw_run.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/test_droidw_run.py",
+      "sha256": "8af447308a4132078be6b9ee6390a346fd7c08c456543ff97f3836abb2d89051"
+    },
+    "baseline-eval/test_droidw_timing.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/test_droidw_timing.py",
+      "sha256": "c37aa43a35a29a9dd1df6367ce23abbceb3abbc62b4ce58682811bca75acb999"
+    },
+    "baseline-eval/test_dynamic_resume.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/test_dynamic_resume.py",
+      "sha256": "08b418f97fa681de7454b7dccf4b7dfca97b2b6af3b0c31e532fcb713214de41"
+    },
+    "baseline-eval/test_image_metric_resume.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/test_image_metric_resume.py",
+      "sha256": "67f3df31760477ab2cc5189808ec466187b77a6b3a1fe176df07698fc18d48b9"
+    },
+    "baseline-eval/test_mapping_droidw.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/test_mapping_droidw.py",
+      "sha256": "295aba25f2e236bbf4277e8a75b945a8619443a89f86cc902c85df67d2cb9cef"
+    },
+    "baseline-eval/test_metrics.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/test_metrics.py",
+      "sha256": "a45461cdeaf5668269e3b856ae648460f79ef29612e45f9b508e450ba748c6da"
+    },
+    "baseline-eval/test_monogs_retry.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/test_monogs_retry.py",
+      "sha256": "72791c4f16768dfd2a4f94e047d3fbf46189c6cf78e9f0aaaf093161db1ecbf8"
+    },
+    "baseline-eval/test_parallel_tum_gpu01.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/test_parallel_tum_gpu01.py",
+      "sha256": "8e5ce52330125062fdbac73d53fe4eb45ba0c1de96e695a6dc935e90254058d7"
+    },
+    "baseline-eval/test_resume_flow_bonn.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/test_resume_flow_bonn.py",
+      "sha256": "215aacca79a65067b44988cf7c12cbc43c4c8357e7cda0ac9f3a8ac37e074fe2"
+    },
+    "baseline-eval/test_schedule_bonn.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/test_schedule_bonn.py",
+      "sha256": "27775c79e1049ff1845f2983b2b9cdd9b1d1211f2326ad0417b08dedeab4e977"
+    },
+    "baseline-eval/test_uonly_unknown_20261111.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/test_uonly_unknown_20261111.py",
+      "sha256": "6a223d06a2054a7f2f3340338059b79c63e3e953dee2a3d7404d6a3e273160a9"
+    },
+    "baseline-eval/timing_droidw.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/timing_droidw.py",
+      "sha256": "9faccab63b71c99d014bfb08d1b587c1f1b7fd55de90fb6aadf651e05bc27990"
+    },
+    "baseline-eval/tum_queue_gpu01.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/tum_queue_gpu01.py",
+      "sha256": "f5d094b5c8a0781d98fde289c0b96467dd69c7ec45f585feb8fb47d6feb67d2f"
+    },
+    "baseline-eval/u-only-execution-audit-20261111.json": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/u-only-execution-audit-20261111.json",
+      "sha256": "c4c69aba0ee2839877ff28b49f88abf528edff383a44293bcf7ec62d963c3822"
+    },
+    "baseline-eval/uonly-known-uncertainty-20261111.patch": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/uonly-known-uncertainty-20261111.patch",
+      "sha256": "78a09737f47a42783c8e1d9c16f339c0b4c8079529b281701b6a8d14c1d0e51f"
+    },
+    "baseline-eval/wait_and_audit_image_metrics.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/wait_and_audit_image_metrics.py",
+      "sha256": "297a9b6b6d7facdf3f3c68cdce8b056c4d3fc77c7b81e65fd8ee23940aefb722"
+    },
+    "baseline-eval/watch_baseline_rescore.py": {
+      "source_host": "local",
+      "source_path": "/home/brave/flow-droid-local/baseline-eval/watch_baseline_rescore.py",
+      "sha256": "9e8dd10248b8c817819f3d2559293ce669940fed75d3497432738b843470084c"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_sitting_rpy/prepare/replay_cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_sitting_rpy/prepare/replay_cfg.yaml",
+      "sha256": "12688e938ae2fba04ce77be0ebecfe2efdb7c8a5cf473c9456c242db9b3744ed"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_sitting_rpy/prepare/shared/manifest.json": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_sitting_rpy/prepare/shared/manifest.json",
+      "sha256": "6d286202146c3aa45f5edd84c5000ab6fa1299c1db88ff3824b10ee7ccccba80"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_walking_rpy/prepare/replay_cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_walking_rpy/prepare/replay_cfg.yaml",
+      "sha256": "c77f59776220d4d65374f0140ae50c6bf28fed7a01be762696552a67e0dde26a"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_walking_rpy/prepare/shared/manifest.json": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_walking_rpy/prepare/shared/manifest.json",
+      "sha256": "81835d68e7d7f172de815299e4d4fd1f74e4531a9c859e8d0b68496a893b5c97"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/mask-source-20261105-tum-restart/freiburg3_walking_static/prepare/replay_cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum-restart/freiburg3_walking_static/prepare/replay_cfg.yaml",
+      "sha256": "73fb1c68b8d435116868088d75b8240a9c158dd5cab48e767426de3830c6b324"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/mask-source-20261105-tum-restart/freiburg3_walking_static/prepare/shared/manifest.json": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum-restart/freiburg3_walking_static/prepare/shared/manifest.json",
+      "sha256": "50dc10572afc1bee96f85c2c9df5b63bface5c4448f58b91527e665bc15b788f"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/mask-source-20261105-tum-restart/freiburg3_walking_xyz/prepare/replay_cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum-restart/freiburg3_walking_xyz/prepare/replay_cfg.yaml",
+      "sha256": "e2e65b8cd56b4e0a046c247adf8848e4df78b8fc2d8936432277d9b303864c77"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/mask-source-20261105-tum-restart/freiburg3_walking_xyz/prepare/shared/manifest.json": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum-restart/freiburg3_walking_xyz/prepare/shared/manifest.json",
+      "sha256": "bca53de1baa2987c371ed929dcdb1dbbb696a01f2b335fbb9496194403bd70bf"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_sitting_static/prepare/replay_cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_sitting_static/prepare/replay_cfg.yaml",
+      "sha256": "872a4f7a9d6dbcbb143784fa73f55e7c135cfcd8e4f23aee79d8b2d322e94e40"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_sitting_static/prepare/shared/manifest.json": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_sitting_static/prepare/shared/manifest.json",
+      "sha256": "e750c260eda3730b9ec0dde77b6dd6db43e79f9ebca226fbb37035b46b59808b"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_sitting_xyz/prepare/replay_cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_sitting_xyz/prepare/replay_cfg.yaml",
+      "sha256": "b420130a6614ca718caf28fd87e7baaa77aa08b0b2542ae5774296a853bbcac4"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_sitting_xyz/prepare/shared/manifest.json": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_sitting_xyz/prepare/shared/manifest.json",
+      "sha256": "3df75e4c80ac6a94d4942b148b4b148b7049d7fe612d63135f3b198ae3dc1f58"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_walking_static/prepare/replay_cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_walking_static/prepare/replay_cfg.yaml",
+      "sha256": "73fb1c68b8d435116868088d75b8240a9c158dd5cab48e767426de3830c6b324"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_walking_static/prepare/shared/manifest.json": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_walking_static/prepare/shared/manifest.json",
+      "sha256": "50dc10572afc1bee96f85c2c9df5b63bface5c4448f58b91527e665bc15b788f"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_walking_xyz/prepare/replay_cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_walking_xyz/prepare/replay_cfg.yaml",
+      "sha256": "e2e65b8cd56b4e0a046c247adf8848e4df78b8fc2d8936432277d9b303864c77"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_walking_xyz/prepare/shared/manifest.json": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_walking_xyz/prepare/shared/manifest.json",
+      "sha256": "bca53de1baa2987c371ed929dcdb1dbbb696a01f2b335fbb9496194403bd70bf"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_rpy/train/attempt-001/run/freiburg3_walking_rpy/cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_rpy/train/attempt-001/run/freiburg3_walking_rpy/cfg.yaml",
+      "sha256": "9c1f7cdd72efa2f0d8a72308ba0b88547968ab8ea422352787f86bdc72d52fb6"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_xyz/train/attempt-001/run/freiburg3_walking_xyz/cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_xyz/train/attempt-001/run/freiburg3_walking_xyz/cfg.yaml",
+      "sha256": "276d1483364436e7464696d8ab7724243f8ed387b2f3c51d1a8bf72e3a300fdd"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_balloon/attempt-001/run/bonn_balloon/cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_balloon/attempt-001/run/bonn_balloon/cfg.yaml",
+      "sha256": "1662d7f50dafbde6700b4017e8b974717703e8f92c04e0f7703625f645191f4d"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_balloon2/attempt-001/run/bonn_balloon2/cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_balloon2/attempt-001/run/bonn_balloon2/cfg.yaml",
+      "sha256": "817a105ceb99dea6c4252f7c8ecfdf6087f9fa63ecfa28f4cb480fa1d08eb604"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_person_tracking/attempt-001/run/bonn_person_tracking/cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_person_tracking/attempt-001/run/bonn_person_tracking/cfg.yaml",
+      "sha256": "274e70232099212edbf90fe4420a3506b288dd7bebc94f431f5ecd537bdf4691"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_person_tracking2/attempt-001/run/bonn_person_tracking2/cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_person_tracking2/attempt-001/run/bonn_person_tracking2/cfg.yaml",
+      "sha256": "c8298744872b3e5d9ce11ee65fe2af9a5323207ab35119200cd837c4748e283c"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box/attempt-001/run/bonn_placing_nonobstructing_box/cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box/attempt-001/run/bonn_placing_nonobstructing_box/cfg.yaml",
+      "sha256": "7189d68b49355aef20afb73c8a0ae294f0cf546697843d7e4761b1becdd52657"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box2/attempt-001/run/bonn_placing_nonobstructing_box2/cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box2/attempt-001/run/bonn_placing_nonobstructing_box2/cfg.yaml",
+      "sha256": "d6c15df876e5e55cc65e5f8a881e07946d918961b60611809cfa9e1b976550f7"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box3/attempt-001/run/bonn_placing_nonobstructing_box3/cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box3/attempt-001/run/bonn_placing_nonobstructing_box3/cfg.yaml",
+      "sha256": "09de363b5390fb7af7a769dda522e29df2f2bbc247be86d6e6e458fc974d7075"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_synchronous/attempt-001/run/bonn_synchronous/cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_synchronous/attempt-001/run/bonn_synchronous/cfg.yaml",
+      "sha256": "1b84e29fef61b1d447916ba8f7336699c2612d38843ce65b73128b396b2bca0b"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_synchronous2/attempt-001/run/bonn_synchronous2/cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_synchronous2/attempt-001/run/bonn_synchronous2/cfg.yaml",
+      "sha256": "261c05c1c4a776f2defeb01cd089bd2a762ae9e665a4ddf993e1a70ca210fe37"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_sitting_static/train/attempt-001/run/freiburg3_sitting_static/cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_sitting_static/train/attempt-001/run/freiburg3_sitting_static/cfg.yaml",
+      "sha256": "0b5efeb015653b89e83360c3c9149e4cac115e8848a7e3f6dbf1465b8ba69f86"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_walking_static/train/attempt-001/run/freiburg3_walking_static/cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_walking_static/train/attempt-001/run/freiburg3_walking_static/cfg.yaml",
+      "sha256": "af68786ff65bcd8da8dd762d89911a84528162faa468f7913d055a38f9d59703"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/motion-20261103/compat/sitecustomize.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/compat/sitecustomize.py",
+      "sha256": "35a0039b31b2117245380df9b474dc668d94e30037e67a1183bbefa87c6ec075"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_rpy/train/attempt-004/run/freiburg3_sitting_rpy/cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_rpy/train/attempt-004/run/freiburg3_sitting_rpy/cfg.yaml",
+      "sha256": "48b789cce7b261582e8c3acb95865df09582f1e43b8dbafb50781787b68487e9"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_xyz/train/attempt-001/run/freiburg3_sitting_xyz/cfg.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_xyz/train/attempt-001/run/freiburg3_sitting_xyz/cfg.yaml",
+      "sha256": "cd9601962e4a38a87908a3780ff7b172e79abe9ed8c1af2a3b8652d7964c61f4"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/motion-20261103/runner.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/runner.py",
+      "sha256": "f3d6f88de4dcd9b4bad3be69967c15a54a50fd2c521e384cf859079cde61f5a6"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_sitting_rpy-none.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_sitting_rpy-none.yaml",
+      "sha256": "ba3c641352b0d228e83ec24cc2911981d46a7422b2d722a478b6a9a12b3810ff"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_sitting_rpy-yolo.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_sitting_rpy-yolo.yaml",
+      "sha256": "890111ff1a1c21415014a406d5e1eae2dcc46636811bdb1b08032237d4ad2a37"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_sitting_static-none.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_sitting_static-none.yaml",
+      "sha256": "81a7fb08754ec0db028f03e282864878b59703e7faf2de3e1cde0551494750b6"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_sitting_static-yolo.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_sitting_static-yolo.yaml",
+      "sha256": "102c0d57d6387b9de91c8cbb2ff360d1b5130c0e1c7350fb7517c0bcf44d56f3"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_sitting_xyz-none.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_sitting_xyz-none.yaml",
+      "sha256": "b67d2d2cb9687a0c97b376ac5a39e56967efe746e759b7240d47088af9c845ed"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_sitting_xyz-yolo.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_sitting_xyz-yolo.yaml",
+      "sha256": "5564859c84aa3a0f49de22853b0f25abc03ee651dff5d97978f9644149abcc92"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_walking_rpy-none.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_walking_rpy-none.yaml",
+      "sha256": "edc5fa9ad112fe82a3d97405fd1a86b4523a6abefe5da514f2efb0fa714fe25f"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_walking_rpy-yolo.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_walking_rpy-yolo.yaml",
+      "sha256": "53e6e3d033d65e3e4c2d1b1a38a4667e9fc0cc67d03f7c4ce5c780aae758f111"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_walking_static-none.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_walking_static-none.yaml",
+      "sha256": "975b8a93ad8e02d46f0854a2e4a3ddafa04bd4cb3decfbd67e07e237c3f332d2"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_walking_static-yolo.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_walking_static-yolo.yaml",
+      "sha256": "0d0b5332e219bc082b5871f1d0e65833be2cf3400a359273b5068ab10c608de2"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_walking_xyz-none.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_walking_xyz-none.yaml",
+      "sha256": "c47878b5aa98e5d8c88cab0da81646c6af3526194ef16c5125d14332978b1b4b"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_walking_xyz-yolo.yaml": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_walking_xyz-yolo.yaml",
+      "sha256": "38fc0a6b3b4a5328540b4c18c57a153161e76ef2ab2b753f7a4b2a460c0b41f9"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/plan.json": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/plan.json",
+      "sha256": "07b7727d8e2eeb103906f64013ad2e38f5334b4581f9290c1f3c3b56c0ce61f6"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/source/scripts/prepare_mask_source_inputs.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/source/scripts/prepare_mask_source_inputs.py",
+      "sha256": "091f1526f425a47e1b475802545d04db2e60f2cc530201582bf3865d84266dd4"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/source/scripts/prepare_online_yolo_masks.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/source/scripts/prepare_online_yolo_masks.py",
+      "sha256": "1a9fdf2fa33f3f4616e6e0abbd37b30378563c007ab7e4a323663a7cd073eef0"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/source/src/flow_droid/mapping/flow4d_backend.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/source/src/flow_droid/mapping/flow4d_backend.py",
+      "sha256": "a829c692c2fa2c21d59eca7a839bd287fbc313e75aa817cf999979fad9307107"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/source/src/flow_droid/mapping/flow4d_mapper.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/source/src/flow_droid/mapping/flow4d_mapper.py",
+      "sha256": "a41fa2b1ba899e419d8740e193e0d1593a03ab298ca7bb9118d8998b32c3a265"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/source/src/flow_droid/mapping/mask_source.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/source/src/flow_droid/mapping/mask_source.py",
+      "sha256": "6285ad40617737d5c563b6bd6e67ca07bb0e058ee41b83161ba03d5cd7b7f20f"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/source/src/flow_droid/mapping/reference/mapping.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/source/src/flow_droid/mapping/reference/mapping.py",
+      "sha256": "c18cbe48400488f18ce1815ba45876b4ade493ae967dc34b9dc58a95f25ade3b"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/source/tests/test_mask_source.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/source/tests/test_mask_source.py",
+      "sha256": "b3b51d7811bceaf126fde24bb08f4bb2153a7a2c6930c6bb2acaaa2af8644d1c"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/source/tests/test_online_mask_revision.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/source/tests/test_online_mask_revision.py",
+      "sha256": "c008b97ebd078823ea409c4938bcd35e01c36cf823ca82c9a617e26a395276d4"
+    },
+    "remote-snapshot/Flow-Droid-live-runs/brave/online-mask-independent-20261111/source_manifest.json": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/source_manifest.json",
+      "sha256": "01baf49cedbae45f0dd5b2eeac491203ef58d308fb26576acc55d29cf6957a9b"
+    },
+    "remote-snapshot/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/SOURCE_REVISION": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/SOURCE_REVISION",
+      "sha256": "d2aebbccc0b37d1c1033eb9408818d99121d47e4cf6dfe64c23d6248a6a1e89b"
+    },
+    "remote-snapshot/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/scripts/evaluate_full_sequence.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/scripts/evaluate_full_sequence.py",
+      "sha256": "dfe4a59473f0bf509919b67642927b72639df98f4a71ad68b203e4e8b70baf85"
+    },
+    "remote-snapshot/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/scripts/prepare_mask_source_inputs.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/scripts/prepare_mask_source_inputs.py",
+      "sha256": "091f1526f425a47e1b475802545d04db2e60f2cc530201582bf3865d84266dd4"
+    },
+    "remote-snapshot/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/scripts/replay_flow4d.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/scripts/replay_flow4d.py",
+      "sha256": "71097b60f1d2279b18ef16bf940c3ccf184bc6fd941587679c3d7d9c81382c7f"
+    },
+    "remote-snapshot/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/scripts/run_mask_source_study.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/scripts/run_mask_source_study.py",
+      "sha256": "101259fdbab1d75d9a5210fb0e155cb8f516a93e2256fcf2935d1c5325f18e41"
+    },
+    "remote-snapshot/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/smoke_replay.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/smoke_replay.py",
+      "sha256": "f1c43abbce23cbe614d2d66a21f8123169f4131f2f79adbec1f5609eed162e6d"
+    },
+    "remote-snapshot/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/src/flow_droid/mapping/checkpoint.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/src/flow_droid/mapping/checkpoint.py",
+      "sha256": "c5843b66df98589915717fa11887f403009225dc8c6e506a20f8d6845e39a7c4"
+    },
+    "remote-snapshot/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/src/flow_droid/mapping/flow4d_backend.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/src/flow_droid/mapping/flow4d_backend.py",
+      "sha256": "eab70f2c41f4207ec0c940a111b28ce3ba1c1b85063a2a47a8d220a6c64da04b"
+    },
+    "remote-snapshot/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/src/flow_droid/mapping/flow4d_mapper.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/src/flow_droid/mapping/flow4d_mapper.py",
+      "sha256": "d88b89b8f8a551b6141dea916a717a3795aeb7b4bcd87ecf277703a4185dc156"
+    },
+    "remote-snapshot/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/src/flow_droid/mapping/mask_source.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/src/flow_droid/mapping/mask_source.py",
+      "sha256": "bd6994d8e0e112717966fec34317e812d8cbf53ebe537ac71e7e25863be914b9"
+    },
+    "remote-snapshot/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/src/flow_droid/mapping/nonrigid_evidence.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/src/flow_droid/mapping/nonrigid_evidence.py",
+      "sha256": "28e9fc323b98afbe6fd807c9ff9cc44bdc040faac8952dc7522cd68439e14bdd"
+    },
+    "remote-snapshot/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/src/flow_droid/mapping/reference/mapping.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/src/flow_droid/mapping/reference/mapping.py",
+      "sha256": "be3f7236ad0f02e5ae8dd62f687468706667bb5dba7fd8c2e478dba2e56672e9"
+    },
+    "remote-snapshot/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/src/flow_droid/mapping/reference/mapping_loss.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/src/flow_droid/mapping/reference/mapping_loss.py",
+      "sha256": "f8f6cd33be3ed408d0f1d720185ff3f9179c702d88be95bb2cac7692b384a9d0"
+    },
+    "remote-snapshot/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/tests/test_mask_source.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/tests/test_mask_source.py",
+      "sha256": "b3b51d7811bceaf126fde24bb08f4bb2153a7a2c6930c6bb2acaaa2af8644d1c"
+    },
+    "remote-snapshot/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/tests/test_mask_source_study_queue.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/tests/test_mask_source_study_queue.py",
+      "sha256": "d2ba24efa84e941fb815374c3bb7943ddcbeada804b05e61554371c432d463b9"
+    },
+    "remote-snapshot/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/tests/test_prepare_mask_source_inputs.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/tests/test_prepare_mask_source_inputs.py",
+      "sha256": "d325ded261478af6cfa9ac10acd3101e38ce78c9e4c84c3f69d03a2d68defd80"
+    },
+    "remote-snapshot/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/tests/test_u_only_unknown.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/Flow-Droid-run-snapshots/brave/u-only-valid-20261111/tests/test_u_only_unknown.py",
+      "sha256": "6a223d06a2054a7f2f3340338059b79c63e3e953dee2a3d7404d6a3e273160a9"
+    },
+    "remote-snapshot/baselines-reval/droid-w/build-source-manifest.json": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/baselines-reval/droid-w/build-source-manifest.json",
+      "sha256": "baf3238a773bb73c99b5b2916ebe89f9273dfa0a098a16f07f49c842cb3883dd"
+    },
+    "remote-snapshot/baselines-reval/droid-w/compatibility.patch": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/baselines-reval/droid-w/compatibility.patch",
+      "sha256": "b6985da22c8604bd9bd3c4efe9cdb67c50ec5df89932f5d5f0556197163bda6d"
+    },
+    "remote-snapshot/baselines-reval/droid-w/configuration-manifest-v2.json": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/baselines-reval/droid-w/configuration-manifest-v2.json",
+      "sha256": "3711702d6bb801984a3757f45f8c6fd5b5a502f38f45d31e5c0bbc93a6fbc303"
+    },
+    "remote-snapshot/baselines-reval/droid-w/env-freeze-before-evo-upgrade.txt": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/baselines-reval/droid-w/env-freeze-before-evo-upgrade.txt",
+      "sha256": "72a8ac8bc14c895b2c735d2bd22ec55af692636c1bcd0d8eaef068d31463fd3a"
+    },
+    "remote-snapshot/baselines-reval/droid-w/env-freeze.txt": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/baselines-reval/droid-w/env-freeze.txt",
+      "sha256": "ecd083b0f7c69eb92ee3e7ce3bc34a91dac3c1199af365f34931b7f879c98039"
+    },
+    "remote-snapshot/baselines-reval/droid-w/input-audit.json": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/baselines-reval/droid-w/input-audit.json",
+      "sha256": "b5bcf665526aae046b8d28c01ba46be17b6d0fc2330b9a23875d213f2a66e46b"
+    },
+    "remote-snapshot/baselines-reval/droid-w/model-cache-snapshot.json": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/baselines-reval/droid-w/model-cache-snapshot.json",
+      "sha256": "20d10805dd8fe173d21e0a4908c56532598f40b3995775d48943eab24413551d"
+    },
+    "remote-snapshot/baselines-reval/evaluator/common_grid.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/baselines-reval/evaluator/common_grid.py",
+      "sha256": "75ab64229cc027ad15d9d92b9ca517ce785dd037718fb3251a150f7341190f5a"
+    },
+    "remote-snapshot/baselines-reval/evaluator/evaluate.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/baselines-reval/evaluator/evaluate.py",
+      "sha256": "3fc7a6c9a1872c891c468bf47619a1d9fd4aefd79831306aa2f5e1d65a781355"
+    },
+    "remote-snapshot/baselines-reval/evaluator/metrics.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/baselines-reval/evaluator/metrics.py",
+      "sha256": "54e9d005399486f8d124c157924aaaebdd142559347f1a96ac9de85d6371d5fa"
+    },
+    "remote-snapshot/baselines-reval/evaluator/schedule_bonn_no_gpu0_v2.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/baselines-reval/evaluator/schedule_bonn_no_gpu0_v2.py",
+      "sha256": "9c12c0eb2f8dad2520c92bff96b87df22a97419996607a1bf8d2b5e748a08ca8"
+    },
+    "remote-snapshot/baselines-reval/flow4dgs/recovery-raft-20261109/tum_queue_recovery.py": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/baselines-reval/flow4dgs/recovery-raft-20261109/tum_queue_recovery.py",
+      "sha256": "615dcc9cabbaa52ec3f30636313b642136264f1c3e1901c275016bfa8b2c67d9"
+    },
+    "remote-snapshot/baselines-reval/flow4dgs/tum_association_audit.json": {
+      "source_host": "flow-brave-jump",
+      "source_path": "/home/brave/code/baselines-reval/flow4dgs/tum_association_audit.json",
+      "sha256": "1f55e3c573ff691550d99caa8889bb7b6c687ce32f3190017bc1dd929e558f80"
+    }
+  }
+}

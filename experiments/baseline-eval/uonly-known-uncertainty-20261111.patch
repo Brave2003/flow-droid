@@ -1,0 +1,57 @@
+--- a/src/flow_droid/mapping/flow4d_backend.py
++++ b/src/flow_droid/mapping/flow4d_backend.py
+@@ -273,8 +273,11 @@
+         else:
+             values['motion_mask'] = static_motion_mask(uncertainty.to(self.device), depth.shape,
+                                                        float(self.options.get('u_threshold', .7)))
+-        if self.bidirectional_score or getattr(self, 'temporal_motion_support', False):
++        u_only = self.options.get('mask_source') == 'u_only'
++        if self.bidirectional_score or getattr(self, 'temporal_motion_support', False) or u_only:
+             values['u_known_mask'] = known_uncertainty_mask(uncertainty.to(self.device), depth.shape)
++        if u_only:
++            values['uncertainty_only'] = True
+         if self.nonrigid_evidence:
+             values['evidence_available_frame'] = getattr(viewpoint, 'evidence_available_frame', frame)
+         values['w2c'] = tcw(viewpoint,self.device).detach().clone()
+@@ -440,7 +443,7 @@
+                     depth[redundant.cpu().numpy()]=0
+                     if self.work_stats:self.work_stats.counts['suppressed_birth_pixels']+=int(redundant.sum())
+                     self._insertion_package=None
+-        if getattr(camera, 'temporal_motion', False):
++        if getattr(camera, 'temporal_motion', False) or getattr(camera, 'uncertainty_only', False):
+             depth[~motion_known(camera).cpu().numpy()] = 0
+         if not np.any(np.isfinite(depth)&(depth>.01)):
+             return 0
+--- a/src/flow_droid/mapping/nonrigid_evidence.py
++++ b/src/flow_droid/mapping/nonrigid_evidence.py
+@@ -7,6 +7,8 @@
+ def motion_known(camera):
+     if getattr(camera, 'temporal_motion', False):
+         return camera.u_known_mask | camera.motion_protected
++    if getattr(camera, 'uncertainty_only', False):
++        return camera.u_known_mask
+     return torch.ones_like(camera.motion_mask, dtype=torch.bool)
+ 
+ 
+--- a/src/flow_droid/mapping/reference/mapping.py
++++ b/src/flow_droid/mapping/reference/mapping.py
+@@ -1188,7 +1188,7 @@
+             sampled_mask = sampled_mask.squeeze().to(torch.bool)
+ 
+             out_mask = src_mask & ((~in_bounds) | sampled_mask)
+-            if getattr(viewpoint, 'temporal_motion', False):
++            if getattr(viewpoint, 'temporal_motion', False) or getattr(viewpoint, 'uncertainty_only', False):
+                 known = F.grid_sample(motion_known(closest_viewpoint)[None, None].float(), grid,
+                                       align_corners=True).squeeze() > .999
+                 out_mask &= (~in_bounds) | known
+--- a/src/flow_droid/mapping/reference/mapping_loss.py
++++ b/src/flow_droid/mapping/reference/mapping_loss.py
+@@ -6,7 +6,7 @@
+ 
+ def motion_bce(prediction, viewpoint, weight=None):
+     target = motion_dynamic(viewpoint).unsqueeze(0).to(prediction.dtype)
+-    if getattr(viewpoint, 'temporal_motion', False):
++    if getattr(viewpoint, 'temporal_motion', False) or getattr(viewpoint, 'uncertainty_only', False):
+         valid = motion_known(viewpoint).unsqueeze(0).to(prediction.dtype)
+         weight = valid if weight is None else weight * valid
+     return torch.nn.functional.binary_cross_entropy(prediction, target, weight=weight)

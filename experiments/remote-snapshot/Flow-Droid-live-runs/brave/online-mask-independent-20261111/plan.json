@@ -1,0 +1,151 @@
+{
+  "status": "prepared",
+  "created_unix": 1794383058.2933393,
+  "assignment": {
+    "0": [
+      "sitting_static",
+      "walking_static",
+      "sitting_xyz"
+    ],
+    "2": [
+      "sitting_rpy",
+      "walking_xyz",
+      "walking_rpy"
+    ]
+  },
+  "source_manifest_sha256": "01baf49cedbae45f0dd5b2eeac491203ef58d308fb26576acc55d29cf6957a9b",
+  "driver_sha256": "bd7305f7db6bac1afc069acb090d71def268b0895c3635be52ce95e4952b0d06",
+  "metrics_sha256": "54e9d005399486f8d124c157924aaaebdd142559347f1a96ac9de85d6371d5fa",
+  "yolo_weights_sha256": "d7803f5946df2897c1746658bdc46c61c2de1a740ce740804f7099c8abbe660e",
+  "scenes": {
+    "sitting_static": {
+      "scene": "freiburg3_sitting_static",
+      "frames": 705,
+      "control_run": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_sitting_static/train/attempt-001/run/freiburg3_sitting_static",
+      "control_reference_sha256": "b2c080d79aba07645104807c11ba76136a6600913024540168f1f1ac8b39c779",
+      "control_cfg_sha256": "0b5efeb015653b89e83360c3c9149e4cac115e8848a7e3f6dbf1465b8ba69f86",
+      "required_free_gpu_mib": 21308,
+      "old_yolo_cache": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_sitting_static/prepare/shared/yolo_masks",
+      "yolo_cache": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/cache/freiburg3_sitting_static",
+      "arms": {
+        "none": {
+          "config": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_sitting_static-none.yaml",
+          "config_sha256": "81a7fb08754ec0db028f03e282864878b59703e7faf2de3e1cde0551494750b6"
+        },
+        "yolo": {
+          "config": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_sitting_static-yolo.yaml",
+          "config_sha256": "102c0d57d6387b9de91c8cbb2ff360d1b5130c0e1c7350fb7517c0bcf44d56f3"
+        }
+      }
+    },
+    "walking_static": {
+      "scene": "freiburg3_walking_static",
+      "frames": 742,
+      "control_run": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_walking_static/train/attempt-001/run/freiburg3_walking_static",
+      "control_reference_sha256": "2900259cc472a7bff5cf288e1f06498e4327060d7e48e491e845e6cec5f733cb",
+      "control_cfg_sha256": "af68786ff65bcd8da8dd762d89911a84528162faa468f7913d055a38f9d59703",
+      "required_free_gpu_mib": 21592,
+      "old_yolo_cache": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_walking_static/prepare/shared/yolo_masks",
+      "yolo_cache": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/cache/freiburg3_walking_static",
+      "arms": {
+        "none": {
+          "config": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_walking_static-none.yaml",
+          "config_sha256": "975b8a93ad8e02d46f0854a2e4a3ddafa04bd4cb3decfbd67e07e237c3f332d2"
+        },
+        "yolo": {
+          "config": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_walking_static-yolo.yaml",
+          "config_sha256": "0d0b5332e219bc082b5871f1d0e65833be2cf3400a359273b5068ab10c608de2"
+        }
+      }
+    },
+    "sitting_xyz": {
+      "scene": "freiburg3_sitting_xyz",
+      "frames": 1260,
+      "control_run": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_xyz/train/attempt-001/run/freiburg3_sitting_xyz",
+      "control_reference_sha256": "d48ff155e123fcf64fbd38b9eb9169fe3338b6f4690d8c1e62e8a94d6c122bdb",
+      "control_cfg_sha256": "cd9601962e4a38a87908a3780ff7b172e79abe9ed8c1af2a3b8652d7964c61f4",
+      "required_free_gpu_mib": 24965,
+      "old_yolo_cache": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_sitting_xyz/prepare/shared/yolo_masks",
+      "yolo_cache": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/cache/freiburg3_sitting_xyz",
+      "arms": {
+        "none": {
+          "config": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_sitting_xyz-none.yaml",
+          "config_sha256": "b67d2d2cb9687a0c97b376ac5a39e56967efe746e759b7240d47088af9c845ed"
+        },
+        "yolo": {
+          "config": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_sitting_xyz-yolo.yaml",
+          "config_sha256": "5564859c84aa3a0f49de22853b0f25abc03ee651dff5d97978f9644149abcc92"
+        }
+      }
+    },
+    "sitting_rpy": {
+      "scene": "freiburg3_sitting_rpy",
+      "frames": 819,
+      "control_run": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_rpy/train/attempt-004/run/freiburg3_sitting_rpy",
+      "control_reference_sha256": "47f5a321f321f202abe72f62094bdfa24e46e9d33b550697fb7be961e19b66d4",
+      "control_cfg_sha256": "48b789cce7b261582e8c3acb95865df09582f1e43b8dbafb50781787b68487e9",
+      "required_free_gpu_mib": 24064,
+      "old_yolo_cache": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_sitting_rpy/prepare/shared/yolo_masks",
+      "yolo_cache": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/cache/freiburg3_sitting_rpy",
+      "arms": {
+        "none": {
+          "config": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_sitting_rpy-none.yaml",
+          "config_sha256": "ba3c641352b0d228e83ec24cc2911981d46a7422b2d722a478b6a9a12b3810ff"
+        },
+        "yolo": {
+          "config": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_sitting_rpy-yolo.yaml",
+          "config_sha256": "890111ff1a1c21415014a406d5e1eae2dcc46636811bdb1b08032237d4ad2a37"
+        }
+      }
+    },
+    "walking_xyz": {
+      "scene": "freiburg3_walking_xyz",
+      "frames": 858,
+      "control_run": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_xyz/train/attempt-001/run/freiburg3_walking_xyz",
+      "control_reference_sha256": "983478f0000142af7261ef315b1b9b1f0fd5cddeae3a0d659323cb7055a6d894",
+      "control_cfg_sha256": "276d1483364436e7464696d8ab7724243f8ed387b2f3c51d1a8bf72e3a300fdd",
+      "required_free_gpu_mib": 24152,
+      "old_yolo_cache": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-tum/scientific/freiburg3_walking_xyz/prepare/shared/yolo_masks",
+      "yolo_cache": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/cache/freiburg3_walking_xyz",
+      "arms": {
+        "none": {
+          "config": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_walking_xyz-none.yaml",
+          "config_sha256": "c47878b5aa98e5d8c88cab0da81646c6af3526194ef16c5125d14332978b1b4b"
+        },
+        "yolo": {
+          "config": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_walking_xyz-yolo.yaml",
+          "config_sha256": "38fc0a6b3b4a5328540b4c18c57a153161e76ef2ab2b753f7a4b2a460c0b41f9"
+        }
+      }
+    },
+    "walking_rpy": {
+      "scene": "freiburg3_walking_rpy",
+      "frames": 908,
+      "control_run": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_rpy/train/attempt-001/run/freiburg3_walking_rpy",
+      "control_reference_sha256": "d3df4d882f520d42acd8d0ac90b7fdc660eaabb010a456d6792a5b6f6002b297",
+      "control_cfg_sha256": "9c1f7cdd72efa2f0d8a72308ba0b88547968ab8ea422352787f86bdc72d52fb6",
+      "required_free_gpu_mib": 26531,
+      "old_yolo_cache": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-20261105-rpy-recovery/freiburg3_walking_rpy/prepare/shared/yolo_masks",
+      "yolo_cache": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/cache/freiburg3_walking_rpy",
+      "arms": {
+        "none": {
+          "config": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_walking_rpy-none.yaml",
+          "config_sha256": "edc5fa9ad112fe82a3d97405fd1a86b4523a6abefe5da514f2efb0fa714fe25f"
+        },
+        "yolo": {
+          "config": "/home/brave/code/Flow-Droid-live-runs/brave/online-mask-independent-20261111/configs/freiburg3_walking_rpy-yolo.yaml",
+          "config_sha256": "53e6e3d033d65e3e4c2d1b1a38a4667e9fc0cc67d03f7c4ce5c780aae758f111"
+        }
+      }
+    }
+  },
+  "protocol": "fresh online tracking and mapping; mapping mask only; common SE3 GT; full-frame evaluation",
+  "flow_validity_masking": true,
+  "motion_support": false,
+  "warnings": [
+    "historical U-only uses an earlier source and evaluation setting",
+    "mapper mask does not replace tracker uncertainty",
+    "flow validity masking differs from the earlier current-code U-only run",
+    "per-frame metrics include mapping views"
+  ]
+}

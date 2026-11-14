@@ -1,0 +1,1659 @@
+{
+  "snapshot_time": "2026-11-10T21:57:14+08:00",
+  "timing_note": "Stage durations may overlap and must not be summed as end-to-end. GPU contention affects runtime. Common-grid metrics resize native renders rather than re-rendering.",
+  "records": [
+    {
+      "method": "flow4dgs",
+      "dataset": "BONN",
+      "sequence": "balloon",
+      "frames": 439,
+      "valid_frames": 439,
+      "native_psnr_valid_db": 30.36079433632538,
+      "native_psnr_full_db": 26.63592990224788,
+      "grid_psnr_valid_db": 30.994865372286323,
+      "grid_psnr_full_db": 26.949532669468255,
+      "ate_se3_rmse_cm": 2.0401964508374033,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 1.411930044,
+        "native_trajectory_evaluation_and_save": 2.4355259590000005,
+        "save_gaussian_map": 0.637173953,
+        "tracking_frontend_window": 899.794752675,
+        "incremental_mapping_window": 895.251801893,
+        "native_evaluation_including_export": 134.644883526,
+        "save_deformation": 0.018583256,
+        "final_refinement": 252.246818139,
+        "save_export_frame": 9.489514838,
+        "save_export_manifest": 0.003909042,
+        "pipeline_excluding_imports": 1298.598416479
+      },
+      "subprocess_times": [
+        {
+          "stage": "training",
+          "duration_ns": 1304722762987,
+          "exit_code": 0
+        },
+        {
+          "stage": "native_evaluator",
+          "duration_ns": 3831878817,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_evaluator",
+          "duration_ns": 2945745329,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/flow4dgs/flow4dgs-balloon-benchmark-20261110-004804-b810e85b2c07",
+      "metrics_sha256": "57921384aa91606a44dd11159e549848419ef99857a52988ad78e2e20b0a86b1",
+      "grid_sha256": "4039372f48baf330527048fff9fb1ecde0ab5d0a5fed302cd870946e6b060610",
+      "phase_log": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/flow4dgs/flow4dgs-balloon-benchmark-20261110-004804-b810e85b2c07/output/BONN/rgbd_bonn_balloon_2026-11-10-00-48-08/phase_times.jsonl",
+      "phase_log_sha256": "6c45f437501f5abaa11facc82e5dc391758b8f86eb27c19387876f980a02ab9f",
+      "ipc_warning_accepted": false,
+      "status_warnings": [],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/flow4dgs/flow4dgs-balloon-benchmark-20261110-004804-b810e85b2c07/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/flow4dgs/flow4dgs-balloon-benchmark-20261110-004804-b810e85b2c07/training.log"
+      ]
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "BONN",
+      "sequence": "balloon2",
+      "frames": 469,
+      "valid_frames": 469,
+      "native_psnr_valid_db": 28.481041771194878,
+      "native_psnr_full_db": 25.82638953079207,
+      "grid_psnr_valid_db": 29.026693169471177,
+      "grid_psnr_full_db": 26.15696813405644,
+      "ate_se3_rmse_cm": 2.8563998854487926,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.462031141,
+        "native_trajectory_evaluation_and_save": 2.673095379,
+        "save_gaussian_map": 0.15319659600000002,
+        "tracking_frontend_window": 697.818576519,
+        "incremental_mapping_window": 697.083920088,
+        "native_evaluation_including_export": 44.056640446,
+        "save_deformation": 0.024959581,
+        "final_refinement": 202.286967409,
+        "save_export_frame": 8.389295103000006,
+        "save_export_manifest": 0.004696393,
+        "pipeline_excluding_imports": 951.492905675
+      },
+      "subprocess_times": [
+        {
+          "stage": "training",
+          "duration_ns": 956996538821,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/flow4dgs/flow4dgs-balloon2-benchmark-20261110-031307-f81bd74c6103",
+      "metrics_sha256": "4026726c1f5fcdaebbd1320c95063346780c385346c4410d586c3a5413fd0c20",
+      "grid_sha256": "3acdde61e5aa4374f54dc9789b4a726bad0cd6e74bc91e5ec073754403588048",
+      "phase_log": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/flow4dgs/flow4dgs-balloon2-benchmark-20261110-031307-f81bd74c6103/output/BONN/rgbd_bonn_balloon2_2026-11-10-03-13-11/phase_times.jsonl",
+      "phase_log_sha256": "e978243e51473851f05d60a2205857e20a170eecd2ebe967cc3cf4e9ffe7fe61",
+      "ipc_warning_accepted": true,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/flow4dgs/flow4dgs-balloon2-benchmark-20261110-031307-f81bd74c6103/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/flow4dgs/flow4dgs-balloon2-benchmark-20261110-031307-f81bd74c6103/training.log"
+      ]
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "BONN",
+      "sequence": "person_tracking2",
+      "frames": 567,
+      "valid_frames": 567,
+      "native_psnr_valid_db": 28.774463121533547,
+      "native_psnr_full_db": 26.13263853468117,
+      "grid_psnr_valid_db": 29.2986068050428,
+      "grid_psnr_full_db": 26.486182941998138,
+      "ate_se3_rmse_cm": 7.5086321865362,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.427974336,
+        "native_trajectory_evaluation_and_save": 7.901649479999999,
+        "save_gaussian_map": 0.224526797,
+        "tracking_frontend_window": 1930.484971386,
+        "incremental_mapping_window": 1928.516102241,
+        "native_evaluation_including_export": 62.955206516000004,
+        "save_deformation": 0.021710602000000002,
+        "final_refinement": 567.622259577,
+        "save_export_frame": 9.442044747,
+        "save_export_manifest": 0.004384652,
+        "pipeline_excluding_imports": 2568.662040476
+      },
+      "subprocess_times": [
+        {
+          "stage": "training",
+          "duration_ns": 2573676289393,
+          "exit_code": 0
+        },
+        {
+          "stage": "native_evaluator",
+          "duration_ns": 4304886435,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_evaluator",
+          "duration_ns": 3428774074,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-20261110/runs/flow4dgs-person_tracking2-benchmark-20261110-091613-db8e9bdd543e",
+      "metrics_sha256": "b52eaea27be8ea2eb92efb9a8874deff087eb40be15bbc0822ad81963bde7c09",
+      "grid_sha256": "d9c2106e4eb442635cbd079a83bc230b094cb5b39d11d356f87e47c2523b6e52",
+      "phase_log": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-20261110/runs/flow4dgs-person_tracking2-benchmark-20261110-091613-db8e9bdd543e/output/BONN/rgbd_bonn_person_tracking2_2026-11-10-09-16-16/phase_times.jsonl",
+      "phase_log_sha256": "0cb089dba8afc24a2bcea14978f3b622af6e3b8e5fa08b5e8f93fb117e9da6ba",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-20261110/runs/flow4dgs-person_tracking2-benchmark-20261110-091613-db8e9bdd543e/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-20261110/runs/flow4dgs-person_tracking2-benchmark-20261110-091613-db8e9bdd543e/training.log"
+      ]
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "BONN",
+      "sequence": "person_tracking",
+      "frames": 580,
+      "valid_frames": 580,
+      "native_psnr_valid_db": 28.808645357928228,
+      "native_psnr_full_db": 25.838111738725715,
+      "grid_psnr_valid_db": 29.357696124719745,
+      "grid_psnr_full_db": 26.175279060922914,
+      "ate_se3_rmse_cm": 7.191490140837729,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.445590541,
+        "native_trajectory_evaluation_and_save": 9.45015237,
+        "save_gaussian_map": 0.198804382,
+        "tracking_frontend_window": 2032.484674728,
+        "incremental_mapping_window": 2030.484755129,
+        "native_evaluation_including_export": 59.975202703,
+        "save_deformation": 0.021560481,
+        "final_refinement": 578.055186442,
+        "save_export_frame": 9.53262161799999,
+        "save_export_manifest": 0.004918085,
+        "pipeline_excluding_imports": 2678.248085185
+      },
+      "subprocess_times": [
+        {
+          "stage": "training",
+          "duration_ns": 2683212777787,
+          "exit_code": 0
+        },
+        {
+          "stage": "native_evaluator",
+          "duration_ns": 4345929823,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_evaluator",
+          "duration_ns": 3437776769,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-20261110/runs/flow4dgs-person_tracking-benchmark-20261110-091613-7fc23418d760",
+      "metrics_sha256": "2d610aab228987c7f1de2c7c107c50b0139b463a0e490e0e8336995a9cbf1e2e",
+      "grid_sha256": "7834bd20c2447f3b65ab16d0ceb782030b613b5d1fed2e645c015ae2a55626b5",
+      "phase_log": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-20261110/runs/flow4dgs-person_tracking-benchmark-20261110-091613-7fc23418d760/output/BONN/rgbd_bonn_person_tracking_2026-11-10-09-16-16/phase_times.jsonl",
+      "phase_log_sha256": "17d3cfcccb8af73fd56659687215b1e28d133cff72351f06d9174e397fa4ae60",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-20261110/runs/flow4dgs-person_tracking-benchmark-20261110-091613-7fc23418d760/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-20261110/runs/flow4dgs-person_tracking-benchmark-20261110-091613-7fc23418d760/training.log"
+      ]
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box",
+      "frames": 721,
+      "valid_frames": 721,
+      "native_psnr_valid_db": 29.598650693584815,
+      "native_psnr_full_db": 26.229779002998214,
+      "grid_psnr_valid_db": 30.164697866230586,
+      "grid_psnr_full_db": 26.528023978163947,
+      "ate_se3_rmse_cm": 3.547630280008513,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.310417745,
+        "native_trajectory_evaluation_and_save": 4.815800243,
+        "save_gaussian_map": 0.156294793,
+        "tracking_frontend_window": 1210.73828422,
+        "incremental_mapping_window": 1215.911124873,
+        "native_evaluation_including_export": 61.541714766,
+        "save_deformation": 0.022434521,
+        "final_refinement": 282.945424257,
+        "save_export_frame": 11.65801324,
+        "save_export_manifest": 0.006035277,
+        "pipeline_excluding_imports": 1567.704837091
+      },
+      "subprocess_times": [
+        {
+          "stage": "training",
+          "duration_ns": 1572902289998,
+          "exit_code": 0
+        },
+        {
+          "stage": "native_evaluator",
+          "duration_ns": 5641053184,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_evaluator",
+          "duration_ns": 4189274650,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box-benchmark-20261110-093538-d42f05a0acbf",
+      "metrics_sha256": "d6d308ab005476534351dab2ac31631594811047b8a0a7154ac06961c73960cd",
+      "grid_sha256": "cedda0443719bc2d22161fe2b08dc34f9122275d18fac996eb8d0f515ed7a0e4",
+      "phase_log": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box-benchmark-20261110-093538-d42f05a0acbf/output/BONN/rgbd_bonn_placing_nonobstructing_box_2026-11-10-09-35-41/phase_times.jsonl",
+      "phase_log_sha256": "f575e7658623f442d591cb7c753f58244237d83a82ae00d5c704eaae14af3efb",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box-benchmark-20261110-093538-d42f05a0acbf/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box-benchmark-20261110-093538-d42f05a0acbf/training.log"
+      ]
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "BONN",
+      "sequence": "synchronous",
+      "frames": 332,
+      "valid_frames": 332,
+      "native_psnr_valid_db": 29.88465396180791,
+      "native_psnr_full_db": 27.7433855152525,
+      "grid_psnr_valid_db": 30.504103135482872,
+      "grid_psnr_full_db": 28.190005816654676,
+      "ate_se3_rmse_cm": 0.5106345215543384,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.290248876,
+        "native_trajectory_evaluation_and_save": 1.455904974,
+        "save_gaussian_map": 0.10694653700000001,
+        "tracking_frontend_window": 510.158545068,
+        "incremental_mapping_window": 509.628107194,
+        "native_evaluation_including_export": 27.925369519999997,
+        "save_deformation": 0.01836734,
+        "final_refinement": 260.494529358,
+        "save_export_frame": 5.505826597999992,
+        "save_export_manifest": 0.002956355,
+        "pipeline_excluding_imports": 804.777538545
+      },
+      "subprocess_times": [
+        {
+          "stage": "training",
+          "duration_ns": 809766986349,
+          "exit_code": 0
+        },
+        {
+          "stage": "native_evaluator",
+          "duration_ns": 2488597463,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_evaluator",
+          "duration_ns": 1709346262,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-synchronous-benchmark-20261110-100206-91cc8f763b6f",
+      "metrics_sha256": "d2e1886666a4fd806aa1a9f26be51d82528bfadb6af5de41d3a31cd854fefd00",
+      "grid_sha256": "0e38d96a09fd594e61bf2ddf73243fa3b548ce2fce79e0f2d315387f29387a6b",
+      "phase_log": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-synchronous-benchmark-20261110-100206-91cc8f763b6f/output/BONN/rgbd_bonn_synchronous_2026-11-10-10-02-09/phase_times.jsonl",
+      "phase_log_sha256": "58bfd1338a03cec82d22720ce572e51a3f35ed4ea97bad39949e631e9883ceff",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-synchronous-benchmark-20261110-100206-91cc8f763b6f/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-synchronous-benchmark-20261110-100206-91cc8f763b6f/training.log"
+      ]
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "BONN",
+      "sequence": "synchronous2",
+      "frames": 358,
+      "valid_frames": 358,
+      "native_psnr_valid_db": 31.97406493667657,
+      "native_psnr_full_db": 27.43178246261475,
+      "grid_psnr_valid_db": 32.811765756047926,
+      "grid_psnr_full_db": 27.803127544712478,
+      "ate_se3_rmse_cm": 0.6346438846503903,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.451026239,
+        "native_trajectory_evaluation_and_save": 1.2941393980000002,
+        "save_gaussian_map": 0.09906505500000001,
+        "tracking_frontend_window": 542.008663475,
+        "incremental_mapping_window": 541.421413172,
+        "native_evaluation_including_export": 29.284071383,
+        "save_deformation": 0.011283343000000001,
+        "final_refinement": 246.416304881,
+        "save_export_frame": 5.815766226999996,
+        "save_export_manifest": 0.002927928,
+        "pipeline_excluding_imports": 824.234685589
+      },
+      "subprocess_times": [
+        {
+          "stage": "training",
+          "duration_ns": 829296544603,
+          "exit_code": 0
+        },
+        {
+          "stage": "native_evaluator",
+          "duration_ns": 2694114288,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_evaluator",
+          "duration_ns": 1886701859,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-synchronous2-benchmark-20261110-101550-706b5f667cd9",
+      "metrics_sha256": "be39a7bccfb1e0c951609c5462471b727bf616802e02a71ad68d192cd7e22b49",
+      "grid_sha256": "dbf434cd4959ca4e79cf7e33bff04106148be5617d3fe9878e63c498f6e042cd",
+      "phase_log": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-synchronous2-benchmark-20261110-101550-706b5f667cd9/output/BONN/rgbd_bonn_synchronous2_2026-11-10-10-15-54/phase_times.jsonl",
+      "phase_log_sha256": "c6845515397c9f91cc8d96dd223bf6cb06455f3f461919de1fcea57e4411f29f",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-synchronous2-benchmark-20261110-101550-706b5f667cd9/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-synchronous2-benchmark-20261110-101550-706b5f667cd9/training.log"
+      ]
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "TUM",
+      "sequence": "walking_rpy",
+      "frames": 908,
+      "valid_frames": 908,
+      "native_psnr_valid_db": 24.909474061947392,
+      "native_psnr_full_db": 22.69854358452371,
+      "grid_psnr_valid_db": 25.336435994002585,
+      "grid_psnr_full_db": 23.796749457509474,
+      "ate_se3_rmse_cm": 5.039132681077429,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 7.298742643,
+        "native_trajectory_evaluation_and_save": 9.427014186,
+        "save_gaussian_map": 0.490140427,
+        "tracking_frontend_window": 4585.987241475,
+        "incremental_mapping_window": 4563.346117085,
+        "native_evaluation_including_export": 122.211420403,
+        "save_deformation": 0.16919940900000002,
+        "final_refinement": 331.789655275,
+        "save_export_frame": 16.842262969000014,
+        "save_export_manifest": 0.008207488,
+        "pipeline_excluding_imports": 5066.491705737,
+        "unified_evaluation": 7.10142062
+      },
+      "subprocess_times": [
+        {
+          "stage": "train_process_end_to_end_including_imports",
+          "duration_ns": 5081827588016,
+          "exit_code": 0
+        },
+        {
+          "stage": "unified_evaluator_process_end_to_end_including_imports",
+          "duration_ns": 8277488645,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_process_end_to_end_including_imports",
+          "duration_ns": 4716965867,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_rpy-20261110-001953-b3665eb3",
+      "metrics_sha256": "c0056000729316aac306924d723826b02142960c0af373f7623e55b764507eb0",
+      "grid_sha256": "6893f966aaf2cb5bf4845f07a992125a012288e66bef5a1ff784911376c8f9b8",
+      "phase_log": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_rpy-20261110-001953-b3665eb3/output/tum/rgbd_dataset_freiburg3_walking_rpy_2026-11-10-00-19-59/phase_times.jsonl",
+      "phase_log_sha256": "c6309593628c39b3f1415ff38ef73626153939f06b63df8bb619102aaf5c3a5e",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_rpy-20261110-001953-b3665eb3/train.log"
+      ]
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "TUM",
+      "sequence": "walking_static",
+      "frames": 742,
+      "valid_frames": 742,
+      "native_psnr_valid_db": 27.663384924014625,
+      "native_psnr_full_db": 25.01221390911533,
+      "grid_psnr_valid_db": 28.524502081071624,
+      "grid_psnr_full_db": 26.675053420989943,
+      "ate_se3_rmse_cm": 0.560941165224067,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 12.45637424,
+        "native_trajectory_evaluation_and_save": 6.16710655,
+        "save_gaussian_map": 0.431133074,
+        "tracking_frontend_window": 2838.56621923,
+        "incremental_mapping_window": 2806.455996819,
+        "native_evaluation_including_export": 213.02690901300002,
+        "save_deformation": 0.094247946,
+        "final_refinement": 377.438961089,
+        "save_export_frame": 15.80664961500002,
+        "save_export_manifest": 0.006863417,
+        "pipeline_excluding_imports": 3466.685885233,
+        "unified_evaluation": 6.411805082
+      },
+      "subprocess_times": [
+        {
+          "stage": "train_process_end_to_end_including_imports",
+          "duration_ns": 3481837003965,
+          "exit_code": 0
+        },
+        {
+          "stage": "unified_evaluator_process_end_to_end_including_imports",
+          "duration_ns": 8031668534,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_process_end_to_end_including_imports",
+          "duration_ns": 5392771101,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_static-20261109-232138-b4c05bc2",
+      "metrics_sha256": "790307d33f0e342003d3a9b4b8a9aa6b79446280be231712f3141fa859411dee",
+      "grid_sha256": "69d76d80328ab6895fe4819de67620d4f175431b55de117cffe642c88ed67c88",
+      "phase_log": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_static-20261109-232138-b4c05bc2/output/tum/rgbd_dataset_freiburg3_walking_static_2026-11-09-23-21-44/phase_times.jsonl",
+      "phase_log_sha256": "753b995d354f5ec6e1c0322959e921291544d122b5bec6120be5427bb9fb22d4",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_static-20261109-232138-b4c05bc2/train.log"
+      ]
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "TUM",
+      "sequence": "walking_xyz",
+      "frames": 858,
+      "valid_frames": 858,
+      "native_psnr_valid_db": 24.94250543344763,
+      "native_psnr_full_db": 22.599107248923485,
+      "grid_psnr_valid_db": 25.45744910308333,
+      "grid_psnr_full_db": 23.57716736983378,
+      "ate_se3_rmse_cm": 3.8941799003900517,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.359577897,
+        "native_trajectory_evaluation_and_save": 5.658766259,
+        "save_gaussian_map": 0.531556167,
+        "tracking_frontend_window": 2358.457713865,
+        "incremental_mapping_window": 2357.862501238,
+        "native_evaluation_including_export": 235.14852155900002,
+        "save_deformation": 0.15006025699999997,
+        "final_refinement": 350.584960232,
+        "save_export_frame": 17.685367581999976,
+        "save_export_manifest": 0.008908771,
+        "pipeline_excluding_imports": 2952.62885215,
+        "unified_evaluation": 7.179207205
+      },
+      "subprocess_times": [
+        {
+          "stage": "train_process_end_to_end_including_imports",
+          "duration_ns": 2966546874519,
+          "exit_code": 0
+        },
+        {
+          "stage": "unified_evaluator_process_end_to_end_including_imports",
+          "duration_ns": 9094287426,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_process_end_to_end_including_imports",
+          "duration_ns": 4561033505,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_xyz-20261109-223157-8c1c4601",
+      "metrics_sha256": "8ba88e95426648de9ba0ff59d41413363fba5e90c3aef76465b3f38e1d10acd0",
+      "grid_sha256": "3868014004eaaf709d05fc9dac02ca0171d824032cec928c42c46bbd83d9266a",
+      "phase_log": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_xyz-20261109-223157-8c1c4601/output/tum/rgbd_dataset_freiburg3_walking_xyz_2026-11-09-22-32-00/phase_times.jsonl",
+      "phase_log_sha256": "e928414e8a0d1d62c89a445b875ffa2f417832753622789503ee3e62ce1bad81",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_walking_xyz-20261109-223157-8c1c4601/train.log"
+      ]
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "TUM",
+      "sequence": "sitting_static",
+      "frames": 705,
+      "valid_frames": 705,
+      "native_psnr_valid_db": 29.45543979232058,
+      "native_psnr_full_db": 27.077964983086005,
+      "grid_psnr_valid_db": 30.4857245966461,
+      "grid_psnr_full_db": 29.411513118845814,
+      "ate_se3_rmse_cm": 0.7342203709610571,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.335836204,
+        "native_trajectory_evaluation_and_save": 3.462336644,
+        "save_gaussian_map": 0.245290534,
+        "tracking_frontend_window": 1264.083528351,
+        "incremental_mapping_window": 1263.436418234,
+        "native_evaluation_including_export": 70.985674596,
+        "save_deformation": 0.046180981,
+        "final_refinement": 257.006139317,
+        "save_export_frame": 11.11221054500001,
+        "save_export_manifest": 0.005312406,
+        "pipeline_excluding_imports": 1598.721292346,
+        "unified_evaluation": 5.047934502
+      },
+      "subprocess_times": [
+        {
+          "stage": "train_process_end_to_end_including_imports",
+          "duration_ns": 1609390843513,
+          "exit_code": 0
+        },
+        {
+          "stage": "unified_evaluator_process_end_to_end_including_imports",
+          "duration_ns": 5962187738,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_process_end_to_end_including_imports",
+          "duration_ns": 3880496948,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_static-20261110-090921-dfd2552b",
+      "metrics_sha256": "6d13e04778febb6331576ce5af431c7d97e41d4761475d1011ffc9f3e95fe0bd",
+      "grid_sha256": "a3d25469e41b11c794ad678ce2b5177a8cded0643e5e5e4e4f4b1425f8e3c0df",
+      "phase_log": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_static-20261110-090921-dfd2552b/output/tum/rgbd_dataset_freiburg3_sitting_static_2026-11-10-09-09-24/phase_times.jsonl",
+      "phase_log_sha256": "8dc499fed372f41c842ab38e098f3f6487370c3906ac186cd9ec2d5d7f29f12d",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_static-20261110-090921-dfd2552b/train.log"
+      ]
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "TUM",
+      "sequence": "sitting_xyz",
+      "frames": 1260,
+      "valid_frames": 1260,
+      "native_psnr_valid_db": 27.50988457076783,
+      "native_psnr_full_db": 25.206493706913808,
+      "grid_psnr_valid_db": 28.2651860732497,
+      "grid_psnr_full_db": 26.874383115517134,
+      "ate_se3_rmse_cm": 4.267476352198253,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.330169951,
+        "native_trajectory_evaluation_and_save": 12.540009984000003,
+        "save_gaussian_map": 0.342044546,
+        "tracking_frontend_window": 2477.665776449,
+        "incremental_mapping_window": 2476.983913544,
+        "native_evaluation_including_export": 142.00934385,
+        "save_deformation": 0.165575786,
+        "final_refinement": 290.678893025,
+        "save_export_frame": 20.90865929699999,
+        "save_export_manifest": 0.011110286,
+        "pipeline_excluding_imports": 2918.532209359,
+        "unified_evaluation": 8.886374291
+      },
+      "subprocess_times": [
+        {
+          "stage": "train_process_end_to_end_including_imports",
+          "duration_ns": 2933657841649,
+          "exit_code": 0
+        },
+        {
+          "stage": "unified_evaluator_process_end_to_end_including_imports",
+          "duration_ns": 9797403184,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_process_end_to_end_including_imports",
+          "duration_ns": 6189750253,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_xyz-20261110-093621-81c6b7c1",
+      "metrics_sha256": "1f18673d50a023f4135e054aa2877b84d666faa66c62ac99ba6fbfcc969554e8",
+      "grid_sha256": "bd2aa0df081b0212ec4bf92b492a375bb1bafef499855240a52e85ffb824ca9c",
+      "phase_log": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_xyz-20261110-093621-81c6b7c1/output/tum/rgbd_dataset_freiburg3_sitting_xyz_2026-11-10-09-36-24/phase_times.jsonl",
+      "phase_log_sha256": "516e7f81defb386851c19d6ea5696b73150e4275d7daf23432033e3fa29a5116",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_xyz-20261110-093621-81c6b7c1/train.log"
+      ]
+    },
+    {
+      "method": "4dgs",
+      "dataset": "BONN",
+      "sequence": "balloon",
+      "frames": 439,
+      "valid_frames": 439,
+      "native_psnr_valid_db": 26.510940743527254,
+      "native_psnr_full_db": 24.503066640988354,
+      "grid_psnr_valid_db": 26.76958362533081,
+      "grid_psnr_full_db": 24.70694876772832,
+      "ate_se3_rmse_cm": 1.8820248575343774,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 4.093916581,
+        "native_trajectory_evaluation_and_save": 1.938428683,
+        "save_gaussian_map": 0.10794373700000001,
+        "tracking_frontend_window": 6965.38784552,
+        "incremental_mapping_window": 6951.517634291,
+        "native_evaluation_including_export": 44.307557629,
+        "save_deformation": 0.004832238,
+        "final_refinement": 311.53308048,
+        "save_export_frame": 7.778364632000005,
+        "save_export_manifest": 0.004170284,
+        "pipeline_excluding_imports": 7337.171675087
+      },
+      "subprocess_times": [
+        {
+          "stage": "training",
+          "duration_ns": 7343808233631,
+          "exit_code": 0
+        },
+        {
+          "stage": "native_evaluator",
+          "duration_ns": 3121432144,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_evaluator",
+          "duration_ns": 1998420415,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-balloon-benchmark-20261110-011010-2674f031ef67",
+      "metrics_sha256": "5820bab48664e72c72d1745a42f0144dc8cc92232baf6a2ce449bc1c01c66a0d",
+      "grid_sha256": "f41bddf85f30198959a68dbdcee199d402c684741c162883d8824a7cb249e223",
+      "phase_log": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-balloon-benchmark-20261110-011010-2674f031ef67/output/Flow-Droid-data_BONN/rgbd_bonn_balloon_2026-11-10-01-10-15/phase_times.jsonl",
+      "phase_log_sha256": "c3655658e49b5bc9706a89b3cf9675d6316e69228b626f55c858ef2c991f042a",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-balloon-benchmark-20261110-011010-2674f031ef67/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-balloon-benchmark-20261110-011010-2674f031ef67/training.log"
+      ]
+    },
+    {
+      "method": "4dgs",
+      "dataset": "BONN",
+      "sequence": "balloon2",
+      "frames": 469,
+      "valid_frames": 469,
+      "native_psnr_valid_db": 23.34268751530681,
+      "native_psnr_full_db": 22.3920633721464,
+      "grid_psnr_valid_db": 23.545466871866914,
+      "grid_psnr_full_db": 22.58233970084778,
+      "ate_se3_rmse_cm": 5.007797844739058,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.489368882,
+        "native_trajectory_evaluation_and_save": 4.043044050000001,
+        "save_gaussian_map": 0.11655885,
+        "tracking_frontend_window": 6851.709575908,
+        "native_evaluation_including_export": 57.031019216000004,
+        "save_deformation": 0.006887368,
+        "incremental_mapping_window": 6934.271804168,
+        "final_refinement": 321.52088006,
+        "save_export_frame": 8.544744875000003,
+        "save_export_manifest": 0.004058252,
+        "pipeline_excluding_imports": 7293.241188198
+      },
+      "subprocess_times": [
+        {
+          "stage": "training",
+          "duration_ns": 7298681076668,
+          "exit_code": 0
+        },
+        {
+          "stage": "native_evaluator",
+          "duration_ns": 3580793414,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_evaluator",
+          "duration_ns": 2752712670,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-balloon2-benchmark-20261110-032911-872a91bfb133",
+      "metrics_sha256": "fdd462aaaf5cb83bc2b984554bb17205dc93f593b9a12243bb3f92cba9af6029",
+      "grid_sha256": "f2e9525791d83097b2f49462c8bb68b368fd70267ac3592931b984e5ad23213f",
+      "phase_log": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-balloon2-benchmark-20261110-032911-872a91bfb133/output/Flow-Droid-data_BONN/rgbd_bonn_balloon2_2026-11-10-03-29-15/phase_times.jsonl",
+      "phase_log_sha256": "5a2103173514e5d629bb7917406bc699da27c3a506a821335d3609cde3b752f9",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-balloon2-benchmark-20261110-032911-872a91bfb133/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-balloon2-benchmark-20261110-032911-872a91bfb133/training.log"
+      ]
+    },
+    {
+      "method": "4dgs",
+      "dataset": "BONN",
+      "sequence": "person_tracking",
+      "frames": 580,
+      "valid_frames": 580,
+      "native_psnr_valid_db": 19.53345663511385,
+      "native_psnr_full_db": 18.362359099086262,
+      "grid_psnr_valid_db": 19.63337743756306,
+      "grid_psnr_full_db": 18.437855978109788,
+      "ate_se3_rmse_cm": 6.896910735067309,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.459284514,
+        "native_trajectory_evaluation_and_save": 3.164960412,
+        "save_gaussian_map": 0.5961267870000001,
+        "tracking_frontend_window": 8527.696787559,
+        "incremental_mapping_window": 8526.999982481,
+        "native_evaluation_including_export": 55.352581511,
+        "save_deformation": 0.00487539,
+        "final_refinement": 279.204504392,
+        "save_export_frame": 9.467449853000005,
+        "save_export_manifest": 0.005030135,
+        "pipeline_excluding_imports": 8868.766455944
+      },
+      "subprocess_times": [
+        {
+          "stage": "training",
+          "duration_ns": 8873675985829,
+          "exit_code": 0
+        },
+        {
+          "stage": "native_evaluator",
+          "duration_ns": 3833987609,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_evaluator",
+          "duration_ns": 2933099148,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-person_tracking-benchmark-20261110-053109-e0a498c8d612",
+      "metrics_sha256": "3b48d50b4936d2b712471ea82382d2dc5caf044738cb676b3901cfa50899a4dc",
+      "grid_sha256": "eb09366b1639e78f62cbb1c6e5c2a91a68578a08fe72ea7edd6d32e880687575",
+      "phase_log": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-person_tracking-benchmark-20261110-053109-e0a498c8d612/output/Flow-Droid-data_BONN/rgbd_bonn_person_tracking_2026-11-10-05-31-13/phase_times.jsonl",
+      "phase_log_sha256": "9ba6ff02d82f56327e48c366305768f7f9b27c1ce14e8c2f94a59a5ab69d2c50",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-person_tracking-benchmark-20261110-053109-e0a498c8d612/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-person_tracking-benchmark-20261110-053109-e0a498c8d612/training.log"
+      ]
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box2",
+      "frames": 677,
+      "valid_frames": 677,
+      "native_psnr_valid_db": 30.333437735873893,
+      "native_psnr_full_db": 26.684234333368835,
+      "grid_psnr_valid_db": 30.92105303448181,
+      "grid_psnr_full_db": 26.982873965511104,
+      "ate_se3_rmse_cm": 1.7024723214168445,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.368519745,
+        "native_trajectory_evaluation_and_save": 10.780416353,
+        "save_gaussian_map": 0.178234021,
+        "tracking_frontend_window": 2244.689465489,
+        "incremental_mapping_window": 2244.063036092,
+        "native_evaluation_including_export": 81.371086936,
+        "save_deformation": 0.021553895,
+        "final_refinement": 582.854662105,
+        "save_export_frame": 11.985333174000006,
+        "save_export_manifest": 0.005511673,
+        "pipeline_excluding_imports": 2915.971979601
+      },
+      "subprocess_times": [
+        {
+          "stage": "training",
+          "duration_ns": 2921038024686,
+          "exit_code": 0
+        },
+        {
+          "stage": "native_evaluator",
+          "duration_ns": 5520053766,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_evaluator",
+          "duration_ns": 3364854324,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box2-benchmark-20261110-095925-09a37c6eac64",
+      "metrics_sha256": "7b4ceb8fa4dde98a108ad35c02f8b488a9085cb62bc1b36282477071457576f8",
+      "grid_sha256": "e2de9bfe3adb367fcdcea02e012d7631083442e63e2c6903802ddc240bea1c9c",
+      "phase_log": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box2-benchmark-20261110-095925-09a37c6eac64/output/BONN/rgbd_bonn_placing_nonobstructing_box2_2026-11-10-09-59-28/phase_times.jsonl",
+      "phase_log_sha256": "a7eacf2b7a6f4c0ef3a2887aced11e4ff2aca69b998793c22a2d956b79bfbdcf",
+      "ipc_warning_accepted": false,
+      "warnings": [
+        "CUDA IPC warning"
+      ],
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box2-benchmark-20261110-095925-09a37c6eac64/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box2-benchmark-20261110-095925-09a37c6eac64/training.log"
+      ]
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box3",
+      "frames": 662,
+      "valid_frames": 662,
+      "native_psnr_valid_db": 30.750200878595734,
+      "native_psnr_full_db": 27.00428336356361,
+      "grid_psnr_valid_db": 31.413333650556265,
+      "grid_psnr_full_db": 27.334070149633835,
+      "ate_se3_rmse_cm": 2.738488912557243,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.345150981,
+        "native_trajectory_evaluation_and_save": 11.956944196999999,
+        "save_gaussian_map": 0.165895697,
+        "tracking_frontend_window": 2279.218556631,
+        "incremental_mapping_window": 2278.529190527,
+        "native_evaluation_including_export": 70.357407326,
+        "save_deformation": 0.017267537,
+        "final_refinement": 625.753655044,
+        "save_export_frame": 11.091996877999993,
+        "save_export_manifest": 0.004863134,
+        "pipeline_excluding_imports": 2983.047179467
+      },
+      "subprocess_times": [
+        {
+          "stage": "training",
+          "duration_ns": 2988163464568,
+          "exit_code": 0
+        },
+        {
+          "stage": "native_evaluator",
+          "duration_ns": 4773693425,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_evaluator",
+          "duration_ns": 3293111979,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box3-benchmark-20261110-100106-d298f32c6215",
+      "metrics_sha256": "fc282f739d200410690220c825cf2f067b8122b47de1709f400c07ac552b27cc",
+      "grid_sha256": "57028d1bad1179c1cb8329422415ffa0dc9af2c2e796bb55ea06076ad337877f",
+      "phase_log": "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box3-benchmark-20261110-100106-d298f32c6215/output/BONN/rgbd_bonn_placing_nonobstructing_box3_2026-11-10-10-01-09/phase_times.jsonl",
+      "phase_log_sha256": "41dd5418089d2422ebac1e980a5ea5f20b5236a2945b067ec43588c7999f040a",
+      "ipc_warning_accepted": false,
+      "warnings": [
+        "CUDA IPC warning"
+      ],
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box3-benchmark-20261110-100106-d298f32c6215/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/flow4dgs-resume-gpu0-20261110/runs/flow4dgs-placing_nonobstructing_box3-benchmark-20261110-100106-d298f32c6215/training.log"
+      ]
+    },
+    {
+      "method": "flow4dgs",
+      "dataset": "TUM",
+      "sequence": "sitting_rpy",
+      "frames": 819,
+      "valid_frames": 819,
+      "native_psnr_valid_db": 26.883457319338238,
+      "native_psnr_full_db": 24.21749387935894,
+      "grid_psnr_valid_db": 27.452054249788883,
+      "grid_psnr_full_db": 25.646936103915216,
+      "ate_se3_rmse_cm": 4.094896361865361,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.331792595,
+        "native_trajectory_evaluation_and_save": 4.6439399219999995,
+        "save_gaussian_map": 0.40150616399999994,
+        "tracking_frontend_window": 1621.277423429,
+        "incremental_mapping_window": 1620.630151956,
+        "native_evaluation_including_export": 83.595827133,
+        "save_deformation": 0.090694226,
+        "final_refinement": 274.838255639,
+        "save_export_frame": 12.730121559000002,
+        "save_export_manifest": 0.006637862,
+        "pipeline_excluding_imports": 1987.225746481,
+        "unified_evaluation": 5.681053818
+      },
+      "subprocess_times": [
+        {
+          "stage": "train_process_end_to_end_including_imports",
+          "duration_ns": 1998805989514,
+          "exit_code": 0
+        },
+        {
+          "stage": "unified_evaluator_process_end_to_end_including_imports",
+          "duration_ns": 6517922872,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_process_end_to_end_including_imports",
+          "duration_ns": 4134182588,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_rpy-20261110-102531-0d8cd046",
+      "metrics_sha256": "f1e7af520a2777485bbf716ed99d9f52c91d62a6b14b5f218cc6468dc7e09cc6",
+      "grid_sha256": "91c3f790c4bf86c388c7f758b319659671de21b3beba6d29a2b2479cccef2c50",
+      "phase_log": "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_rpy-20261110-102531-0d8cd046/output/tum/rgbd_dataset_freiburg3_sitting_rpy_2026-11-10-10-25-34/phase_times.jsonl",
+      "phase_log_sha256": "6e2796aeafb5b8ecde119354c1eee38922e9b45fb5eed962c242292b7d642fb2",
+      "ipc_warning_accepted": false,
+      "warnings": [],
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/flow4dgs/runs/freiburg3_sitting_rpy-20261110-102531-0d8cd046/train.log"
+      ]
+    },
+    {
+      "method": "4dgs",
+      "dataset": "BONN",
+      "sequence": "person_tracking2",
+      "frames": 567,
+      "valid_frames": 567,
+      "native_psnr_valid_db": 20.412821297735697,
+      "native_psnr_full_db": 19.62313572595843,
+      "grid_psnr_valid_db": 20.531910052215117,
+      "grid_psnr_full_db": 19.734458604293447,
+      "ate_se3_rmse_cm": 7.544020554476422,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.4794746,
+        "native_trajectory_evaluation_and_save": 5.214766185,
+        "save_gaussian_map": 0.189618426,
+        "tracking_frontend_window": 10166.372908698,
+        "incremental_mapping_window": 10165.78765957,
+        "native_evaluation_including_export": 49.787151932,
+        "save_deformation": 0.004344995,
+        "final_refinement": 297.458943521,
+        "save_export_frame": 8.905999012999995,
+        "save_export_manifest": 0.004189627,
+        "pipeline_excluding_imports": 10519.888211524
+      },
+      "subprocess_times": [
+        {
+          "stage": "training",
+          "duration_ns": 10525275550534,
+          "exit_code": 0
+        },
+        {
+          "stage": "native_evaluator",
+          "duration_ns": 3993251557,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_evaluator",
+          "duration_ns": 3255873343,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-person_tracking2-benchmark-20261110-075913-0c4843d70ff3",
+      "metrics_sha256": "75bb56c0bd9f6a02232e58c2db37342b8ab7a8eef386b0c31a567bbc8b03798d",
+      "grid_sha256": "eb74eddfca2f7b8c58c4708503536d3f1485191c054d9983fe7fa5bf78aef1c5",
+      "phase_log": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-person_tracking2-benchmark-20261110-075913-0c4843d70ff3/output/Flow-Droid-data_BONN/rgbd_bonn_person_tracking2_2026-11-10-07-59-16/phase_times.jsonl",
+      "phase_log_sha256": "9a51ffd6943a3f2405fa567d542ef9b8eaefc068698da518a70f8054af2086c9",
+      "ipc_warning_accepted": false,
+      "warnings": [
+        "CUDA IPC warning"
+      ],
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-person_tracking2-benchmark-20261110-075913-0c4843d70ff3/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-person_tracking2-benchmark-20261110-075913-0c4843d70ff3/training.log"
+      ]
+    },
+    {
+      "method": "4dgs",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box",
+      "frames": 721,
+      "valid_frames": 721,
+      "native_psnr_valid_db": 21.420374985599537,
+      "native_psnr_full_db": 20.309399971901215,
+      "grid_psnr_valid_db": 21.51396595260382,
+      "grid_psnr_full_db": 20.391077785425928,
+      "ate_se3_rmse_cm": 37.373150878791115,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.378109089,
+        "native_trajectory_evaluation_and_save": 7.451149108,
+        "save_gaussian_map": 0.095956207,
+        "tracking_frontend_window": 9768.486362014,
+        "incremental_mapping_window": 9768.007346037,
+        "native_evaluation_including_export": 66.278140914,
+        "save_deformation": 0.004900332,
+        "final_refinement": 297.283023135,
+        "save_export_frame": 11.776690681,
+        "save_export_manifest": 0.005089277,
+        "pipeline_excluding_imports": 10137.690341359
+      },
+      "subprocess_times": [
+        {
+          "stage": "training",
+          "duration_ns": 10142729249735,
+          "exit_code": 0
+        },
+        {
+          "stage": "native_evaluator",
+          "duration_ns": 4970163643,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_evaluator",
+          "duration_ns": 3367119691,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-placing_nonobstructing_box-benchmark-20261110-084323-439a785b4d1c",
+      "metrics_sha256": "2f56685a921abac315340d7a73c8e22069da40e7c2bdf16e99afc5c6166154d3",
+      "grid_sha256": "b666b3f0768844384b36aec8bb4b544f937909d86ec514e127c1b4f589787e34",
+      "phase_log": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-placing_nonobstructing_box-benchmark-20261110-084323-439a785b4d1c/output/Flow-Droid-data_BONN/rgbd_bonn_placing_nonobstructing_box_2026-11-10-08-43-26/phase_times.jsonl",
+      "phase_log_sha256": "44cfeb86ab22489094a0bc93008a62048a47d3f444890dbe8e93048ce89d75a2",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-placing_nonobstructing_box-benchmark-20261110-084323-439a785b4d1c/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-no-gpu0/runs/4dgs/4dgs-placing_nonobstructing_box-benchmark-20261110-084323-439a785b4d1c/training.log"
+      ]
+    },
+    {
+      "method": "4dgs",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box3",
+      "frames": 662,
+      "valid_frames": 662,
+      "native_psnr_valid_db": 25.336704563414084,
+      "native_psnr_full_db": 23.765523066368168,
+      "grid_psnr_valid_db": 25.545852166925922,
+      "grid_psnr_full_db": 23.941484883225925,
+      "ate_se3_rmse_cm": 1.7493574181488658,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.39888964,
+        "native_trajectory_evaluation_and_save": 4.000812799,
+        "save_gaussian_map": 0.188012771,
+        "tracking_frontend_window": 5101.037004503,
+        "incremental_mapping_window": 5100.537665146,
+        "native_evaluation_including_export": 59.173135881,
+        "save_deformation": 0.004523722,
+        "final_refinement": 345.487225966,
+        "save_export_frame": 10.930260049,
+        "save_export_manifest": 0.005137953,
+        "pipeline_excluding_imports": 5511.762313814
+      },
+      "subprocess_times": [
+        {
+          "stage": "training",
+          "duration_ns": 5516710290918,
+          "exit_code": 0
+        },
+        {
+          "stage": "native_evaluator",
+          "duration_ns": 5029847649,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_evaluator",
+          "duration_ns": 4062067682,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-placing_nonobstructing_box3-benchmark-20261110-105459-3c47ae0d9202",
+      "metrics_sha256": "d66cd00b61c8e4e9fd00f1376b8d4d55d1db6dbb1c7c1eb0a170d70df58bbbc2",
+      "grid_sha256": "257dffbe7fb82eb4268e7856836920b96ed38491c319e0f968092245fec72f85",
+      "phase_log": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-placing_nonobstructing_box3-benchmark-20261110-105459-3c47ae0d9202/output/Flow-Droid-data_BONN/rgbd_bonn_placing_nonobstructing_box3_2026-11-10-10-55-02/phase_times.jsonl",
+      "phase_log_sha256": "f6a69b9d418e08884014b5ffa846fe12276d461c950c09fe99ea4870f9c078da",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-placing_nonobstructing_box3-benchmark-20261110-105459-3c47ae0d9202/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-placing_nonobstructing_box3-benchmark-20261110-105459-3c47ae0d9202/training.log"
+      ]
+    },
+    {
+      "method": "4dgs",
+      "dataset": "BONN",
+      "sequence": "placing_nonobstructing_box2",
+      "frames": 677,
+      "valid_frames": 677,
+      "native_psnr_valid_db": 24.006927162149523,
+      "native_psnr_full_db": 22.55724157909288,
+      "grid_psnr_valid_db": 24.117585155866802,
+      "grid_psnr_full_db": 22.65408530239496,
+      "ate_se3_rmse_cm": 1.5229346956394152,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.486538708,
+        "native_trajectory_evaluation_and_save": 4.346443924,
+        "save_gaussian_map": 0.194810763,
+        "tracking_frontend_window": 6576.237113181,
+        "incremental_mapping_window": 6575.587478804,
+        "native_evaluation_including_export": 80.248687176,
+        "save_deformation": 0.004943455,
+        "final_refinement": 405.657346356,
+        "save_export_frame": 12.284364502,
+        "save_export_manifest": 0.00648637,
+        "pipeline_excluding_imports": 7068.688163681
+      },
+      "subprocess_times": [
+        {
+          "stage": "training",
+          "duration_ns": 7074114354074,
+          "exit_code": 0
+        },
+        {
+          "stage": "native_evaluator",
+          "duration_ns": 5274397437,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_evaluator",
+          "duration_ns": 3524809794,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-placing_nonobstructing_box2-benchmark-20261110-103255-1398976c00fe",
+      "metrics_sha256": "9566d9a42146d92260d134734b7004061019f2b2df3be7a040329c55eed1e3aa",
+      "grid_sha256": "0a2583fb7cad1e4c9351173877d5fea35c706b31443103a02dab9d5d965e1673",
+      "phase_log": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-placing_nonobstructing_box2-benchmark-20261110-103255-1398976c00fe/output/Flow-Droid-data_BONN/rgbd_bonn_placing_nonobstructing_box2_2026-11-10-10-32-58/phase_times.jsonl",
+      "phase_log_sha256": "04ccd74dc9be77dfa20499652ea7f74182e3bf2074664307b34aa867e7279ac9",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-placing_nonobstructing_box2-benchmark-20261110-103255-1398976c00fe/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-placing_nonobstructing_box2-benchmark-20261110-103255-1398976c00fe/training.log"
+      ]
+    },
+    {
+      "method": "4dgs",
+      "dataset": "BONN",
+      "sequence": "synchronous",
+      "frames": 332,
+      "valid_frames": 332,
+      "native_psnr_valid_db": 23.863231562430045,
+      "native_psnr_full_db": 23.024279423035285,
+      "grid_psnr_valid_db": 24.026046073719648,
+      "grid_psnr_full_db": 23.179431740939304,
+      "ate_se3_rmse_cm": 1.0208265309553943,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.382777502,
+        "native_trajectory_evaluation_and_save": 1.57063945,
+        "save_gaussian_map": 0.090589253,
+        "tracking_frontend_window": 5242.480067768,
+        "incremental_mapping_window": 5241.976323508,
+        "native_evaluation_including_export": 31.269742604,
+        "save_deformation": 0.00427703,
+        "final_refinement": 332.274476771,
+        "save_export_frame": 5.336542376,
+        "save_export_manifest": 0.002489843,
+        "pipeline_excluding_imports": 5612.19881651
+      },
+      "subprocess_times": [
+        {
+          "stage": "training",
+          "duration_ns": 5616793913221,
+          "exit_code": 0
+        },
+        {
+          "stage": "native_evaluator",
+          "duration_ns": 2410623487,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_evaluator",
+          "duration_ns": 1807431775,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-synchronous-benchmark-20261110-113234-daf436c19a5e",
+      "metrics_sha256": "c25a63d9ce4328a887f9afcfbf0ef8065bd82a5d29519de601bd61c07bd95285",
+      "grid_sha256": "3c54962814b0ba2c24c03f976563b7badd629185487695fe490fad8e15d7a074",
+      "phase_log": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-synchronous-benchmark-20261110-113234-daf436c19a5e/output/Flow-Droid-data_BONN/rgbd_bonn_synchronous_2026-11-10-11-32-38/phase_times.jsonl",
+      "phase_log_sha256": "7bd0bf82d0f2daa8dd1f88a62ef6f3a3cb95bab228d273e4fb13c03f4bc2d0cb",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-synchronous-benchmark-20261110-113234-daf436c19a5e/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-synchronous-benchmark-20261110-113234-daf436c19a5e/training.log"
+      ]
+    },
+    {
+      "method": "4dgs",
+      "dataset": "BONN",
+      "sequence": "synchronous2",
+      "frames": 358,
+      "valid_frames": 358,
+      "native_psnr_valid_db": 24.58874881006179,
+      "native_psnr_full_db": 22.97975904532933,
+      "grid_psnr_valid_db": 24.830864255582167,
+      "grid_psnr_full_db": 23.1711304013216,
+      "ate_se3_rmse_cm": 0.6691697436280213,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.453990695,
+        "native_trajectory_evaluation_and_save": 1.654111018,
+        "save_gaussian_map": 0.093534531,
+        "tracking_frontend_window": 3941.73570601,
+        "incremental_mapping_window": 3941.143926181,
+        "native_evaluation_including_export": 33.145714418,
+        "save_deformation": 0.004758892,
+        "final_refinement": 305.500337159,
+        "save_export_frame": 5.861003463,
+        "save_export_manifest": 0.003176784,
+        "pipeline_excluding_imports": 4286.687398609
+      },
+      "subprocess_times": [
+        {
+          "stage": "training",
+          "duration_ns": 4291714164748,
+          "exit_code": 0
+        },
+        {
+          "stage": "native_evaluator",
+          "duration_ns": 2626674141,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_evaluator",
+          "duration_ns": 2021048144,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-synchronous2-benchmark-20261110-122713-49893262c9b8",
+      "metrics_sha256": "41ff6254878d223da00219a40ada1ebd9622e452705d113d52df3f67e4f889f6",
+      "grid_sha256": "92a93f621d9b44c795927e8eef6275feac411ccaffe35f29e5d6ffc8d6e579c9",
+      "phase_log": "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-synchronous2-benchmark-20261110-122713-49893262c9b8/output/Flow-Droid-data_BONN/rgbd_bonn_synchronous2_2026-11-10-12-27-17/phase_times.jsonl",
+      "phase_log_sha256": "bff07f13341d8bfc16908c439e5c8d45229b94f8bed4d7cb0f89afcdf9d4d899",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-synchronous2-benchmark-20261110-122713-49893262c9b8/status.json",
+        "/home/brave/code/baselines-reval/bonn-parallel-20261109/scheduler-gpu0-20261110/runs/4dgs/4dgs-synchronous2-benchmark-20261110-122713-49893262c9b8/training.log"
+      ]
+    },
+    {
+      "method": "4dgs",
+      "dataset": "TUM",
+      "sequence": "walking_xyz",
+      "frames": 858,
+      "valid_frames": 858,
+      "native_psnr_valid_db": 20.131448018365578,
+      "native_psnr_full_db": 19.173391940316996,
+      "grid_psnr_valid_db": 20.324506296673515,
+      "grid_psnr_full_db": 19.66959729722316,
+      "ate_se3_rmse_cm": 2.109080495572056,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.405983407,
+        "native_trajectory_evaluation_and_save": 6.697147396,
+        "save_gaussian_map": 0.202742379,
+        "tracking_frontend_window": 13276.564758253,
+        "incremental_mapping_window": 13276.011471205,
+        "native_evaluation_including_export": 98.262081974,
+        "save_deformation": 0.00433508,
+        "final_refinement": 326.500163421,
+        "save_export_frame": 14.147730463,
+        "save_export_manifest": 0.006170335,
+        "pipeline_excluding_imports": 13707.482912638,
+        "unified_evaluation": 5.859576606
+      },
+      "subprocess_times": [
+        {
+          "stage": "train_process_end_to_end_including_imports",
+          "duration_ns": 13712388517479,
+          "exit_code": 0
+        },
+        {
+          "stage": "unified_evaluator_process_end_to_end_including_imports",
+          "duration_ns": 6741527641,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_process_end_to_end_including_imports",
+          "duration_ns": 4376384187,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_xyz-20261110-105900-3629a81f",
+      "metrics_sha256": "325a8bf5295522ba913d21ffad816007aa62c536276c228ac3378b078dca6f30",
+      "grid_sha256": "291e0f01958a052930af4578e19e430f77b922ccdc02bf5bd52d1929cbf2d1d9",
+      "phase_log": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_xyz-20261110-105900-3629a81f/output/input_tum/rgbd_dataset_freiburg3_walking_xyz_2026-11-10-10-59-04/phase_times.jsonl",
+      "phase_log_sha256": "ceb89111d376c0d4ad361528fcdd90107c8e80e951274abb627f8965b5f00d7b",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_xyz-20261110-105900-3629a81f/train.log"
+      ]
+    },
+    {
+      "method": "4dgs",
+      "dataset": "TUM",
+      "sequence": "sitting_static",
+      "frames": 705,
+      "valid_frames": 705,
+      "native_psnr_valid_db": 27.366987147865636,
+      "native_psnr_full_db": 25.517612720015602,
+      "grid_psnr_valid_db": 28.033486953187587,
+      "grid_psnr_full_db": 27.40661079941077,
+      "ate_se3_rmse_cm": 0.6867202057665115,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.424610721,
+        "native_trajectory_evaluation_and_save": 4.764916642,
+        "save_gaussian_map": 0.231531873,
+        "tracking_frontend_window": 10356.354424688,
+        "incremental_mapping_window": 10355.747383104,
+        "native_evaluation_including_export": 65.05876247,
+        "save_deformation": 0.004802218,
+        "final_refinement": 325.623792576,
+        "save_export_frame": 11.8592513,
+        "save_export_manifest": 0.005432699,
+        "pipeline_excluding_imports": 10753.287039224,
+        "unified_evaluation": 5.012966824
+      },
+      "subprocess_times": [
+        {
+          "stage": "train_process_end_to_end_including_imports",
+          "duration_ns": 10758265212737,
+          "exit_code": 0
+        },
+        {
+          "stage": "unified_evaluator_process_end_to_end_including_imports",
+          "duration_ns": 6016787524,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_process_end_to_end_including_imports",
+          "duration_ns": 3806636676,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_static-20261110-134702-7ebdfa55",
+      "metrics_sha256": "7fe651fd8e82a9e43b8879fc37fd6c4fa1dc67bc43e4c9d7525836dc9e9a0ed7",
+      "grid_sha256": "9b1e9807bc8e1adbc7d4a705486e9ff74ff4565e9151d919ae2aab558559803c",
+      "phase_log": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_static-20261110-134702-7ebdfa55/output/input_tum/rgbd_dataset_freiburg3_sitting_static_2026-11-10-13-47-05/phase_times.jsonl",
+      "phase_log_sha256": "ed3b16fde62123d84c2cfaf67bf01e81dcc397eaf3cd83bb1f7dd25a4e38d62b",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_static-20261110-134702-7ebdfa55/train.log"
+      ]
+    },
+    {
+      "method": "4dgs",
+      "dataset": "TUM",
+      "sequence": "sitting_rpy",
+      "frames": 819,
+      "valid_frames": 819,
+      "native_psnr_valid_db": 20.744200514294917,
+      "native_psnr_full_db": 19.805295575660576,
+      "grid_psnr_valid_db": 20.96424261697159,
+      "grid_psnr_full_db": 20.524292235857356,
+      "ate_se3_rmse_cm": 2.666020609666075,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.412105939,
+        "native_trajectory_evaluation_and_save": 6.401199663,
+        "save_gaussian_map": 0.377648874,
+        "tracking_frontend_window": 15770.32685282,
+        "incremental_mapping_window": 15769.775328215,
+        "native_evaluation_including_export": 78.411414928,
+        "save_deformation": 0.004368186,
+        "final_refinement": 443.218778643,
+        "save_export_frame": 13.747494394,
+        "save_export_manifest": 0.006412041,
+        "pipeline_excluding_imports": 16298.192641727,
+        "unified_evaluation": 5.734876424
+      },
+      "subprocess_times": [
+        {
+          "stage": "train_process_end_to_end_including_imports",
+          "duration_ns": 16303051504700,
+          "exit_code": 0
+        },
+        {
+          "stage": "unified_evaluator_process_end_to_end_including_imports",
+          "duration_ns": 6597105270,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_process_end_to_end_including_imports",
+          "duration_ns": 3798571255,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_rpy-20261110-131544-dd722dd3",
+      "metrics_sha256": "162833b1bd875694fb045c085f6b804fbe5bc8f3b65f657ab8d27ed1bcda4c1c",
+      "grid_sha256": "89f4ccb67dbfeb5e810755ec6ce876c075e373e0635ef8c19ac7d7429b60660e",
+      "phase_log": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_rpy-20261110-131544-dd722dd3/output/input_tum/rgbd_dataset_freiburg3_sitting_rpy_2026-11-10-13-15-48/phase_times.jsonl",
+      "phase_log_sha256": "06298b11af662235136f083ad571423090d2aa4677599653b22b98af7035d5a1",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_rpy-20261110-131544-dd722dd3/train.log"
+      ]
+    },
+    {
+      "method": "4dgs",
+      "dataset": "TUM",
+      "sequence": "sitting_xyz",
+      "frames": 1260,
+      "valid_frames": 1260,
+      "native_psnr_valid_db": 24.54329719764329,
+      "native_psnr_full_db": 22.92951615656823,
+      "grid_psnr_valid_db": 24.97782199703444,
+      "grid_psnr_full_db": 23.961285568012773,
+      "ate_se3_rmse_cm": 1.9473635146708943,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.423109991,
+        "native_trajectory_evaluation_and_save": 19.045566329,
+        "save_gaussian_map": 0.238513639,
+        "tracking_frontend_window": 22303.456624619,
+        "incremental_mapping_window": 22302.910300017,
+        "native_evaluation_including_export": 113.764552102,
+        "save_deformation": 0.004633275,
+        "final_refinement": 307.665923602,
+        "save_export_frame": 19.990355985,
+        "save_export_manifest": 0.011554698,
+        "pipeline_excluding_imports": 22731.298845403,
+        "unified_evaluation": 7.995541052
+      },
+      "subprocess_times": [
+        {
+          "stage": "train_process_end_to_end_including_imports",
+          "duration_ns": 22736380811453,
+          "exit_code": 0
+        },
+        {
+          "stage": "unified_evaluator_process_end_to_end_including_imports",
+          "duration_ns": 8929209992,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_process_end_to_end_including_imports",
+          "duration_ns": 4939508059,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_xyz-20261110-131544-8433a492",
+      "metrics_sha256": "2267e7fd671e24641411fa5c7b7506d6ee5a3ebc4e6b67f54d91cf451fb6f7b5",
+      "grid_sha256": "7ff387253056c736752a0db107b03f210e60f60f850f559a328d742ea1f74823",
+      "phase_log": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_xyz-20261110-131544-8433a492/output/input_tum/rgbd_dataset_freiburg3_sitting_xyz_2026-11-10-13-15-48/phase_times.jsonl",
+      "phase_log_sha256": "bd5bf00a7283feb6e3fe2aa3b4b4fd91b6a6815792b7911d80051a3637b752df",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_sitting_xyz-20261110-131544-8433a492/train.log"
+      ]
+    },
+    {
+      "method": "4dgs",
+      "dataset": "TUM",
+      "sequence": "walking_static",
+      "frames": 742,
+      "valid_frames": 742,
+      "native_psnr_valid_db": 23.284034544853814,
+      "native_psnr_full_db": 22.417628313730287,
+      "grid_psnr_valid_db": 23.62844413847928,
+      "grid_psnr_full_db": 23.34206073426738,
+      "ate_se3_rmse_cm": 0.5982302593571005,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.431762088,
+        "native_trajectory_evaluation_and_save": 5.096795646,
+        "save_gaussian_map": 0.212514344,
+        "tracking_frontend_window": 10975.809896327,
+        "incremental_mapping_window": 10975.226402622,
+        "native_evaluation_including_export": 82.370641535,
+        "save_deformation": 0.004176485,
+        "final_refinement": 310.704344324,
+        "save_export_frame": 12.0484228,
+        "save_export_manifest": 0.005311682,
+        "pipeline_excluding_imports": 11375.038726556,
+        "unified_evaluation": 4.475401073
+      },
+      "subprocess_times": [
+        {
+          "stage": "train_process_end_to_end_including_imports",
+          "duration_ns": 22588701513659,
+          "exit_code": 0
+        },
+        {
+          "stage": "unified_evaluator_process_end_to_end_including_imports",
+          "duration_ns": 5386991881,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_process_end_to_end_including_imports",
+          "duration_ns": 3491682679,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_static-20261110-144744-17afdc9e",
+      "metrics_sha256": "6c357e15c91c589fad3437ebc772d784d2ddad9f07da984827129bb582742aaf",
+      "grid_sha256": "2be2f395080c0beb15e3549f6333ba9449959133a3be10b7f8818285d3b48ffa",
+      "phase_log": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_static-20261110-144744-17afdc9e/output/input_tum/rgbd_dataset_freiburg3_walking_static_2026-11-10-14-47-47/phase_times.jsonl",
+      "phase_log_sha256": "981b9961efdd4ff1b03449436b693a85eff1d8b001d7f5a1aaaa47e938ebc410",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "timing_quality": {
+        "train_process_end_to_end_including_imports": "invalid as training-only wall time: supervisor was stopped until walking_rpy completed; wait() returned about 11210 s after the child pipeline ended",
+        "pipeline_excluding_imports": "separate child-process stage duration, excludes imports and should not be equated to total wall time",
+        "evidence": "guardian-walking-rpy-gpu2.log, subprocess_times.jsonl and phase_times.jsonl"
+      },
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_static-20261110-144744-17afdc9e/train.log"
+      ]
+    },
+    {
+      "method": "4dgs",
+      "dataset": "TUM",
+      "sequence": "walking_rpy",
+      "frames": 908,
+      "valid_frames": 908,
+      "native_psnr_valid_db": 19.27621693103901,
+      "native_psnr_full_db": 18.594202152290695,
+      "grid_psnr_valid_db": 19.43293162499473,
+      "grid_psnr_full_db": 19.090924274060505,
+      "ate_se3_rmse_cm": 3.7410847662363156,
+      "phase_duration_sum_seconds": {
+        "preparation_excluding_imports": 0.440414177,
+        "native_trajectory_evaluation_and_save": 7.717361777,
+        "save_gaussian_map": 0.43800605,
+        "tracking_frontend_window": 14611.182374844,
+        "incremental_mapping_window": 14610.543431294,
+        "native_evaluation_including_export": 103.557256242,
+        "save_deformation": 0.00529384,
+        "final_refinement": 356.210707914,
+        "save_export_frame": 15.452219511,
+        "save_export_manifest": 0.007907011,
+        "pipeline_excluding_imports": 15077.231074983,
+        "unified_evaluation": 5.420176839
+      },
+      "subprocess_times": [
+        {
+          "stage": "train_process_end_to_end_including_imports",
+          "duration_ns": 15081964764361,
+          "exit_code": 0
+        },
+        {
+          "stage": "unified_evaluator_process_end_to_end_including_imports",
+          "duration_ns": 6329213466,
+          "exit_code": 0
+        },
+        {
+          "stage": "common_grid_process_end_to_end_including_imports",
+          "duration_ns": 3518072244,
+          "exit_code": 0
+        }
+      ],
+      "job": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_rpy-20261110-165241-65bca1f6",
+      "metrics_sha256": "90ff30cd1249051e7801fe043187c2d4ff2e06dfbc156d6e74e29bd4aef0bbe6",
+      "grid_sha256": "b4bdbc5def00478a5c1a4a680297e1b88afd1bac112bc8c65b524737ab9695dd",
+      "phase_log": "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_rpy-20261110-165241-65bca1f6/output/input_tum/rgbd_dataset_freiburg3_walking_rpy_2026-11-10-16-52-44/phase_times.jsonl",
+      "phase_log_sha256": "eb42299ac0d10fb240d0bb5c99d8c2b0385df59dbbd1dbcab837b5c185d3480b",
+      "ipc_warning_accepted": false,
+      "status_warnings": [
+        "CUDA IPC warning"
+      ],
+      "warning_sources_inspected": [
+        "/home/brave/code/baselines-reval/4dgs/runs/freiburg3_walking_rpy-20261110-165241-65bca1f6/train.log"
+      ]
+    }
+  ]
+}

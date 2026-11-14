@@ -1,0 +1,72 @@
+{
+  "status": "smoke only; not benchmark result",
+  "source": "/home/brave/code/Flow-Droid-live-runs/brave/mask-source-u-only-valid-20261111/smoke_pass.json",
+  "sha256": "0b7bdcb548b9f784ea9b01eaa906f921d4acf7cf9ea1f4bf2526e667da430c74",
+  "result": {
+    "status": "complete",
+    "scene": "freiburg3_sitting_static",
+    "gpu": 0,
+    "smoke": true,
+    "train_seconds": 10.086297512054443,
+    "eval_seconds": 10.094383955001831,
+    "train_peak_gpu_mib": 225,
+    "eval_peak_gpu_mib": 225,
+    "foreign_gpu_pids": [],
+    "all_frames": {
+      "psnr_raw": 13.234521675109864,
+      "psnr_observed": 13.234521675109864,
+      "psnr_raw_full": 8.485926246643066,
+      "psnr_observed_full": 8.485926246643066,
+      "ssim_raw": 0.3373127281665802,
+      "ssim_observed": 0.3373127281665802,
+      "depth_l1_raw": 1.1210878610610961,
+      "depth_l1_expected": 0.16304293274879456,
+      "opacity_mean_full": 0.4819797694683075,
+      "opacity_mean_valid_depth": 0.5896403074264527,
+      "opacity_ge_0_5": 0.6950259923934936,
+      "lpips_raw": 0.7280624032020568,
+      "lpips_observed": 0.7280624032020568
+    },
+    "unknown_pixels": 48981,
+    "max_candidate_fraction_error": 0.0,
+    "input_trajectory_sha256": "d727b661985d06da0c67f02dc8646e51f7a93d2153e25bf54830d2a9a2813d44",
+    "metrics_sha256": "b4f74a0d68e9cadc2a1b00bab3c7ffc520dc1961afe25c2263e3976d5c3b30c1",
+    "replay_manifest_sha256": "33c88c3ccbf25cd4845655835a8f0e5c46f49633b913092352dca7c6ec095671",
+    "phase_seconds": {
+      "preparation": 0.2017108119907789,
+      "incremental_mapping_including_backend_initialization": 1.6694177349854726,
+      "final_refinement": 0.0863127279735636,
+      "checkpoint_saving_and_internal_evaluation": 0.10149912102497183,
+      "replay_end_to_end_before_manifest_write": 2.060769937990699
+    },
+    "finished_unix": 1794369435.884019,
+    "ate": "inherited from support-enabled source trajectory; tracker was not run",
+    "camera_mask_checks": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        3982
+      ],
+      [
+        3,
+        0,
+        13169
+      ],
+      [
+        5,
+        0,
+        16323
+      ],
+      [
+        7,
+        0,
+        15507
+      ]
+    ]
+  }
+}

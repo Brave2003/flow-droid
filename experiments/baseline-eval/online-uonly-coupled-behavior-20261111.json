@@ -1,0 +1,83 @@
+{
+  "scope": "six independent TUM online U-only runs currently in progress",
+  "actual_source_and_warp": {
+    "snapshot": "/home/brave/code/Flow-Droid-live-runs/lishui/motion-source-b5bc2b0/src",
+    "sources": {
+      "src/flow_droid/mapping/flow4d_backend.py": {
+        "sha256": "3cba33e158f2c3cad5070b132517b7149ea5181221b6d0df4721557f4cc47a28",
+        "matches": []
+      },
+      "src/flow_droid/mapping/flow4d_mapper.py": {
+        "sha256": "d88b89b8f8a551b6141dea916a717a3795aeb7b4bcd87ecf277703a4185dc156",
+        "matches": [
+          {
+            "line": 127,
+            "source": "warp_uncertainty(\n                uncertainties[left], item['flow'].to(self.device), preserve_unknown=getattr(self.backend, 'temporal_motion_support', False))"
+          },
+          {
+            "line": 209,
+            "source": "warp_uncertainty(snapshot.uncertainties[left],flow, preserve_unknown=getattr(self.backend, 'temporal_motion_support', False))"
+          },
+          {
+            "line": 230,
+            "source": "warp_uncertainty(snapshot.uncertainties[left],item['flow'].to(self.device), preserve_unknown=getattr(self.backend, 'temporal_motion_support', False))"
+          }
+        ]
+      }
+    }
+  },
+  "actual_dense_flow_source": {
+    "snapshot": "/home/brave/code/Flow-Droid-live-runs/lishui/motion-source-b5bc2b0/src",
+    "sources": {
+      "src/flow_droid/mapping/reference/mapping.py": {
+        "sha256": "878b1786a316e76d89e29415c66ddef90b82e04bb98280f85a7177c37b74fbe5",
+        "matches": [
+          {
+            "line": 20,
+            "source": "from .loss_utils import l1_loss, ssim, gradient_loss_flow, prepare_dense_flow"
+          },
+          {
+            "line": 407,
+            "source": "supervised_flow, dynamic_mask = prepare_dense_flow(flow_back, dynamic_mask, enabled=getattr(self, 'temporal_motion_support', False))"
+          },
+          {
+            "line": 459,
+            "source": "supervised_flow, dynamic_mask = prepare_dense_flow(flow, dynamic_mask, enabled=getattr(self, 'temporal_motion_support', False))"
+          },
+          {
+            "line": 606,
+            "source": "supervised_flow, dynamic_mask = prepare_dense_flow(flow_back, dynamic_mask, enabled=getattr(self, 'temporal_motion_support', False))"
+          },
+          {
+            "line": 620,
+            "source": "supervised_flow, dynamic_mask = prepare_dense_flow(flow, dynamic_mask, enabled=getattr(self, 'temporal_motion_support', False))"
+          },
+          {
+            "line": 924,
+            "source": "supervised_flow, dynamic_mask = prepare_dense_flow(flow_back, dynamic_mask, enabled=getattr(self, 'temporal_motion_support', False))"
+          },
+          {
+            "line": 941,
+            "source": "supervised_flow, dynamic_mask = prepare_dense_flow(flow, dynamic_mask, enabled=getattr(self, 'temporal_motion_support', False))"
+          }
+        ]
+      },
+      "src/flow_droid/mapping/reference/loss_utils.py": {
+        "sha256": "893cbadb57941633929b3e67e6cefc1e127d90f7d50c184cd780f6cab4540107",
+        "matches": [
+          {
+            "line": 21,
+            "source": "def prepare_dense_flow(flow, mask, *, enabled):"
+          }
+        ]
+      },
+      "src/flow_droid/mapping/flow4d_backend.py": {
+        "sha256": "3cba33e158f2c3cad5070b132517b7149ea5181221b6d0df4721557f4cc47a28",
+        "matches": []
+      }
+    }
+  },
+  "config_observation": "For all six pairs, control config has nonrigid_evidence=true and temporal_motion_support=true; U-only config sets both false. Neither config explicitly defines flow_validity_masking.",
+  "behavior": "In this b5bc source, the temporal-motion switch directly controls preservation of unknown warped U and dense optical-flow validity masking. Thus this is a current-code system/module ablation, not an isolated mask-only replay comparison.",
+  "no_causal_effect_quantified": true
+}

@@ -1,0 +1,472 @@
+{
+  "status": "complete",
+  "records": [
+    {
+      "dataset": "Bonn",
+      "scene": "bonn_balloon",
+      "frame_count": 439,
+      "metrics": {
+        "psnr_valid_depth_db": 33.56013907169698,
+        "psnr_full_image_db": 29.418419566404303,
+        "ssim": 0.9317804676796689,
+        "lpips": 0.10963560180878584
+      },
+      "matches": {
+        "psnr_valid_depth_db": [
+          "psnr_raw",
+          "psnr_observed"
+        ],
+        "psnr_full_image_db": [
+          "psnr_raw_full",
+          "psnr_observed_full"
+        ],
+        "ssim": [
+          "ssim_raw",
+          "ssim_observed"
+        ],
+        "lpips": [
+          "lpips_raw",
+          "lpips_observed"
+        ]
+      },
+      "source": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_balloon/attempt-001/own_source/metrics.json",
+      "source_sha256": "81c476396914175de7552f0e8d55aa7c43df1ebdce1dad184bd7819d611d8322"
+    },
+    {
+      "dataset": "Bonn",
+      "scene": "bonn_balloon2",
+      "frame_count": 469,
+      "metrics": {
+        "psnr_valid_depth_db": 32.347280669059835,
+        "psnr_full_image_db": 29.361382319728957,
+        "ssim": 0.9210857189794593,
+        "lpips": 0.11444390364992085
+      },
+      "matches": {
+        "psnr_valid_depth_db": [
+          "psnr_raw",
+          "psnr_observed"
+        ],
+        "psnr_full_image_db": [
+          "psnr_raw_full",
+          "psnr_observed_full"
+        ],
+        "ssim": [
+          "ssim_raw",
+          "ssim_observed"
+        ],
+        "lpips": [
+          "lpips_raw",
+          "lpips_observed"
+        ]
+      },
+      "source": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_balloon2/attempt-001/own_source/metrics.json",
+      "source_sha256": "88c26f3001d5ea1bb96df556012da7163d61c5ccbaddf3d9ffb3a320c3877b96"
+    },
+    {
+      "dataset": "Bonn",
+      "scene": "bonn_person_tracking",
+      "frame_count": 580,
+      "metrics": {
+        "psnr_valid_depth_db": 33.09987082974664,
+        "psnr_full_image_db": 28.70283563548121,
+        "ssim": 0.9270021652353221,
+        "lpips": 0.1225376236156143
+      },
+      "matches": {
+        "psnr_valid_depth_db": [
+          "psnr_raw",
+          "psnr_observed"
+        ],
+        "psnr_full_image_db": [
+          "psnr_raw_full",
+          "psnr_observed_full"
+        ],
+        "ssim": [
+          "ssim_raw",
+          "ssim_observed"
+        ],
+        "lpips": [
+          "lpips_raw",
+          "lpips_observed"
+        ]
+      },
+      "source": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_person_tracking/attempt-001/own_source/metrics.json",
+      "source_sha256": "6a24dda44bacb1a2932b21831d3a2ba7592dca05a8a4c24660643f3a1781cc04"
+    },
+    {
+      "dataset": "Bonn",
+      "scene": "bonn_person_tracking2",
+      "frame_count": 567,
+      "metrics": {
+        "psnr_valid_depth_db": 32.93416217353188,
+        "psnr_full_image_db": 29.122270072789,
+        "ssim": 0.930511711871603,
+        "lpips": 0.11008889006033566
+      },
+      "matches": {
+        "psnr_valid_depth_db": [
+          "psnr_raw",
+          "psnr_observed"
+        ],
+        "psnr_full_image_db": [
+          "psnr_raw_full",
+          "psnr_observed_full"
+        ],
+        "ssim": [
+          "ssim_raw",
+          "ssim_observed"
+        ],
+        "lpips": [
+          "lpips_raw",
+          "lpips_observed"
+        ]
+      },
+      "source": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_person_tracking2/attempt-001/own_source/metrics.json",
+      "source_sha256": "803a8b195c02834a2db9b413d53eac0b483d2c0ba40a717e7ae221110dfa34e9"
+    },
+    {
+      "dataset": "Bonn",
+      "scene": "bonn_placing_nonobstructing_box",
+      "frame_count": 721,
+      "metrics": {
+        "psnr_valid_depth_db": 33.12795413119122,
+        "psnr_full_image_db": 28.868884246656865,
+        "ssim": 0.9273984268535027,
+        "lpips": 0.11886410882254744
+      },
+      "matches": {
+        "psnr_valid_depth_db": [
+          "psnr_raw",
+          "psnr_observed"
+        ],
+        "psnr_full_image_db": [
+          "psnr_raw_full",
+          "psnr_observed_full"
+        ],
+        "ssim": [
+          "ssim_raw",
+          "ssim_observed"
+        ],
+        "lpips": [
+          "lpips_raw",
+          "lpips_observed"
+        ]
+      },
+      "source": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box/attempt-001/own_source/metrics.json",
+      "source_sha256": "1311f7328d391e8e8ae4400b907af7757a9c776c811431b981d27c6a3fe10493"
+    },
+    {
+      "dataset": "Bonn",
+      "scene": "bonn_placing_nonobstructing_box2",
+      "frame_count": 677,
+      "metrics": {
+        "psnr_valid_depth_db": 33.93367888480205,
+        "psnr_full_image_db": 29.189615297528807,
+        "ssim": 0.9335597223510066,
+        "lpips": 0.11837565572038183
+      },
+      "matches": {
+        "psnr_valid_depth_db": [
+          "psnr_raw",
+          "psnr_observed"
+        ],
+        "psnr_full_image_db": [
+          "psnr_raw_full",
+          "psnr_observed_full"
+        ],
+        "ssim": [
+          "ssim_raw",
+          "ssim_observed"
+        ],
+        "lpips": [
+          "lpips_raw",
+          "lpips_observed"
+        ]
+      },
+      "source": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box2/attempt-001/own_source/metrics.json",
+      "source_sha256": "99eaf0cd60d3a9ec8489615aabdcd3da0dd690bf87bda506025cd7bc372274d0"
+    },
+    {
+      "dataset": "Bonn",
+      "scene": "bonn_placing_nonobstructing_box3",
+      "frame_count": 662,
+      "metrics": {
+        "psnr_valid_depth_db": 33.80392426090298,
+        "psnr_full_image_db": 29.098510214929494,
+        "ssim": 0.9356487484316811,
+        "lpips": 0.1127524395836264
+      },
+      "matches": {
+        "psnr_valid_depth_db": [
+          "psnr_raw",
+          "psnr_observed"
+        ],
+        "psnr_full_image_db": [
+          "psnr_raw_full",
+          "psnr_observed_full"
+        ],
+        "ssim": [
+          "ssim_raw",
+          "ssim_observed"
+        ],
+        "lpips": [
+          "lpips_raw",
+          "lpips_observed"
+        ]
+      },
+      "source": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_placing_nonobstructing_box3/attempt-001/own_source/metrics.json",
+      "source_sha256": "f4735ad04f2f9222b14dd5ffb632f32384ca8c0e39ce0c3ec2946fa14d74e3e4"
+    },
+    {
+      "dataset": "Bonn",
+      "scene": "bonn_synchronous",
+      "frame_count": 332,
+      "metrics": {
+        "psnr_valid_depth_db": 29.60435968422028,
+        "psnr_full_image_db": 28.939111324677985,
+        "ssim": 0.862017988171204,
+        "lpips": 0.12930068741720843
+      },
+      "matches": {
+        "psnr_valid_depth_db": [
+          "psnr_raw",
+          "psnr_observed"
+        ],
+        "psnr_full_image_db": [
+          "psnr_raw_full",
+          "psnr_observed_full"
+        ],
+        "ssim": [
+          "ssim_raw",
+          "ssim_observed"
+        ],
+        "lpips": [
+          "lpips_raw",
+          "lpips_observed"
+        ]
+      },
+      "source": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_synchronous/attempt-001/own_source/metrics.json",
+      "source_sha256": "3cb3b0547d5764b6207b09726b822410eb3e116e45f8b532144aaf40e1872874"
+    },
+    {
+      "dataset": "Bonn",
+      "scene": "bonn_synchronous2",
+      "frame_count": 358,
+      "metrics": {
+        "psnr_valid_depth_db": 35.43821947001878,
+        "psnr_full_image_db": 31.470592402879085,
+        "ssim": 0.9539701182749019,
+        "lpips": 0.06472671380547505
+      },
+      "matches": {
+        "psnr_valid_depth_db": [
+          "psnr_raw",
+          "psnr_observed"
+        ],
+        "psnr_full_image_db": [
+          "psnr_raw_full",
+          "psnr_observed_full"
+        ],
+        "ssim": [
+          "ssim_raw",
+          "ssim_observed"
+        ],
+        "lpips": [
+          "lpips_raw",
+          "lpips_observed"
+        ]
+      },
+      "source": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/bonn/jobs/bonn_synchronous2/attempt-001/own_source/metrics.json",
+      "source_sha256": "ec47a55088851b7f71b26ecda9ba40e6b135a45d00c338a2504f67d6ffc507d0"
+    },
+    {
+      "dataset": "TUM",
+      "scene": "freiburg3_sitting_static",
+      "frame_count": 705,
+      "metrics": {
+        "psnr_valid_depth_db": 31.63860749048544,
+        "psnr_full_image_db": 30.0469408616952,
+        "ssim": 0.9290265198294998,
+        "lpips": 0.056109224418376354
+      },
+      "matches": {
+        "psnr_valid_depth_db": [
+          "psnr_raw",
+          "psnr_observed"
+        ],
+        "psnr_full_image_db": [
+          "psnr_raw_full",
+          "psnr_observed_full"
+        ],
+        "ssim": [
+          "ssim_raw",
+          "ssim_observed"
+        ],
+        "lpips": [
+          "lpips_raw",
+          "lpips_observed"
+        ]
+      },
+      "source": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_sitting_static/own_source/attempt-001/output/metrics.json",
+      "source_sha256": "a2ad505741545667eda312eeb0709b470c11bc8bd92cfa9ef4dbdcfdc4a02ab9"
+    },
+    {
+      "dataset": "TUM",
+      "scene": "freiburg3_sitting_rpy",
+      "frame_count": 819,
+      "metrics": {
+        "psnr_valid_depth_db": 30.2618161156064,
+        "psnr_full_image_db": 28.66353093660795,
+        "ssim": 0.887780027439015,
+        "lpips": 0.11863213596053612
+      },
+      "matches": {
+        "psnr_valid_depth_db": [
+          "psnr_raw",
+          "psnr_observed"
+        ],
+        "psnr_full_image_db": [
+          "psnr_raw_full",
+          "psnr_observed_full"
+        ],
+        "ssim": [
+          "ssim_raw",
+          "ssim_observed"
+        ],
+        "lpips": [
+          "lpips_raw",
+          "lpips_observed"
+        ]
+      },
+      "source": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_rpy/own_source/metrics.json",
+      "source_sha256": "77dc4684ef47078d11d0017c95356e656ca2329d17cd84bc51782cb7d273fa82"
+    },
+    {
+      "dataset": "TUM",
+      "scene": "freiburg3_sitting_xyz",
+      "frame_count": 1260,
+      "metrics": {
+        "psnr_valid_depth_db": 29.944295704553998,
+        "psnr_full_image_db": 28.856715208386618,
+        "ssim": 0.9027208114900286,
+        "lpips": 0.08488093836617375
+      },
+      "matches": {
+        "psnr_valid_depth_db": [
+          "psnr_raw",
+          "psnr_observed"
+        ],
+        "psnr_full_image_db": [
+          "psnr_raw_full",
+          "psnr_observed_full"
+        ],
+        "ssim": [
+          "ssim_raw",
+          "ssim_observed"
+        ],
+        "lpips": [
+          "lpips_raw",
+          "lpips_observed"
+        ]
+      },
+      "source": "/home/brave/code/Flow-Droid-live-runs/brave/motion-20261103/freiburg3_sitting_xyz/own_source/metrics.json",
+      "source_sha256": "856bf516d8159d5e6f223a24d2fc83bf08af9b96f35517cf2f83205a6f493e32"
+    },
+    {
+      "dataset": "TUM",
+      "scene": "freiburg3_walking_static",
+      "frame_count": 742,
+      "metrics": {
+        "psnr_valid_depth_db": 30.637486128794215,
+        "psnr_full_image_db": 28.721240167026572,
+        "ssim": 0.9115045648218808,
+        "lpips": 0.06840647851440784
+      },
+      "matches": {
+        "psnr_valid_depth_db": [
+          "psnr_raw",
+          "psnr_observed"
+        ],
+        "psnr_full_image_db": [
+          "psnr_raw_full",
+          "psnr_observed_full"
+        ],
+        "ssim": [
+          "ssim_raw",
+          "ssim_observed"
+        ],
+        "lpips": [
+          "lpips_raw",
+          "lpips_observed"
+        ]
+      },
+      "source": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-5090-rerun-20261104/tum/freiburg3_walking_static/own_source/attempt-001/output/metrics.json",
+      "source_sha256": "ddd92c2c2f852e26037ac7fd90d63446b4781408bfdd1cbd4cab1554e1221fc5"
+    },
+    {
+      "dataset": "TUM",
+      "scene": "freiburg3_walking_rpy",
+      "frame_count": 908,
+      "metrics": {
+        "psnr_valid_depth_db": 29.483888323611627,
+        "psnr_full_image_db": 27.8442461438116,
+        "ssim": 0.8617877380569601,
+        "lpips": 0.13915579765624805
+      },
+      "matches": {
+        "psnr_valid_depth_db": [
+          "psnr_raw",
+          "psnr_observed"
+        ],
+        "psnr_full_image_db": [
+          "psnr_raw_full",
+          "psnr_observed_full"
+        ],
+        "ssim": [
+          "ssim_raw",
+          "ssim_observed"
+        ],
+        "lpips": [
+          "lpips_raw",
+          "lpips_observed"
+        ]
+      },
+      "source": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_rpy/own_source/attempt-001/output/metrics.json",
+      "source_sha256": "9abe4597e106879092feaa02d828da3445cf7db67ded2df9463ed13d3b221b73"
+    },
+    {
+      "dataset": "TUM",
+      "scene": "freiburg3_walking_xyz",
+      "frame_count": 858,
+      "metrics": {
+        "psnr_valid_depth_db": 29.424845704387675,
+        "psnr_full_image_db": 28.041827041786032,
+        "ssim": 0.8760849158247034,
+        "lpips": 0.10733843286953745
+      },
+      "matches": {
+        "psnr_valid_depth_db": [
+          "psnr_raw",
+          "psnr_observed"
+        ],
+        "psnr_full_image_db": [
+          "psnr_raw_full",
+          "psnr_observed_full"
+        ],
+        "ssim": [
+          "ssim_raw",
+          "ssim_observed"
+        ],
+        "lpips": [
+          "lpips_raw",
+          "lpips_observed"
+        ]
+      },
+      "source": "/home/brave/code/Flow-Droid-live-runs/brave/motion-15-20261104/tum/freiburg3_walking_xyz/own_source/attempt-001/output/metrics.json",
+      "source_sha256": "4309995adfafce9c2a55bae76ccf3340c7dd9bd08cc9f183bd94fcdbcba0445e"
+    }
+  ],
+  "count": 15,
+  "scope": "Checks saved all-frame metrics, SSIM mask, AlexNet LPIPS and source hashes; does not prove identical cameras or pixel-level inputs."
+}
