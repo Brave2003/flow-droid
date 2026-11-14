@@ -67,7 +67,7 @@ class Flow4DMapper:
             old = self.backend.viewpoints[old_frame]
             if getattr(self.backend, 'nonrigid_evidence', False):
                 self.backend.update_evidence_uncertainty(old_frame, u, snapshot.available_frame if snapshot is not None else int(self.video.timestamp[video_idx]))
-            else:
+            elif self.backend.options.get('mask_source') not in ('yolo', 'none'):
                 old.motion_mask = static_motion_mask(u,old.depth.shape,
                                     float(self.backend.options.get('u_threshold',.7)))
         if snapshot is not None:
@@ -128,7 +128,7 @@ class Flow4DMapper:
                 uncertainties[left], item['flow'].to(self.device), preserve_unknown=getattr(self.backend, 'temporal_motion_support', False))
             if getattr(self.backend, 'nonrigid_evidence', False):
                 self.backend.update_evidence_uncertainty(frame, uncertainty, int(right))
-            else:
+            elif self.backend.options.get('mask_source') not in ('yolo', 'none'):
                 camera = self.backend.viewpoints[frame]
                 camera.motion_mask = static_motion_mask(
                     uncertainty, camera.depth.shape,
@@ -230,7 +230,7 @@ class Flow4DMapper:
             uncertainty=warp_uncertainty(snapshot.uncertainties[left],item['flow'].to(self.device), preserve_unknown=getattr(self.backend, 'temporal_motion_support', False))
             if getattr(self.backend, 'nonrigid_evidence', False):
                 self.backend.update_evidence_uncertainty(frame, uncertainty, snapshot.available_frame)
-            else:
+            elif self.backend.options.get('mask_source') not in ('yolo', 'none'):
                 self.backend.viewpoints[frame].motion_mask=static_motion_mask(uncertainty,
                     self.backend.viewpoints[frame].depth.shape,float(self.backend.options.get('u_threshold',.7)))
 

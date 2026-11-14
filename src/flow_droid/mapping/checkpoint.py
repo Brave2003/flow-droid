@@ -85,7 +85,7 @@ def _validate_fourier_checkpoint(saved, options):
 
 
 def load_map(checkpoint, output, device, *, trainable=False, overrides=None, flow_estimator=None):
-    saved = torch.load(checkpoint,map_location='cpu')
+    saved = torch.load(checkpoint, map_location='cpu', weights_only=False)
     if saved.get('schema') not in ('flow4d-reference.v1', 'flow4d-reference.opacity.v1'):
         raise ValueError('unsupported saved-map schema')
     if saved.get('schema') == 'flow4d-reference.opacity.v1' and trainable:
@@ -99,6 +99,9 @@ def load_map(checkpoint, output, device, *, trainable=False, overrides=None, flo
         raise ValueError('evidence score changes require a fresh map, not checkpoint relabelling')
     if options.get('temporal_motion_support', False) != saved['options'].get('temporal_motion_support', False):
         raise ValueError('evidence support changes require a fresh map, not checkpoint relabelling')
+    for name in ('mask_source', 'mask_cache', 'flow_validity_masking'):
+        if options.get(name) != saved['options'].get(name):
+            raise ValueError('mask-source changes require a fresh map, not checkpoint relabelling')
     for name,default in (('surface_birth',False),('surface_thickness_ratio',.25)):
         if options.get(name,default) != saved['options'].get(name,default):
             raise ValueError('birth geometry changes require a fresh map, not checkpoint relabelling')

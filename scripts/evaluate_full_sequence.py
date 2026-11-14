@@ -155,7 +155,7 @@ def main():
                           reader.fx, reader.fy, reader.cx, reader.cy, reader.fovx, reader.fovy,
                           reader.H_out, reader.W_out, device=backend.device)
             view.update_RT(w2c[:3, :3], w2c[:3, 3])
-            camera = backend._camera(frame, view, rgb, depth, torch.zeros_like(depth))
+            camera = backend._camera(frame, view, rgb, depth, torch.zeros_like(depth), temporary=True)
             left, right, weight = temporal_weights(frame, nodes)
             a, b = backend.viewpoints[nodes[left]], backend.viewpoints[nodes[right]]
             camera.exposure_a = (1-weight)*a.exposure_a + weight*b.exposure_a
